@@ -20,6 +20,7 @@ import {
   HiPlus,
   HiShieldCheck,
   HiPhone,
+  HiGlobeAlt,
 } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa6";
 import AdminLayout from "./AdminLayout";
@@ -292,6 +293,16 @@ const AdminDashboard: React.FC = () => {
             </Link>
 
             <Link
+              to="/admin/seo"
+              className="rounded-2xl border border-cyan-500/30 bg-cyan-500/[0.05] hover:bg-cyan-500/15 hover:border-cyan-500/50 p-3.5 flex flex-col items-center justify-center text-center gap-2 transition group shadow-[0_0_15px_rgba(0,210,255,0.1)]"
+            >
+              <div className="rounded-xl bg-cyan-500/20 p-2 text-cyan-300 group-hover:scale-110 transition">
+                <HiGlobeAlt size={20} />
+              </div>
+              <span className="text-xs font-bold text-cyan-200 group-hover:text-white">SEO & Meta Studio</span>
+            </Link>
+
+            <Link
               to="/admin/submissions"
               className="rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-emerald-500/10 hover:border-emerald-500/40 p-3.5 flex flex-col items-center justify-center text-center gap-2 transition group"
             >
@@ -318,6 +329,23 @@ const AdminDashboard: React.FC = () => {
             </div>
 
             <div className="space-y-2.5">
+              <Link
+                to="/admin/seo"
+                className="flex items-center justify-between p-3 rounded-2xl bg-cyan-500/[0.08] hover:bg-cyan-500/[0.15] border border-cyan-500/30 transition shadow-[0_0_15px_rgba(0,210,255,0.1)]"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="rounded-xl bg-cyan-500/20 p-2 text-cyan-400">
+                    <HiGlobeAlt size={18} />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-white">SEO & Meta Studio</p>
+                    <p className="text-[10px] text-cyan-300">24+ Pages Indexed &amp; Verified</p>
+                  </div>
+                </div>
+                <span className="text-[10px] font-black uppercase text-black bg-cyan-400 px-2 py-0.5 rounded-full">
+                  Active
+                </span>
+              </Link>
               <Link
                 to="/admin/services"
                 className="flex items-center justify-between p-3 rounded-2xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/5 transition"

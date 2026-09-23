@@ -67,6 +67,7 @@ import AdminFaqCMS from "../pages/Admin/AdminFaqCMS";
 import AdminSectionsCMS from "../pages/Admin/AdminSectionsCMS";
 import AdminCareersCMS from "../pages/Admin/AdminCareersCMS";
 import AdminResourcesCMS from "../pages/Admin/AdminResourcesCMS";
+import AdminSeoCMS from "../pages/Admin/AdminSeoCMS";
 import AdminSettings from "../pages/Admin/AdminSettings";
 
 // ============================================
@@ -328,6 +329,7 @@ const AppRoutes = () => {
       <Route path="/admin/insights" element={<AdminInsightsCMS />} />
       <Route path="/admin/testimonials" element={<AdminTestimonialsCMS />} />
       <Route path="/admin/faqs" element={<AdminFaqCMS />} />
+      <Route path="/admin/seo" element={<AdminSeoCMS />} />
       <Route path="/admin/settings" element={<AdminSettings />} />
       
       {/* ✅ 404 - MUST BE LAST */}

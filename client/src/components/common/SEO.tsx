@@ -1,11 +1,13 @@
 // src/components/common/SEO.tsx
+import React from "react";
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 import { SITE } from "@/constants/site";
+import { useSEOConfig } from "@/context/SEOContext";
 
 interface SEOProps {
-  title: string;
-  description: string;
+  title?: string;
+  description?: string;
   keywords?: string | string[];
   canonical?: string;
   image?: string;
@@ -32,85 +34,136 @@ const defaultKeywords = [
   "software developers in Siwan",
 ];
 
-const SEO = ({
-  title,
-  description,
-  keywords,
-  canonical,
-  image,
-  type = "website",
-  robots = "index, follow",
-  schema,
-  author = "NexoraLab Technologies",
-}: SEOProps) => {
+const SEO: React.FC<SEOProps> = ({
+  title: propTitle,
+  description: propDescription,
+  keywords: propKeywords,
+  canonical: propCanonical,
+  image: propImage,
+  type: propType = "website",
+  robots: propRobots = "index, follow",
+  schema: propSchema,
+  author: propAuthor = "NexoraLab Technologies",
+}) => {
   const location = useLocation();
+  const { seoConfig, getRouteSEO } = useSEOConfig();
 
-  // Normalize site url by removing trailing slash if present
-  const baseSiteUrl = SITE.website.replace(/\/+$/, "");
+  // Check if admin has configured specific SEO for this route
+  const adminPageSeo = getRouteSEO(location.pathname);
+  const globalSeo = seoConfig?.global;
+
+  // Resolve final values with precedence: Admin Override -> Component Prop -> Global Default
+  const finalTitle = adminPageSeo?.title || propTitle || globalSeo?.siteTitle || "NexoraLab Technologies | AI-Powered Smart Hiring & Custom Software Solutions";
+  const finalDescription = adminPageSeo?.description || propDescription || globalSeo?.siteDescription || "NexoraLab Technologies builds custom enterprise software, mobile apps, CRM/ERP platforms, and AI hiring solutions.";
   
-  // Normalize current pathname and strip trailing slash consistently
+  // Resolve Keywords
+  let rawKeywords = adminPageSeo?.keywords && adminPageSeo.keywords.length > 0
+    ? adminPageSeo.keywords
+    : propKeywords || globalSeo?.defaultKeywords || defaultKeywords;
+
+  const keywordsString = Array.isArray(rawKeywords) ? rawKeywords.join(", ") : rawKeywords;
+
+  // Base URL
+  const baseSiteUrl = (globalSeo?.canonicalBase || SITE.website).replace(/\/+$/, "");
+
+  // Normalize current pathname
   let cleanPathname = location.pathname;
   if (cleanPathname !== "/" && cleanPathname.endsWith("/")) {
     cleanPathname = cleanPathname.slice(0, -1);
   }
 
-  // Construct absolute canonical URL pointing to the production domain
-  const canonicalUrl = canonical || `${baseSiteUrl}${cleanPathname}`;
-  
-  // Set default social image served from public root
-  const ogImageUrl = image || `${baseSiteUrl}/Circlelogo.png`;
+  // Canonical URL
+  const canonicalUrl = adminPageSeo?.canonical || propCanonical || `${baseSiteUrl}${cleanPathname}`;
 
-  // Process keywords array or string
-  const keywordsString = keywords
-    ? Array.isArray(keywords)
-      ? keywords.join(", ")
-      : keywords
-    : defaultKeywords.join(", ");
+  // Open Graph Image
+  const ogImageUrl = adminPageSeo?.ogImage || propImage || globalSeo?.ogImage || `${baseSiteUrl}/Circlelogo.png`;
 
-  // Format schema as JSON-LD injection
-  const schemaMarkup = schema
-    ? Array.isArray(schema)
-      ? schema.map((s) => JSON.stringify(s))
-      : [JSON.stringify(schema)]
-    : [];
+  // Robots directive
+  const finalRobots = adminPageSeo?.robots || propRobots || globalSeo?.robotsDirective || "index, follow";
+
+  // OG Type
+  const finalType = adminPageSeo?.ogType || propType || "website";
+
+  // Author & Publisher
+  const finalAuthor = globalSeo?.author || propAuthor || "NexoraLab Technologies";
+  const finalPublisher = globalSeo?.publisher || "NexoraLab Technologies";
+
+  // Geo & Local SEO metadata
+  const geoRegion = globalSeo?.geoRegion || "IN-BR";
+  const geoPlacename = globalSeo?.geoPlacename || "Siwan, Bihar, India";
+  const geoPosition = globalSeo?.geoPosition || "26.2196;84.3567";
+
+  // Twitter details
+  const twitterHandle = globalSeo?.twitterHandle || "@nexoralab";
+  const twitterCard = globalSeo?.twitterCardType || "summary_large_image";
+
+  // Process JSON-LD Schemas
+  const schemaList: string[] = [];
+
+  if (propSchema) {
+    if (Array.isArray(propSchema)) {
+      propSchema.forEach((s) => schemaList.push(JSON.stringify(s)));
+    } else {
+      schemaList.push(JSON.stringify(propSchema));
+    }
+  }
+
+  if (adminPageSeo?.schemaJson && adminPageSeo.schemaJson.trim()) {
+    try {
+      // Validate schema JSON string
+      const parsed = JSON.parse(adminPageSeo.schemaJson);
+      schemaList.push(JSON.stringify(parsed));
+    } catch {
+      // If raw string already
+      schemaList.push(adminPageSeo.schemaJson.trim());
+    }
+  }
 
   return (
     <Helmet>
       {/* Basic Metadata */}
-      <title>{title}</title>
-      <meta name="description" content={description} />
+      <title>{finalTitle}</title>
+      <meta name="description" content={finalDescription} />
       <meta name="keywords" content={keywordsString} />
-      <meta name="author" content={author} />
-      <meta name="publisher" content="NexoraLab Technologies" />
-      <meta name="robots" content={robots} />
+      <meta name="author" content={finalAuthor} />
+      <meta name="publisher" content={finalPublisher} />
+      <meta name="robots" content={finalRobots} />
       <link rel="canonical" href={canonicalUrl} />
 
-      {/* Geo & Location Metadata for Top Local Search & Discovery */}
-      <meta name="geo.region" content="IN-BR" />
-      <meta name="geo.placename" content="Siwan, Bihar, India" />
-      <meta name="geo.position" content="26.2196;84.3567" />
-      <meta name="ICBM" content="26.2196, 84.3567" />
+      {/* Webmaster Verifications (Google & Bing) */}
+      {globalSeo?.googleSiteVerification && (
+        <meta name="google-site-verification" content={globalSeo.googleSiteVerification} />
+      )}
+      {globalSeo?.bingVerification && (
+        <meta name="msvalidate.01" content={globalSeo.bingVerification} />
+      )}
+
+      {/* Geo & Location Metadata for Local Search & Discovery */}
+      <meta name="geo.region" content={geoRegion} />
+      <meta name="geo.placename" content={geoPlacename} />
+      <meta name="geo.position" content={geoPosition} />
+      <meta name="ICBM" content={geoPosition.replace(";", ", ")} />
 
       {/* Open Graph (Facebook / LinkedIn / WhatsApp) */}
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
+      <meta property="og:title" content={finalTitle} />
+      <meta property="og:description" content={finalDescription} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:image" content={ogImageUrl} />
-      <meta property="og:type" content={type} />
+      <meta property="og:type" content={finalType} />
       <meta property="og:site_name" content={SITE.name} />
       <meta property="og:locale" content="en_US" />
       <meta property="og:locale:alternate" content="en_IN" />
 
       {/* Twitter Cards */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:site" content="@nexoralab" />
-      <meta name="twitter:creator" content="@nexoralab" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
+      <meta name="twitter:card" content={twitterCard} />
+      <meta name="twitter:site" content={twitterHandle} />
+      <meta name="twitter:creator" content={twitterHandle} />
+      <meta name="twitter:title" content={finalTitle} />
+      <meta name="twitter:description" content={finalDescription} />
       <meta name="twitter:image" content={ogImageUrl} />
 
       {/* Structured Data / JSON-LD Schema */}
-      {schemaMarkup.map((jsonStr, idx) => (
+      {schemaList.map((jsonStr, idx) => (
         <script key={`schema-jsonld-${idx}`} type="application/ld+json">
           {jsonStr}
         </script>

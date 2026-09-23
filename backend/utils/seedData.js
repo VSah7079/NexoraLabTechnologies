@@ -606,10 +606,14 @@ const seedInitialData = async () => {
       }
       console.log('MongoDB CMS ContentItems synchronized with 100% website parity.');
 
-      const settingCount = await Setting.countDocuments();
-      if (settingCount === 0) {
+      const settingDoc = await Setting.findOne();
+      if (!settingDoc) {
         console.log('Seeding default Site Settings in MongoDB...');
         await Setting.create(defaultSettings);
+      } else if (!settingDoc.seo || !settingDoc.seo.pages || settingDoc.seo.pages.length === 0) {
+        console.log('Backfilling SEO settings in existing MongoDB Setting doc...');
+        settingDoc.seo = defaultSettings.seo;
+        await settingDoc.save();
       }
 
       const adminCount = await AdminUser.countDocuments();
@@ -642,6 +646,9 @@ const seedInitialData = async () => {
       const diskSettings = readDiskData('settings');
       if (!diskSettings || diskSettings.length === 0) {
         writeDiskData('settings', [defaultSettings]);
+      } else if (!diskSettings[0].seo || !diskSettings[0].seo.pages || diskSettings[0].seo.pages.length === 0) {
+        diskSettings[0].seo = defaultSettings.seo;
+        writeDiskData('settings', diskSettings);
       }
     }
   } catch (err) {

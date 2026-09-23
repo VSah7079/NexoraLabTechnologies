@@ -67,7 +67,8 @@ const navItems: NavItem[] = [
   { label: "Testimonials & Reviews", path: "/admin/testimonials", icon: HiChatBubbleBottomCenterText },
   { label: "Website FAQs", path: "/admin/faqs", icon: HiQuestionMarkCircle },
 
-  { header: "CONFIGURATION" },
+  { header: "CONFIGURATION & SEO" },
+  { label: "SEO & Meta Studio", path: "/admin/seo", icon: HiGlobeAlt, badge: "SEO" },
   { label: "Site & Security Settings", path: "/admin/settings", icon: HiCog6Tooth },
 ];
 

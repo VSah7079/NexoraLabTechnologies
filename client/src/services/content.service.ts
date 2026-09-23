@@ -23,6 +23,45 @@ export interface PublicSettings {
   };
 }
 
+export interface PublicPageSEO {
+  route: string;
+  pageName: string;
+  category?: string;
+  title: string;
+  description: string;
+  keywords?: string[];
+  canonical?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  robots?: 'index, follow' | 'noindex, nofollow' | 'noindex, follow';
+  schemaJson?: string;
+  isActive?: boolean;
+}
+
+export interface PublicSEOConfig {
+  global: {
+    siteTitle: string;
+    siteDescription: string;
+    defaultKeywords: string[];
+    author?: string;
+    publisher?: string;
+    canonicalBase?: string;
+    ogImage?: string;
+    twitterHandle?: string;
+    twitterCardType?: string;
+    robotsDirective?: string;
+    googleSiteVerification?: string;
+    bingVerification?: string;
+    googleAnalyticsId?: string;
+    googleTagManagerId?: string;
+    geoRegion?: string;
+    geoPlacename?: string;
+    geoPosition?: string;
+    customHeadTags?: string;
+  };
+  pages: PublicPageSEO[];
+}
+
 export const contentService = {
   getContent: async (type: 'services' | 'products' | 'portfolio' | 'insights' | 'testimonials' | 'faqs' | 'sections' | string) => {
     try {
@@ -48,6 +87,20 @@ export const contentService = {
       return null;
     } catch (err) {
       console.warn('Settings API fallback:', err);
+      return null;
+    }
+  },
+
+  getSeoSettings: async (): Promise<PublicSEOConfig | null> => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/content/meta/seo`);
+      const data = await res.json();
+      if (data.success && data.seo) {
+        return data.seo;
+      }
+      return null;
+    } catch (err) {
+      console.warn('SEO API fallback:', err);
       return null;
     }
   },

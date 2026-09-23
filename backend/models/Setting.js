@@ -82,6 +82,125 @@ const settingSchema = new mongoose.Schema(
       type: Boolean,
       default: true,
     },
+    seo: {
+      global: {
+        siteTitle: {
+          type: String,
+          default: 'NexoraLab Technologies | AI-Powered Smart Hiring & Custom Software Solutions',
+        },
+        siteDescription: {
+          type: String,
+          default: 'NexoraLab Technologies is a premier software engineering & AI company in Siwan, Bihar, India. We build custom enterprise web apps, mobile solutions, cloud DevOps systems, and smart AI talent intelligence suites.',
+        },
+        defaultKeywords: {
+          type: [String],
+          default: [
+            'NexoraLab Technologies',
+            'software company in Siwan Bihar',
+            'best IT company in Bihar',
+            'custom software development company India',
+            'full stack web development',
+            'React Next.js development agency',
+            'mobile app development Flutter React Native',
+            'AI software solutions',
+            'ATS resume score checker AI',
+            'cloud DevOps AWS architecture',
+            'hire dedicated software engineers',
+            'enterprise ERP CRM software solutions',
+            'smart AI hiring platform',
+            'software developers in Siwan',
+          ],
+        },
+        author: {
+          type: String,
+          default: 'NexoraLab Technologies',
+        },
+        publisher: {
+          type: String,
+          default: 'NexoraLab Technologies',
+        },
+        canonicalBase: {
+          type: String,
+          default: 'https://nexoralabtechnologies.in',
+        },
+        ogImage: {
+          type: String,
+          default: 'https://nexoralabtechnologies.in/Circlelogo.png',
+        },
+        twitterHandle: {
+          type: String,
+          default: '@nexoralab',
+        },
+        twitterCardType: {
+          type: String,
+          default: 'summary_large_image',
+        },
+        robotsDirective: {
+          type: String,
+          default: 'index, follow',
+        },
+        googleSiteVerification: {
+          type: String,
+          default: '',
+        },
+        bingVerification: {
+          type: String,
+          default: '',
+        },
+        googleAnalyticsId: {
+          type: String,
+          default: '',
+        },
+        googleTagManagerId: {
+          type: String,
+          default: '',
+        },
+        geoRegion: {
+          type: String,
+          default: 'IN-BR',
+        },
+        geoPlacename: {
+          type: String,
+          default: 'Siwan, Bihar, India',
+        },
+        geoPosition: {
+          type: String,
+          default: '26.2196;84.3567',
+        },
+        customHeadTags: {
+          type: String,
+          default: '',
+        },
+      },
+      pages: [
+        {
+          route: { type: String, required: true },
+          pageName: { type: String, required: true },
+          category: { type: String, default: 'General' },
+          title: { type: String, required: true },
+          description: { type: String, required: true },
+          keywords: { type: [String], default: [] },
+          canonical: { type: String, default: '' },
+          ogImage: { type: String, default: '' },
+          ogType: { type: String, default: 'website' },
+          robots: { type: String, default: 'index, follow' },
+          schemaJson: { type: String, default: '' },
+          isActive: { type: Boolean, default: true },
+        },
+      ],
+      sitemap: {
+        enabled: { type: Boolean, default: true },
+        changefreq: { type: String, default: 'weekly' },
+        priority: { type: Number, default: 0.8 },
+        customRoutes: { type: [String], default: [] },
+      },
+      robotsTxt: {
+        content: {
+          type: String,
+          default: 'User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/admin/\n\nSitemap: https://nexoralabtechnologies.in/sitemap.xml',
+        },
+      },
+    },
   },
   {
     timestamps: true,

@@ -11,4 +11,6 @@ export { default as AdminFaqCMS } from "./AdminFaqCMS";
 export { default as AdminCareersCMS } from "./AdminCareersCMS";
 export { default as AdminResourcesCMS } from "./AdminResourcesCMS";
 export { default as AdminSectionsCMS } from "./AdminSectionsCMS";
+export { default as AdminSeoCMS } from "./AdminSeoCMS";
 export { default as AdminSettings } from "./AdminSettings";
+

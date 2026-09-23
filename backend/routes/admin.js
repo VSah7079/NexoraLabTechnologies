@@ -597,6 +597,140 @@ router.put('/settings', verifyAdminToken, async (req, res) => {
   }
 });
 
+// 8b. Dedicated SEO Settings Management
+router.get('/seo', verifyAdminToken, async (req, res) => {
+  try {
+    let settings = defaultSettings;
+
+    if (isMongoConnected()) {
+      const doc = await Setting.findOne();
+      if (doc && doc.seo) {
+        settings = doc;
+      }
+    } else {
+      const diskSettings = readDiskData('settings');
+      if (diskSettings && diskSettings[0] && diskSettings[0].seo) {
+        settings = diskSettings[0];
+      }
+    }
+
+    const seoData = settings.seo || defaultSettings.seo;
+    res.json({ success: true, seo: seoData });
+  } catch (error) {
+    console.error('Error fetching SEO settings:', error);
+    res.status(500).json({ success: false, message: 'Failed to fetch SEO settings.', error: error.message });
+  }
+});
+
+router.put('/seo', verifyAdminToken, async (req, res) => {
+  try {
+    const { seo } = req.body;
+    if (!seo) {
+      return res.status(400).json({ success: false, message: 'SEO data is required.' });
+    }
+
+    if (isMongoConnected()) {
+      let doc = await Setting.findOne();
+      if (!doc) {
+        doc = new Setting({ ...defaultSettings, seo });
+      } else {
+        doc.seo = seo;
+        doc.updatedAt = new Date();
+      }
+      await doc.save();
+      return res.json({ success: true, message: 'SEO settings saved successfully across website & search crawlers!', seo: doc.seo });
+    }
+
+    // Disk fallback
+    const diskSettings = readDiskData('settings');
+    if (!diskSettings || diskSettings.length === 0) {
+      writeDiskData('settings', [{ ...defaultSettings, seo }]);
+    } else {
+      diskSettings[0].seo = seo;
+      diskSettings[0].updatedAt = new Date();
+      writeDiskData('settings', diskSettings);
+    }
+
+    res.json({ success: true, message: 'SEO settings saved successfully across website & search crawlers!', seo });
+  } catch (error) {
+    console.error('Error updating SEO settings:', error);
+    res.status(500).json({ success: false, message: 'Failed to update SEO settings.', error: error.message });
+  }
+});
+
+// AI-Powered SEO Generator for any page
+router.post('/seo/generate-ai', verifyAdminToken, async (req, res) => {
+  try {
+    const { pageName, route, category, currentTitle, currentDescription } = req.body;
+    const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+
+    let generated = null;
+
+    if (GEMINI_API_KEY) {
+      try {
+        const prompt = `You are a Principal SEO Specialist and Technical Copywriter for "NexoraLab Technologies", a premier software engineering & AI solutions agency based in Siwan, Bihar, India.
+Generate high-CTR, search-engine optimized metadata for the following page:
+- Page Name: "${pageName || 'Custom Page'}"
+- Route: "${route || '/'}"
+- Category: "${category || 'General'}"
+- Current Title: "${currentTitle || ''}"
+- Current Description: "${currentDescription || ''}"
+
+Target Audience: Founders, CTOs, Tech Recruiters, and Global Enterprise Clients looking for custom web development, mobile apps, AI solutions, and dedicated engineers in India and Bihar.
+
+Return ONLY a valid JSON object matching this schema (no markdown, no extra text):
+{
+  "title": "Optimized Page Title (50-60 chars max, high CTR, includes 'NexoraLab')",
+  "description": "Compelling meta description (140-160 chars max, with target keywords and call to action)",
+  "keywords": ["keyword1", "keyword2", "keyword3", "keyword4", "keyword5", "keyword6", "keyword7", "keyword8"]
+}`;
+
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
+        const aiResponse = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          }),
+        });
+
+        if (aiResponse.ok) {
+          const aiData = await aiResponse.json();
+          let rawText = aiData?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          rawText = rawText.replace(/```json/g, '').replace(/```/g, '').trim();
+          generated = JSON.parse(rawText);
+        }
+      } catch (aiErr) {
+        console.warn('Gemini AI SEO generation fallback triggered:', aiErr.message);
+      }
+    }
+
+    // Fallback template-based smart generator if Gemini not configured or failed
+    if (!generated || !generated.title) {
+      const cleanName = pageName || 'Engineering Solutions';
+      generated = {
+        title: `${cleanName} | NexoraLab Technologies - Top IT & AI Agency`,
+        description: `Explore ${cleanName.toLowerCase()} by NexoraLab Technologies. Enterprise-grade custom software, AI intelligence platforms, and high-performance solutions from Siwan, Bihar.`,
+        keywords: [
+          'NexoraLab Technologies',
+          cleanName.toLowerCase(),
+          'software company in Siwan Bihar',
+          'custom software development India',
+          'AI solutions Bihar',
+          'React Nextjs developers',
+          'enterprise IT company India',
+          'top tech agency Bihar',
+        ],
+      };
+    }
+
+    res.json({ success: true, generated });
+  } catch (error) {
+    console.error('Error generating AI SEO:', error);
+    res.status(500).json({ success: false, message: 'Failed to generate AI SEO.', error: error.message });
+  }
+});
+
 // 9. Export Submissions to CSV
 router.get('/export', verifyAdminToken, async (req, res) => {
   try {

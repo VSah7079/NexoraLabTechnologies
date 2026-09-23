@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import {
   HiCheckCircle,
   HiCog6Tooth,
@@ -12,6 +13,8 @@ import {
   HiLockClosed,
   HiUser,
   HiSparkles,
+  HiGlobeAlt,
+  HiArrowTopRightOnSquare,
 } from "react-icons/hi2";
 import { FaWhatsapp, FaLinkedin, FaInstagram, FaFacebook, FaYoutube, FaXTwitter, FaGithub } from "react-icons/fa6";
 import AdminLayout from "./AdminLayout";
@@ -158,6 +161,33 @@ const AdminSettings: React.FC = () => {
             <span>Site settings updated successfully across website & API server!</span>
           </div>
         )}
+
+        {/* Dedicated SEO Command Center Callout */}
+        <div className="rounded-3xl border border-cyan-500/30 bg-gradient-to-r from-cyan-950/40 via-[#061024] to-blue-950/40 p-6 backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+          <div className="flex items-center gap-4">
+            <div className="rounded-2xl bg-cyan-500/20 p-3 text-cyan-400 border border-cyan-500/30 shrink-0">
+              <HiGlobeAlt size={28} />
+            </div>
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <h4 className="text-sm font-black text-white font-['Outfit']">SEO &amp; Metadata Control Center</h4>
+                <span className="rounded-md bg-cyan-400 text-black px-2 py-0.5 text-[9px] font-black uppercase">
+                  Active
+                </span>
+              </div>
+              <p className="text-xs text-slate-300 leading-relaxed">
+                Manage live page-by-page SEO titles, descriptions, target keywords, Open Graph previews, Google &amp; Bing console tokens, and dynamic XML sitemaps.
+              </p>
+            </div>
+          </div>
+          <Link
+            to="/admin/seo"
+            className="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-[0_0_20px_rgba(0,210,255,0.4)] transition hover:scale-105 active:scale-95 shrink-0"
+          >
+            <span>Open SEO Studio</span>
+            <HiArrowTopRightOnSquare size={14} />
+          </Link>
+        </div>
 
         <form onSubmit={handleSaveSettings} className="space-y-6">
           {/* Section 1: Company Profile & Contact Info */}

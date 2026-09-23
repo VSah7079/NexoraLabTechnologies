@@ -160,6 +160,21 @@ export const adminService = {
       body: JSON.stringify(settings),
     }),
 
+  // SEO Control Center
+  getSeoSettings: () => adminFetch('/admin/seo'),
+
+  updateSeoSettings: (seo: any) =>
+    adminFetch('/admin/seo', {
+      method: 'PUT',
+      body: JSON.stringify({ seo }),
+    }),
+
+  generateAiSeo: (payload: { pageName: string; route?: string; category?: string; currentTitle?: string; currentDescription?: string }) =>
+    adminFetch('/admin/seo/generate-ai', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
   // Export CSV download URL
   getExportUrl: (type?: string) => {
     const token = getAdminToken();
