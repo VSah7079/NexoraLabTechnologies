@@ -170,37 +170,39 @@ const InsightsPage: React.FC = () => {
         canonical="https://nexoralabtechnologies.in/insights"
       />
 
-      <div className="relative min-h-screen bg-transparent pt-36 sm:pt-40 md:pt-44 pb-20">
-        {/* Ambient Glows */}
-        <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[850px] h-[450px] rounded-full bg-[#0066FF]/08 blur-[180px] pointer-events-none" />
-        <div className="absolute top-[700px] left-10 w-[500px] h-[450px] rounded-full bg-[#7C3AED]/08 blur-[170px] pointer-events-none" />
+      <div className="relative min-h-screen bg-transparent pt-36 sm:pt-40 md:pt-44 pb-24">
+        {/* Subtle top radial spotlight */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[380px] rounded-full bg-[#0066FF]/[0.08] blur-[160px] pointer-events-none" />
 
-        <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-10">
+        <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-6">
-            <Link to="/" className="hover:text-[#00D2FF]">Home</Link>
+          <div className="flex items-center gap-2 text-xs font-mono text-slate-500 mb-6">
+            <Link to="/" className="hover:text-white transition-colors">Home</Link>
             <span>/</span>
             <span className="text-[#00D2FF]">Engineering Insights</span>
           </div>
 
           {/* Header */}
-          <div className="max-w-4xl space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#00D2FF]">
-              <HiSparkles />
+          <div className="max-w-3xl space-y-4">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
               <span>Engineering Knowledge Base</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.15]">
-              Architectural Insights & <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">Tech Blueprints</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.08] tracking-[-0.03em] font-['Outfit']">
+              Architectural insights &amp;{" "}
+              <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
+                tech blueprints
+              </span>
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-3xl">
-              Deep-dives, production retrospectives, and practical guides written by our principal software engineers and solutions architects.
+            <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-normal max-w-2xl">
+              Technical deep-dives, production retrospectives, and practical architecture guides from our principal software engineers.
             </p>
           </div>
 
           {/* Category Filter */}
-          <div className="mt-10 flex gap-2 overflow-x-auto pb-2 scrollbar-none no-scrollbar border-b border-white/10">
+          <div className="mt-10 flex flex-wrap gap-2 pb-4 border-b border-white/[0.06]">
             {[
               { id: "all", label: "All Insights" },
               { id: "frontend", label: "Full-Stack & Web" },
@@ -214,10 +216,10 @@ const InsightsPage: React.FC = () => {
                 <button
                   key={tab.id}
                   onClick={() => setActiveCategory(tab.id)}
-                  className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-300 ${
+                  className={`px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? "bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] text-white shadow-[0_0_25px_rgba(0,210,255,0.4)] scale-105"
-                      : "bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/10 border border-white/5"
+                      ? "bg-white text-[#050814]"
+                      : "bg-white/[0.02] text-slate-400 hover:text-white hover:bg-white/[0.06] border border-white/[0.08]"
                   }`}
                 >
                   {tab.label}
@@ -227,114 +229,115 @@ const InsightsPage: React.FC = () => {
           </div>
 
           {/* Articles Grid */}
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             {filteredArticles.map((art) => (
               <article
                 key={art.id}
-                className="group rounded-3xl border border-white/10 bg-[#070e1e]/90 overflow-hidden backdrop-blur-xl transition-all duration-300 hover:border-[#00D2FF]/50 hover:shadow-[0_15px_40px_rgba(0,0,0,0.7),0_0_25px_rgba(0,210,255,0.15)] hover:-translate-y-1.5 flex flex-col justify-between"
+                className="group rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 overflow-hidden backdrop-blur-xl transition-all duration-200 hover:border-white/[0.18] hover:bg-[#0d1426] flex flex-col justify-between h-full shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
               >
                 <div>
                   {/* Article Cover Image */}
-                  <div className="relative h-48 w-full overflow-hidden bg-slate-900">
+                  <div className="relative h-48 w-full overflow-hidden bg-slate-900 border-b border-white/[0.08]">
                     <img
                       src={art.image}
                       alt={art.title}
                       className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#070e1e] via-[#070e1e]/30 to-transparent" />
-                    <span className="absolute top-4 left-4 rounded-full bg-[#070e1e]/80 border border-cyan-500/40 px-3 py-1 text-[11px] font-bold text-cyan-300 backdrop-blur-md">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1d] via-[#0a0f1d]/35 to-transparent" />
+                    <span className="absolute top-3.5 left-3.5 rounded-md bg-[#050814]/85 border border-white/[0.12] px-2.5 py-1 text-[10px] font-mono text-[#00D2FF] backdrop-blur-md">
                       {art.categoryLabel}
                     </span>
-                    <span className="absolute top-4 right-4 flex items-center gap-1 rounded-full bg-[#070e1e]/80 border border-white/10 px-2.5 py-0.5 text-[10px] font-mono text-slate-300 backdrop-blur-md">
-                      <HiClock /> {art.readTime}
+                    <span className="absolute top-3.5 right-3.5 flex items-center gap-1 rounded-md bg-[#050814]/85 border border-white/[0.1] px-2.5 py-1 text-[10px] font-mono text-slate-300 backdrop-blur-md">
+                      <HiClock className="text-[#00D2FF]" /> {art.readTime}
                     </span>
                   </div>
 
                   <div className="p-6 pb-0">
-                    <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-cyan-300 transition-colors leading-snug">
+                    <h3 className="text-base sm:text-lg font-semibold text-white group-hover:text-[#00D2FF] transition-colors leading-snug font-['Outfit']">
                       {art.title}
                     </h3>
 
-                    <p className="mt-2.5 text-xs sm:text-sm text-slate-400 leading-relaxed font-normal">
+                    <p className="mt-2.5 text-xs sm:text-sm text-slate-400 leading-relaxed font-normal line-clamp-3">
                       {art.summary}
                     </p>
                   </div>
                 </div>
 
                 <div className="p-6 pt-5">
-                  <div className="pt-4 border-t border-white/5">
-                  <div className="flex items-center justify-between text-xs text-slate-400 mb-3">
-                    <div className="flex items-center gap-2">
-                      <div className="flex h-7 w-7 items-center justify-center rounded-full bg-cyan-500/20 text-[#00D2FF] font-bold text-[10px]">
-                        {art.author.charAt(0)}
+                  <div className="pt-4 border-t border-white/[0.06]">
+                    <div className="flex items-center justify-between text-xs text-slate-400 mb-3.5">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] border border-white/[0.08] text-[#00D2FF] font-semibold text-[11px]">
+                          {art.author.charAt(0)}
+                        </div>
+                        <div className="min-w-0">
+                          <span className="font-semibold text-slate-200 block text-[11px] truncate">{art.author}</span>
+                          <span className="text-[10px] font-mono text-slate-500">{art.date}</span>
+                        </div>
                       </div>
-                      <div>
-                        <span className="font-semibold text-slate-200 block text-[11px]">{art.author}</span>
-                        <span className="text-[10px] text-slate-500">{art.date}</span>
-                      </div>
+
+                      <button
+                        onClick={openQuoteModal}
+                        aria-label="Discuss architecture"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-400 group-hover:bg-white group-hover:text-[#050814] group-hover:border-transparent transition-all cursor-pointer"
+                      >
+                        <HiArrowUpRight />
+                      </button>
                     </div>
 
-                    <button
-                      onClick={openQuoteModal}
-                      className="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 border border-white/10 text-slate-400 group-hover:bg-[#00D2FF] group-hover:text-black group-hover:border-transparent transition-all"
-                    >
-                      <HiArrowUpRight />
-                    </button>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5">
-                    {art.tags.map((t, idx) => (
-                      <span
-                        key={idx}
-                        className="rounded-md bg-white/5 border border-white/10 px-2 py-0.5 text-[10px] text-slate-300 font-semibold"
-                      >
-                        {t}
-                      </span>
-                    ))}
+                    <div className="flex flex-wrap gap-1.5">
+                      {art.tags.slice(0, 3).map((t, idx) => (
+                        <span
+                          key={idx}
+                          className="rounded-md bg-white/[0.03] border border-white/[0.07] px-2 py-0.5 text-[10px] font-mono text-slate-300"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            </article>
+              </article>
             ))}
           </div>
 
           {/* Newsletter Lead Magnet */}
-          <div className="mt-20 rounded-3xl border border-white/10 bg-gradient-to-r from-[#091630] via-[#060e20] to-[#040914] p-8 sm:p-12 backdrop-blur-xl flex flex-col lg:flex-row items-center justify-between gap-8 shadow-2xl">
+          <div className="mt-20 rounded-2xl border border-white/[0.1] bg-gradient-to-b from-[#0c1428] to-[#070b16] p-7 sm:p-12 backdrop-blur-xl flex flex-col lg:flex-row items-center justify-between gap-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
             <div className="max-w-xl text-center lg:text-left">
-              <span className="text-xs font-bold uppercase tracking-wider text-cyan-300 block mb-1">
-                ✦ Engineering Dispatch
+              <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF] block mb-2">
+                Engineering Dispatch
               </span>
-              <h3 className="text-2xl sm:text-3xl font-black text-white">
-                Get Bi-Weekly Architecture Blueprints in Your Inbox
+              <h3 className="text-2xl sm:text-3xl font-bold text-white font-['Outfit']">
+                Get Bi-Weekly Architecture Blueprints
               </h3>
-              <p className="text-xs sm:text-sm text-slate-300 mt-2">
-                Join 12,000+ tech leaders receiving our deep-dives on Next.js, LLMs, microservices, and cloud optimization.
+              <p className="text-xs sm:text-sm text-slate-400 mt-2">
+                Join 12,000+ tech leaders receiving deep-dives on Next.js, LLMs, microservices, and cloud optimization.
               </p>
             </div>
 
             <div className="w-full lg:w-auto shrink-0">
               {isSubscribed ? (
-                <div className="flex items-center gap-2 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 px-6 py-4 text-emerald-400 text-sm font-bold">
-                  <HiCheckCircle className="text-xl" />
-                  <span>You're subscribed! Check your inbox for the welcome pack.</span>
+                <div className="flex items-center justify-center gap-2 rounded-xl bg-emerald-500/[0.1] border border-emerald-500/25 px-6 py-3.5 text-emerald-400 text-xs sm:text-sm font-semibold">
+                  <HiCheckCircle className="text-lg shrink-0" />
+                  <span>Subscribed! Check your inbox for the welcome pack.</span>
                 </div>
               ) : (
                 <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3">
                   <div className="relative flex items-center">
-                    <HiEnvelope className="absolute left-4 text-slate-400 text-base pointer-events-none" />
+                    <HiEnvelope className="absolute left-3.5 text-slate-500 text-base pointer-events-none" />
                     <input
                       type="email"
                       value={newsletterEmail}
                       onChange={(e) => setNewsletterEmail(e.target.value)}
                       placeholder="Enter your work email"
                       required
-                      className="w-full sm:w-80 rounded-2xl border border-white/10 bg-slate-900/90 py-3.5 pl-11 pr-4 text-sm text-white placeholder-slate-500 outline-none focus:border-[#00D2FF]"
+                      className="w-full sm:w-72 rounded-xl border border-white/[0.1] bg-[#0a0f1d] py-3 pl-10 pr-4 text-xs sm:text-sm text-white placeholder-slate-500 outline-none focus:border-[#00D2FF]/60"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="rounded-2xl bg-gradient-to-r from-[#00D2FF] to-[#0066FF] px-8 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg transition hover:scale-105 active:scale-95 shrink-0"
+                    className="w-full sm:w-auto rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-6 py-3 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgba(0,102,255,0.45)] transition hover:brightness-110 active:scale-[0.98] shrink-0 cursor-pointer"
                   >
                     Subscribe Free →
                   </button>

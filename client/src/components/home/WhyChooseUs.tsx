@@ -67,57 +67,54 @@ const WhyChooseUs: React.FC = () => {
   const { openQuoteModal } = useModal();
 
   return (
-    <section id="why-choose-us" className="relative overflow-hidden bg-transparent py-20 sm:py-28 border-t border-white/10">
-      {/* Background Ambient Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] rounded-full bg-[#0066FF]/06 blur-[160px] pointer-events-none" />
-
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-10">
+    <section id="why-choose-us" className="relative overflow-hidden bg-transparent py-20 sm:py-28 border-t border-white/[0.06]">
+      <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="max-w-4xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#00D2FF] mb-3">
-            <HiSparkles />
+        <div className="max-w-3xl space-y-3">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
             <span>Why Partner With Us</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white leading-tight font-['Outfit']">
-            Why High-Growth Companies{" "}
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-[1.12] tracking-[-0.03em] font-['Outfit']">
+            Why high-growth companies{" "}
             <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
-              Choose NexoraLab
+            <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
+              choose NexoraLab
             </span>
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-3xl">
-            We combine high-end product design, scalable full-stack engineering, and AI automation to deliver robust software systems that drive real enterprise revenue.
+          <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-normal max-w-2xl">
+            Product design discipline, full-stack engineering rigor, and practical AI automation built to drive measurable business value.
           </p>
         </div>
 
         {/* 6-Grid Feature Matrix */}
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
           {reasons.map((item, idx) => {
             const Icon = item.icon;
             return (
               <motion.article
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.08, duration: 0.45 }}
-                className="group relative rounded-3xl border border-white/10 bg-[#070e1e]/90 p-8 backdrop-blur-xl transition-all duration-300 hover:border-[#00D2FF]/50 hover:bg-[#0c1835] hover:shadow-[0_15px_40px_rgba(0,0,0,0.7),0_0_25px_rgba(0,210,255,0.15)] hover:-translate-y-1.5 flex flex-col justify-between"
+                transition={{ delay: idx * 0.06, duration: 0.4 }}
+                className="group relative rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/80 p-7 backdrop-blur-xl transition-all duration-200 hover:border-white/[0.16] hover:bg-[#0d1426] flex flex-col justify-between h-full shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <div className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${item.color} border border-white/10`}>
-                      <Icon className={`text-2xl ${item.iconColor}`} />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04] border border-white/[0.08]">
+                      <Icon className={`text-lg ${item.iconColor}`} />
                     </div>
-                    <span className="font-mono text-2xl font-black text-white/20 group-hover:text-cyan-400/40 transition">
+                    <span className="font-mono text-xs font-semibold text-slate-500 group-hover:text-[#00D2FF] transition">
                       {item.number}
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-white group-hover:text-cyan-300 transition-colors leading-snug">
+                  <h3 className="text-lg font-semibold text-white group-hover:text-[#00D2FF] transition-colors leading-snug font-['Outfit']">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed font-normal">
+                  <p className="mt-2.5 text-xs sm:text-sm text-slate-400 leading-relaxed font-normal">
                     {item.desc}
                   </p>
                 </div>
@@ -127,10 +124,10 @@ const WhyChooseUs: React.FC = () => {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-14 text-center">
+        <div className="mt-12 text-center">
           <button
             onClick={openQuoteModal}
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] px-8 py-4 text-xs sm:text-sm font-bold text-white shadow-[0_0_25px_rgba(0,210,255,0.4)] transition hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-7 py-3.5 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(0,102,255,0.45)] transition hover:brightness-110 active:scale-[0.98] cursor-pointer"
           >
             <span>Consult Our Solutions Architects</span>
             <HiArrowRight className="text-base" />

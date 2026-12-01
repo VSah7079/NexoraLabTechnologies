@@ -23,6 +23,8 @@ import {
   HiLockClosed,
   HiCircleStack,
   HiSquare3Stack3D,
+  HiCurrencyDollar,
+  HiCloud,
 } from "react-icons/hi2";
 import { FaBrain, FaReact, FaAws, FaDocker, FaPython } from "react-icons/fa6";
 import SEO from "@/components/common/SEO";
@@ -730,14 +732,23 @@ const ourResourceEdgePoints = [
 ];
 
 const categoryTabs = [
-  { id: "all", label: "All Resources", emoji: "⚡" },
-  { id: "guides-whitepapers", label: "Guides & Insights", emoji: "💡" },
-  { id: "interactive-ai-tools", label: "Interactive AI Tools", emoji: "🧮" },
-  { id: "budget-calculators", label: "Budget & Scope Calculators", emoji: "💰" },
-  { id: "cloud-iac-blueprints", label: "Cloud & IaC Blueprints", emoji: "☁️" },
-  { id: "security-compliance", label: "Security & Compliance", emoji: "🛡️" },
-  { id: "downloads-deck", label: "Capabilities & Downloads", emoji: "📚" },
+  { id: "all", label: "All Resources", icon: HiSquare3Stack3D },
+  { id: "guides-whitepapers", label: "Guides & Insights", icon: HiBookOpen },
+  { id: "interactive-ai-tools", label: "Interactive AI Tools", icon: HiCpuChip },
+  { id: "budget-calculators", label: "Budget & Scope", icon: HiCurrencyDollar },
+  { id: "cloud-iac-blueprints", label: "Cloud & IaC Blueprints", icon: HiCloud },
+  { id: "security-compliance", label: "Security & Compliance", icon: HiShieldCheck },
+  { id: "downloads-deck", label: "Capabilities & Downloads", icon: HiDocumentArrowDown },
 ];
+
+const resourceIconMap: Record<string, React.ElementType> = {
+  "guides-whitepapers": HiBookOpen,
+  "interactive-ai-tools": HiCpuChip,
+  "budget-calculators": HiCurrencyDollar,
+  "cloud-iac-blueprints": HiCloud,
+  "security-compliance": HiShieldCheck,
+  "downloads-deck": HiDocumentArrowDown,
+};
 
 const faqsList = [
   {
@@ -769,16 +780,33 @@ const ResourcesPage: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [resourceItems, setResourceItems] = useState<ResourceItem[]>(allResources);
 
-  // Auto-scroll to hash anchor if present
+  // Auto-scroll & filter sync on hash change
   React.useEffect(() => {
-    if (location.hash) {
-      const targetId = location.hash.replace("#", "");
-      const elem = document.getElementById(targetId);
-      if (elem) {
-        setTimeout(() => {
-          elem.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 150);
-      }
+    const targetId = location.hash.replace("#", "");
+    if (!targetId) return;
+
+    const categoryIds = [
+      "guides-whitepapers",
+      "interactive-ai-tools",
+      "budget-calculators",
+      "cloud-iac-blueprints",
+      "security-compliance",
+      "downloads-deck",
+    ];
+    if (categoryIds.includes(targetId)) {
+      setActiveCategory(targetId);
+      setTimeout(() => {
+        const catalogEl = document.getElementById("resources-catalog");
+        if (catalogEl) catalogEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 120);
+      return;
+    }
+
+    const elem = document.getElementById(targetId);
+    if (elem) {
+      setTimeout(() => {
+        elem.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 150);
     }
   }, [location.hash]);
 
@@ -849,15 +877,14 @@ const ResourcesPage: React.FC = () => {
         canonical="https://nexoralabtechnologies.in/resources"
       />
 
-      <div className="relative min-h-screen bg-transparent pt-36 sm:pt-40 md:pt-44 pb-20">
-        {/* Background Ambient Glows */}
-        <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[850px] h-[450px] rounded-full bg-[#0066FF]/08 blur-[180px] pointer-events-none" />
-        <div className="absolute top-[800px] left-10 w-[500px] h-[450px] rounded-full bg-[#7C3AED]/08 blur-[170px] pointer-events-none" />
+      <div className="relative min-h-screen bg-transparent pt-36 sm:pt-40 md:pt-44 pb-24">
+        {/* Subtle top radial spotlight */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[380px] rounded-full bg-[#0066FF]/[0.08] blur-[160px] pointer-events-none" />
 
-        <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-10">
+        <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-6">
-            <Link to="/" className="hover:text-[#00D2FF] transition-colors">
+          <div className="flex items-center gap-2 text-xs font-mono text-slate-500 mb-6">
+            <Link to="/" className="hover:text-white transition-colors">
               Home
             </Link>
             <span>/</span>
@@ -867,26 +894,26 @@ const ResourcesPage: React.FC = () => {
           {/* Hero Section */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#00D2FF] shadow-[0_0_15px_rgba(0,210,255,0.15)]">
-                <HiSparkles />
-                <span>Developer Knowledge Hub & Architecture Suite</span>
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
+                <span>Developer Hub &amp; Architecture Suite</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.12]">
-                Engineering Resources,{" "}
-                <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
-                  Tools & Architecture Blueprints
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.08] tracking-[-0.03em] font-['Outfit']">
+                Engineering resources &amp;{" "}
+                <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
+                  architecture blueprints
                 </span>
               </h1>
 
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
-                Everything you need to evaluate, design, architect, and scale next-generation digital products — from live AI tools and system design whitepapers to cloud Terraform scripts and corporate capability brochures.
+              <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-normal max-w-2xl">
+                Everything needed to evaluate, architect, and scale software systems — from whitepapers and Terraform IaC blueprints to compliance guides and corporate brochures.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <div className="flex flex-col sm:flex-row flex-wrap items-center gap-3.5 pt-2">
                 <button
                   onClick={openBrochureModal}
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] px-8 py-3.5 text-xs sm:text-sm font-bold text-white shadow-[0_0_25px_rgba(0,210,255,0.4)] transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-6 py-3.5 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(0,102,255,0.5)] transition hover:brightness-110 active:scale-[0.98] cursor-pointer"
                 >
                   <HiDocumentArrowDown className="text-base" />
                   <span>Download Corporate Brochure</span>
@@ -894,9 +921,9 @@ const ResourcesPage: React.FC = () => {
 
                 <Link
                   to="/meeting"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-xs sm:text-sm font-bold text-slate-200 transition hover:bg-white/10 hover:text-white"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.03] px-6 py-3.5 text-xs sm:text-sm font-semibold text-slate-200 transition hover:border-white/[0.2] hover:bg-white/[0.07] hover:text-white"
                 >
-                  <HiCalendar className="text-cyan-400 text-sm" />
+                  <HiCalendar className="text-[#00D2FF] text-sm" />
                   <span>Book Architecture Call</span>
                 </Link>
               </div>
@@ -904,44 +931,42 @@ const ResourcesPage: React.FC = () => {
 
             {/* Right Hero: Our Resource Edge Box */}
             <div className="lg:col-span-5">
-              <div className="rounded-3xl border border-white/15 bg-gradient-to-br from-[#07132b]/95 via-[#060b18]/90 to-[#040814]/95 p-6 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-2xl relative overflow-hidden">
-                <div className="absolute -top-[1px] left-1/4 right-1/4 h-[1px] bg-gradient-to-r from-transparent via-[#00D2FF] to-transparent pointer-events-none" />
-
+              <div className="rounded-2xl border border-white/[0.1] bg-[#0a0f1d]/90 p-6 sm:p-7 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl relative overflow-hidden">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-sm font-bold tracking-wider text-cyan-300 uppercase font-['Outfit'] flex items-center gap-2">
-                    <HiCheckCircle className="text-[#00D2FF] text-base" />
-                    <span>OUR RESOURCE EDGE</span>
+                  <h3 className="text-xs font-mono tracking-wider text-[#00D2FF] uppercase flex items-center gap-2">
+                    <HiCheckCircle className="text-base" />
+                    <span>Our Resource Edge</span>
                   </h3>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 bg-white/5 px-2 py-0.5 rounded-full border border-white/10">
+                  <span className="text-[10px] font-mono text-slate-300 bg-white/[0.04] px-2.5 py-0.5 rounded-md border border-white/[0.08]">
                     Enterprise Grade
                   </span>
                 </div>
 
-                <p className="text-xs text-slate-300 mb-4 leading-relaxed">
-                  Accelerate your software engineering lifecycle with battle-tested whitepapers, open-access AI talent suites, and automated budget estimators.
+                <p className="text-xs text-slate-400 mb-4 leading-relaxed">
+                  Accelerate your software engineering lifecycle with battle-tested whitepapers, compliance checklists, and cloud templates.
                 </p>
 
                 <ul className="space-y-2.5 text-xs text-slate-300">
                   {ourResourceEdgePoints.map((pt, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
-                      <span className="text-[#00D2FF] text-sm shrink-0 mt-0.5">✓</span>
+                      <HiCheckCircle className="text-[#00D2FF] text-sm shrink-0 mt-0.5" />
                       <span>{pt}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-5 pt-4 border-t border-white/10 flex items-center gap-2">
+                <div className="mt-6 pt-4 border-t border-white/[0.07] flex items-center gap-2.5">
                   <button
                     onClick={openQuoteModal}
-                    className="flex-1 rounded-xl bg-[#00D2FF] py-2 text-center text-xs font-bold text-black transition hover:bg-cyan-300 cursor-pointer"
+                    className="flex-1 rounded-xl bg-white py-2.5 text-center text-xs font-semibold text-[#050814] transition hover:bg-slate-200 cursor-pointer"
                   >
                     Request Estimation →
                   </button>
                   <Link
                     to="/resume-analyzer"
-                    className="flex-1 rounded-xl border border-white/15 bg-white/5 py-2 text-center text-xs font-bold text-white transition hover:bg-white/10"
+                    className="flex-1 rounded-xl border border-white/[0.1] bg-white/[0.03] py-2.5 text-center text-xs font-semibold text-white transition hover:bg-white/[0.07]"
                   >
-                    Launch AI Tools
+                    AI Talent Tools
                   </Link>
                 </div>
               </div>
@@ -949,17 +974,17 @@ const ResourcesPage: React.FC = () => {
           </div>
 
           {/* Search and Category Filter Bar */}
-          <div className="mt-16 space-y-4 border-b border-white/10 pb-6">
-            <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
+          <div id="resources-catalog" className="mt-16 space-y-4 border-b border-white/[0.06] pb-5 scroll-mt-28">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               {/* Search Bar */}
-              <div className="relative w-full lg:w-96">
-                <HiMagnifyingGlass className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none" />
+              <div className="relative w-full lg:w-80 shrink-0">
+                <HiMagnifyingGlass className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-base pointer-events-none" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search resources, AI tools, Terraform scripts, HIPAA..."
-                  className="w-full rounded-full border border-white/15 bg-[#091124] pl-10 pr-10 py-2.5 text-xs text-white placeholder-slate-400 focus:border-[#00D2FF] focus:outline-none focus:ring-1 focus:ring-[#00D2FF] transition"
+                  placeholder="Search resources, Terraform, HIPAA..."
+                  className="w-full rounded-xl border border-white/[0.1] bg-[#0a0f1d] pl-10 pr-10 py-2.5 text-xs text-white placeholder-slate-500 focus:border-[#00D2FF]/60 focus:outline-none transition"
                 />
                 {searchQuery && (
                   <button
@@ -972,82 +997,81 @@ const ResourcesPage: React.FC = () => {
               </div>
 
               {/* Category Filter Pills */}
-              <div className="flex items-center gap-2 overflow-x-auto w-full lg:w-auto pb-1 scrollbar-none">
-                {categoryTabs.map((tab) => (
-                  <button
-                    key={tab.id}
-                    onClick={() => setActiveCategory(tab.id)}
-                    className={`rounded-full px-4 py-2 text-xs font-bold whitespace-nowrap transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
-                      activeCategory === tab.id
-                        ? "bg-cyan-500/20 text-[#00D2FF] border border-cyan-400/50 shadow-[0_0_15px_rgba(0,210,255,0.2)]"
-                        : "bg-white/[0.03] text-slate-400 hover:text-white border border-transparent hover:border-white/10"
-                    }`}
-                  >
-                    <span>{tab.emoji}</span>
-                    <span>{tab.label}</span>
-                  </button>
-                ))}
+              <div className="flex flex-wrap items-center gap-2">
+                {categoryTabs.map((tab) => {
+                  const TabIcon = tab.icon;
+                  const isActive = activeCategory === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActiveCategory(tab.id)}
+                      className={`rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
+                        isActive
+                          ? "bg-white text-[#050814]"
+                          : "bg-white/[0.02] text-slate-400 hover:text-white border border-white/[0.08] hover:border-white/[0.18]"
+                      }`}
+                    >
+                      <TabIcon className={`text-sm ${isActive ? "text-[#050814]" : "text-[#00D2FF]"}`} />
+                      <span>{tab.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
 
           {/* Resources Catalog Grid */}
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             <AnimatePresence mode="popLayout">
               {filteredResources.map((res) => {
+                const ResIcon = resourceIconMap[res.category] || HiDocumentText;
                 return (
                   <motion.div
                     key={res.id}
                     id={res.id}
                     layout
-                    initial={{ opacity: 0, scale: 0.95 }}
+                    initial={{ opacity: 0, scale: 0.97 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.25 }}
-                    className="rounded-3xl border border-white/10 bg-[#080f22] p-6 sm:p-7 shadow-xl flex flex-col justify-between transition-all duration-300 hover:border-cyan-500/40 hover:shadow-[0_0_30px_rgba(0,210,255,0.15)] group relative overflow-hidden scroll-mt-36"
+                    exit={{ opacity: 0, scale: 0.97 }}
+                    transition={{ duration: 0.2 }}
+                    className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-6 flex flex-col justify-between h-full transition-all duration-200 hover:border-white/[0.18] hover:bg-[#0d1426] group relative overflow-hidden scroll-mt-36 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                   >
                     <div>
-                      {/* Top Bar: Emoji & Category Badge */}
                       <div className="flex items-center justify-between mb-4">
-                        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-2xl shadow-inner group-hover:scale-110 transition-transform">
-                          <span>{res.emoji}</span>
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04] border border-white/[0.08] text-lg text-[#00D2FF]">
+                          <ResIcon />
                         </div>
-                        <span className={`text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${res.badgeColor}`}>
+                        <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/[0.08] bg-white/[0.03] text-[#00D2FF]">
                           {res.badge}
                         </span>
                       </div>
 
-                      {/* Title */}
-                      <h3 className="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors font-['Outfit'] leading-snug">
+                      <h3 className="text-base sm:text-lg font-semibold text-white group-hover:text-[#00D2FF] transition-colors font-['Outfit'] leading-snug">
                         {res.title}
                       </h3>
 
-                      {/* Tagline */}
-                      <p className="text-xs font-semibold text-cyan-400/90 mt-1 font-mono">
+                      <p className="text-xs font-medium text-[#00D2FF]/90 mt-1">
                         {res.tagline}
                       </p>
 
-                      {/* Description */}
-                      <p className="text-xs text-slate-300 mt-2.5 leading-relaxed font-normal">
+                      <p className="text-xs text-slate-400 mt-2.5 leading-relaxed font-normal line-clamp-3">
                         {res.desc}
                       </p>
 
-                      {/* Highlights */}
-                      <div className="mt-4 pt-3 border-t border-white/5 space-y-1.5">
+                      <div className="mt-4 pt-3.5 border-t border-white/[0.06] space-y-1.5">
                         {res.highlights.slice(0, 3).map((hl, i) => (
                           <div key={i} className="flex items-start gap-2 text-[11px] text-slate-300">
-                            <span className="text-[#00D2FF] shrink-0">✦</span>
+                            <HiCheckCircle className="text-[#00D2FF] text-xs shrink-0 mt-0.5" />
                             <span>{hl}</span>
                           </div>
                         ))}
                       </div>
 
-                      {/* Tech Stack Pills */}
                       <div className="mt-4 flex flex-wrap gap-1.5">
                         {res.techTags.map((tech, idx) => (
                           <span
                             key={idx}
-                            className="rounded-lg bg-white/[0.04] border border-white/[0.08] px-2 py-0.5 text-[10px] font-medium text-slate-300"
+                            className="rounded-md bg-white/[0.03] border border-white/[0.07] px-2 py-0.5 text-[10px] font-mono text-slate-300"
                           >
                             {tech}
                           </span>
@@ -1055,12 +1079,11 @@ const ResourcesPage: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Bottom CTA Link */}
-                    <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                    <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between">
                       {res.isModalTrigger ? (
                         <button
                           onClick={openBrochureModal}
-                          className="inline-flex items-center gap-2 text-xs font-bold text-[#00D2FF] hover:text-white transition group-hover:translate-x-1 cursor-pointer"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00D2FF] hover:text-white transition cursor-pointer"
                         >
                           <span>{res.linkLabel}</span>
                           <HiArrowRight className="text-xs" />
@@ -1068,14 +1091,14 @@ const ResourcesPage: React.FC = () => {
                       ) : (
                         <Link
                           to={res.link}
-                          className="inline-flex items-center gap-2 text-xs font-bold text-[#00D2FF] hover:text-white transition group-hover:translate-x-1"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00D2FF] hover:text-white transition"
                         >
                           <span>{res.linkLabel}</span>
                           <HiArrowRight className="text-xs" />
                         </Link>
                       )}
 
-                      <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">
+                      <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider">
                         {res.categoryLabel.split(" ")[0]}
                       </span>
                     </div>
@@ -1087,14 +1110,14 @@ const ResourcesPage: React.FC = () => {
 
           {/* If No Search Results */}
           {filteredResources.length === 0 && (
-            <div className="py-20 text-center space-y-3">
-              <p className="text-base text-slate-400">No resources found matching "{searchQuery}".</p>
+            <div className="mt-10 py-16 text-center rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/70 space-y-3">
+              <p className="text-base text-slate-300 font-semibold">No resources found matching "{searchQuery}".</p>
               <button
                 onClick={() => {
                   setSearchQuery("");
                   setActiveCategory("all");
                 }}
-                className="rounded-full bg-cyan-500/10 border border-cyan-500/30 px-5 py-2 text-xs font-bold text-[#00D2FF] hover:bg-cyan-500/20 transition cursor-pointer"
+                className="rounded-lg bg-white px-5 py-2 text-xs font-semibold text-[#050814] hover:bg-slate-200 transition cursor-pointer"
               >
                 Reset Search Filters
               </button>
@@ -1102,13 +1125,13 @@ const ResourcesPage: React.FC = () => {
           )}
 
           {/* Engineering Knowledge Base & FAQs Section */}
-          <div className="mt-28 max-w-4xl mx-auto space-y-6">
+          <div className="mt-24 pt-16 border-t border-white/[0.06] max-w-4xl mx-auto space-y-6">
             <div className="text-center space-y-2">
-              <h2 className="text-2xl sm:text-3xl font-black text-white font-['Outfit']">
-                Technical Knowledge Base & FAQs
+              <h2 className="text-2xl sm:text-3xl font-bold text-white font-['Outfit']">
+                Technical Knowledge Base &amp; FAQs
               </h2>
               <p className="text-xs sm:text-sm text-slate-400">
-                Common questions regarding source code access, AI testing, and architectural delivery models.
+                Common questions regarding source code access, testing, and architectural delivery models.
               </p>
             </div>
 
@@ -1116,17 +1139,17 @@ const ResourcesPage: React.FC = () => {
               {faqsList.map((faq, idx) => (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-white/10 bg-[#080f22] p-4 sm:p-5 overflow-hidden transition"
+                  className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-4 sm:p-5 overflow-hidden transition hover:border-white/[0.16]"
                 >
                   <button
                     onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                    className="flex w-full items-center justify-between text-left text-xs sm:text-sm font-bold text-white cursor-pointer"
+                    className="flex w-full items-center justify-between text-left text-xs sm:text-sm font-semibold text-white cursor-pointer"
                   >
-                    <span>{faq.q}</span>
-                    <span className="text-cyan-400 text-base">{openFaq === idx ? "−" : "+"}</span>
+                    <span className="pr-4">{faq.q}</span>
+                    <span className="text-[#00D2FF] text-base font-mono shrink-0">{openFaq === idx ? "−" : "+"}</span>
                   </button>
                   {openFaq === idx && (
-                    <p className="mt-3 text-xs text-slate-300 leading-relaxed border-t border-white/5 pt-3 font-normal">
+                    <p className="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-white/[0.06] pt-3 font-normal">
                       {faq.a}
                     </p>
                   )}

@@ -1134,17 +1134,19 @@ const ServicesPage: React.FC = () => {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
-  // Sync with URL hash (e.g. #cloud, #software, #ai, #salesforce, #design, #marketing, or specific service id like #cloud-migration-services)
+  // Sync with URL hash (e.g. #cloud, #software, #ai, #salesforce, #design, #marketing, or specific service id)
   useEffect(() => {
     const hash = location.hash.replace("#", "");
     if (!hash) return;
 
     if (["software", "cloud", "ai", "salesforce", "design", "marketing"].includes(hash)) {
       setActiveFilter(hash);
-      const elem = document.getElementById("services-catalog");
-      if (elem) {
-        elem.scrollIntoView({ behavior: "smooth" });
-      }
+      setTimeout(() => {
+        const elem = document.getElementById("services-catalog");
+        if (elem) {
+          elem.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 100);
     } else {
       const target = allServices.find((s) => s.id === hash);
       if (target) {
@@ -1153,9 +1155,9 @@ const ServicesPage: React.FC = () => {
           const elem = document.getElementById(hash);
           if (elem) {
             elem.scrollIntoView({ behavior: "smooth", block: "center" });
-            elem.classList.add("ring-2", "ring-[#00D2FF]", "ring-offset-2", "ring-offset-[#060c1c]");
+            elem.classList.add("ring-2", "ring-[#00D2FF]", "ring-offset-2", "ring-offset-[#050814]");
             setTimeout(() => {
-              elem.classList.remove("ring-2", "ring-[#00D2FF]", "ring-offset-2", "ring-offset-[#060c1c]");
+              elem.classList.remove("ring-2", "ring-[#00D2FF]", "ring-offset-2", "ring-offset-[#050814]");
             }, 3000);
           }
         }, 150);
@@ -1203,20 +1205,18 @@ const ServicesPage: React.FC = () => {
         canonical="https://nexoralabtechnologies.in/services"
       />
 
-      <div className="relative min-h-screen bg-transparent pt-36 sm:pt-40 md:pt-44 pb-20">
-        {/* Background Animated Glows */}
-        <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[850px] h-[450px] rounded-full bg-[#0066FF]/08 blur-[180px] pointer-events-none" />
-        <div className="absolute top-[800px] left-10 w-[500px] h-[450px] rounded-full bg-[#7C3AED]/08 blur-[170px] pointer-events-none" />
-        <div className="absolute top-[1600px] right-10 w-[500px] h-[450px] rounded-full bg-[#00D2FF]/08 blur-[170px] pointer-events-none" />
+      <div className="relative min-h-screen bg-transparent pt-36 sm:pt-40 md:pt-44 pb-24">
+        {/* Subtle top radial spotlight */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[380px] rounded-full bg-[#0066FF]/[0.08] blur-[160px] pointer-events-none" />
 
-        <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-10">
+        <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-6">
-            <Link to="/" className="hover:text-[#00D2FF] transition-colors">
+          <div className="flex items-center gap-2 text-xs font-mono text-slate-500 mb-6">
+            <Link to="/" className="hover:text-white transition-colors">
               Home
             </Link>
             <span>/</span>
-            <span className="text-[#00D2FF]">Services Catalog</span>
+            <span className="text-[#00D2FF]">Services</span>
           </div>
 
           {/* ============================================
@@ -1225,26 +1225,26 @@ const ServicesPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#00D2FF]">
-                <HiSparkles />
-                <span>50+ Core Engineering & Digital Solutions</span>
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
+                <span>50+ Engineering &amp; Digital Capabilities</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.12]">
-                End-to-End Software Development,{" "}
-                <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
-                  AI & Digital Solutions
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.08] tracking-[-0.03em] font-['Outfit']">
+                End-to-end software,{" "}
+                <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
+                  AI &amp; cloud services
                 </span>
               </h1>
 
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
-                NexoraLab Technologies helps startups, scaleups, and enterprises build, modernize, and scale digital products across 6 specialized divisions — from custom software and mobile applications to AWS cloud infrastructure, Salesforce CRM, Generative AI, and digital growth.
+              <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-normal max-w-2xl">
+                NexoraLab Technologies helps startups, scaleups, and enterprises architect, modernize, and scale software across 6 specialized divisions — from custom web and mobile apps to AWS cloud, Salesforce CRM, Generative AI, and growth engineering.
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <button
                   onClick={openQuoteModal}
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] px-8 py-3.5 text-xs sm:text-sm font-bold text-white shadow-[0_0_25px_rgba(0,210,255,0.4)] transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-6 py-3.5 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(0,102,255,0.5)] transition hover:brightness-110 active:scale-[0.98] cursor-pointer"
                 >
                   <HiPaperAirplane className="text-sm" />
                   <span>Get Project Quote</span>
@@ -1252,7 +1252,7 @@ const ServicesPage: React.FC = () => {
 
                 <Link
                   to="/portfolio"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-xs sm:text-sm font-bold text-slate-200 transition hover:bg-white/10 hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.03] px-6 py-3.5 text-xs sm:text-sm font-semibold text-slate-200 transition hover:border-white/[0.2] hover:bg-white/[0.07] hover:text-white"
                 >
                   <span>View Our Work</span>
                   <HiArrowRight className="text-sm" />
@@ -1260,7 +1260,7 @@ const ServicesPage: React.FC = () => {
 
                 <button
                   onClick={openBrochureModal}
-                  className="rounded-full border border-cyan-500/20 bg-cyan-950/20 px-5 py-3.5 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/10 transition cursor-pointer"
+                  className="rounded-xl border border-white/[0.08] bg-white/[0.02] px-5 py-3.5 text-xs font-semibold text-slate-300 hover:border-white/[0.18] hover:text-white transition cursor-pointer"
                 >
                   Download Brochure
                 </button>
@@ -1269,47 +1269,43 @@ const ServicesPage: React.FC = () => {
 
             {/* Right Hero Deliverables Panel */}
             <div className="lg:col-span-5">
-              <div className="rounded-3xl border border-white/15 bg-gradient-to-br from-[#07132b]/95 via-[#060b18]/90 to-[#040814]/95 p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-2xl relative overflow-hidden">
-                <div className="absolute -top-[1px] left-1/4 right-1/4 h-[1px] bg-gradient-to-r from-transparent via-[#00D2FF] to-transparent pointer-events-none" />
-
-                <h2 className="text-lg sm:text-xl font-black text-white font-['Outfit'] mb-4 flex items-center gap-2">
+              <div className="rounded-2xl border border-white/[0.1] bg-[#0a0f1d]/90 p-6 sm:p-7 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl relative overflow-hidden">
+                <h2 className="text-base sm:text-lg font-bold text-white font-['Outfit'] mb-4 flex items-center gap-2">
                   <HiCheckCircle className="text-[#00D2FF]" />
                   <span>6 Specialized Service Divisions</span>
                 </h2>
 
-                <ul className="space-y-3 text-xs sm:text-sm text-slate-300">
-                  <li className="flex items-start gap-3 p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-cyan-500/30 transition">
-                    <HiCommandLine className="text-[#00D2FF] text-lg shrink-0 mt-0.5" />
-                    <span><strong>Software Development:</strong> 10 Web, Mobile & Custom Solutions</span>
-                  </li>
-                  <li className="flex items-start gap-3 p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-cyan-500/30 transition">
-                    <HiCloud className="text-[#00D2FF] text-lg shrink-0 mt-0.5" />
-                    <span><strong>Cloud & DevOps:</strong> 10 AWS, Migration & CI/CD Solutions</span>
-                  </li>
-                  <li className="flex items-start gap-3 p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-cyan-500/30 transition">
-                    <HiCpuChip className="text-[#00D2FF] text-lg shrink-0 mt-0.5" />
-                    <span><strong>AI & Data Intelligence:</strong> 8 GenAI, ML & RAG Solutions</span>
-                  </li>
-                  <li className="flex items-start gap-3 p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-cyan-500/30 transition">
-                    <FaSalesforce className="text-[#00D2FF] text-lg shrink-0 mt-0.5" />
-                    <span><strong>Salesforce Solutions:</strong> 8 LWC, CRM & Cloud Systems</span>
-                  </li>
-                  <li className="flex items-start gap-3 p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-cyan-500/30 transition">
-                    <HiPaintBrush className="text-[#00D2FF] text-lg shrink-0 mt-0.5" />
-                    <span><strong>Design & Experience:</strong> 6 UI/UX & Product Design Systems</span>
-                  </li>
-                  <li className="flex items-start gap-3 p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-cyan-500/30 transition">
-                    <HiChartBar className="text-[#00D2FF] text-lg shrink-0 mt-0.5" />
-                    <span><strong>Digital Marketing:</strong> 8 High-ROI SEO, PPC & Growth Services</span>
-                  </li>
+                <ul className="space-y-2.5 text-xs sm:text-sm text-slate-300">
+                  {[
+                    { icon: HiCommandLine, title: "Software Development", desc: "10 Web, Mobile & Custom Solutions" },
+                    { icon: HiCloud, title: "Cloud & DevOps", desc: "10 AWS, Migration & CI/CD Solutions" },
+                    { icon: HiCpuChip, title: "AI & Data Intelligence", desc: "8 GenAI, ML & RAG Solutions" },
+                    { icon: FaSalesforce, title: "Salesforce Solutions", desc: "8 LWC, CRM & Cloud Systems" },
+                    { icon: HiPaintBrush, title: "Design & Experience", desc: "6 UI/UX & Product Design Systems" },
+                    { icon: HiChartBar, title: "Digital Marketing", desc: "8 High-ROI SEO, PPC & Growth Services" },
+                  ].map((div, dIdx) => {
+                    const DivIcon = div.icon;
+                    return (
+                      <li
+                        key={dIdx}
+                        className="flex items-start gap-3 p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-white/[0.14] transition"
+                      >
+                        <DivIcon className="text-[#00D2FF] text-base shrink-0 mt-0.5" />
+                        <span>
+                          <strong className="text-white font-semibold">{div.title}:</strong>{" "}
+                          <span className="text-slate-400">{div.desc}</span>
+                        </span>
+                      </li>
+                    );
+                  })}
                 </ul>
 
-                <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
-                  <span className="flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
+                <div className="mt-5 pt-4 border-t border-white/[0.07] flex items-center justify-between text-xs text-slate-400">
+                  <span className="flex items-center gap-2 font-mono text-[11px]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                     <span>Dedicated Delivery Pods</span>
                   </span>
-                  <Link to="/meeting" className="font-bold text-[#00D2FF] hover:underline">
+                  <Link to="/meeting" className="font-semibold text-[#00D2FF] hover:text-white transition">
                     Book Architecture Call →
                   </Link>
                 </div>
@@ -1320,39 +1316,39 @@ const ServicesPage: React.FC = () => {
           {/* ============================================
               2. 50 COMPLETE SERVICES CATALOG (Grid Cards)
              ============================================ */}
-          <div className="mt-28" id="services-catalog">
-            <div className="text-center max-w-4xl mx-auto space-y-3">
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#00D2FF]">
+          <div className="mt-24 pt-20 border-t border-white/[0.06] scroll-mt-28" id="services-catalog">
+            <div className="text-center max-w-3xl mx-auto space-y-3">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
                 <span>Complete Services Catalog</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white">
-                Explore all{" "}
-                <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
-                  50 specialized engineering capabilities
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-[1.12] tracking-[-0.03em] font-['Outfit']">
+                Explore{" "}
+                <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
+                  50 engineering capabilities
                 </span>
               </h2>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto">
-                Every service listed in our navigation menu is backed by dedicated in-house senior architects, production-tested blueprints, and guaranteed milestone delivery.
+              <p className="text-slate-400 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+                Backed by dedicated in-house senior architects, production-tested blueprints, and milestone-driven delivery.
               </p>
             </div>
 
             {/* Category Filter Tabs & Search Bar */}
             <div className="mt-10 space-y-4">
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-                {/* Search Box */}
                 <div className="relative w-full sm:w-80">
-                  <HiMagnifyingGlass className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none" />
+                  <HiMagnifyingGlass className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-base pointer-events-none" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search 50+ services (e.g. AWS, React, AI, SEO)..."
-                    className="w-full rounded-full border border-white/15 bg-[#091124] pl-10 pr-10 py-2 text-xs text-white placeholder-slate-400 focus:border-[#00D2FF] focus:outline-none focus:ring-1 focus:ring-[#00D2FF] transition"
+                    placeholder="Search services (e.g. AWS, React, AI, SEO)..."
+                    className="w-full rounded-xl border border-white/[0.1] bg-[#0a0f1d] pl-10 pr-10 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:border-[#00D2FF]/60 focus:outline-none transition"
                   />
                   {searchQuery && (
                     <button
                       onClick={() => setSearchQuery("")}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
                     >
                       <HiXMark className="text-sm" />
                     </button>
@@ -1360,27 +1356,27 @@ const ServicesPage: React.FC = () => {
                 </div>
 
                 <div className="text-xs text-slate-400 font-mono">
-                  Showing <span className="text-[#00D2FF] font-bold">{filteredServices.length}</span> of 50 Services
+                  Showing <span className="text-[#00D2FF] font-semibold">{filteredServices.length}</span> of {allServices.length} Services
                 </div>
               </div>
 
-              <div className="flex gap-2 overflow-x-auto pb-3 scrollbar-none no-scrollbar justify-start sm:justify-center border-b border-white/10">
+              <div className="flex flex-wrap items-center gap-2 pb-4 border-b border-white/[0.06]">
                 {categoriesData.map((tab) => {
                   const isActive = activeFilter === tab.id;
                   return (
                     <button
                       key={tab.id}
                       onClick={() => setActiveFilter(tab.id)}
-                      className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-300 cursor-pointer flex items-center gap-2 ${
+                      className={`px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer flex items-center gap-2 ${
                         isActive
-                          ? "bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] text-white shadow-[0_0_25px_rgba(0,210,255,0.4)] scale-105"
-                          : "bg-[#091124] text-slate-300 hover:text-white hover:bg-[#0e1d3e] border border-white/10"
+                          ? "bg-white text-[#050814]"
+                          : "bg-white/[0.02] text-slate-400 hover:text-white hover:bg-white/[0.06] border border-white/[0.08]"
                       }`}
                     >
                       <span>{tab.label}</span>
                       <span
-                        className={`text-[10px] px-2 py-0.5 rounded-full font-mono font-bold ${
-                          isActive ? "bg-white/20 text-white" : "bg-white/5 text-slate-400"
+                        className={`text-[10px] px-1.5 py-0.5 rounded-md font-mono font-semibold ${
+                          isActive ? "bg-[#050814]/10 text-[#050814]" : "bg-white/[0.05] text-slate-400"
                         }`}
                       >
                         {tab.count}
@@ -1393,9 +1389,9 @@ const ServicesPage: React.FC = () => {
 
             {/* Empty State */}
             {filteredServices.length === 0 && (
-              <div className="mt-16 text-center py-16 rounded-3xl border border-white/10 bg-[#070e1e]/80">
-                <HiCommandLine className="mx-auto text-4xl text-slate-500 mb-3" />
-                <h3 className="text-lg font-bold text-white font-['Outfit']">
+              <div className="mt-12 text-center py-16 rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/70">
+                <HiCommandLine className="mx-auto text-3xl text-slate-500 mb-3" />
+                <h3 className="text-lg font-semibold text-white font-['Outfit']">
                   No matching services found for "{searchQuery}"
                 </h3>
                 <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto">
@@ -1406,7 +1402,7 @@ const ServicesPage: React.FC = () => {
                     setSearchQuery("");
                     setActiveFilter("all");
                   }}
-                  className="mt-4 px-5 py-2 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 text-xs font-bold hover:bg-cyan-500/30 transition cursor-pointer"
+                  className="mt-4 px-5 py-2 rounded-lg bg-white text-[#050814] text-xs font-semibold hover:bg-slate-200 transition cursor-pointer"
                 >
                   Reset All Filters
                 </button>
@@ -1414,7 +1410,7 @@ const ServicesPage: React.FC = () => {
             )}
 
             {/* 50 Services Grid */}
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
               {filteredServices.map((svc) => {
                 const SvcIcon = svc.icon;
                 return (
@@ -1422,45 +1418,42 @@ const ServicesPage: React.FC = () => {
                     key={svc.id}
                     id={svc.id}
                     layout
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className={`rounded-3xl border border-white/10 bg-[#080f22] p-6 sm:p-7 shadow-xl flex flex-col justify-between transition-all duration-300 ${svc.borderHover} group relative overflow-hidden scroll-mt-40`}
+                    transition={{ duration: 0.25 }}
+                    className="group relative flex flex-col justify-between h-full rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-6 backdrop-blur-xl transition-all duration-200 hover:border-white/[0.18] hover:bg-[#0d1426] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] scroll-mt-36"
                   >
                     <div>
-                      {/* Service Icon & Category */}
                       <div className="flex items-center justify-between mb-4">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-500/20 shadow-inner group-hover:scale-110 group-hover:bg-[#00D2FF] group-hover:text-black transition-all">
-                          <SvcIcon className="text-2xl text-[#00D2FF] group-hover:text-black transition-colors" />
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04] border border-white/[0.08] text-[#00D2FF]">
+                          <SvcIcon className="text-xl" />
                         </div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded-full">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-slate-300 bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-md">
                           {svc.categoryLabel}
                         </span>
                       </div>
 
-                      {/* Title & Tagline */}
-                      <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-cyan-300 transition-colors font-['Outfit'] leading-snug">
+                      <h3 className="text-lg font-semibold text-white group-hover:text-[#00D2FF] transition-colors font-['Outfit'] leading-snug">
                         {svc.title}
                       </h3>
 
-                      <p className="text-xs font-semibold text-cyan-400/90 mt-1 font-mono">
+                      <p className="text-xs font-medium text-[#00D2FF]/90 mt-1">
                         {svc.tagline}
                       </p>
 
-                      <p className="text-xs sm:text-sm text-slate-300 mt-2.5 leading-relaxed font-normal">
+                      <p className="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed font-normal">
                         {svc.description}
                       </p>
 
-                      {/* Capabilities Pill List */}
-                      <div className="mt-4 pt-3 border-t border-white/10">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-2">
-                          Key Capabilities:
+                      <div className="mt-4 pt-3.5 border-t border-white/[0.06]">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block mb-2">
+                          Key Capabilities
                         </span>
                         <div className="flex flex-wrap gap-1.5">
                           {svc.capabilities.map((cap, idx) => (
                             <span
                               key={idx}
-                              className="rounded-lg bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 text-[11px] text-slate-300 font-medium group-hover:border-cyan-500/30 transition"
+                              className="rounded-md bg-white/[0.03] border border-white/[0.07] px-2 py-0.5 text-[11px] text-slate-300 font-normal"
                             >
                               {cap}
                             </span>
@@ -1469,11 +1462,10 @@ const ServicesPage: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Action Button */}
-                    <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                    <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-3">
                       <button
                         onClick={() => setSelectedService(svc)}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#00D2FF] hover:text-white transition-colors cursor-pointer group-hover:translate-x-1"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00D2FF] hover:text-white transition-colors cursor-pointer"
                       >
                         <span>View Scope</span>
                         <HiArrowRight className="text-xs" />
@@ -1481,7 +1473,7 @@ const ServicesPage: React.FC = () => {
 
                       <button
                         onClick={openQuoteModal}
-                        className="rounded-xl bg-white/5 border border-white/10 px-3.5 py-1.5 text-[11px] font-semibold text-slate-300 hover:bg-gradient-to-r hover:from-[#00D2FF] hover:to-[#0066FF] hover:text-white hover:border-transparent transition-all cursor-pointer"
+                        className="rounded-lg bg-white/[0.04] border border-white/[0.08] px-3 py-1.5 text-[11px] font-semibold text-slate-200 hover:bg-white hover:text-[#050814] hover:border-transparent transition-all cursor-pointer"
                       >
                         Request Quote
                       </button>
@@ -1495,45 +1487,45 @@ const ServicesPage: React.FC = () => {
           {/* ============================================
               3. HOW WE WORK (8-Step Development Lifecycle)
              ============================================ */}
-          <div className="mt-32" id="process">
-            <div className="text-center max-w-4xl mx-auto space-y-3">
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#00D2FF]">
+          <div className="mt-24 pt-20 border-t border-white/[0.06]" id="process">
+            <div className="text-center max-w-3xl mx-auto space-y-3">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
                 <span>How We Work</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-[1.12] tracking-[-0.03em] font-['Outfit']">
                 From idea to launch —{" "}
-                <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
-                  a complete development lifecycle
+                <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
+                  a complete lifecycle
                 </span>
               </h2>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto">
-                Business strategy, product design, engineering, quality assurance, deployment, and ongoing support in one continuous cycle.
+              <p className="text-slate-400 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+                Strategy, design, engineering, QA automation, deployment, and ongoing support in one continuous delivery cycle.
               </p>
             </div>
 
-            {/* 8 Process Cards Grid */}
-            <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
               {processSteps.map((step, idx) => (
                 <div
                   key={idx}
-                  className="rounded-3xl border border-white/10 bg-[#070e1e]/85 p-6 backdrop-blur-xl hover:border-cyan-500/40 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(0,210,255,0.1)] flex flex-col justify-between"
+                  className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/80 p-6 backdrop-blur-xl hover:border-white/[0.16] transition-all duration-200 flex flex-col justify-between h-full shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                 >
                   <div>
-                    <span className="text-2xl font-black text-[#00D2FF] font-mono">
+                    <span className="text-lg font-semibold text-[#00D2FF] font-mono">
                       {step.num}
                     </span>
-                    <h3 className="text-lg font-bold text-white mt-2 font-['Outfit']">
+                    <h3 className="text-base font-semibold text-white mt-2 font-['Outfit']">
                       {step.title}
                     </h3>
-                    <p className="text-xs text-slate-300 mt-2 leading-relaxed font-normal">
+                    <p className="text-xs text-slate-400 mt-2 leading-relaxed font-normal">
                       {step.desc}
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-white/5 space-y-1.5">
+                  <div className="mt-5 pt-4 border-t border-white/[0.06] space-y-1.5">
                     {step.keys.map((k, i) => (
-                      <div key={i} className="flex items-center gap-2 text-[11px] text-slate-400">
-                        <HiCheckCircle className="text-cyan-400 text-xs shrink-0" />
+                      <div key={i} className="flex items-center gap-2 text-[11px] text-slate-300">
+                        <HiCheckCircle className="text-[#00D2FF] text-xs shrink-0" />
                         <span>{k}</span>
                       </div>
                     ))}
@@ -1543,27 +1535,27 @@ const ServicesPage: React.FC = () => {
             </div>
 
             {/* Continuous Improvement Loop Track */}
-            <div className="mt-14 rounded-3xl border border-white/15 bg-gradient-to-r from-[#060b18] via-[#0a1836] to-[#060b18] p-8 shadow-2xl">
-              <div className="text-center max-w-2xl mx-auto mb-8">
-                <h3 className="text-xl font-bold text-white font-['Outfit']">
+            <div className="mt-10 rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-7 sm:p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+              <div className="text-center max-w-2xl mx-auto mb-6">
+                <h3 className="text-lg sm:text-xl font-bold text-white font-['Outfit']">
                   Continuous Improvement Cycle
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-300 mt-1">
-                  Software development does not end at launch. User feedback, analytics, performance data, and new business requirements feed straight back into the next iteration.
+                <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                  Software evolution continues post-launch with telemetry, user feedback, and iterative releases.
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+              <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                 {continuousCycle.map((node, i) => {
                   const NodeIcon = node.icon;
                   return (
                     <div key={i} className="flex items-center gap-2 sm:gap-3">
-                      <div className="flex items-center gap-2 px-4 py-2 rounded-full border border-cyan-500/30 bg-cyan-950/40 text-xs font-bold text-slate-200 shadow-[0_0_15px_rgba(0,210,255,0.15)]">
-                        <NodeIcon className="text-cyan-400 text-sm" />
+                      <div className="flex items-center gap-2 px-3.5 py-2 rounded-lg border border-white/[0.08] bg-white/[0.03] text-xs font-medium text-slate-200">
+                        <NodeIcon className="text-[#00D2FF] text-sm" />
                         <span>{node.label}</span>
                       </div>
                       {i < continuousCycle.length - 1 && (
-                        <span className="text-slate-600 text-xs font-bold">→</span>
+                        <span className="text-slate-600 text-xs font-mono">→</span>
                       )}
                     </div>
                   );
@@ -1575,48 +1567,51 @@ const ServicesPage: React.FC = () => {
           {/* ============================================
               4. TECHNOLOGY EXPERTISE MATRIX
              ============================================ */}
-          <div className="mt-32" id="technology">
-            <div className="text-center max-w-4xl mx-auto space-y-3">
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#00D2FF]">
+          <div className="mt-24 pt-20 border-t border-white/[0.06]" id="technology">
+            <div className="text-center max-w-3xl mx-auto space-y-3">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
                 <span>Technology Expertise</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-[1.12] tracking-[-0.03em] font-['Outfit']">
                 The right stack for{" "}
-                <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
                   your requirements
                 </span>
               </h2>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto">
-                We choose technology based on business requirements, product complexity, scalability goals, security needs, and the ecosystem you already run.
+              <p className="text-slate-400 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+                Technology selected around your product complexity, scalability targets, security standards, and existing systems.
               </p>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
               {techMatrix.map((item, idx) => {
                 const CategoryIcon = item.icon;
                 return (
                   <div
                     key={idx}
-                    className="rounded-3xl border border-white/10 bg-[#070e1e]/85 p-7 backdrop-blur-xl hover:border-cyan-500/40 transition"
+                    className="flex flex-col justify-between h-full rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/80 p-6 backdrop-blur-xl hover:border-white/[0.16] transition shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                   >
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-[#00D2FF] text-xl">
-                        <CategoryIcon />
+                    <div>
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04] border border-white/[0.08] text-[#00D2FF] text-lg">
+                          <CategoryIcon />
+                        </div>
+                        <h3 className="text-base font-semibold text-white font-['Outfit']">
+                          {item.category}
+                        </h3>
                       </div>
-                      <h3 className="text-lg font-bold text-white font-['Outfit']">
-                        {item.category}
-                      </h3>
-                    </div>
 
-                    <div className="flex flex-wrap gap-2 pt-2 border-t border-white/5">
-                      {item.skills.map((skill, sIdx) => (
-                        <span
-                          key={sIdx}
-                          className="rounded-lg bg-white/[0.04] border border-white/[0.08] px-3 py-1.5 text-xs font-medium text-slate-200"
-                        >
-                          {skill}
-                        </span>
-                      ))}
+                      <div className="flex flex-wrap gap-2 pt-3 border-t border-white/[0.06]">
+                        {item.skills.map((skill, sIdx) => (
+                          <span
+                            key={sIdx}
+                            className="rounded-md bg-white/[0.03] border border-white/[0.07] px-2.5 py-1 text-xs font-mono text-slate-300"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 );
@@ -1627,37 +1622,36 @@ const ServicesPage: React.FC = () => {
           {/* ============================================
               5. INDUSTRIES WE SERVE (10 Sectors)
              ============================================ */}
-          <div className="mt-32" id="industries">
-            <div className="text-center max-w-4xl mx-auto space-y-3">
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#00D2FF]">
+          <div className="mt-24 pt-20 border-t border-white/[0.06]" id="industries">
+            <div className="text-center max-w-3xl mx-auto space-y-3">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
                 <span>Industries We Serve</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-[1.12] tracking-[-0.03em] font-['Outfit']">
                 Digital solutions built for{" "}
-                <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
                   your sector
                 </span>
               </h2>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto">
-                We deliver tailored digital platforms, mobile applications, healthcare systems, e-commerce, and SaaS solutions engineered for sector-specific regulatory standards.
+              <p className="text-slate-400 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+                Tailored platforms, mobile applications, healthcare systems, e-commerce, and SaaS engineered for industry regulations.
               </p>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
               {industriesData.map((ind, idx) => {
                 const IndIcon = ind.icon;
                 return (
                   <div
                     key={idx}
-                    className="rounded-3xl border border-white/10 bg-[#070e1e]/85 p-5 backdrop-blur-xl hover:border-cyan-500/40 transition flex flex-col justify-between"
+                    className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/80 p-5 backdrop-blur-xl hover:border-white/[0.16] transition flex flex-col justify-between h-full shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                   >
                     <div>
-                      <div
-                        className={`flex h-12 w-12 items-center justify-center rounded-2xl border ${ind.bg} ${ind.color} text-2xl mb-4`}
-                      >
+                      <div className={`flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04] border border-white/[0.08] ${ind.color} text-lg mb-4`}>
                         <IndIcon />
                       </div>
-                      <h3 className="text-sm font-bold text-white font-['Outfit']">
+                      <h3 className="text-sm font-semibold text-white font-['Outfit']">
                         {ind.name}
                       </h3>
                       <p className="text-xs text-slate-400 mt-1.5 leading-relaxed font-normal">
@@ -1673,39 +1667,42 @@ const ServicesPage: React.FC = () => {
           {/* ============================================
               6. WHY NEXORALAB (8 Pillars)
              ============================================ */}
-          <div className="mt-32" id="why-nexoralab">
-            <div className="text-center max-w-4xl mx-auto space-y-3">
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#00D2FF]">
+          <div className="mt-24 pt-20 border-t border-white/[0.06]" id="why-nexoralab">
+            <div className="text-center max-w-3xl mx-auto space-y-3">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
                 <span>Why NexoraLab Technologies</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white">
-                Engineering that answers to{" "}
-                <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-[1.12] tracking-[-0.03em] font-['Outfit']">
+                Engineering built for{" "}
+                <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
                   business outcomes
                 </span>
               </h2>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto">
-                Eight foundational reasons why industry leaders and high-growth startups choose us as their continuous engineering partner.
+              <p className="text-slate-400 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+                Eight core engineering commitments behind every product we build and maintain.
               </p>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
               {whyPillars.map((pillar, idx) => {
                 const PillarIcon = pillar.icon;
                 return (
                   <div
                     key={idx}
-                    className="rounded-3xl border border-white/10 bg-[#070e1e]/85 p-6 backdrop-blur-xl hover:border-cyan-500/40 transition"
+                    className="flex flex-col justify-between h-full rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/80 p-6 backdrop-blur-xl hover:border-white/[0.16] transition shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                   >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-[#00D2FF] text-2xl mb-4">
-                      <PillarIcon />
+                    <div>
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04] border border-white/[0.08] text-[#00D2FF] text-lg mb-4">
+                        <PillarIcon />
+                      </div>
+                      <h3 className="text-base font-semibold text-white font-['Outfit']">
+                        {pillar.title}
+                      </h3>
+                      <p className="text-xs text-slate-400 mt-2 leading-relaxed font-normal">
+                        {pillar.desc}
+                      </p>
                     </div>
-                    <h3 className="text-base font-bold text-white font-['Outfit']">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-xs text-slate-400 mt-2 leading-relaxed font-normal">
-                      {pillar.desc}
-                    </p>
                   </div>
                 );
               })}
@@ -1715,96 +1712,81 @@ const ServicesPage: React.FC = () => {
           {/* ============================================
               7. TRACK RECORD & PROVEN EXPERIENCE LEDGER
              ============================================ */}
-          <div className="mt-28 rounded-3xl border border-white/15 bg-gradient-to-br from-[#0a1e42] via-[#070e1e] to-[#040814] p-8 sm:p-12 shadow-2xl backdrop-blur-2xl">
-            <div className="text-center max-w-3xl mx-auto mb-10">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#00D2FF]">
-                ✦ Proven Development Experience
+          <div className="mt-20 rounded-2xl border border-white/[0.09] bg-[#0a0f1d]/90 p-7 sm:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+            <div className="text-center max-w-3xl mx-auto mb-8">
+              <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
+                Proven Track Record
               </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white mt-1 font-['Outfit']">
-                Track Record Across Mobile, Web and Enterprise
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mt-2 font-['Outfit']">
+                Experience Across Mobile, Web &amp; Enterprise
               </h2>
-              <p className="text-xs sm:text-sm text-slate-300 mt-2">
-                Our experience spans mobile applications, websites, custom software, SaaS platforms, enterprise applications, and AI solutions worldwide.
+              <p className="text-xs sm:text-sm text-slate-400 mt-2">
+                Spanning mobile apps, custom software, SaaS platforms, enterprise portals, and production AI solutions.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-              <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10">
-                <div className="flex h-12 w-12 mx-auto items-center justify-center rounded-2xl bg-cyan-500/10 text-[#00D2FF] text-2xl mb-3">
-                  <HiDevicePhoneMobile />
-                </div>
-                <div className="text-4xl sm:text-5xl font-black text-white font-['Outfit']">
-                  1,500+
-                </div>
-                <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mt-2">
-                  Mobile Apps Developed
-                </div>
-              </div>
-
-              <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10">
-                <div className="flex h-12 w-12 mx-auto items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-400 text-2xl mb-3">
-                  <HiComputerDesktop />
-                </div>
-                <div className="text-4xl sm:text-5xl font-black text-white font-['Outfit']">
-                  820+
-                </div>
-                <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mt-2">
-                  Websites & SaaS Platforms
-                </div>
-              </div>
-
-              <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10">
-                <div className="flex h-12 w-12 mx-auto items-center justify-center rounded-2xl bg-purple-500/10 text-purple-400 text-2xl mb-3">
-                  <HiSparkles />
-                </div>
-                <div className="text-4xl sm:text-5xl font-black text-white font-['Outfit']">
-                  700+
-                </div>
-                <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mt-2">
-                  Unique AI Features & Workflows
-                </div>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch text-center">
+              {[
+                { icon: HiDevicePhoneMobile, color: "text-[#00D2FF]", value: "1,500+", label: "Mobile Apps Developed" },
+                { icon: HiComputerDesktop, color: "text-emerald-400", value: "820+", label: "Websites & SaaS Platforms" },
+                { icon: HiSparkles, color: "text-[#3B82F6]", value: "700+", label: "AI Features & Workflows" },
+              ].map((stat, sIdx) => {
+                const StatIcon = stat.icon;
+                return (
+                  <div key={sIdx} className="flex flex-col items-center justify-center h-full p-6 rounded-xl bg-white/[0.02] border border-white/[0.07]">
+                    <div className={`flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04] border border-white/[0.08] ${stat.color} text-xl mb-3`}>
+                      <StatIcon />
+                    </div>
+                    <div className="text-3xl sm:text-4xl font-bold text-white font-['Outfit']">
+                      {stat.value}
+                    </div>
+                    <div className="text-xs font-mono uppercase tracking-wider text-slate-400 mt-1.5">
+                      {stat.label}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
           {/* ============================================
-              8. HIGH-CONVERTING CTA BANNER ("LET'S BUILD")
+              8. CTA BANNER
              ============================================ */}
-          <div className="mt-28 rounded-3xl border border-cyan-500/30 bg-gradient-to-r from-[#00D2FF]/15 via-[#0066FF]/20 to-[#7C3AED]/20 p-8 sm:p-14 shadow-[0_0_40px_rgba(0,210,255,0.2)] text-center relative overflow-hidden backdrop-blur-2xl">
+          <div className="mt-16 rounded-2xl border border-white/[0.1] bg-gradient-to-b from-[#0c1428] to-[#070b16] p-8 sm:p-14 text-center relative overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
             <div className="max-w-3xl mx-auto space-y-4">
-              <span className="inline-block rounded-full bg-cyan-500/20 border border-cyan-500/40 px-4 py-1 text-xs font-bold uppercase tracking-wider text-[#00D2FF]">
+              <span className="inline-block rounded-full bg-white/[0.03] border border-white/[0.08] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
                 Let's Build Together
               </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white font-['Outfit']">
-                Build, modernize & scale your{" "}
-                <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white font-['Outfit'] tracking-[-0.03em]">
+                Build, modernize &amp; scale your{" "}
+                <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
                   digital product
                 </span>
               </h2>
-              <p className="text-xs sm:text-base text-slate-200 leading-relaxed font-normal">
-                Launching a new software product, developing an enterprise application, modernizing legacy technology, migrating to AWS, building a SaaS platform, or integrating AI into an existing system — NexoraLab Technologies can help.
+              <p className="text-xs sm:text-base text-slate-400 leading-relaxed font-normal max-w-2xl mx-auto">
+                Whether launching a new software product, modernizing legacy architecture, migrating to AWS, or integrating AI — our architects are ready to help.
               </p>
 
-              <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-4">
                 <button
                   onClick={openQuoteModal}
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] px-8 py-4 text-xs sm:text-sm font-bold text-white shadow-xl shadow-cyan-500/30 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-7 py-3.5 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(0,102,255,0.5)] transition hover:brightness-110 active:scale-[0.98] cursor-pointer"
                 >
-                  <HiPaperAirplane className="text-base" />
+                  <HiPaperAirplane className="text-sm" />
                   <span>Talk to Our Team</span>
                 </button>
 
                 <Link
                   to="/portfolio"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 py-4 text-xs sm:text-sm font-bold text-white transition hover:bg-white/20"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.03] px-6 py-3.5 text-xs sm:text-sm font-semibold text-slate-200 transition hover:border-white/[0.2] hover:bg-white/[0.07] hover:text-white"
                 >
                   <span>View Our Work</span>
-                  <HiArrowRight className="text-base" />
+                  <HiArrowRight className="text-sm" />
                 </Link>
 
                 <Link
                   to="/meeting"
-                  className="inline-flex items-center gap-2 rounded-full border border-cyan-500/40 bg-cyan-950/40 px-6 py-4 text-xs sm:text-sm font-bold text-cyan-300 hover:bg-cyan-500/20 transition"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.02] px-6 py-3.5 text-xs sm:text-sm font-semibold text-[#00D2FF] hover:border-[#00D2FF]/40 transition"
                 >
                   <span>Book 30-Min Call</span>
                 </Link>
@@ -1815,35 +1797,40 @@ const ServicesPage: React.FC = () => {
           {/* ============================================
               9. FREQUENTLY ASKED QUESTIONS (15 Exact FAQs)
              ============================================ */}
-          <div className="mt-32" id="faq">
-            <div className="text-center max-w-4xl mx-auto space-y-3">
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#00D2FF]">
+          <div className="mt-24 pt-20 border-t border-white/[0.06]" id="faq">
+            <div className="text-center max-w-3xl mx-auto space-y-3">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
                 <span>Frequently Asked Questions</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-[1.12] tracking-[-0.03em] font-['Outfit']">
                 Answers before you{" "}
-                <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
                   get in touch
                 </span>
               </h2>
             </div>
 
-            <div className="mt-12 max-w-4xl mx-auto space-y-4">
+            <div className="mt-10 max-w-4xl mx-auto space-y-3">
               {servicesFaqs.map((faq, idx) => {
                 const isOpen = openFaqIndex === idx;
                 return (
                   <div
                     key={idx}
-                    className="rounded-2xl border border-white/10 bg-[#070e1e]/85 backdrop-blur-xl overflow-hidden transition"
+                    className={`rounded-2xl border backdrop-blur-xl overflow-hidden transition ${
+                      isOpen
+                        ? "border-[#00D2FF]/40 bg-[#0d1527]"
+                        : "border-white/[0.08] bg-[#0a0f1d]/80 hover:border-white/[0.16]"
+                    }`}
                   >
                     <button
                       onClick={() => toggleFaq(idx)}
-                      className="w-full flex items-center justify-between p-5 text-left text-sm sm:text-base font-bold text-white hover:text-[#00D2FF] transition cursor-pointer"
+                      className="w-full flex items-center justify-between p-5 text-left text-sm sm:text-base font-semibold text-white hover:text-[#00D2FF] transition cursor-pointer"
                     >
                       <span className="pr-4">{faq.q}</span>
                       <HiChevronDown
-                        className={`text-lg text-cyan-400 shrink-0 transition-transform duration-300 ${
-                          isOpen ? "rotate-180" : ""
+                        className={`text-base text-slate-400 shrink-0 transition-transform duration-200 ${
+                          isOpen ? "rotate-180 text-[#00D2FF]" : ""
                         }`}
                       />
                     </button>
@@ -1854,10 +1841,10 @@ const ServicesPage: React.FC = () => {
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.25 }}
+                          transition={{ duration: 0.2 }}
                           className="overflow-hidden"
                         >
-                          <div className="p-5 pt-0 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5 font-normal">
+                          <div className="p-5 pt-3 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/[0.06] font-normal">
                             {faq.a}
                           </div>
                         </motion.div>
@@ -1886,21 +1873,21 @@ const ServicesPage: React.FC = () => {
             />
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative z-10 w-full max-w-3xl rounded-3xl border border-cyan-500/30 bg-[#070e1e] p-6 sm:p-10 shadow-2xl backdrop-blur-2xl max-h-[90vh] overflow-y-auto custom-scrollbar"
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              className="relative z-10 w-full max-w-3xl rounded-2xl border border-white/[0.12] bg-[#0a0f1d] p-6 sm:p-8 shadow-2xl backdrop-blur-2xl max-h-[90vh] overflow-y-auto custom-scrollbar"
             >
-              <div className="flex items-start justify-between pb-4 border-b border-white/10">
+              <div className="flex items-start justify-between pb-4 border-b border-white/[0.08]">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-[#00D2FF] text-2xl">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/[0.04] border border-white/[0.08] text-[#00D2FF] text-xl">
                     <selectedService.icon />
                   </div>
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-black text-white font-['Outfit']">
+                    <h3 className="text-xl sm:text-2xl font-bold text-white font-['Outfit']">
                       {selectedService.title}
                     </h3>
-                    <p className="text-xs text-cyan-400 font-mono">
+                    <p className="text-xs text-[#00D2FF] font-mono">
                       {selectedService.tagline}
                     </p>
                   </div>
@@ -1908,24 +1895,24 @@ const ServicesPage: React.FC = () => {
 
                 <button
                   onClick={() => setSelectedService(null)}
-                  className="rounded-full p-2 text-slate-400 hover:text-white hover:bg-white/10 transition cursor-pointer"
+                  className="rounded-lg p-2 text-slate-400 hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
                 >
-                  <HiXMark className="text-2xl" />
+                  <HiXMark className="text-xl" />
                 </button>
               </div>
 
               <div className="mt-6 space-y-6">
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                  <h4 className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
                     Service Overview
                   </h4>
-                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                     {selectedService.description}
                   </p>
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                  <h4 className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2.5">
                     Core Capabilities
                   </h4>
                   <div className="flex flex-wrap gap-2">
@@ -1941,14 +1928,14 @@ const ServicesPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
-                    Key Deliverables & Standards
+                  <h4 className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2.5">
+                    Key Deliverables &amp; Standards
                   </h4>
                   <div className="space-y-2">
                     {selectedService.deliverables.map((item, i) => (
                       <div
                         key={i}
-                        className="flex items-start gap-2.5 p-3 rounded-xl bg-white/[0.02] border border-white/5 text-xs text-slate-200"
+                        className="flex items-start gap-2.5 p-3 rounded-xl bg-white/[0.02] border border-white/[0.06] text-xs text-slate-200"
                       >
                         <HiCheckCircle className="text-[#00D2FF] text-base shrink-0 mt-0.5" />
                         <span>{item}</span>
@@ -1958,14 +1945,14 @@ const ServicesPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                    Technology & Frameworks
+                  <h4 className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
+                    Technology &amp; Frameworks
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {selectedService.techStack.map((tech, i) => (
                       <span
                         key={i}
-                        className="rounded-lg bg-cyan-950/40 border border-cyan-500/30 px-3 py-1 text-xs font-bold text-cyan-300 font-mono"
+                        className="rounded-lg bg-white/[0.04] border border-white/[0.08] px-3 py-1 text-xs font-medium text-[#00D2FF] font-mono"
                       >
                         {tech}
                       </span>
@@ -1973,11 +1960,11 @@ const ServicesPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
                   <Link
                     to="/meeting"
                     onClick={() => setSelectedService(null)}
-                    className="text-xs font-bold text-[#00D2FF] hover:underline"
+                    className="text-xs font-semibold text-[#00D2FF] hover:text-white transition"
                   >
                     Schedule Architecture Discovery Call →
                   </Link>
@@ -1987,7 +1974,7 @@ const ServicesPage: React.FC = () => {
                       setSelectedService(null);
                       openQuoteModal();
                     }}
-                    className="rounded-full bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] px-8 py-3 text-xs sm:text-sm font-bold text-white shadow-lg shadow-cyan-500/25 hover:scale-105 transition cursor-pointer"
+                    className="rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-6 py-3 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgba(0,102,255,0.5)] hover:brightness-110 transition cursor-pointer"
                   >
                     Request Project Estimate
                   </button>

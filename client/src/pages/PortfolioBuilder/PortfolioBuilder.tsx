@@ -5,8 +5,6 @@ import { aiAPI } from "@/services/api";
 import {
   HiSparkles,
   HiArrowDownTray,
-  HiGlobeAlt,
-  HiCodeBracket,
   HiPlus,
   HiTrash,
   HiEye,
@@ -209,7 +207,7 @@ const PortfolioBuilder = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto pt-36 sm:pt-40 md:pt-44 pb-20 px-4">
+    <div className="max-w-[1360px] mx-auto pt-32 sm:pt-36 md:pt-40 pb-24 px-4 sm:px-6 lg:px-8">
       <SEO
         title="AI Developer Portfolio Generator | Real-Time Showcase Forge - NexoraLab"
         description="Generate an ultra-modern, glassmorphic developer showcase portfolio with live project cards and instant standalone HTML export from NexoraLab."
@@ -223,29 +221,29 @@ const PortfolioBuilder = () => {
         canonical="https://nexoralabtechnologies.in/portfolio-builder"
       />
 
-      <div className="text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-[#070e1b] px-4 py-1.5 text-xs font-bold text-cyan-400 mb-4 shadow-[0_0_15px_rgba(0,210,255,0.2)]">
+      <div className="text-center max-w-2xl mx-auto">
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#00D2FF] mb-4">
           <HiSparkles className="text-sm" />
-          <span>PORTFOLIO FORGE</span>
+          <span>Portfolio Forge</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white font-['Outfit']">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-[-0.03em] leading-[1.1]">
           AI Developer{" "}
-          <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
             Portfolio Generator
           </span>
         </h1>
-        <p className="text-slate-300 text-sm sm:text-base mt-2 max-w-xl mx-auto font-normal">
-          Generate an ultra-modern, glassmorphic developer showcase site with live case studies and 1-click HTML download.
+        <p className="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed">
+          Generate a dark-mode developer showcase site with live case studies and 1-click standalone HTML export.
         </p>
 
         {/* Action Toggle Bar */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <div className="flex rounded-full border border-white/[0.1] bg-[#070e1e] p-1">
+          <div className="inline-flex rounded-xl border border-white/[0.08] bg-[#0a0f1d]/90 p-1">
             <button
               onClick={() => setActiveTab("editor")}
-              className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "editor"
-                  ? "bg-[#00D2FF] text-black shadow-lg shadow-cyan-500/30"
+                  ? "bg-gradient-to-r from-[#00D2FF] to-[#0066FF] text-white shadow-sm"
                   : "text-slate-300 hover:text-white"
               }`}
             >
@@ -254,9 +252,9 @@ const PortfolioBuilder = () => {
             </button>
             <button
               onClick={() => setActiveTab("preview")}
-              className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "preview"
-                  ? "bg-[#00D2FF] text-black shadow-lg shadow-cyan-500/30"
+                  ? "bg-gradient-to-r from-[#00D2FF] to-[#0066FF] text-white shadow-sm"
                   : "text-slate-300 hover:text-white"
               }`}
             >
@@ -267,7 +265,7 @@ const PortfolioBuilder = () => {
 
           <button
             onClick={handleExportHTML}
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] px-6 py-2.5 text-xs font-bold text-white shadow-lg shadow-cyan-500/25 transition-all hover:scale-105 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#00D2FF] to-[#0066FF] px-5 py-2.5 text-xs font-bold text-white shadow-[0_4px_15px_rgba(0,102,255,0.28)] transition-all hover:brightness-110 cursor-pointer"
           >
             <HiArrowDownTray className="text-base" />
             <span>Download Standalone HTML</span>
@@ -275,15 +273,15 @@ const PortfolioBuilder = () => {
         </div>
       </div>
 
-      <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
         {/* Editor Form */}
         <div
           className={`lg:col-span-5 space-y-6 ${
             activeTab === "preview" ? "hidden lg:block" : "block"
           }`}
         >
-          <div className="rounded-3xl border border-slate-800 bg-[#070e1e]/95 p-6 backdrop-blur-2xl shadow-xl space-y-4">
-            <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-5 sm:p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] space-y-4">
+            <h3 className="text-xs font-mono font-semibold text-white uppercase tracking-[0.14em]">
               Profile & Bio Information
             </h3>
             <div>
@@ -292,7 +290,7 @@ const PortfolioBuilder = () => {
                 type="text"
                 value={portfolio.name}
                 onChange={(e) => setPortfolio({ ...portfolio, name: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-slate-700 bg-[#0a1128] px-3.5 py-2.5 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#050814]/80 px-3.5 py-2.5 text-xs text-white focus:border-[#00D2FF] focus:outline-none"
               />
             </div>
             <div>
@@ -301,17 +299,17 @@ const PortfolioBuilder = () => {
                 type="text"
                 value={portfolio.title}
                 onChange={(e) => setPortfolio({ ...portfolio, title: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-slate-700 bg-[#0a1128] px-3.5 py-2.5 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#050814]/80 px-3.5 py-2.5 text-xs text-white focus:border-[#00D2FF] focus:outline-none"
               />
             </div>
             <div>
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <label className="text-xs text-slate-400">Executive Bio</label>
                 <button
                   type="button"
                   onClick={handleAIBioOptimize}
                   disabled={optimizingBio || !portfolio.bio}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-[11px] font-bold text-cyan-300 hover:bg-cyan-500/20 transition-all cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#00D2FF]/10 border border-[#00D2FF]/25 text-[11px] font-semibold text-[#00D2FF] hover:bg-[#00D2FF]/20 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {optimizingBio ? (
                     <>
@@ -320,7 +318,7 @@ const PortfolioBuilder = () => {
                     </>
                   ) : (
                     <>
-                      <HiSparkles className="text-cyan-400 text-xs" />
+                      <HiSparkles className="text-xs" />
                       <span>AI Polish Bio</span>
                     </>
                   )}
@@ -330,17 +328,17 @@ const PortfolioBuilder = () => {
                 rows={3}
                 value={portfolio.bio}
                 onChange={(e) => setPortfolio({ ...portfolio, bio: e.target.value })}
-                className="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#0a1128] p-3 text-xs text-white focus:border-cyan-400 focus:outline-none resize-none font-normal"
+                className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#050814]/80 p-3 text-xs text-white focus:border-[#00D2FF] focus:outline-none resize-none"
               />
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs text-slate-400">GitHub Link</label>
                 <input
                   type="text"
                   value={portfolio.github}
                   onChange={(e) => setPortfolio({ ...portfolio, github: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-[#0a1128] px-3 py-2 text-xs text-white"
+                  className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#050814]/80 px-3 py-2 text-xs text-white focus:border-[#00D2FF] focus:outline-none"
                 />
               </div>
               <div>
@@ -349,31 +347,32 @@ const PortfolioBuilder = () => {
                   type="text"
                   value={portfolio.linkedin}
                   onChange={(e) => setPortfolio({ ...portfolio, linkedin: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-[#0a1128] px-3 py-2 text-xs text-white"
+                  className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#050814]/80 px-3 py-2 text-xs text-white focus:border-[#00D2FF] focus:outline-none"
                 />
               </div>
             </div>
           </div>
 
           {/* Projects Editor */}
-          <div className="rounded-3xl border border-slate-800 bg-[#070e1e]/95 p-6 backdrop-blur-2xl shadow-xl space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-5 sm:p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-xs font-mono font-semibold text-white uppercase tracking-[0.14em]">
                 Featured Projects
               </h3>
               <button
                 onClick={handleAddProject}
-                className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-xs font-bold hover:bg-cyan-500/30 cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#00D2FF]/10 text-[#00D2FF] border border-[#00D2FF]/25 text-xs font-semibold hover:bg-[#00D2FF]/20 transition-colors cursor-pointer"
               >
                 <HiPlus /> Add Project
               </button>
             </div>
 
             {portfolio.projects.map((proj, idx) => (
-              <div key={idx} className="p-4 rounded-2xl border border-slate-800 bg-[#0a1128] space-y-3 relative">
+              <div key={idx} className="p-4 rounded-xl border border-white/[0.08] bg-[#050814]/80 space-y-3 relative">
                 <button
                   onClick={() => handleRemoveProject(idx)}
-                  className="absolute top-4 right-4 text-slate-500 hover:text-rose-400"
+                  aria-label="Remove project"
+                  className="absolute top-4 right-4 text-slate-500 hover:text-rose-400 cursor-pointer"
                 >
                   <HiTrash size={16} />
                 </button>
@@ -382,16 +381,16 @@ const PortfolioBuilder = () => {
                   value={proj.title}
                   placeholder="Project Title"
                   onChange={(e) => handleUpdateProject(idx, "title", e.target.value)}
-                  className="rounded-lg border border-slate-700 bg-[#060b18] px-3 py-1.5 text-xs text-white w-full pr-10"
+                  className="rounded-lg border border-white/[0.08] bg-[#0a0f1d] px-3 py-2 text-xs text-white w-full pr-10 focus:border-[#00D2FF] focus:outline-none"
                 />
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between">
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[11px] text-slate-400">Description & Impact</span>
                     <button
                       type="button"
                       onClick={() => handleAIProjectOptimize(idx)}
                       disabled={optimizingProjIndex === idx || !proj.description}
-                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-purple-500/10 border border-purple-500/30 text-[10px] font-bold text-purple-300 hover:bg-purple-500/20 transition-all cursor-pointer disabled:opacity-50"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#00D2FF]/10 border border-[#00D2FF]/25 text-[10px] font-semibold text-[#00D2FF] hover:bg-[#00D2FF]/20 transition-colors cursor-pointer disabled:opacity-50"
                     >
                       {optimizingProjIndex === idx ? (
                         <>
@@ -400,7 +399,7 @@ const PortfolioBuilder = () => {
                         </>
                       ) : (
                         <>
-                          <HiSparkles className="text-purple-400 text-xs" />
+                          <HiSparkles className="text-xs" />
                           <span>AI Polish Description</span>
                         </>
                       )}
@@ -411,7 +410,7 @@ const PortfolioBuilder = () => {
                     value={proj.description}
                     placeholder="Description..."
                     onChange={(e) => handleUpdateProject(idx, "description", e.target.value)}
-                    className="w-full rounded-lg border border-slate-700 bg-[#060b18] p-2 text-xs text-white resize-none"
+                    className="w-full rounded-lg border border-white/[0.08] bg-[#0a0f1d] p-2.5 text-xs text-white focus:border-[#00D2FF] focus:outline-none resize-none"
                   />
                 </div>
                 <input
@@ -419,7 +418,7 @@ const PortfolioBuilder = () => {
                   value={proj.tags}
                   placeholder="Tech tags (comma-separated)"
                   onChange={(e) => handleUpdateProject(idx, "tags", e.target.value)}
-                  className="rounded-lg border border-slate-700 bg-[#060b18] px-3 py-1.5 text-xs text-white w-full"
+                  className="rounded-lg border border-white/[0.08] bg-[#0a0f1d] px-3 py-2 text-xs text-white w-full focus:border-[#00D2FF] focus:outline-none"
                 />
               </div>
             ))}
@@ -428,34 +427,31 @@ const PortfolioBuilder = () => {
 
         {/* Live Glassmorphic Portfolio Preview */}
         <div
-          className={`lg:col-span-7 rounded-3xl border border-white/[0.12] bg-[#060d1f]/95 p-6 sm:p-8 backdrop-blur-2xl shadow-2xl relative overflow-hidden space-y-8 ${
+          className={`lg:col-span-7 rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/90 p-5 sm:p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] space-y-8 ${
             activeTab === "editor" ? "hidden lg:block" : "block"
           }`}
         >
-          {/* Top Holographic Beam */}
-          <div className="absolute -top-[1px] left-1/4 right-1/4 h-[1px] bg-gradient-to-r from-transparent via-[#00D2FF] to-transparent pointer-events-none" />
-
           {/* Hero Preview */}
           <div className="text-center space-y-3">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-cyan-400/30 bg-cyan-950/40 text-cyan-300 text-[10px] font-bold">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#00D2FF]/25 bg-[#00D2FF]/[0.06] text-[#00D2FF] text-[10px] font-mono font-semibold uppercase tracking-[0.12em]">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              AVAILABLE FOR NEW ARCHITECTURAL ROLES
+              Available For New Architectural Roles
             </div>
-            <h2 className="text-2xl sm:text-4xl font-black text-white font-['Outfit']">
+            <h2 className="text-2xl sm:text-4xl font-black text-white tracking-[-0.02em]">
               {portfolio.name}
             </h2>
-            <p className="text-xs sm:text-sm font-bold text-cyan-400 uppercase tracking-wide">
+            <p className="text-xs sm:text-sm font-semibold text-[#00D2FF] uppercase tracking-wider">
               {portfolio.title}
             </p>
-            <p className="text-xs text-slate-300 max-w-lg mx-auto leading-relaxed font-normal">
+            <p className="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
               {portfolio.bio}
             </p>
-            <div className="flex justify-center gap-3 pt-2">
+            <div className="flex flex-wrap justify-center gap-3 pt-2">
               <a
                 href={portfolio.github}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.1] text-xs font-semibold text-slate-200 hover:bg-white/[0.1]"
+                className="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/[0.1] text-xs font-semibold text-slate-200 hover:bg-white/[0.1] transition-colors"
               >
                 GitHub Profile
               </a>
@@ -463,7 +459,7 @@ const PortfolioBuilder = () => {
                 href={portfolio.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-1.5 rounded-full bg-[#00D2FF] text-black text-xs font-bold hover:bg-cyan-400"
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#00D2FF] to-[#0066FF] text-white text-xs font-bold hover:brightness-110 transition-all"
               >
                 Connect on LinkedIn
               </a>
@@ -471,15 +467,15 @@ const PortfolioBuilder = () => {
           </div>
 
           {/* Skills Matrix */}
-          <div className="p-5 rounded-2xl border border-white/[0.06] bg-white/[0.02]">
-            <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider mb-3">
+          <div className="p-5 rounded-xl border border-white/[0.06] bg-[#050814]/70">
+            <h4 className="text-[11px] font-mono font-semibold text-slate-400 uppercase tracking-[0.14em] mb-3">
               Core Tech Stack
             </h4>
             <div className="flex flex-wrap gap-1.5">
               {portfolio.skills.map((s, i) => (
                 <span
                   key={i}
-                  className="px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-950/30 text-cyan-300 text-xs font-medium"
+                  className="px-3 py-1 rounded-lg border border-white/[0.08] bg-white/[0.04] text-slate-200 text-xs font-medium"
                 >
                   {s}
                 </span>
@@ -489,27 +485,27 @@ const PortfolioBuilder = () => {
 
           {/* Projects Showcase Grid */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+            <h4 className="text-[11px] font-mono font-semibold text-slate-400 uppercase tracking-[0.14em]">
               Featured Case Studies ({portfolio.projects.length})
             </h4>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
               {portfolio.projects.map((proj, i) => (
                 <div
                   key={i}
-                  className="p-4 rounded-2xl border border-white/[0.08] bg-[#09122a] hover:border-cyan-500/40 transition-all flex flex-col justify-between"
+                  className="p-4 sm:p-5 rounded-xl border border-white/[0.08] bg-[#050814]/80 hover:border-[#00D2FF]/35 transition-colors flex flex-col justify-between h-full"
                 >
                   <div>
-                    <h5 className="text-sm font-bold text-white font-['Outfit']">
+                    <h5 className="text-sm font-bold text-white">
                       {proj.title}
                     </h5>
-                    <p className="text-xs text-slate-400 mt-1.5 leading-relaxed font-normal">
+                    <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
                       {proj.description}
                     </p>
                     <div className="flex flex-wrap gap-1 mt-3">
                       {proj.tags.split(",").map((t, idx) => (
                         <span
                           key={idx}
-                          className="px-2 py-0.5 rounded bg-white/[0.04] text-[10px] text-slate-300 font-medium"
+                          className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.06] text-[10px] text-slate-300 font-medium"
                         >
                           {t.trim()}
                         </span>
@@ -521,7 +517,7 @@ const PortfolioBuilder = () => {
                       href={proj.liveUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-cyan-400 font-bold flex items-center gap-1 hover:underline"
+                      className="text-[#00D2FF] font-semibold flex items-center gap-1 hover:underline"
                     >
                       <span>Live Site</span>
                       <HiArrowTopRightOnSquare />
@@ -530,7 +526,7 @@ const PortfolioBuilder = () => {
                       href={proj.githubUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-slate-400 hover:text-white"
+                      className="text-slate-400 hover:text-white transition-colors"
                     >
                       Source Code
                     </a>

@@ -437,69 +437,63 @@ const PrivacyPolicy: React.FC = () => {
         canonical="https://nexoralabtechnologies.in/privacy-policy"
       />
 
-      <div className="relative min-h-screen bg-transparent pt-36 sm:pt-40 md:pt-44 pb-24 text-slate-200">
-        {/* Ambient Glows */}
-        <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[850px] h-[450px] rounded-full bg-[#0066FF]/08 blur-[180px] pointer-events-none" />
-        <div className="absolute top-[700px] left-10 w-[450px] h-[450px] rounded-full bg-[#7C3AED]/08 blur-[160px] pointer-events-none" />
-
-        <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-10">
+      <div className="relative min-h-screen bg-transparent pt-32 sm:pt-36 md:pt-40 pb-24 text-slate-200">
+        <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-6">
-            <Link to="/" className="hover:text-[#00D2FF]">Home</Link>
-            <span>/</span>
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-400 mb-6">
+            <Link to="/" className="hover:text-[#00D2FF] transition-colors">Home</Link>
+            <span className="text-slate-600">/</span>
             <span className="text-slate-500">Legal</span>
-            <span>/</span>
+            <span className="text-slate-600">/</span>
             <span className="text-[#00D2FF]">Privacy Policy</span>
           </div>
 
           {/* Header Hero */}
-          <div className="relative rounded-3xl border border-white/10 bg-[#060b18]/85 p-8 sm:p-12 backdrop-blur-2xl shadow-2xl overflow-hidden mb-12">
-            <div className="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-[#00D2FF]/10 blur-[120px] pointer-events-none" />
-
+          <div className="relative rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-6 sm:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] mb-10">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="space-y-4 max-w-3xl">
-                <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#00D2FF]">
+                <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#00D2FF]">
                   <HiShieldCheck className="text-sm" />
                   <span>Trust & Data Governance</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
-                  Privacy <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">Policy</span>
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-[-0.03em] leading-[1.1]">
+                  Privacy <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">Policy</span>
                 </h1>
 
-                <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
+                <p className="text-sm sm:text-base text-slate-400 leading-relaxed max-w-2xl">
                   Your privacy and intellectual assets are sacred. Discover how NexoraLab Technologies collects, encrypts, and processes your data across our software engineering services and AI intelligence suite.
                 </p>
 
                 {/* Badges Bar */}
-                <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-slate-300">
-                  <div className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1">
-                    <HiClock className="text-cyan-400" />
+                <div className="flex flex-wrap items-center gap-2.5 pt-1 text-xs text-slate-300">
+                  <div className="flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1">
+                    <HiClock className="text-[#00D2FF]" />
                     <span>Last Updated: <strong className="text-white">{lastUpdated}</strong></span>
                   </div>
-                  <div className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1">
+                  <div className="flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1">
                     <HiCheckCircle className="text-emerald-400" />
                     <span>Effective: <strong className="text-white">{effectiveDate}</strong></span>
                   </div>
-                  <div className="flex items-center gap-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 px-3 py-1 text-purple-200">
-                    <HiSparkles className="text-purple-400" />
+                  <div className="flex items-center gap-1.5 rounded-full border border-[#00D2FF]/20 bg-[#00D2FF]/[0.06] px-3 py-1 text-cyan-200">
+                    <HiSparkles className="text-[#00D2FF]" />
                     <span>DPDP Act 2023 & GDPR Compliant</span>
                   </div>
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="flex sm:flex-col gap-3 shrink-0">
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto shrink-0">
                 <button
                   onClick={handlePrint}
-                  className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 px-5 py-3 text-xs font-bold text-slate-200 transition hover:text-white cursor-pointer"
+                  className="flex items-center justify-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.04] hover:bg-white/[0.08] px-5 py-3 text-xs font-semibold text-slate-200 transition-colors hover:text-white cursor-pointer"
                 >
                   <HiPrinter className="text-base text-[#00D2FF]" />
                   <span>Print Policy</span>
                 </button>
                 <button
                   onClick={openQuoteModal}
-                  className="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#00D2FF] to-[#0066FF] px-5 py-3 text-xs font-bold text-white shadow-lg shadow-cyan-500/25 transition hover:scale-105 active:scale-95 cursor-pointer"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00D2FF] to-[#0066FF] px-5 py-3 text-xs font-bold text-white shadow-[0_4px_20px_rgba(0,102,255,0.28)] transition-all hover:brightness-110 cursor-pointer"
                 >
                   <HiLockClosed className="text-base" />
                   <span>Enterprise Security Deck</span>
@@ -509,39 +503,39 @@ const PrivacyPolicy: React.FC = () => {
           </div>
 
           {/* Quick Highlights 4-Col Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-            <div className="rounded-2xl border border-white/10 bg-[#070e1e]/80 p-5 backdrop-blur-xl">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-[#00D2FF] text-xl mb-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10 items-stretch">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] h-full">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-[#00D2FF] text-xl mb-3">
                 <HiLockClosed />
               </div>
               <h4 className="text-sm font-bold text-white">AES-256 Encryption</h4>
-              <p className="text-xs text-slate-400 mt-1">End-to-end data encryption across all database records and file uploads.</p>
+              <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">End-to-end data encryption across all database records and file uploads.</p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-[#070e1e]/80 p-5 backdrop-blur-xl">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/10 text-purple-400 text-xl mb-3">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] h-full">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-[#00D2FF] text-xl mb-3">
                 <HiCpuChip />
               </div>
               <h4 className="text-sm font-bold text-white">Zero Model Training</h4>
-              <p className="text-xs text-slate-400 mt-1">Your uploaded resumes, codebases, and briefs are never used to train public AI models.</p>
+              <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">Your uploaded resumes, codebases, and briefs are never used to train public AI models.</p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-[#070e1e]/80 p-5 backdrop-blur-xl">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 text-xl mb-3">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] h-full">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-emerald-400 text-xl mb-3">
                 <HiShieldCheck />
               </div>
               <h4 className="text-sm font-bold text-white">DPDP 2023 & GDPR</h4>
-              <p className="text-xs text-slate-400 mt-1">Strict adherence to Indian digital personal data and international privacy mandates.</p>
+              <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">Strict adherence to Indian digital personal data and international privacy mandates.</p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-[#070e1e]/80 p-5 backdrop-blur-xl">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400 text-xl mb-3">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] h-full">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-sky-400 text-xl mb-3">
                 <HiGlobeAlt />
               </div>
               <h4 className="text-sm font-bold text-white">100% Data Sovereignty</h4>
-              <p className="text-xs text-slate-400 mt-1">Request complete access, export, or permanent deletion of your data within 15 days.</p>
+              <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">Request complete access, export, or permanent deletion of your data within 15 days.</p>
             </div>
           </div>
 
           {/* Main Content Layout (Sidebar TOC + Content Body) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* Left Sticky Sidebar (TOC + Search) */}
             <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
               {/* Search Clause Box */}
@@ -552,30 +546,30 @@ const PrivacyPolicy: React.FC = () => {
                   placeholder="Search privacy clauses..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full rounded-2xl border border-white/10 bg-[#060b18]/90 py-3 pl-10 pr-4 text-xs text-white placeholder-slate-500 backdrop-blur-xl focus:border-[#00D2FF] focus:outline-none focus:ring-1 focus:ring-[#00D2FF]"
+                  className="w-full rounded-xl border border-white/[0.08] bg-[#0a0f1d]/90 py-3 pl-10 pr-4 text-xs text-white placeholder-slate-500 focus:border-[#00D2FF] focus:outline-none"
                 />
               </div>
 
               {/* TOC Card */}
-              <div className="rounded-3xl border border-white/10 bg-[#060b18]/90 p-5 backdrop-blur-xl shadow-xl">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-3 flex items-center gap-1.5">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+                <h3 className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#00D2FF] mb-3 flex items-center gap-1.5">
                   <HiDocumentText className="text-sm" />
                   <span>Table of Contents</span>
                 </h3>
 
-                <nav className="space-y-1 max-h-[55vh] overflow-y-auto pr-1">
+                <nav className="space-y-1 max-h-52 lg:max-h-[55vh] overflow-y-auto pr-1">
                   {sections.map((sec) => (
                     <button
                       key={sec.id}
                       onClick={() => scrollToSection(sec.id)}
-                      className={`w-full text-left flex items-center justify-between px-3 py-2.5 rounded-xl text-xs transition cursor-pointer ${
+                      className={`w-full text-left flex items-center justify-between px-3 py-2.5 rounded-xl text-xs transition-colors cursor-pointer ${
                         activeSection === sec.id
-                          ? "bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-500/40 text-cyan-200 font-bold"
-                          : "text-slate-400 hover:text-white hover:bg-white/[0.03]"
+                          ? "bg-[#00D2FF]/10 border border-[#00D2FF]/30 text-white font-semibold"
+                          : "border border-transparent text-slate-400 hover:text-white hover:bg-white/[0.04]"
                       }`}
                     >
                       <span className="truncate pr-2">
-                        <span className="font-mono text-[10px] text-cyan-400 mr-2">{sec.number}.</span>
+                        <span className="font-mono text-[10px] text-[#00D2FF] mr-2">{sec.number}.</span>
                         {sec.title}
                       </span>
                       {activeSection === sec.id && (
@@ -586,14 +580,14 @@ const PrivacyPolicy: React.FC = () => {
                 </nav>
 
                 {/* Direct Contact mini-card */}
-                <div className="mt-5 pt-4 border-t border-white/10 text-xs text-slate-400 space-y-2">
+                <div className="mt-5 pt-4 border-t border-white/[0.08] text-xs text-slate-400 space-y-2">
                   <p className="font-semibold text-white">Need custom DPA or NDA?</p>
                   <p className="text-[11px] leading-relaxed">
                     We sign mutual NDAs and enterprise Data Processing Agreements for corporate clients.
                   </p>
                   <a
                     href="mailto:nexoralabtechnologies@gmail.com?subject=Enterprise%20NDA%20Inquiry"
-                    className="inline-flex items-center gap-1 text-[#00D2FF] hover:underline font-bold text-xs"
+                    className="inline-flex items-center gap-1 text-[#00D2FF] hover:underline font-semibold text-xs"
                   >
                     <span>Contact Privacy Desk</span>
                     <span>→</span>
@@ -603,13 +597,13 @@ const PrivacyPolicy: React.FC = () => {
             </div>
 
             {/* Right Content Sections */}
-            <div className="lg:col-span-8 space-y-8">
+            <div className="lg:col-span-8 space-y-6">
               {filteredSections.length === 0 ? (
-                <div className="rounded-3xl border border-white/10 bg-[#060b18]/80 p-8 text-center text-slate-400">
+                <div className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-8 text-center text-slate-400">
                   <p className="text-sm">No privacy clauses matched &quot;{searchQuery}&quot;.</p>
                   <button
                     onClick={() => setSearchQuery("")}
-                    className="mt-3 text-xs font-bold text-[#00D2FF] underline cursor-pointer"
+                    className="mt-3 text-xs font-semibold text-[#00D2FF] underline cursor-pointer"
                   >
                     Clear Search Filter
                   </button>
@@ -619,13 +613,13 @@ const PrivacyPolicy: React.FC = () => {
                   <section
                     key={sec.id}
                     id={sec.id}
-                    className="scroll-mt-32 rounded-3xl border border-white/10 bg-[#070e1e]/85 p-6 sm:p-8 backdrop-blur-xl shadow-xl transition-all duration-300 hover:border-white/20"
+                    className="scroll-mt-32 rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-6 sm:p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-colors hover:border-white/[0.14]"
                   >
-                    <div className="flex items-center gap-3 mb-5 border-b border-white/5 pb-4">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-500/10 border border-cyan-500/20 font-mono text-xs font-bold text-[#00D2FF]">
+                    <div className="flex items-center gap-3 mb-5 border-b border-white/[0.06] pb-4">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#00D2FF]/10 border border-[#00D2FF]/20 font-mono text-xs font-bold text-[#00D2FF] shrink-0">
                         {sec.number}
                       </span>
-                      <h2 className="text-lg sm:text-xl font-bold text-white">
+                      <h2 className="text-lg sm:text-xl font-bold text-white tracking-[-0.01em]">
                         {sec.title}
                       </h2>
                     </div>
@@ -636,21 +630,21 @@ const PrivacyPolicy: React.FC = () => {
               )}
 
               {/* Bottom Quick Links to other legal pages */}
-              <div className="rounded-3xl border border-white/10 bg-gradient-to-r from-[#091630] via-[#060e20] to-[#040914] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/90 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h4 className="text-sm font-bold text-white">Looking for other legal terms?</h4>
-                  <p className="text-xs text-slate-400 mt-0.5">Explore our service contracts, milestone guarantees, and refund rules.</p>
+                  <p className="text-xs text-slate-400 mt-1">Explore our service contracts, milestone guarantees, and refund rules.</p>
                 </div>
-                <div className="flex items-center gap-3 shrink-0">
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
                   <Link
                     to="/terms-of-service"
-                    className="rounded-full border border-white/10 bg-white/5 hover:bg-white/10 px-4 py-2 text-xs font-bold text-slate-200 transition"
+                    className="rounded-xl border border-white/[0.1] bg-white/[0.04] hover:bg-white/[0.08] px-4 py-2.5 text-xs font-semibold text-slate-200 transition-colors"
                   >
                     Terms of Service →
                   </Link>
                   <Link
                     to="/refund-policy"
-                    className="rounded-full border border-cyan-500/30 bg-cyan-500/10 hover:bg-cyan-500/20 px-4 py-2 text-xs font-bold text-[#00D2FF] transition"
+                    className="rounded-xl border border-[#00D2FF]/30 bg-[#00D2FF]/10 hover:bg-[#00D2FF]/20 px-4 py-2.5 text-xs font-semibold text-[#00D2FF] transition-colors"
                   >
                     Refund Policy →
                   </Link>

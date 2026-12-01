@@ -24,6 +24,8 @@ import {
   HiAcademicCap,
   HiMegaphone,
   HiRocketLaunch,
+  HiClock,
+  HiSquares2X2,
 } from "react-icons/hi2";
 import { FaBrain, FaReact, FaAws, FaDocker, FaPython, FaSalesforce } from "react-icons/fa6";
 import SEO from "@/components/common/SEO";
@@ -435,14 +437,23 @@ export const allProducts: ProductItem[] = [
 ];
 
 const categoryTabs = [
-  { id: "all", label: "All Products", emoji: "⚡" },
-  { id: "on-demand", label: "On-Demand & Delivery", emoji: "🍔" },
-  { id: "booking-services", label: "Booking & Service Platforms", emoji: "📅" },
-  { id: "ecommerce", label: "E-Commerce & Marketplaces", emoji: "🛒" },
-  { id: "education", label: "Education & Entertainment", emoji: "🎬" },
-  { id: "healthcare", label: "Healthcare & Wellness", emoji: "🩺" },
-  { id: "social", label: "Social & Media Apps", emoji: "📢" },
+  { id: "all", label: "All Products", icon: HiSquares2X2 },
+  { id: "on-demand", label: "On-Demand & Delivery", icon: HiTruck },
+  { id: "booking-services", label: "Booking & Service Platforms", icon: HiCalendarDays },
+  { id: "ecommerce", label: "E-Commerce & Marketplaces", icon: HiShoppingBag },
+  { id: "education", label: "Education & Entertainment", icon: HiAcademicCap },
+  { id: "healthcare", label: "Healthcare & Wellness", icon: HiHeart },
+  { id: "social", label: "Social & Media Apps", icon: HiMegaphone },
 ];
+
+const categoryIconMap: Record<string, React.ElementType> = {
+  "on-demand": HiTruck,
+  "booking-services": HiCalendarDays,
+  "ecommerce": HiShoppingBag,
+  "education": HiAcademicCap,
+  "healthcare": HiHeart,
+  "social": HiMegaphone,
+};
 
 const ourProductEdgePoints = [
   {
@@ -471,6 +482,7 @@ const ProductsPage: React.FC = () => {
   const [productsList, setProductsList] = useState<ProductItem[]>(allProducts);
   const [activeTab, setActiveTab] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
   const { openQuoteModal } = useModal();
   const location = useLocation();
 
@@ -518,18 +530,46 @@ const ProductsPage: React.FC = () => {
     fetchDynamicProducts();
   }, []);
 
-  // Scroll to hash on load or hash change
+  // Sync tab & scroll with URL hash (category id or product id)
   useEffect(() => {
-    if (location.hash) {
-      const targetId = location.hash.replace("#", "");
+    const targetId = location.hash.replace("#", "");
+    if (!targetId) return;
+
+    const categoryIds = ["on-demand", "booking-services", "ecommerce", "education", "healthcare", "social"];
+    if (categoryIds.includes(targetId)) {
+      setActiveTab(targetId);
+      setTimeout(() => {
+        const catalogEl = document.getElementById("products-catalog");
+        if (catalogEl) {
+          catalogEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 100);
+      return;
+    }
+
+    const matchedProduct = productsList.find((p) => p.id === targetId);
+    if (matchedProduct) {
+      setActiveTab(matchedProduct.category);
       setTimeout(() => {
         const element = document.getElementById(targetId);
         if (element) {
-          element.scrollIntoView({ behavior: "smooth", block: "start" });
+          element.scrollIntoView({ behavior: "smooth", block: "center" });
+          element.classList.add("ring-2", "ring-[#00D2FF]", "ring-offset-2", "ring-offset-[#050814]");
+          setTimeout(() => {
+            element.classList.remove("ring-2", "ring-[#00D2FF]", "ring-offset-2", "ring-offset-[#050814]");
+          }, 3000);
+        }
+      }, 150);
+    } else {
+      setActiveTab("all");
+      setTimeout(() => {
+        const catalogEl = document.getElementById("products-catalog");
+        if (catalogEl) {
+          catalogEl.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       }, 100);
     }
-  }, [location.hash]);
+  }, [location.hash, productsList]);
 
   const filteredProducts = useMemo(() => {
     return productsList.filter((product) => {
@@ -568,221 +608,246 @@ const ProductsPage: React.FC = () => {
         canonical="https://nexoralabtechnologies.in/products"
       />
 
-      <div className="relative min-h-screen bg-[#040814] text-white pt-28 sm:pt-36 pb-24 overflow-hidden">
-        {/* Glow ambient background circles */}
-        <div className="absolute top-20 left-1/4 -z-10 h-96 w-96 rounded-full bg-cyan-500/10 blur-[130px] pointer-events-none" />
-        <div className="absolute top-1/3 right-1/4 -z-10 h-96 w-96 rounded-full bg-blue-600/10 blur-[140px] pointer-events-none" />
-        <div className="absolute bottom-20 left-1/3 -z-10 h-96 w-96 rounded-full bg-purple-600/10 blur-[140px] pointer-events-none" />
+      <div className="relative min-h-screen bg-transparent text-white pt-36 sm:pt-40 md:pt-44 pb-24 overflow-hidden">
+        {/* Subtle top radial spotlight */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[380px] rounded-full bg-[#0066FF]/[0.08] blur-[160px] pointer-events-none" />
 
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+          {/* Breadcrumb */}
+          <div className="flex items-center gap-2 text-xs font-mono text-slate-500 mb-6">
+            <Link to="/" className="hover:text-white transition-colors">
+              Home
+            </Link>
+            <span>/</span>
+            <span className="text-[#00D2FF]">Products</span>
+          </div>
+
           {/* Header Banner */}
           <div className="text-center max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-bold text-cyan-300 mb-4 shadow-[0_0_20px_rgba(0,210,255,0.2)]">
-              <HiSparkles className="text-sm" />
-              <span>PRODUCTION-READY TURNKEY PRODUCT ARCHITECTURES</span>
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF] mb-4">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
+              <span>Turnkey Product Architectures</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black font-['Outfit'] tracking-tight text-white leading-tight">
-              Enterprise Software & AI Platforms{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED]">
-                Built For Rapid Scale
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold font-['Outfit'] tracking-[-0.03em] text-white leading-[1.08]">
+              Enterprise software{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00D2FF] to-[#0066FF]">
+                built for rapid scale
               </span>
             </h1>
 
-            <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
-              Accelerate your time-to-market with production-hardened full-stack frameworks. Every product includes 100% full IP ownership, source code transfer, dedicated cloud deployment pods, and custom feature engineering.
+            <p className="mt-4 text-sm sm:text-base text-slate-400 leading-relaxed font-normal max-w-2xl mx-auto">
+              Accelerate your launch with production-hardened full-stack platforms. Every product includes 100% IP ownership, source code transfer, cloud deployment, and custom engineering.
             </p>
           </div>
 
           {/* Search & Category Filter Bar */}
-          <div className="mt-10 sm:mt-12 space-y-5">
+          <div id="products-catalog" className="mt-10 sm:mt-12 space-y-5 scroll-mt-32">
             {/* Search Input */}
             <div className="relative max-w-xl mx-auto">
-              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
-                <HiMagnifyingGlass className="text-lg text-[#00D2FF]" />
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                <HiMagnifyingGlass className="text-base" />
               </div>
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search products by keyword (e.g. food delivery, telemedicine, ERP, Flutter)..."
-                className="w-full pl-11 pr-10 py-3 rounded-2xl bg-[#080f22] border border-white/15 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition shadow-inner"
+                placeholder="Search products (e.g. food delivery, telemedicine, ERP, Flutter)..."
+                className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-[#0a0f1d] border border-white/[0.1] text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#00D2FF]/60 transition"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
                   className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-white cursor-pointer"
                 >
-                  <HiXMark className="text-lg" />
+                  <HiXMark className="text-base" />
                 </button>
               )}
             </div>
 
             {/* Category Filter Pills */}
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
               {categoryTabs.map((tab) => {
                 const isActive = activeTab === tab.id;
+                const TabIcon = tab.icon;
                 return (
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${isActive
-                      ? "bg-gradient-to-r from-[#00D2FF] to-[#0066FF] text-white shadow-[0_0_20px_rgba(0,210,255,0.4)] scale-105"
-                      : "bg-[#080f22] border border-white/10 text-slate-300 hover:text-white hover:border-cyan-500/40"
-                      }`}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                      isActive
+                        ? "bg-white text-[#050814]"
+                        : "bg-white/[0.02] border border-white/[0.08] text-slate-400 hover:text-white hover:bg-white/[0.06] hover:border-white/[0.16]"
+                    }`}
                   >
-                    <span>{tab.emoji}</span>
+                    <TabIcon className={`text-sm ${isActive ? "text-[#050814]" : "text-[#00D2FF]"}`} />
                     <span>{tab.label}</span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="flex items-center justify-between text-xs text-slate-400 pt-2 border-b border-white/10 pb-3 font-mono">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-2 border-b border-white/[0.06] pb-3 font-mono">
               <span>
-                Showing <strong className="text-[#00D2FF] font-bold">{filteredProducts.length}</strong> Turnkey Stacks
+                Showing <strong className="text-[#00D2FF] font-semibold">{filteredProducts.length}</strong> Turnkey Platforms
               </span>
-              <span>100% Full IP Transfer & Source Code</span>
+              <span>100% Full IP Transfer &amp; Source Code</span>
             </div>
           </div>
 
-          {/* Products Grid */}
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            <AnimatePresence>
-              {filteredProducts.map((prod) => (
-                <motion.div
-                  key={prod.id}
-                  id={prod.id}
-                  layout
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.3 }}
-                  className="rounded-3xl border border-white/10 bg-[#080f22] overflow-hidden shadow-xl flex flex-col justify-between transition-all duration-300 hover:border-cyan-400/50 hover:shadow-[0_0_35px_rgba(0,210,255,0.22)] group relative scroll-mt-36"
-                >
-                  <div>
-                    {/* Visual Mockup Banner */}
-                    <div className="relative h-40 w-full overflow-hidden bg-slate-900 border-b border-white/10">
-                      <img
-                        src={categoryImageMap[prod.category] || cloudSaasImg}
-                        alt={prod.title}
-                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#080f22] via-[#080f22]/40 to-transparent" />
-                      <span className={`absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border backdrop-blur-md ${prod.badgeColor}`}>
-                        {prod.badge}
-                      </span>
-                      <span className="absolute bottom-3 left-4 flex items-center gap-2 text-xs font-bold text-white bg-[#080f22]/80 border border-white/10 px-2.5 py-1 rounded-xl backdrop-blur-md">
-                        <span className="text-base">{prod.emoji}</span>
-                        <span className="text-[11px] text-cyan-300">{prod.categoryLabel}</span>
-                      </span>
-                    </div>
+          {/* Empty State */}
+          {filteredProducts.length === 0 ? (
+            <div className="mt-12 text-center py-16 rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/70">
+              <HiRocketLaunch className="mx-auto text-3xl text-slate-500 mb-3" />
+              <h3 className="text-lg font-semibold text-white font-['Outfit']">
+                No products matched "{searchQuery}"
+              </h3>
+              <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto">
+                Try searching with keywords like delivery, healthcare, marketplace, LMS, or reset filters.
+              </p>
+              <button
+                onClick={() => {
+                  setSearchQuery("");
+                  setActiveTab("all");
+                }}
+                className="mt-4 px-5 py-2 rounded-lg bg-white text-[#050814] text-xs font-semibold hover:bg-slate-200 transition cursor-pointer"
+              >
+                Reset All Filters
+              </button>
+            </div>
+          ) : (
+            /* Products Grid */
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+              <AnimatePresence>
+                {filteredProducts.map((prod) => {
+                  const CatIcon = categoryIconMap[prod.category] || HiRocketLaunch;
+                  return (
+                    <motion.div
+                      key={prod.id}
+                      id={prod.id}
+                      layout
+                      initial={{ opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.96 }}
+                      transition={{ duration: 0.25 }}
+                      className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 overflow-hidden flex flex-col justify-between h-full transition-all duration-200 hover:border-white/[0.18] hover:bg-[#0d1426] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] group relative scroll-mt-36"
+                    >
+                      <div>
+                        {/* Visual Mockup Banner */}
+                        <div className="relative h-44 w-full overflow-hidden bg-slate-900 border-b border-white/[0.08]">
+                          <img
+                            src={categoryImageMap[prod.category] || cloudSaasImg}
+                            alt={prod.title}
+                            className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                            loading="lazy"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1d] via-[#0a0f1d]/40 to-transparent" />
+                          <span className="absolute top-3 right-3 text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/[0.12] bg-[#050814]/80 text-[#00D2FF] backdrop-blur-md">
+                            {prod.badge}
+                          </span>
+                          <span className="absolute bottom-3 left-4 inline-flex items-center gap-1.5 text-xs font-medium text-white bg-[#050814]/85 border border-white/[0.1] px-2.5 py-1 rounded-lg backdrop-blur-md">
+                            <CatIcon className="text-[#00D2FF] text-sm" />
+                            <span className="text-[11px] text-slate-200">{prod.categoryLabel}</span>
+                          </span>
+                        </div>
 
-                    <div className="p-6 sm:p-7 pb-5">
-                      <span className="text-[11px] font-bold text-cyan-400 font-mono block mb-1">
-                        ID: #{prod.id}
-                      </span>
+                        <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                          <div>
+                            <h2 className="text-base sm:text-lg font-semibold text-white group-hover:text-[#00D2FF] transition-colors font-['Outfit'] leading-snug line-clamp-2">
+                              {prod.title}
+                            </h2>
 
-                      <h2 className="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors font-['Outfit'] leading-snug">
-                        {prod.title}
-                      </h2>
+                            <p className="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed font-normal line-clamp-2">
+                              {prod.tagline}
+                            </p>
+                          </div>
 
-                      <p className="text-xs font-semibold text-[#00D2FF] mt-1 font-mono">
-                        {prod.tagline}
-                      </p>
-
-                      <p className="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed font-normal">
-                        {prod.desc}
-                      </p>
-
-                      {/* Core Features */}
-                      <div className="mt-5 pt-4 border-t border-white/10">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-2.5">
-                          Production Architecture Inclusions:
-                        </span>
-                        <ul className="space-y-2 text-xs text-slate-300">
-                          {prod.features.map((feat, fIdx) => (
-                            <li key={fIdx} className="flex items-start gap-2.5">
-                              <HiCheckCircle className="text-[#00D2FF] text-sm shrink-0 mt-0.5" />
-                              <span>{feat}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Tech Stack Tags */}
-                      <div className="mt-5 pt-3 border-t border-white/10">
-                        <div className="flex flex-wrap gap-1.5">
-                          {prod.techStack.map((tech, tIdx) => (
-                            <span
-                              key={tIdx}
-                              className="rounded-lg bg-white/[0.04] border border-white/[0.08] px-2 py-0.5 text-[10.5px] font-mono text-slate-300 group-hover:border-cyan-500/30 transition"
-                            >
-                              {tech}
-                            </span>
-                          ))}
+                          {/* Compact Tech Stack Preview */}
+                          <div className="mt-4 pt-3.5 border-t border-white/[0.06]">
+                            <div className="flex flex-wrap gap-1.5">
+                              {prod.techStack.slice(0, 3).map((tech, tIdx) => (
+                                <span
+                                  key={tIdx}
+                                  className="rounded-md bg-white/[0.03] border border-white/[0.07] px-2 py-0.5 text-[10.5px] font-mono text-slate-300"
+                                >
+                                  {tech}
+                                </span>
+                              ))}
+                              {prod.techStack.length > 3 && (
+                                <span className="rounded-md bg-white/[0.03] border border-white/[0.07] px-2 py-0.5 text-[10.5px] font-mono text-slate-500">
+                                  +{prod.techStack.length - 3}
+                                </span>
+                              )}
+                            </div>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </div>
 
-                  {/* Actions & Timeline Footer */}
-                  <div className="bg-[#050b18]/90 border-t border-white/10 p-5 sm:px-7 sm:py-4.5">
-                    <div className="flex items-center justify-between gap-2 text-xs font-mono mb-3">
-                      <span className="flex items-center gap-1.5 text-slate-400 text-[11.5px]">
-                        <span className="text-[#00D2FF]">⏱</span>
-                        <span>Timeline:</span>
-                        <strong className="text-cyan-300 font-semibold">{prod.timeline}</strong>
-                      </span>
-                      <span className="text-[10.5px] text-emerald-400 font-semibold bg-emerald-950/40 border border-emerald-500/30 px-2 py-0.5 rounded-md">
-                        Turnkey Ready
-                      </span>
-                    </div>
+                      {/* Compact Actions & Timeline Footer */}
+                      <div className="bg-white/[0.02] border-t border-white/[0.06] px-5 py-4 sm:px-6">
+                        <div className="flex items-center justify-between gap-2 text-xs font-mono mb-3.5">
+                          <span className="flex items-center gap-1.5 text-slate-400 text-[11px]">
+                            <HiClock className="text-[#00D2FF] text-sm" />
+                            <strong className="text-slate-200 font-medium">{prod.timeline}</strong>
+                          </span>
+                          <span className="text-[10px] text-emerald-400 font-medium bg-emerald-500/[0.08] border border-emerald-500/20 px-2 py-0.5 rounded-md">
+                            Turnkey Ready
+                          </span>
+                        </div>
 
-                    <button
-                      onClick={openQuoteModal}
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] px-4 py-2.5 text-xs font-bold text-white shadow-[0_0_15px_rgba(0,210,255,0.3)] hover:shadow-[0_0_25px_rgba(0,102,255,0.5)] hover:scale-[1.02] active:scale-95 transition-all duration-200 cursor-pointer"
-                    >
-                      <span>Request Demo & Quote</span>
-                      <HiArrowRight className="text-xs" />
-                    </button>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
+                        <div className="flex items-center gap-2.5">
+                          <button
+                            onClick={() => setSelectedProduct(prod)}
+                            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/[0.1] bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-white hover:border-[#00D2FF]/50 hover:bg-white/[0.07] transition-all duration-200 cursor-pointer"
+                          >
+                            <span>See More</span>
+                            <HiArrowRight className="text-xs text-[#00D2FF]" />
+                          </button>
+
+                          <button
+                            onClick={openQuoteModal}
+                            className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_6px_18px_-6px_rgba(0,102,255,0.45)] hover:brightness-110 active:scale-[0.98] transition-all duration-200 cursor-pointer shrink-0"
+                          >
+                            Get Quote
+                          </button>
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </AnimatePresence>
+            </div>
+          )}
 
           {/* OUR PRODUCT EDGE Showcase Section */}
-          <div className="mt-20 rounded-3xl border border-white/15 bg-gradient-to-br from-[#093583]/90 via-[#0B3B95]/90 to-[#072464]/90 p-8 sm:p-12 shadow-[0_20px_60px_rgba(0,0,0,0.8)] relative overflow-hidden">
-            <div className="absolute top-0 right-0 -mr-16 -mt-16 h-64 w-64 rounded-full bg-cyan-400/20 blur-3xl pointer-events-none" />
-
+          <div className="mt-20 rounded-2xl border border-white/[0.09] bg-[#0a0f1d]/90 p-7 sm:p-12 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] relative overflow-hidden">
             <div className="max-w-3xl mb-10">
-              <span className="text-xs font-black uppercase tracking-widest text-cyan-300">
-                WHY GLOBAL ENTERPRISES CHOOSE NEXORALAB
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
+                <span>Why Enterprises Choose NexoraLab</span>
               </span>
-              <h3 className="text-2xl sm:text-4xl font-black text-white font-['Outfit'] mt-1.5">
+              <h3 className="text-2xl sm:text-4xl font-bold text-white font-['Outfit'] mt-3 tracking-[-0.02em]">
                 Our Product Engineering Edge
               </h3>
-              <p className="text-xs sm:text-sm text-cyan-100/90 mt-2 leading-relaxed">
-                We don't build throwaway prototypes. Every turnkey application is built on modern modular microservices, CI/CD pipelines, automated testing suites, and dedicated infrastructure.
+              <p className="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                Every turnkey platform is built on modular microservices, automated CI/CD pipelines, test suites, and cloud-native infrastructure.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
               {ourProductEdgePoints.map((edge, eIdx) => (
                 <div
                   key={eIdx}
-                  className="rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur-md p-5 flex flex-col justify-between"
+                  className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5 flex flex-col justify-between h-full"
                 >
                   <div>
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-cyan-400/20 text-cyan-300 mb-3.5 border border-cyan-400/30">
-                      <HiCheckCircle className="text-xl" />
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/[0.04] text-[#00D2FF] mb-3.5 border border-white/[0.08]">
+                      <HiCheckCircle className="text-lg" />
                     </div>
-                    <h4 className="text-sm font-bold text-white leading-snug">
+                    <h4 className="text-sm font-semibold text-white leading-snug font-['Outfit']">
                       {edge.title}
                     </h4>
-                    <p className="text-xs text-cyan-100/80 mt-2 leading-relaxed font-normal">
+                    <p className="text-xs text-slate-400 mt-2 leading-relaxed font-normal">
                       {edge.desc}
                     </p>
                   </div>
@@ -790,17 +855,17 @@ const ProductsPage: React.FC = () => {
               ))}
 
               {/* Final CTA Card */}
-              <div className="rounded-2xl border border-cyan-400/40 bg-gradient-to-br from-cyan-500/20 to-blue-600/30 p-5 flex flex-col justify-between">
+              <div className="rounded-xl border border-[#00D2FF]/25 bg-gradient-to-b from-[#0d1933] to-[#081022] p-5 flex flex-col justify-between h-full">
                 <div>
-                  <h4 className="text-sm font-bold text-white">Need a Custom Product Built From Scratch?</h4>
-                  <p className="text-xs text-cyan-100/90 mt-2 leading-relaxed">
+                  <h4 className="text-sm font-semibold text-white font-['Outfit']">Need a Custom Product Built From Scratch?</h4>
+                  <p className="text-xs text-slate-300 mt-2 leading-relaxed">
                     Have unique enterprise specifications? Our senior architects will design a tailored solution with custom SLAs.
                   </p>
                 </div>
-                <div className="mt-5 space-y-2">
+                <div className="mt-5">
                   <Link
                     to="/meeting"
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[#093583] py-2 text-xs font-black hover:bg-cyan-50 transition shadow"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[#050814] py-2.5 text-xs font-semibold hover:bg-slate-200 transition"
                   >
                     <span>Schedule Tech Discovery Call</span>
                     <HiArrowRight className="text-xs" />
@@ -811,6 +876,128 @@ const ProductsPage: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Product Detail Modal (Opened via "See More") */}
+      <AnimatePresence>
+        {selectedProduct && (
+          <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedProduct(null)}
+              className="fixed inset-0 bg-black/80 backdrop-blur-md"
+            />
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              className="relative z-10 w-full max-w-3xl rounded-2xl border border-white/[0.12] bg-[#0a0f1d] shadow-2xl backdrop-blur-2xl max-h-[90vh] overflow-y-auto custom-scrollbar"
+            >
+              {/* Modal Banner */}
+              <div className="relative h-48 sm:h-56 w-full overflow-hidden border-b border-white/[0.08]">
+                <img
+                  src={categoryImageMap[selectedProduct.category] || cloudSaasImg}
+                  alt={selectedProduct.title}
+                  className="h-full w-full object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1d] via-[#0a0f1d]/55 to-transparent" />
+
+                <button
+                  onClick={() => setSelectedProduct(null)}
+                  aria-label="Close modal"
+                  className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-lg bg-[#050814]/80 border border-white/[0.12] text-slate-300 hover:text-white transition cursor-pointer"
+                >
+                  <HiXMark className="text-lg" />
+                </button>
+
+                <div className="absolute bottom-4 left-6 right-6 flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#050814]/85 border border-white/[0.12] px-3 py-1 text-xs font-mono text-[#00D2FF]">
+                    {selectedProduct.categoryLabel}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#050814]/85 border border-white/[0.12] px-3 py-1 text-xs font-mono text-slate-200">
+                    <HiClock className="text-[#00D2FF]" />
+                    {selectedProduct.timeline}
+                  </span>
+                </div>
+              </div>
+
+              {/* Modal Body */}
+              <div className="p-6 sm:p-8 space-y-6">
+                <div>
+                  <span className="text-[11px] font-mono text-slate-500 block mb-1">
+                    #{selectedProduct.id} • {selectedProduct.badge}
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-bold text-white font-['Outfit'] leading-snug">
+                    {selectedProduct.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm font-medium text-[#00D2FF] mt-1">
+                    {selectedProduct.tagline}
+                  </p>
+                  <p className="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+                    {selectedProduct.desc}
+                  </p>
+                </div>
+
+                <div>
+                  <h4 className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-3">
+                    Production Architecture Inclusions
+                  </h4>
+                  <div className="space-y-2">
+                    {selectedProduct.features.map((feat, i) => (
+                      <div
+                        key={i}
+                        className="flex items-start gap-2.5 p-3 rounded-xl bg-white/[0.02] border border-white/[0.06] text-xs sm:text-sm text-slate-200"
+                      >
+                        <HiCheckCircle className="text-[#00D2FF] text-base shrink-0 mt-0.5" />
+                        <span>{feat}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2.5">
+                    Technology Stack
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedProduct.techStack.map((tech, i) => (
+                      <span
+                        key={i}
+                        className="rounded-lg bg-white/[0.04] border border-white/[0.08] px-3 py-1 text-xs font-mono text-[#00D2FF]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
+                  <Link
+                    to="/meeting"
+                    onClick={() => setSelectedProduct(null)}
+                    className="text-xs font-semibold text-[#00D2FF] hover:text-white transition"
+                  >
+                    Schedule Tech Discovery Call →
+                  </Link>
+
+                  <button
+                    onClick={() => {
+                      setSelectedProduct(null);
+                      openQuoteModal();
+                    }}
+                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-6 py-3 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgba(0,102,255,0.5)] hover:brightness-110 transition cursor-pointer"
+                  >
+                    <span>Request Demo &amp; Quote</span>
+                    <HiArrowRight className="text-xs" />
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </>
   );
 };

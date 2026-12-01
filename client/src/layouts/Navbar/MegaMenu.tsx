@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   HiChevronDown,
@@ -45,10 +45,13 @@ export interface NavMenuType {
 
 export const navItems: NavMenuType[] = [
   { title: "Home", hasMega: false, path: "/" },
+  { title: "About", hasMega: false, path: "/about" },
   { title: "Services", hasMega: true, megaType: "services", path: "/services" },
+  { title: "Solutions", hasMega: false, path: "/solutions" },
   { title: "Products", hasMega: true, megaType: "products", path: "/products", badge: "Turnkey" },
-  { title: "Resources", hasMega: true, megaType: "resources", path: "/resources" },
   { title: "Portfolio", hasMega: false, path: "/portfolio" },
+  { title: "Reviews", hasMega: false, path: "/testimonials" },
+  { title: "Resources", hasMega: true, megaType: "resources", path: "/resources" },
   { title: "Careers", hasMega: false, path: "/careers", badge: "Hiring" },
   { title: "Contact", hasMega: false, path: "/contact" },
 ];
@@ -919,6 +922,7 @@ const MegaMenu: React.FC = () => {
   const [activeProductTab, setActiveProductTab] = useState<string>("on-demand");
   const [activeResourceTab, setActiveResourceTab] = useState<string>("guides-whitepapers");
   const { openQuoteModal } = useModal();
+  const { pathname } = useLocation();
 
   const handleMouseEnter = (menuTitle: string) => {
     setActiveDropdown(menuTitle);
@@ -926,6 +930,15 @@ const MegaMenu: React.FC = () => {
 
   const handleMouseLeave = () => {
     setActiveDropdown(null);
+  };
+
+  const isNavItemActive = (item: NavMenuType) => {
+    if (item.path === "/" && (pathname === "/" || pathname === "/home")) return true;
+    if (item.title === "Reviews" && ["/testimonials", "/reviews", "/client-reviews"].includes(pathname)) return true;
+    if (item.title === "Portfolio" && ["/portfolio", "/projects"].includes(pathname)) return true;
+    if (item.title === "Services" && ["/services", "/divisions"].includes(pathname)) return true;
+    if (item.title === "Resources" && ["/resources", "/insights"].includes(pathname)) return true;
+    return item.path !== "/" && pathname === item.path;
   };
 
   const currentCategory =
@@ -939,44 +952,46 @@ const MegaMenu: React.FC = () => {
 
   return (
     <div className="relative flex items-center gap-0.5 2xl:gap-1" onMouseLeave={handleMouseLeave}>
-      {navItems.map((item) => (
-        <div
-          key={item.title}
-          className="relative py-2 shrink-0"
-          onMouseEnter={() => {
-            if (item.hasMega) {
-              handleMouseEnter(item.title);
-            } else {
-              setActiveDropdown(null);
-            }
-          }}
-        >
-          <Link
-            to={item.path || "/"}
-            className={`inline-flex items-center gap-1.5 px-2.5 2xl:px-3 py-1.5 text-[12px] 2xl:text-[13px] font-semibold rounded-full transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
-              activeDropdown === item.title
-                ? "bg-white/10 text-[#00D2FF] shadow-sm"
-                : "text-slate-200 hover:text-white hover:bg-white/5"
-            }`}
+      {navItems.map((item) => {
+        const active = activeDropdown === item.title || isNavItemActive(item);
+        return (
+          <div
+            key={item.title}
+            className="relative py-2 shrink-0"
+            onMouseEnter={() => {
+              if (item.hasMega) {
+                handleMouseEnter(item.title);
+              } else {
+                setActiveDropdown(null);
+              }
+            }}
           >
-            <span className="whitespace-nowrap">{item.title}</span>
-
-            {item.badge && (
-              <span className="rounded-full bg-gradient-to-r from-[#00D2FF]/20 to-[#7C3AED]/20 border border-cyan-500/30 px-1.5 py-0.5 text-[9px] font-bold text-cyan-300 leading-none whitespace-nowrap shrink-0">
-                {item.badge}
-              </span>
-            )}
-
-            {item.hasMega && (
-              <HiChevronDown
-                className={`text-xs shrink-0 transition-transform duration-200 ${
-                  activeDropdown === item.title ? "rotate-180 text-[#00D2FF]" : "text-slate-400"
+            <Link
+              to={item.path || "/"}
+              onClick={() => setActiveDropdown(null)}
+              className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-[12px] 2xl:text-[13px] font-medium rounded-lg transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${active
+                ? "bg-white/[0.08] text-white"
+                : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
                 }`}
-              />
-            )}
-          </Link>
-        </div>
-      ))}
+            >
+              <span className="whitespace-nowrap">{item.title}</span>
+
+              {item.badge && (
+                <span className="hidden 2xl:inline-flex rounded-full bg-gradient-to-r from-[#00D2FF]/20 to-[#7C3AED]/20 border border-cyan-500/30 px-1.5 py-0.5 text-[9px] font-bold text-cyan-300 leading-none whitespace-nowrap shrink-0">
+                  {item.badge}
+                </span>
+              )}
+
+              {item.hasMega && (
+                <HiChevronDown
+                  className={`text-[11px] shrink-0 transition-transform duration-200 ${activeDropdown === item.title ? "rotate-180 text-[#00D2FF]" : "text-slate-400"
+                    }`}
+                />
+              )}
+            </Link>
+          </div>
+        );
+      })}
 
       {/* Global Mega Dropdown Container */}
       <AnimatePresence>
@@ -986,10 +1001,10 @@ const MegaMenu: React.FC = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="absolute top-[52px] left-1/2 -translate-x-1/2 w-[98vw] max-w-[1320px] z-[9999] rounded-3xl border border-white/20 bg-[#040816] shadow-[0_35px_90px_rgba(0,0,0,0.99),0_0_40px_rgba(0,210,255,0.15)] backdrop-blur-3xl overflow-hidden"
+            className="absolute top-[52px] left-1/2 -translate-x-1/2 w-[98vw] max-w-[1280px] z-[9999] rounded-2xl border border-white/[0.1] bg-[#070b16]/98 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.95)] backdrop-blur-3xl overflow-hidden"
           >
             {/* Top Light Accent */}
-            <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#00D2FF] to-transparent" />
+            <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#00D2FF]/50 to-transparent" />
 
             {/* ==================== 1. SERVICES MEGA MENU ==================== */}
             {activeDropdown === "Services" && (
@@ -1020,27 +1035,24 @@ const MegaMenu: React.FC = () => {
                             to={`/services#${cat.id}`}
                             onMouseEnter={() => setActiveServiceTab(cat.id)}
                             onClick={() => setActiveDropdown(null)}
-                            className={`w-full text-left p-2.5 rounded-xl text-xs transition-all flex items-center justify-between gap-2.5 cursor-pointer border ${
-                              isSelected
-                                ? "bg-[#0c1a36] border-cyan-400/60 text-white shadow-[0_0_20px_rgba(0,210,255,0.2)]"
-                                : "border-transparent bg-white/[0.02] text-slate-300 hover:bg-[#0a152c] hover:text-white"
-                            }`}
+                            className={`w-full text-left p-2.5 rounded-xl text-xs transition-all flex items-center justify-between gap-2.5 cursor-pointer border ${isSelected
+                              ? "bg-[#0c1a36] border-cyan-400/60 text-white shadow-[0_0_20px_rgba(0,210,255,0.2)]"
+                              : "border-transparent bg-white/[0.02] text-slate-300 hover:bg-[#0a152c] hover:text-white"
+                              }`}
                           >
                             <div className="flex items-start gap-2.5 min-w-0">
                               <div
-                                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-base mt-0.5 ${
-                                  isSelected
-                                    ? "bg-[#00D2FF]/20 border-cyan-400 text-[#00D2FF]"
-                                    : "bg-white/5 border-white/10 text-slate-400"
-                                }`}
+                                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-base mt-0.5 ${isSelected
+                                  ? "bg-[#00D2FF]/20 border-cyan-400 text-[#00D2FF]"
+                                  : "bg-white/5 border-white/10 text-slate-400"
+                                  }`}
                               >
                                 <CatIcon />
                               </div>
                               <div className="min-w-0">
                                 <div
-                                  className={`font-bold leading-tight truncate ${
-                                    isSelected ? "text-white" : "text-slate-200"
-                                  }`}
+                                  className={`font-bold leading-tight truncate ${isSelected ? "text-white" : "text-slate-200"
+                                    }`}
                                 >
                                   {cat.label}
                                 </div>
@@ -1051,9 +1063,8 @@ const MegaMenu: React.FC = () => {
                             </div>
 
                             <HiChevronRight
-                              className={`text-sm shrink-0 transition-transform ${
-                                isSelected ? "text-[#00D2FF] translate-x-0.5" : "text-slate-600 opacity-50"
-                              }`}
+                              className={`text-sm shrink-0 transition-transform ${isSelected ? "text-[#00D2FF] translate-x-0.5" : "text-slate-600 opacity-50"
+                                }`}
                             />
                           </Link>
                         );
@@ -1109,8 +1120,8 @@ const MegaMenu: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Right Column: WHY NEXORALAB? Dedicated Blue Sidebar */}
-                  <div className="w-full lg:w-[280px] 2xl:w-[310px] shrink-0 bg-gradient-to-b from-[#093583] via-[#0B3B95] to-[#072464] p-5 sm:p-6 flex flex-col justify-between text-white border-l border-white/10 shadow-inner">
+                  {/* Right Column: WHY NEXORALAB? Dedicated Minimalist Sidebar */}
+                  <div className="w-full lg:w-[280px] 2xl:w-[310px] shrink-0 bg-gradient-to-b from-[#0b162f] to-[#070d1d] p-5 sm:p-6 flex flex-col justify-between text-white border-l border-white/[0.08]">
                     <div>
                       <h3 className="text-xs font-black uppercase tracking-widest text-white/95 mb-5">
                         WHY NEXORALAB?
@@ -1183,27 +1194,24 @@ const MegaMenu: React.FC = () => {
                             to={`/products#${pCat.id}`}
                             onMouseEnter={() => setActiveProductTab(pCat.id)}
                             onClick={() => setActiveDropdown(null)}
-                            className={`w-full text-left p-2.5 rounded-xl text-xs transition-all flex items-center justify-between gap-2.5 cursor-pointer border ${
-                              isSelected
-                                ? "bg-[#0c1a36] border-cyan-400/60 text-white shadow-[0_0_20px_rgba(0,210,255,0.2)]"
-                                : "border-transparent bg-white/[0.02] text-slate-300 hover:bg-[#0a152c] hover:text-white"
-                            }`}
+                            className={`w-full text-left p-2.5 rounded-xl text-xs transition-all flex items-center justify-between gap-2.5 cursor-pointer border ${isSelected
+                              ? "bg-[#0c1a36] border-cyan-400/60 text-white shadow-[0_0_20px_rgba(0,210,255,0.2)]"
+                              : "border-transparent bg-white/[0.02] text-slate-300 hover:bg-[#0a152c] hover:text-white"
+                              }`}
                           >
                             <div className="flex items-start gap-2.5 min-w-0">
                               <div
-                                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-base mt-0.5 ${
-                                  isSelected
-                                    ? "bg-[#00D2FF]/20 border-cyan-400 text-white"
-                                    : "bg-white/5 border-white/10 text-slate-300"
-                                }`}
+                                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-base mt-0.5 ${isSelected
+                                  ? "bg-[#00D2FF]/20 border-cyan-400 text-white"
+                                  : "bg-white/5 border-white/10 text-slate-300"
+                                  }`}
                               >
                                 <span>{pCat.emoji}</span>
                               </div>
                               <div className="min-w-0">
                                 <div
-                                  className={`font-bold leading-tight truncate ${
-                                    isSelected ? "text-white" : "text-slate-200"
-                                  }`}
+                                  className={`font-bold leading-tight truncate ${isSelected ? "text-white" : "text-slate-200"
+                                    }`}
                                 >
                                   {pCat.label}
                                 </div>
@@ -1214,9 +1222,8 @@ const MegaMenu: React.FC = () => {
                             </div>
 
                             <HiChevronRight
-                              className={`text-sm shrink-0 transition-transform ${
-                                isSelected ? "text-[#00D2FF] translate-x-0.5" : "text-slate-600 opacity-50"
-                              }`}
+                              className={`text-sm shrink-0 transition-transform ${isSelected ? "text-[#00D2FF] translate-x-0.5" : "text-slate-600 opacity-50"
+                                }`}
                             />
                           </Link>
                         );
@@ -1272,8 +1279,8 @@ const MegaMenu: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Right Column: OUR PRODUCT EDGE Dedicated Blue Sidebar */}
-                  <div className="w-full lg:w-[280px] 2xl:w-[310px] shrink-0 bg-gradient-to-b from-[#093583] via-[#0B3B95] to-[#072464] p-5 sm:p-6 flex flex-col justify-between text-white border-l border-white/10 shadow-inner">
+                  {/* Right Column: OUR PRODUCT EDGE Dedicated Minimalist Sidebar */}
+                  <div className="w-full lg:w-[280px] 2xl:w-[310px] shrink-0 bg-gradient-to-b from-[#0b162f] to-[#070d1d] p-5 sm:p-6 flex flex-col justify-between text-white border-l border-white/[0.08]">
                     <div>
                       <h3 className="text-xs font-black uppercase tracking-widest text-white/95 mb-5">
                         OUR PRODUCT EDGE
@@ -1346,27 +1353,24 @@ const MegaMenu: React.FC = () => {
                             to={`/resources#${rCat.id}`}
                             onMouseEnter={() => setActiveResourceTab(rCat.id)}
                             onClick={() => setActiveDropdown(null)}
-                            className={`w-full text-left p-2.5 rounded-xl text-xs transition-all flex items-center justify-between gap-2.5 cursor-pointer border ${
-                              isSelected
-                                ? "bg-[#0c1a36] border-cyan-400/60 text-white shadow-[0_0_20px_rgba(0,210,255,0.2)]"
-                                : "border-transparent bg-white/[0.02] text-slate-300 hover:bg-[#0a152c] hover:text-white"
-                            }`}
+                            className={`w-full text-left p-2.5 rounded-xl text-xs transition-all flex items-center justify-between gap-2.5 cursor-pointer border ${isSelected
+                              ? "bg-[#0c1a36] border-cyan-400/60 text-white shadow-[0_0_20px_rgba(0,210,255,0.2)]"
+                              : "border-transparent bg-white/[0.02] text-slate-300 hover:bg-[#0a152c] hover:text-white"
+                              }`}
                           >
                             <div className="flex items-start gap-2.5 min-w-0">
                               <div
-                                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-base mt-0.5 ${
-                                  isSelected
-                                    ? "bg-[#00D2FF]/20 border-cyan-400 text-white"
-                                    : "bg-white/5 border-white/10 text-slate-300"
-                                }`}
+                                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-base mt-0.5 ${isSelected
+                                  ? "bg-[#00D2FF]/20 border-cyan-400 text-white"
+                                  : "bg-white/5 border-white/10 text-slate-300"
+                                  }`}
                               >
                                 <span>{rCat.emoji}</span>
                               </div>
                               <div className="min-w-0">
                                 <div
-                                  className={`font-bold leading-tight truncate ${
-                                    isSelected ? "text-white" : "text-slate-200"
-                                  }`}
+                                  className={`font-bold leading-tight truncate ${isSelected ? "text-white" : "text-slate-200"
+                                    }`}
                                 >
                                   {rCat.label}
                                 </div>
@@ -1377,9 +1381,8 @@ const MegaMenu: React.FC = () => {
                             </div>
 
                             <HiChevronRight
-                              className={`text-sm shrink-0 transition-transform ${
-                                isSelected ? "text-[#00D2FF] translate-x-0.5" : "text-slate-600 opacity-50"
-                              }`}
+                              className={`text-sm shrink-0 transition-transform ${isSelected ? "text-[#00D2FF] translate-x-0.5" : "text-slate-600 opacity-50"
+                                }`}
                             />
                           </Link>
                         );
@@ -1435,8 +1438,8 @@ const MegaMenu: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Right Column: OUR RESOURCE EDGE Dedicated Blue Sidebar */}
-                  <div className="w-full lg:w-[280px] 2xl:w-[310px] shrink-0 bg-gradient-to-b from-[#093583] via-[#0B3B95] to-[#072464] p-5 sm:p-6 flex flex-col justify-between text-white border-l border-white/10 shadow-inner">
+                  {/* Right Column: OUR RESOURCE EDGE Dedicated Minimalist Sidebar */}
+                  <div className="w-full lg:w-[280px] 2xl:w-[310px] shrink-0 bg-gradient-to-b from-[#0b162f] to-[#070d1d] p-5 sm:p-6 flex flex-col justify-between text-white border-l border-white/[0.08]">
                     <div>
                       <h3 className="text-xs font-black uppercase tracking-widest text-white/95 mb-5">
                         OUR RESOURCE EDGE

@@ -393,6 +393,16 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
                 <span className="text-[#00D2FF]">→</span>
               </Link>
 
+              {/* 1B. About */}
+              <Link
+                to="/about"
+                onClick={onClose}
+                className="flex items-center justify-between p-3.5 rounded-2xl border border-white/5 bg-white/[0.02] text-xs sm:text-sm font-bold text-white hover:text-[#00D2FF] hover:bg-white/[0.05] transition"
+              >
+                <span>About NexoraLab</span>
+                <span className="text-[#00D2FF]">→</span>
+              </Link>
+
               {/* 2. Services Accordion */}
               <div className="rounded-2xl border border-white/5 bg-white/[0.02]">
                 <button
@@ -407,9 +417,8 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
                     </span>
                   </div>
                   <HiChevronDown
-                    className={`text-sm transition-transform duration-200 ${
-                      openSection === "services" ? "rotate-180 text-[#00D2FF]" : "text-slate-400"
-                    }`}
+                    className={`text-sm transition-transform duration-200 ${openSection === "services" ? "rotate-180 text-[#00D2FF]" : "text-slate-400"
+                      }`}
                   />
                 </button>
                 {openSection === "services" && (
@@ -429,9 +438,8 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
                             className="text-slate-400 hover:text-[#00D2FF] px-2 py-1 cursor-pointer"
                           >
                             <HiChevronDown
-                              className={`text-xs transition-transform ${
-                                openSubCat === cat.id ? "rotate-180 text-[#00D2FF]" : ""
-                              }`}
+                              className={`text-xs transition-transform ${openSubCat === cat.id ? "rotate-180 text-[#00D2FF]" : ""
+                                }`}
                             />
                           </button>
                         </div>
@@ -478,9 +486,8 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
                     </span>
                   </div>
                   <HiChevronDown
-                    className={`text-sm transition-transform duration-200 ${
-                      openSection === "products" ? "rotate-180 text-[#00D2FF]" : "text-slate-400"
-                    }`}
+                    className={`text-sm transition-transform duration-200 ${openSection === "products" ? "rotate-180 text-[#00D2FF]" : "text-slate-400"
+                      }`}
                   />
                 </button>
                 {openSection === "products" && (
@@ -501,9 +508,8 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
                             className="text-slate-400 hover:text-[#00D2FF] px-2 py-1 cursor-pointer"
                           >
                             <HiChevronDown
-                              className={`text-xs transition-transform ${
-                                openProductCat === cat.id ? "rotate-180 text-[#00D2FF]" : ""
-                              }`}
+                              className={`text-xs transition-transform ${openProductCat === cat.id ? "rotate-180 text-[#00D2FF]" : ""
+                                }`}
                             />
                           </button>
                         </div>
@@ -536,6 +542,16 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
                 )}
               </div>
 
+              {/* 3B. Solutions */}
+              <Link
+                to="/solutions"
+                onClick={onClose}
+                className="flex items-center justify-between p-3.5 rounded-2xl border border-white/5 bg-white/[0.02] text-xs sm:text-sm font-bold text-white hover:text-[#00D2FF] hover:bg-white/[0.05] transition"
+              >
+                <span>Enterprise Solutions</span>
+                <span className="text-[#00D2FF]">→</span>
+              </Link>
+
               {/* 4. Resources Accordion */}
               <div className="rounded-2xl border border-white/5 bg-white/[0.02]">
                 <button
@@ -547,9 +563,8 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
                     <span>Resources</span>
                   </div>
                   <HiChevronDown
-                    className={`text-sm transition-transform duration-200 ${
-                      openSection === "resources" ? "rotate-180 text-[#00D2FF]" : "text-slate-400"
-                    }`}
+                    className={`text-sm transition-transform duration-200 ${openSection === "resources" ? "rotate-180 text-[#00D2FF]" : "text-slate-400"
+                      }`}
                   />
                 </button>
                 {openSection === "resources" && (
@@ -570,9 +585,8 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
                             className="text-slate-400 hover:text-[#00D2FF] px-2 py-1 cursor-pointer"
                           >
                             <HiChevronDown
-                              className={`text-xs transition-transform ${
-                                openResourceCat === cat.id ? "rotate-180 text-[#00D2FF]" : ""
-                              }`}
+                              className={`text-xs transition-transform ${openResourceCat === cat.id ? "rotate-180 text-[#00D2FF]" : ""
+                                }`}
                             />
                           </button>
                         </div>
@@ -612,6 +626,16 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
                 className="flex items-center justify-between p-3.5 rounded-2xl border border-white/5 bg-white/[0.02] text-xs sm:text-sm font-bold text-white hover:text-[#00D2FF] hover:bg-white/[0.05] transition"
               >
                 <span>Portfolio & Case Studies</span>
+                <span className="text-[#00D2FF]">→</span>
+              </Link>
+
+              {/* 5B. Reviews / Testimonials */}
+              <Link
+                to="/testimonials"
+                onClick={onClose}
+                className="flex items-center justify-between p-3.5 rounded-2xl border border-white/5 bg-white/[0.02] text-xs sm:text-sm font-bold text-white hover:text-[#00D2FF] hover:bg-white/[0.05] transition"
+              >
+                <span>Client Reviews & Testimonials</span>
                 <span className="text-[#00D2FF]">→</span>
               </Link>
 

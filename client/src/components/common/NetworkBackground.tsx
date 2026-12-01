@@ -21,17 +21,13 @@ const NetworkBackground = () => {
     window.addEventListener("resize", resizeCanvas);
 
     const isMobile = window.innerWidth < 768;
-    const particleCount = isMobile ? 45 : 110;
-    const connectionDistance = isMobile ? 120 : 160;
-    const mouseDistance = isMobile ? 200 : 280;
-    const mobileOpacityMultiplier = isMobile ? 0.4 : 1;
+    const particleCount = isMobile ? 24 : 46;
+    const connectionDistance = isMobile ? 110 : 150;
+    const mouseDistance = isMobile ? 0 : 180;
 
-    // Exact Nexora Brand Spectrum
     const colors = [
-      { r: 0, g: 210, b: 255 },   // Electric Cyan #00D2FF
-      { r: 0, g: 102, b: 255 },   // Nexora Royal Blue #0066FF
-      { r: 124, g: 58, b: 237 },  // Electric Violet #7C3AED
-      { r: 147, g: 51, b: 234 },  // Deep Purple #9333EA
+      { r: 0, g: 210, b: 255 }, // Electric Cyan #00D2FF
+      { r: 0, g: 102, b: 255 }, // Electric Blue #0066FF
     ];
 
     const particles: {
@@ -41,34 +37,24 @@ const NetworkBackground = () => {
       vy: number;
       radius: number;
       color: { r: number; g: number; b: number };
-      pulse: number;
-      pulseSpeed: number;
-      layer: number;
     }[] = [];
 
     for (let i = 0; i < particleCount; i++) {
-      const layer = Math.random() > 0.5 ? 1 : 0;
       particles.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * (layer === 0 ? 0.3 : 0.6),
-        vy: (Math.random() - 0.5) * (layer === 0 ? 0.3 : 0.6),
-        radius: layer === 0 ? Math.random() * 1.5 + 0.5 : Math.random() * 2.5 + 1.5,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        pulse: Math.random() * Math.PI * 2,
-        pulseSpeed: 0.02 + Math.random() * 0.03,
-        layer,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.22,
+        radius: Math.random() * 1.2 + 0.6,
+        color: colors[i % colors.length],
       });
     }
 
     const mouse = { x: -1000, y: -1000 };
-    const mouseTrail: { x: number; y: number; alpha: number }[] = [];
 
     const handleMouseMove = (e: MouseEvent) => {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
-      mouseTrail.push({ x: mouse.x, y: mouse.y, alpha: 1 });
-      if (mouseTrail.length > 15) mouseTrail.shift();
     };
 
     window.addEventListener("mousemove", handleMouseMove);
@@ -76,137 +62,64 @@ const NetworkBackground = () => {
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Draw subtle radial glow background in Nexora colors
-      const gradient = ctx.createRadialGradient(
+      // Subtle architectural top spotlight
+      const topSpotlight = ctx.createRadialGradient(
         canvas.width / 2,
-        canvas.height / 2,
+        0,
         0,
         canvas.width / 2,
-        canvas.height / 2,
-        canvas.width
+        0,
+        canvas.width * 0.7
       );
-      gradient.addColorStop(0, `rgba(0, 210, 255, ${0.03 * mobileOpacityMultiplier})`);
-      gradient.addColorStop(0.5, `rgba(124, 58, 237, ${0.025 * mobileOpacityMultiplier})`);
-      gradient.addColorStop(1, "rgba(255, 255, 255, 0)");
-      ctx.fillStyle = gradient;
+      topSpotlight.addColorStop(0, "rgba(0, 102, 255, 0.08)");
+      topSpotlight.addColorStop(0.45, "rgba(0, 210, 255, 0.025)");
+      topSpotlight.addColorStop(1, "rgba(5, 8, 20, 0)");
+      ctx.fillStyle = topSpotlight;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Draw mouse trail
-      mouseTrail.forEach((point) => {
-        point.alpha -= 0.06;
-        if (point.alpha > 0) {
-          ctx.beginPath();
-          ctx.arc(point.x, point.y, 4 * point.alpha, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(124, 58, 237, ${point.alpha * 0.3 * mobileOpacityMultiplier})`;
-          ctx.fill();
-        }
-      });
+      particles.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
 
-      // Update and draw particles
-      particles.forEach((particle, i) => {
-        particle.x += particle.vx;
-        particle.y += particle.vy;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
 
-        if (particle.x < 0 || particle.x > canvas.width) particle.vx *= -1;
-        if (particle.y < 0 || particle.y > canvas.height) particle.vy *= -1;
-
-        particle.pulse += particle.pulseSpeed;
-        const pulseScale = 1 + Math.sin(particle.pulse) * 0.2;
-        const currentRadius = particle.radius * pulseScale;
-
-        // Draw particle glow
-        const glowGradient = ctx.createRadialGradient(
-          particle.x,
-          particle.y,
-          0,
-          particle.x,
-          particle.y,
-          currentRadius * 3
-        );
-        glowGradient.addColorStop(0, `rgba(${particle.color.r}, ${particle.color.g}, ${particle.color.b}, ${0.45 * particle.layer * mobileOpacityMultiplier})`);
-        glowGradient.addColorStop(0.5, `rgba(${particle.color.r}, ${particle.color.g}, ${particle.color.b}, ${0.2 * particle.layer * mobileOpacityMultiplier})`);
-        glowGradient.addColorStop(1, "rgba(0, 0, 0, 0)");
-        
         ctx.beginPath();
-        ctx.arc(particle.x, particle.y, currentRadius * 3, 0, Math.PI * 2);
-        ctx.fillStyle = glowGradient;
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, 0.28)`;
         ctx.fill();
 
-        // Draw particle core
-        ctx.beginPath();
-        ctx.arc(particle.x, particle.y, currentRadius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${particle.color.r}, ${particle.color.g}, ${particle.color.b}, ${(0.85 + Math.sin(particle.pulse) * 0.15) * mobileOpacityMultiplier})`;
-        ctx.fill();
-
-        // Connect to nearby particles with gradient lines
         for (let j = i + 1; j < particles.length; j++) {
-          const dx = particle.x - particles[j].x;
-          const dy = particle.y - particles[j].y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
+          const dx = p.x - particles[j].x;
+          const dy = p.y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
 
-          if (distance < connectionDistance) {
-            const opacity = (1 - distance / connectionDistance) * 0.45 * mobileOpacityMultiplier;
-            
-            const lineGradient = ctx.createLinearGradient(
-              particle.x,
-              particle.y,
-              particles[j].x,
-              particles[j].y
-            );
-            lineGradient.addColorStop(0, `rgba(${particle.color.r}, ${particle.color.g}, ${particle.color.b}, ${opacity})`);
-            lineGradient.addColorStop(1, `rgba(${particles[j].color.r}, ${particles[j].color.g}, ${particles[j].color.b}, ${opacity})`);
-            
+          if (dist < connectionDistance) {
+            const alpha = (1 - dist / connectionDistance) * 0.12;
             ctx.beginPath();
-            ctx.moveTo(particle.x, particle.y);
+            ctx.moveTo(p.x, p.y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = lineGradient;
-            ctx.lineWidth = 0.6 + particle.layer * 0.4;
+            ctx.strokeStyle = `rgba(0, 163, 255, ${alpha})`;
+            ctx.lineWidth = 0.6;
             ctx.stroke();
           }
         }
 
-        // Connect to mouse
-        const dx = particle.x - mouse.x;
-        const dy = particle.y - mouse.y;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-
-        if (distance < mouseDistance) {
-          const opacity = (1 - distance / mouseDistance) * 0.85 * mobileOpacityMultiplier;
-          const mouseGradient = ctx.createLinearGradient(
-            particle.x,
-            particle.y,
-            mouse.x,
-            mouse.y
-          );
-          mouseGradient.addColorStop(0, `rgba(${particle.color.r}, ${particle.color.g}, ${particle.color.b}, ${opacity})`);
-          mouseGradient.addColorStop(1, `rgba(0, 210, 255, ${opacity})`);
-          
-          ctx.beginPath();
-          ctx.moveTo(particle.x, particle.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = mouseGradient;
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
+        if (mouseDistance > 0) {
+          const mdx = p.x - mouse.x;
+          const mdy = p.y - mouse.y;
+          const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+          if (mdist < mouseDistance) {
+            const alpha = (1 - mdist / mouseDistance) * 0.22;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(0, 210, 255, ${alpha})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
         }
       });
-
-      // Draw mouse glow
-      const mouseGlow = ctx.createRadialGradient(
-        mouse.x,
-        mouse.y,
-        0,
-        mouse.x,
-        mouse.y,
-        35
-      );
-      mouseGlow.addColorStop(0, `rgba(0, 210, 255, ${0.45 * mobileOpacityMultiplier})`);
-      mouseGlow.addColorStop(0.4, `rgba(124, 58, 237, ${0.25 * mobileOpacityMultiplier})`);
-      mouseGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
-      
-      ctx.beginPath();
-      ctx.arc(mouse.x, mouse.y, 35, 0, Math.PI * 2);
-      ctx.fillStyle = mouseGlow;
-      ctx.fill();
 
       animationFrameId = requestAnimationFrame(animate);
     };
@@ -221,15 +134,21 @@ const NetworkBackground = () => {
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 pointer-events-none"
-      style={{ 
-        width: "100%", 
-        height: "100%",
-        zIndex: -1
-      }}
-    />
+    <div className="fixed inset-0 pointer-events-none" style={{ zIndex: -1 }}>
+      {/* Linear-style subtle hairline dot grid */}
+      <div
+        className="absolute inset-0 opacity-[0.18]"
+        style={{
+          backgroundImage:
+            "radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px)",
+          backgroundSize: "32px 32px",
+        }}
+      />
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 w-full h-full"
+      />
+    </div>
   );
 };
 

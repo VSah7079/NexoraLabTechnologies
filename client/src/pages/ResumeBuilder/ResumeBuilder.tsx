@@ -4,7 +4,6 @@ import SEO from "@/components/common/SEO";
 import { aiAPI } from "@/services/api";
 import {
   HiSparkles,
-  HiArrowDownTray,
   HiPrinter,
   HiDocumentDuplicate,
   HiPlus,
@@ -12,6 +11,9 @@ import {
   HiEye,
   HiPencilSquare,
   HiArrowPath,
+  HiEnvelope,
+  HiPhone,
+  HiMapPin,
 } from "react-icons/hi2";
 import { toast } from "react-toastify";
 
@@ -206,7 +208,7 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
   };
 
   return (
-    <div className="max-w-6xl mx-auto pt-36 sm:pt-40 md:pt-44 pb-20 px-4">
+    <div className="max-w-[1360px] mx-auto pt-32 sm:pt-36 md:pt-40 pb-24 px-4 sm:px-6 lg:px-8">
       <SEO
         title="AI Resume Builder Studio | Real-Time Interactive CV Generator - NexoraLab"
         description="Craft executive-grade, ATS-ready resumes with instant live PDF preview, custom skills builder, and print-ready export from NexoraLab."
@@ -222,29 +224,29 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
       />
 
       {/* Screen Header (Hidden on Print) */}
-      <div className="text-center print:hidden">
-        <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-[#070e1b] px-4 py-1.5 text-xs font-bold text-cyan-400 mb-4 shadow-[0_0_15px_rgba(0,210,255,0.2)]">
+      <div className="text-center max-w-2xl mx-auto print:hidden">
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#00D2FF] mb-4">
           <HiSparkles className="text-sm" />
-          <span>REAL-TIME RESUME STUDIO</span>
+          <span>Real-Time Resume Studio</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white font-['Outfit']">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-[-0.03em] leading-[1.1]">
           AI Resume{" "}
-          <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
             Builder & PDF Forge
           </span>
         </h1>
-        <p className="text-slate-300 text-sm sm:text-base mt-2 max-w-xl mx-auto font-normal">
+        <p className="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed">
           Build recruiter-ready, ATS-compliant CVs with real-time live preview and instant print/PDF export.
         </p>
 
         {/* Mode Buttons & Actions */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <div className="flex rounded-full border border-white/[0.1] bg-[#070e1e] p-1">
+          <div className="inline-flex rounded-xl border border-white/[0.08] bg-[#0a0f1d]/90 p-1">
             <button
               onClick={() => setActiveTab("edit")}
-              className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "edit"
-                  ? "bg-[#00D2FF] text-black shadow-lg shadow-cyan-500/30"
+                  ? "bg-gradient-to-r from-[#00D2FF] to-[#0066FF] text-white shadow-sm"
                   : "text-slate-300 hover:text-white"
               }`}
             >
@@ -253,9 +255,9 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
             </button>
             <button
               onClick={() => setActiveTab("preview")}
-              className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "preview"
-                  ? "bg-[#00D2FF] text-black shadow-lg shadow-cyan-500/30"
+                  ? "bg-gradient-to-r from-[#00D2FF] to-[#0066FF] text-white shadow-sm"
                   : "text-slate-300 hover:text-white"
               }`}
             >
@@ -266,7 +268,7 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
 
           <button
             onClick={handlePrint}
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 px-6 py-2.5 text-xs font-bold text-white shadow-lg shadow-cyan-500/25 transition-all hover:scale-105 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#00D2FF] to-[#0066FF] px-5 py-2.5 text-xs font-bold text-white shadow-[0_4px_15px_rgba(0,102,255,0.28)] transition-all hover:brightness-110 cursor-pointer"
           >
             <HiPrinter className="text-base" />
             <span>Print / Save as PDF</span>
@@ -274,16 +276,16 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
 
           <button
             onClick={handleCopyMarkdown}
-            className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-5 py-2.5 text-xs font-semibold text-slate-200 transition-all hover:bg-white/[0.08] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/[0.08] cursor-pointer"
           >
-            <HiDocumentDuplicate className="text-base text-cyan-400" />
+            <HiDocumentDuplicate className="text-base text-[#00D2FF]" />
             <span>Copy Text</span>
           </button>
         </div>
       </div>
 
       {/* Editor & Preview Split View */}
-      <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 print:block">
+      <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 print:block items-start">
         {/* Editor Form Panel */}
         <div
           className={`lg:col-span-6 space-y-6 print:hidden ${
@@ -291,12 +293,12 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
           }`}
         >
           {/* Contact Details Card */}
-          <div className="rounded-3xl border border-slate-800 bg-[#070e1e]/95 p-6 backdrop-blur-2xl shadow-xl space-y-4">
-            <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-cyan-400" />
+          <div className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-5 sm:p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] space-y-4">
+            <h3 className="text-xs font-mono font-semibold text-white uppercase tracking-[0.14em] flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-[#00D2FF]" />
               Personal & Contact Information
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
                 <label className="text-xs text-slate-400">Full Name</label>
                 <input
@@ -305,7 +307,7 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
                   onChange={(e) =>
                     setResumeData({ ...resumeData, name: e.target.value })
                   }
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-[#0a1128] px-3.5 py-2.5 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#050814]/80 px-3.5 py-2.5 text-xs text-white focus:border-[#00D2FF] focus:outline-none"
                 />
               </div>
               <div>
@@ -316,7 +318,7 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
                   onChange={(e) =>
                     setResumeData({ ...resumeData, title: e.target.value })
                   }
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-[#0a1128] px-3.5 py-2.5 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#050814]/80 px-3.5 py-2.5 text-xs text-white focus:border-[#00D2FF] focus:outline-none"
                 />
               </div>
               <div>
@@ -327,7 +329,7 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
                   onChange={(e) =>
                     setResumeData({ ...resumeData, email: e.target.value })
                   }
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-[#0a1128] px-3.5 py-2.5 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#050814]/80 px-3.5 py-2.5 text-xs text-white focus:border-[#00D2FF] focus:outline-none"
                 />
               </div>
               <div>
@@ -338,19 +340,19 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
                   onChange={(e) =>
                     setResumeData({ ...resumeData, phone: e.target.value })
                   }
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-[#0a1128] px-3.5 py-2.5 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#050814]/80 px-3.5 py-2.5 text-xs text-white focus:border-[#00D2FF] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <label className="text-xs text-slate-400">Executive Summary</label>
                 <button
                   type="button"
                   onClick={handleAISummaryOptimize}
                   disabled={optimizingSummary || !resumeData.summary}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-[11px] font-bold text-cyan-300 hover:bg-cyan-500/20 transition-all cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#00D2FF]/10 border border-[#00D2FF]/25 text-[11px] font-semibold text-[#00D2FF] hover:bg-[#00D2FF]/20 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {optimizingSummary ? (
                     <>
@@ -359,7 +361,7 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
                     </>
                   ) : (
                     <>
-                      <HiSparkles className="text-cyan-400 text-xs" />
+                      <HiSparkles className="text-xs" />
                       <span>AI Polish Summary</span>
                     </>
                   )}
@@ -371,15 +373,15 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
                 onChange={(e) =>
                   setResumeData({ ...resumeData, summary: e.target.value })
                 }
-                className="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#0a1128] p-3 text-xs text-white focus:border-cyan-400 focus:outline-none resize-none font-normal"
+                className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#050814]/80 p-3 text-xs text-white focus:border-[#00D2FF] focus:outline-none resize-none"
               />
             </div>
           </div>
 
           {/* Skills Card */}
-          <div className="rounded-3xl border border-slate-800 bg-[#070e1e]/95 p-6 backdrop-blur-2xl shadow-xl space-y-4">
-            <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-cyan-400" />
+          <div className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-5 sm:p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] space-y-4">
+            <h3 className="text-xs font-mono font-semibold text-white uppercase tracking-[0.14em] flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-[#00D2FF]" />
               Technical Skills Matrix
             </h3>
             <div className="flex gap-2">
@@ -391,25 +393,25 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
                   setResumeData({ ...resumeData, skillInput: e.target.value })
                 }
                 onKeyDown={(e) => e.key === "Enter" && handleAddSkill()}
-                className="flex-1 rounded-xl border border-slate-700 bg-[#0a1128] px-3.5 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                className="flex-1 min-w-0 rounded-xl border border-white/[0.08] bg-[#050814]/80 px-3.5 py-2.5 text-xs text-white focus:border-[#00D2FF] focus:outline-none"
               />
               <button
                 onClick={handleAddSkill}
-                className="px-4 py-2 rounded-xl bg-cyan-500 text-black font-bold text-xs hover:bg-cyan-400 transition-colors"
+                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#00D2FF] to-[#0066FF] text-white font-bold text-xs hover:brightness-110 transition-all shrink-0 cursor-pointer"
               >
                 Add
               </button>
             </div>
-            <div className="flex flex-wrap gap-2 pt-2">
+            <div className="flex flex-wrap gap-2 pt-1">
               {resumeData.skills.map((skill, idx) => (
                 <span
                   key={idx}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-950/30 px-3 py-1 text-xs font-semibold text-cyan-300"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.04] px-3 py-1 text-xs font-medium text-slate-200"
                 >
                   <span>{skill}</span>
                   <button
                     onClick={() => handleRemoveSkill(idx)}
-                    className="text-slate-400 hover:text-rose-400 font-bold"
+                    className="text-slate-400 hover:text-rose-400 font-bold cursor-pointer"
                   >
                     ×
                   </button>
@@ -419,15 +421,15 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
           </div>
 
           {/* Experience Card */}
-          <div className="rounded-3xl border border-slate-800 bg-[#070e1e]/95 p-6 backdrop-blur-2xl shadow-xl space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-cyan-400" />
+          <div className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-5 sm:p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-xs font-mono font-semibold text-white uppercase tracking-[0.14em] flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-[#00D2FF]" />
                 Work Experience
               </h3>
               <button
                 onClick={handleAddExperience}
-                className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-xs font-bold hover:bg-cyan-500/30 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#00D2FF]/10 text-[#00D2FF] border border-[#00D2FF]/25 text-xs font-semibold hover:bg-[#00D2FF]/20 transition-colors cursor-pointer"
               >
                 <HiPlus /> Add Job
               </button>
@@ -436,15 +438,16 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
             {resumeData.experiences.map((exp, idx) => (
               <div
                 key={idx}
-                className="p-4 rounded-2xl border border-slate-800 bg-[#0a1128] space-y-3 relative"
+                className="p-4 rounded-xl border border-white/[0.08] bg-[#050814]/80 space-y-3 relative"
               >
                 <button
                   onClick={() => handleRemoveExperience(idx)}
-                  className="absolute top-4 right-4 text-slate-500 hover:text-rose-400 transition-colors"
+                  aria-label="Remove job"
+                  className="absolute top-4 right-4 text-slate-500 hover:text-rose-400 transition-colors cursor-pointer"
                 >
                   <HiTrash size={16} />
                 </button>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pr-6">
                   <input
                     type="text"
                     value={exp.company}
@@ -452,7 +455,7 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
                     onChange={(e) =>
                       handleUpdateExperience(idx, "company", e.target.value)
                     }
-                    className="rounded-lg border border-slate-700 bg-[#060b18] px-3 py-1.5 text-xs text-white"
+                    className="rounded-lg border border-white/[0.08] bg-[#0a0f1d] px-3 py-2 text-xs text-white focus:border-[#00D2FF] focus:outline-none"
                   />
                   <input
                     type="text"
@@ -461,7 +464,7 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
                     onChange={(e) =>
                       handleUpdateExperience(idx, "role", e.target.value)
                     }
-                    className="rounded-lg border border-slate-700 bg-[#060b18] px-3 py-1.5 text-xs text-white"
+                    className="rounded-lg border border-white/[0.08] bg-[#0a0f1d] px-3 py-2 text-xs text-white focus:border-[#00D2FF] focus:outline-none"
                   />
                   <input
                     type="text"
@@ -470,17 +473,17 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
                     onChange={(e) =>
                       handleUpdateExperience(idx, "period", e.target.value)
                     }
-                    className="rounded-lg border border-slate-700 bg-[#060b18] px-3 py-1.5 text-xs text-white"
+                    className="rounded-lg border border-white/[0.08] bg-[#0a0f1d] px-3 py-2 text-xs text-white focus:border-[#00D2FF] focus:outline-none"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[11px] text-slate-400">Accomplishments & Metrics</span>
                     <button
                       type="button"
                       onClick={() => handleAIExperienceOptimize(idx)}
                       disabled={optimizingExpIndex === idx || !exp.details}
-                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-purple-500/10 border border-purple-500/30 text-[10px] font-bold text-purple-300 hover:bg-purple-500/20 transition-all cursor-pointer disabled:opacity-50"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#00D2FF]/10 border border-[#00D2FF]/25 text-[10px] font-semibold text-[#00D2FF] hover:bg-[#00D2FF]/20 transition-colors cursor-pointer disabled:opacity-50"
                     >
                       {optimizingExpIndex === idx ? (
                         <>
@@ -489,7 +492,7 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
                         </>
                       ) : (
                         <>
-                          <HiSparkles className="text-purple-400 text-xs" />
+                          <HiSparkles className="text-xs" />
                           <span>AI Bullet Enhancer</span>
                         </>
                       )}
@@ -501,7 +504,7 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
                     onChange={(e) =>
                       handleUpdateExperience(idx, "details", e.target.value)
                     }
-                    className="w-full rounded-lg border border-slate-700 bg-[#060b18] p-2.5 text-xs text-white resize-none font-normal"
+                    className="w-full rounded-lg border border-white/[0.08] bg-[#0a0f1d] p-3 text-xs text-white focus:border-[#00D2FF] focus:outline-none resize-none"
                   />
                 </div>
               </div>
@@ -512,23 +515,38 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
         {/* Live Resume Sheet (Printable A4 Format) */}
         <div
           ref={resumeRef}
-          className={`lg:col-span-6 bg-white text-slate-900 rounded-3xl p-8 sm:p-10 shadow-2xl border border-slate-200 print:border-none print:shadow-none print:p-0 print:m-0 print:w-full min-h-[750px] flex flex-col justify-between ${
+          className={`lg:col-span-6 bg-white text-slate-900 rounded-2xl p-6 sm:p-9 shadow-2xl border border-slate-200 print:border-none print:shadow-none print:p-0 print:m-0 print:w-full min-h-[750px] flex flex-col justify-between ${
             activeTab === "edit" ? "hidden lg:flex" : "flex"
           }`}
         >
           <div>
             {/* Header */}
             <div className="border-b-2 border-slate-900 pb-5">
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 font-['Outfit']">
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
                 {resumeData.name || "Your Name"}
               </h2>
-              <p className="text-sm font-bold text-cyan-700 mt-0.5 tracking-wide uppercase">
+              <p className="text-sm font-bold text-[#0066FF] mt-0.5 tracking-wide uppercase">
                 {resumeData.title || "Software Engineer"}
               </p>
-              <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600 mt-2 font-medium">
-                {resumeData.email && <span>✉ {resumeData.email}</span>}
-                {resumeData.phone && <span>📱 {resumeData.phone}</span>}
-                {resumeData.location && <span>📍 {resumeData.location}</span>}
+              <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-600 mt-2.5 font-medium">
+                {resumeData.email && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <HiEnvelope className="text-slate-500 shrink-0" />
+                    <span>{resumeData.email}</span>
+                  </span>
+                )}
+                {resumeData.phone && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <HiPhone className="text-slate-500 shrink-0" />
+                    <span>{resumeData.phone}</span>
+                  </span>
+                )}
+                {resumeData.location && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <HiMapPin className="text-slate-500 shrink-0" />
+                    <span>{resumeData.location}</span>
+                  </span>
+                )}
               </div>
             </div>
 

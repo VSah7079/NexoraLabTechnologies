@@ -78,36 +78,37 @@ const techStack = [
 const Industries: React.FC = () => {
   return (
     <section id="industries" className="relative overflow-hidden bg-transparent py-20 sm:py-28">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-10">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="max-w-4xl">
-          <div className="text-xs font-bold uppercase tracking-wider text-[#00D2FF] mb-2">
-            Industry Domains
+        <div className="max-w-3xl space-y-3">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
+            <span>Industry Domains</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white leading-tight font-['Outfit']">
-            Tailored digital solutions{" "}
-            <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
-              across global industries
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-[1.12] tracking-[-0.03em] font-['Outfit']">
+            Tailored software across{" "}
+            <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
+              global industries
             </span>
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-3xl">
-            We engineer software products and proprietary AI pipelines tailored around the specific compliance, security, and scalability needs of each industry.
+          <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-normal max-w-2xl">
+            We engineer custom platforms and AI pipelines aligned with the compliance, security, and scalability requirements of each vertical.
           </p>
         </div>
 
         {/* Industry Pill Grid */}
-        <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 items-stretch">
           {industries.map((ind, idx) => {
             const Icon = ind.icon;
             return (
               <div
                 key={idx}
-                className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#070e1e]/80 p-4 backdrop-blur-md transition hover:border-[#00D2FF]/50 hover:bg-[#0c1835]"
+                className="flex items-center gap-3 h-full rounded-xl border border-white/[0.08] bg-[#0a0f1d]/80 p-4 backdrop-blur-md transition-all duration-200 hover:border-white/[0.18] hover:bg-[#0d1527]"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-[#00D2FF] border border-cyan-500/20">
-                  <Icon className="text-xl" />
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.04] text-[#00D2FF] border border-white/[0.08]">
+                  <Icon className="text-lg" />
                 </div>
-                <span className="text-xs sm:text-sm font-bold text-white leading-tight">
+                <span className="text-xs sm:text-sm font-semibold text-white leading-snug">
                   {ind.name}
                 </span>
               </div>
@@ -117,26 +118,28 @@ const Industries: React.FC = () => {
 
         {/* Who We Work With */}
         <div className="mt-20">
-          <h3 className="text-2xl font-black text-white mb-8">Who We Work With</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <h3 className="text-xl sm:text-2xl font-bold text-white mb-6 font-['Outfit']">Who We Work With</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
             {audiences.map((aud, idx) => {
               const Icon = aud.icon;
               return (
                 <motion.div
                   key={idx}
-                  initial={{ opacity: 0, y: 15 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: idx * 0.08, duration: 0.4 }}
-                  className="rounded-3xl border border-white/10 bg-[#070e1e]/90 p-6 backdrop-blur-xl transition hover:border-[#00D2FF]/40 hover:-translate-y-1"
+                  transition={{ delay: idx * 0.06, duration: 0.35 }}
+                  className="flex flex-col justify-between h-full rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/80 p-5 sm:p-6 backdrop-blur-xl transition-all duration-200 hover:border-white/[0.16] hover:bg-[#0d1426] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#00D2FF]/20 to-[#0066FF]/20 text-[#00D2FF] border border-cyan-500/30 mb-5">
-                    <Icon className="text-2xl" />
+                  <div>
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04] text-[#00D2FF] border border-white/[0.08] mb-4">
+                      <Icon className="text-lg" />
+                    </div>
+                    <h4 className="text-base font-semibold text-white font-['Outfit']">{aud.title}</h4>
+                    <p className="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                      {aud.desc}
+                    </p>
                   </div>
-                  <h4 className="text-base font-bold text-white">{aud.title}</h4>
-                  <p className="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                    {aud.desc}
-                  </p>
                 </motion.div>
               );
             })}
@@ -144,38 +147,38 @@ const Industries: React.FC = () => {
         </div>
 
         {/* Built With Proven Technologies Card */}
-        <div className="mt-16 rounded-3xl border border-white/10 bg-gradient-to-br from-[#09152e] via-[#060d1d] to-[#030610] p-8 sm:p-10 shadow-2xl">
+        <div className="mt-14 rounded-2xl border border-white/[0.09] bg-[#0a0f1d]/90 p-7 sm:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5">
-              <h3 className="text-2xl sm:text-3xl font-black text-white leading-snug">
+              <h3 className="text-2xl sm:text-3xl font-bold text-white leading-snug font-['Outfit']">
                 Built with <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">proven technologies</span>
               </h3>
-              <p className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                We use modern frameworks, high-throughput cloud architectures, and battle-tested databases to build scalable digital products.
+              <p className="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Modern frameworks, fault-tolerant cloud infrastructure, and battle-tested databases built for long-term scale.
               </p>
               <Link
                 to="/services"
-                className="mt-6 inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#00D2FF] hover:text-white transition"
+                className="mt-6 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#00D2FF] hover:text-white transition"
               >
                 <span>View Full Technology Stack</span>
                 <HiArrowRight />
               </Link>
             </div>
 
-            <div className="lg:col-span-7 space-y-4">
+            <div className="lg:col-span-7 space-y-3">
               {techStack.map((stack, idx) => (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
-                  <span className="text-xs font-bold uppercase tracking-wider text-cyan-300 w-32 shrink-0">
+                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#00D2FF] w-32 shrink-0">
                     {stack.category}
                   </span>
                   <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
                     {stack.items.map((item, i) => (
                       <span
                         key={i}
-                        className="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1"
+                        className="rounded-md bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 font-mono text-[11px]"
                       >
                         {item}
                       </span>

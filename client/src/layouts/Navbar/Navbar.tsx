@@ -40,78 +40,78 @@ const Navbar: React.FC = () => {
       <header
         className={`fixed top-0 left-0 right-0 z-[1000] w-full transition-all duration-300 ${
           scrolled
-            ? "bg-[#040814]/95 backdrop-blur-2xl border-b border-cyan-500/20 shadow-[0_12px_36px_rgba(0,0,0,0.9),0_0_20px_rgba(0,210,255,0.06)]"
+            ? "bg-[#050814]/90 backdrop-blur-2xl border-b border-white/[0.08] shadow-[0_12px_36px_rgba(0,0,0,0.7)]"
             : "bg-transparent"
         }`}
       >
         {/* Top Utility Contact Strip */}
         <div
-          className={`hidden md:flex items-center justify-between border-b border-white/[0.08] bg-[#040814]/95 px-6 lg:px-12 text-[11px] font-semibold text-slate-300 backdrop-blur-md transition-all duration-300 ${
+          className={`hidden md:flex items-center justify-between border-b border-white/[0.06] bg-[#050814]/95 px-6 lg:px-10 text-[11px] font-medium text-slate-400 backdrop-blur-md transition-all duration-300 ${
             scrolled ? "h-0 py-0 opacity-0 overflow-hidden border-none" : "h-9 opacity-100"
           }`}
         >
           {/* Left: Email & Live Status */}
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2">
-              <HiEnvelope className="text-[#00D2FF] text-sm" />
+              <HiEnvelope className="text-[#00D2FF] text-xs" />
               <a
                 href="mailto:nexoralabtechnologies@gmail.com"
-                className="hover:text-[#00D2FF] transition-colors"
+                className="hover:text-white transition-colors"
               >
                 nexoralabtechnologies@gmail.com
               </a>
             </div>
 
-            <div className="hidden lg:flex items-center gap-2 text-cyan-300 font-mono text-[10px]">
-              <span className="relative flex h-2 w-2">
+            <div className="hidden lg:flex items-center gap-2 text-slate-300 font-mono text-[10px]">
+              <span className="relative flex h-1.5 w-1.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
               </span>
-              <span>24/7 Global Agile Pods & AI Talent Suite Active</span>
+              <span>Global Agile Engineering Pods Active</span>
             </div>
           </div>
 
           {/* Right: Phone Contacts & WhatsApp */}
           <div className="flex items-center gap-5">
             <div className="flex items-center gap-1.5">
-              <span className="text-xs">🇮🇳</span>
               <a
                 href="tel:+917079884369"
-                className="hover:text-[#00D2FF] transition-colors font-mono text-[11px]"
+                className="inline-flex items-center gap-1.5 hover:text-white transition-colors font-mono text-[11px]"
               >
-                +91 70798 84369
+                <HiPhone className="text-[#00D2FF] text-xs" />
+                <span>+91 70798 84369</span>
               </a>
-              <span className="text-slate-500 text-[10px]">• Siwan, Bihar, India</span>
+              <span className="text-slate-600 text-[10px]">• Siwan, Bihar, India</span>
             </div>
 
             <a
               href="https://wa.me/917079884369?text=Hi%20NexoraLab%20Technologies%2C%20I%20would%20like%20to%20inquire%20about%20your%20software%20services."
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 transition-colors bg-emerald-950/40 border border-emerald-500/30 px-2.5 py-0.5 rounded-full"
+              className="flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 transition-colors bg-emerald-500/[0.08] border border-emerald-500/20 px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold"
             >
               <FaWhatsapp className="text-xs" />
-              <span>WhatsApp Chat</span>
+              <span>WhatsApp</span>
             </a>
           </div>
         </div>
 
         {/* Main Navbar */}
         <div
-          className={`mx-auto w-full max-w-[1480px] transition-all duration-300 ${
-            scrolled ? "px-4 sm:px-6 lg:px-8 pt-0 pb-0" : "px-3 sm:px-6 pt-2 sm:pt-2.5"
+          className={`mx-auto w-full max-w-[1440px] transition-all duration-300 ${
+            scrolled ? "px-4 sm:px-6 lg:px-8 pt-0 pb-0" : "px-3 sm:px-6 pt-2.5"
           }`}
         >
           <div
-            className={`relative flex h-[62px] sm:h-[68px] items-center justify-between transition-all duration-300 ${
+            className={`relative flex h-[60px] sm:h-[64px] items-center justify-between gap-2 transition-all duration-300 ${
               scrolled
                 ? "rounded-none border-0 bg-transparent shadow-none px-0"
-                : "rounded-full border border-white/[0.12] bg-[#060b18]/85 shadow-[0_20px_50px_rgba(0,0,0,0.7),0_1px_0_rgba(255,255,255,0.1)_inset] backdrop-blur-2xl px-4 sm:px-6"
+                : "rounded-2xl border border-white/[0.09] bg-[#080d1c]/80 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl px-4 sm:px-5"
             }`}
           >
-            {/* Top Glowing Ambient Light Line (Only in floating pill mode) */}
+            {/* Subtle top hairline reflection */}
             {!scrolled && (
-              <div className="absolute -top-[1px] left-1/4 right-1/4 h-[1px] bg-gradient-to-r from-transparent via-[#00D2FF]/70 to-transparent pointer-events-none" />
+              <div className="absolute -top-[1px] left-1/4 right-1/4 h-[1px] bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none" />
             )}
 
             {/* 1. Left: Brand Logo */}
@@ -125,33 +125,34 @@ const Navbar: React.FC = () => {
             </nav>
 
             {/* 3. Right: Action Buttons */}
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               {/* Book Consultation Button */}
               <Link
                 to="/meeting"
-                className="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-slate-200 border border-white/10 bg-white/[0.03] hover:border-[#00D2FF]/50 hover:text-white hover:bg-white/10 transition-all duration-200"
+                className="hidden lg:inline-flex items-center gap-1.5 px-3 2xl:px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-200 border border-white/[0.08] bg-white/[0.03] hover:border-white/[0.18] hover:text-white hover:bg-white/[0.06] transition-all duration-200 whitespace-nowrap"
               >
-                <HiCalendar className="text-cyan-400 text-sm" />
-                <span>Book 30-Min Call</span>
+                <HiCalendar className="text-[#00D2FF] text-sm shrink-0" />
+                <span className="xl:hidden 2xl:inline">Book Call</span>
+                <span className="hidden xl:inline 2xl:hidden">Call</span>
               </Link>
 
               {/* Request Project Quote Primary Button */}
               <button
                 onClick={openQuoteModal}
-                className="hidden sm:inline-flex items-center justify-center gap-1.5 px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] shadow-[0_0_20px_rgba(0,210,255,0.35)] transition-all duration-200 hover:shadow-[0_0_30px_rgba(0,102,255,0.6)] hover:scale-105 active:scale-95 cursor-pointer"
+                className="hidden sm:inline-flex items-center justify-center gap-1.5 px-4 2xl:px-5 py-2 rounded-xl text-xs 2xl:text-[13px] font-semibold text-white bg-gradient-to-r from-[#0066FF] to-[#00A3FF] shadow-[0_1px_2px_rgba(0,0,0,0.4),0_8px_20px_-6px_rgba(0,102,255,0.5),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all duration-200 hover:brightness-110 active:scale-[0.98] cursor-pointer whitespace-nowrap"
               >
                 <span>Request Quote</span>
-                <HiArrowRight className="text-xs sm:text-sm" />
+                <HiArrowRight className="text-xs sm:text-sm shrink-0" />
               </button>
 
               {/* Mobile Hamburger Button */}
               <motion.button
-                whileTap={{ scale: 0.9 }}
+                whileTap={{ scale: 0.94 }}
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="flex xl:hidden h-10 w-10 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.04] text-slate-200 transition hover:border-[#00D2FF]/50 hover:text-white cursor-pointer"
+                className="flex xl:hidden h-10 w-10 items-center justify-center rounded-xl border border-white/[0.1] bg-white/[0.04] text-slate-200 transition hover:border-white/[0.2] hover:text-white cursor-pointer"
                 aria-label="Toggle Mobile Menu"
               >
-                {mobileOpen ? <HiXMark size={22} /> : <HiBars3 size={22} />}
+                {mobileOpen ? <HiXMark size={20} /> : <HiBars3 size={20} />}
               </motion.button>
             </div>
           </div>

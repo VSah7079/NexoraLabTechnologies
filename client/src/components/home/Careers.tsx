@@ -397,81 +397,88 @@ const Careers: React.FC = () => {
         />
       )}
 
-      {/* Ambient Glows */}
-      <div className="absolute top-20 left-1/4 w-[600px] h-[300px] rounded-full bg-[#00D2FF]/10 blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-40 right-1/4 w-[600px] h-[300px] rounded-full bg-[#7C3AED]/10 blur-[150px] pointer-events-none" />
+      {/* Subtle top spotlight */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[380px] rounded-full bg-[#0066FF]/[0.08] blur-[160px] pointer-events-none" />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-10">
+      <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         {/* Hero Section */}
-        <div className="text-center max-w-4xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#00D2FF] mb-4"
+            transition={{ duration: 0.4 }}
+            className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF] mb-4"
           >
-            <span className="flex h-2 w-2 rounded-full bg-[#00D2FF] animate-ping" />
-            <span>WE ARE ACTIVELY HIRING</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
+            <span>We Are Hiring</span>
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.5 }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight font-['Outfit']"
+            transition={{ delay: 0.08, duration: 0.4 }}
+            className="text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.08] tracking-[-0.03em] font-['Outfit']"
           >
             Build your career with{" "}
-            <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
               NexoraLab Technologies
             </span>
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="mt-4 text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed font-normal max-w-2xl mx-auto"
+            transition={{ delay: 0.14, duration: 0.4 }}
+            className="mt-4 text-sm sm:text-base text-slate-400 leading-relaxed font-normal max-w-2xl mx-auto"
           >
-            Work alongside passionate engineers, product designers, and AI researchers building the next generation of scalable software products and intelligent talent suites.
+            Work alongside senior engineers, product designers, and AI researchers building resilient software platforms and intelligent enterprise systems.
           </motion.p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-slate-300">
-            <span className="rounded-full bg-white/5 border border-white/10 px-4 py-1.5">📍 Siwan, Bihar HQ</span>
-            <span className="rounded-full bg-white/5 border border-white/10 px-4 py-1.5">🌍 100% Remote Options</span>
-            <span className="rounded-full bg-white/5 border border-white/10 px-4 py-1.5">⚡ Fast 3-Day Hiring SLA</span>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5 text-xs font-mono text-slate-300">
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.03] border border-white/[0.08] px-3.5 py-1.5">
+              <HiMapPin className="text-[#00D2FF]" /> Siwan, Bihar HQ
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.03] border border-white/[0.08] px-3.5 py-1.5">
+              <HiRocketLaunch className="text-[#00D2FF]" /> Remote Options
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.03] border border-white/[0.08] px-3.5 py-1.5">
+              <HiClock className="text-[#00D2FF]" /> 3-Day Hiring SLA
+            </span>
           </div>
         </div>
 
         {/* Culture & Perks Grid */}
         <div className="mt-20">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#00D2FF] mb-2">
-              WHY JOIN US
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF] mb-2">
+              Why Join Us
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-white font-['Outfit']">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white font-['Outfit'] tracking-[-0.02em]">
               Engineered for high autonomy, growth, and impact
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
             {culturePerks.map((perk, idx) => {
               const PerkIcon = perk.icon;
               return (
                 <motion.div
                   key={idx}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: idx * 0.08, duration: 0.4 }}
-                  className="rounded-3xl border border-white/10 bg-[#070e1e]/85 p-7 backdrop-blur-xl transition hover:border-[#00D2FF]/40 hover:-translate-y-1 shadow-lg"
+                  transition={{ delay: idx * 0.06, duration: 0.35 }}
+                  className="flex flex-col justify-between h-full rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-6 backdrop-blur-xl transition hover:border-white/[0.16] hover:bg-[#0d1426] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-[#00D2FF] mb-5">
-                    <PerkIcon className="text-2xl" />
+                  <div>
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04] border border-white/[0.08] text-[#00D2FF] mb-4">
+                      <PerkIcon className="text-lg" />
+                    </div>
+                    <h3 className="text-base font-semibold text-white mb-2 font-['Outfit']">{perk.title}</h3>
+                    <p className="text-xs sm:text-sm text-slate-400 leading-relaxed font-normal">
+                      {perk.desc}
+                    </p>
                   </div>
-                  <h3 className="text-base font-bold text-white mb-2">{perk.title}</h3>
-                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed font-normal">
-                    {perk.desc}
-                  </p>
                 </motion.div>
               );
             })}
@@ -479,16 +486,16 @@ const Careers: React.FC = () => {
         </div>
 
         {/* Open Positions Filter & Directory */}
-        <div id="openings" className="mt-24 pt-10 border-t border-white/10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div id="openings" className="mt-24 pt-16 border-t border-white/[0.06]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#00D2FF] mb-2">
-                CURRENT OPENINGS
+              <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF] mb-2">
+                Current Openings
               </div>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-white font-['Outfit']">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white font-['Outfit'] tracking-[-0.02em]">
                 Explore Available Roles{" "}
-                <span className="text-sm font-bold text-[#00D2FF] font-mono">
-                  ({filteredJobs.length} Open Positions)
+                <span className="text-sm font-semibold text-[#00D2FF] font-mono">
+                  ({filteredJobs.length})
                 </span>
               </h2>
             </div>
@@ -496,28 +503,28 @@ const Careers: React.FC = () => {
             {/* Live Search */}
             <div className="w-full md:w-80">
               <div className="relative">
-                <HiMagnifyingGlass className="absolute left-4 top-1/2 -translate-y-1/2 text-cyan-400 text-lg" />
+                <HiMagnifyingGlass className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-base pointer-events-none" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search role, skills (e.g. React)..."
-                  className="w-full rounded-2xl border border-white/15 bg-[#070e1e]/90 pl-11 pr-4 py-3 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:border-[#00D2FF] focus:outline-none backdrop-blur-xl"
+                  className="w-full rounded-xl border border-white/[0.1] bg-[#0a0f1d] pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:border-[#00D2FF]/60 focus:outline-none"
                 />
               </div>
             </div>
           </div>
 
           {/* Department Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2 mb-8">
+          <div className="flex flex-wrap items-center gap-2 mb-8 pb-4 border-b border-white/[0.06]">
             {departments.map((dept) => (
               <button
                 key={dept}
                 onClick={() => setActiveDepartment(dept)}
-                className={`rounded-full px-5 py-2 text-xs font-bold transition-all duration-300 cursor-pointer ${
+                className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer ${
                   activeDepartment === dept
-                    ? "bg-gradient-to-r from-[#00D2FF] to-[#0066FF] text-white shadow-[0_0_18px_rgba(0,210,255,0.35)]"
-                    : "border border-white/10 bg-[#070e1e]/80 text-slate-300 hover:border-white/20 hover:text-white"
+                    ? "bg-white text-[#050814]"
+                    : "border border-white/[0.08] bg-white/[0.02] text-slate-400 hover:border-white/[0.18] hover:text-white"
                 }`}
               >
                 {dept}
@@ -526,10 +533,10 @@ const Careers: React.FC = () => {
           </div>
 
           {/* Jobs Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
             {filteredJobs.length === 0 ? (
-              <div className="col-span-full text-center py-16 rounded-3xl border border-white/10 bg-[#070e1e]/70">
-                <HiBriefcase className="text-4xl text-slate-500 mx-auto mb-3" />
+              <div className="col-span-full text-center py-16 rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/70">
+                <HiBriefcase className="text-3xl text-slate-500 mx-auto mb-3" />
                 <p className="text-base text-white font-semibold">No open roles found matching your query.</p>
                 <p className="text-xs text-slate-400 mt-1">Send your general CV to nexoralabtechnologies@gmail.com</p>
               </div>
@@ -537,53 +544,53 @@ const Careers: React.FC = () => {
               filteredJobs.map((job) => (
                 <motion.div
                   key={job.id}
-                  initial={{ opacity: 0, y: 15 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  className="group flex flex-col justify-between rounded-3xl border border-white/10 bg-[#070e1e]/90 p-6 sm:p-8 backdrop-blur-xl transition-all duration-300 hover:border-[#00D2FF]/50 hover:bg-[#09152b] hover:shadow-[0_0_30px_rgba(0,210,255,0.15)]"
+                  className="group flex flex-col justify-between h-full rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-6 sm:p-7 backdrop-blur-xl transition-all duration-200 hover:border-white/[0.18] hover:bg-[#0d1426] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                 >
                   <div>
                     {/* Role Header */}
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <span className="inline-block rounded-full bg-cyan-500/10 border border-cyan-500/20 px-3 py-0.5 text-[11px] font-bold text-[#00D2FF] uppercase tracking-wider mb-2">
+                        <span className="inline-block rounded-md bg-white/[0.04] border border-white/[0.08] px-2.5 py-0.5 text-[10px] font-mono text-[#00D2FF] uppercase tracking-wider mb-2">
                           {job.department}
                         </span>
-                        <h3 className="text-lg sm:text-xl font-black text-white group-hover:text-cyan-300 transition-colors font-['Outfit']">
+                        <h3 className="text-lg sm:text-xl font-semibold text-white group-hover:text-[#00D2FF] transition-colors font-['Outfit']">
                           {job.title}
                         </h3>
                       </div>
-                      <span className="shrink-0 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-400">
+                      <span className="shrink-0 rounded-md bg-emerald-500/[0.08] border border-emerald-500/20 px-2.5 py-1 text-[11px] font-mono text-emerald-400">
                         {job.type}
                       </span>
                     </div>
 
                     {/* Metadata Pills */}
-                    <div className="mt-4 flex flex-wrap gap-2.5 text-xs text-slate-300">
-                      <span className="flex items-center gap-1.5 rounded-xl bg-white/5 border border-white/5 px-3 py-1.5">
+                    <div className="mt-4 flex flex-wrap gap-2 text-xs text-slate-300">
+                      <span className="flex items-center gap-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07] px-2.5 py-1">
                         <HiMapPin className="text-[#00D2FF]" />
                         {job.location}
                       </span>
-                      <span className="flex items-center gap-1.5 rounded-xl bg-white/5 border border-white/5 px-3 py-1.5">
+                      <span className="flex items-center gap-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07] px-2.5 py-1">
                         <HiClock className="text-[#00D2FF]" />
                         {job.experience}
                       </span>
-                      <span className="flex items-center gap-1.5 rounded-xl bg-cyan-500/5 border border-cyan-500/20 px-3 py-1.5 text-cyan-300 font-semibold">
-                        <HiCurrencyDollar className="text-base text-cyan-400" />
+                      <span className="flex items-center gap-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07] px-2.5 py-1 text-[#00D2FF] font-medium">
+                        <HiCurrencyDollar className="text-sm" />
                         {job.salary}
                       </span>
                     </div>
 
-                    <p className="mt-4 text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-2 font-normal">
+                    <p className="mt-4 text-xs sm:text-sm text-slate-400 leading-relaxed line-clamp-2 font-normal">
                       {job.description}
                     </p>
 
                     {/* Tech Tags */}
-                    <div className="mt-5 flex flex-wrap gap-1.5">
+                    <div className="mt-4 flex flex-wrap gap-1.5">
                       {job.tags.map((tag, tIdx) => (
                         <span
                           key={tIdx}
-                          className="rounded-lg bg-white/5 border border-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-300"
+                          className="rounded-md bg-white/[0.03] border border-white/[0.07] px-2.5 py-0.5 text-[11px] font-mono text-slate-300"
                         >
                           {tag}
                         </span>
@@ -592,17 +599,17 @@ const Careers: React.FC = () => {
                   </div>
 
                   {/* Card Action Buttons */}
-                  <div className="mt-8 pt-5 border-t border-white/10 flex items-center justify-between gap-3">
+                  <div className="mt-6 pt-5 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3">
                     <button
                       onClick={() => setSelectedJob(job)}
-                      className="text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer"
+                      className="w-full sm:w-auto text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer py-2"
                     >
-                      View Details & Perks
+                      View Details &amp; Perks →
                     </button>
 
                     <button
                       onClick={() => setApplyingJob(job)}
-                      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-cyan-500/25 transition hover:scale-105 active:scale-95 cursor-pointer"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[0_6px_18px_-6px_rgba(0,102,255,0.45)] transition hover:brightness-110 active:scale-[0.98] cursor-pointer"
                     >
                       <span>Apply Now</span>
                       <HiArrowRight />
@@ -615,35 +622,35 @@ const Careers: React.FC = () => {
         </div>
 
         {/* 4-Step Hiring Process */}
-        <div className="mt-24 pt-10 border-t border-white/10">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#00D2FF] mb-2">
-              OUR HIRING PROCESS
+        <div className="mt-24 pt-16 border-t border-white/[0.06]">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF] mb-2">
+              Hiring Process
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-white font-['Outfit']">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white font-['Outfit']">
               Fast, respectful, and transparent recruitment
             </h2>
-            <p className="mt-2 text-xs sm:text-sm text-slate-300 font-normal">
-              We respect your time. Our hiring cycle takes under 4 days from first review to final offer.
+            <p className="mt-2 text-xs sm:text-sm text-slate-400 font-normal">
+              Our hiring cycle takes under 4 days from initial review to final offer.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
             {hiringSteps.map((step, idx) => (
               <div
                 key={idx}
-                className="relative flex flex-col justify-between rounded-3xl border border-white/10 bg-[#070e1e]/85 p-6 backdrop-blur-xl"
+                className="relative flex flex-col justify-between h-full rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-6 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-[#00D2FF] font-mono font-black text-sm">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/[0.04] border border-white/[0.08] text-[#00D2FF] font-mono font-semibold text-xs">
                       {step.step}
                     </span>
-                    <span className="text-[11px] font-semibold text-cyan-300 bg-white/5 px-2.5 py-1 rounded-full">
+                    <span className="text-[10px] font-mono text-slate-300 bg-white/[0.04] border border-white/[0.08] px-2.5 py-0.5 rounded-md">
                       {step.time}
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-white mb-2">{step.title}</h3>
+                  <h3 className="text-base font-semibold text-white mb-2 font-['Outfit']">{step.title}</h3>
                   <p className="text-xs text-slate-400 leading-relaxed font-normal">
                     {step.desc}
                   </p>
@@ -654,31 +661,31 @@ const Careers: React.FC = () => {
         </div>
 
         {/* General Application Banner */}
-        <div className="mt-20 rounded-3xl border border-white/10 bg-gradient-to-r from-[#091838] via-[#070e1e] to-[#0a1530] p-8 sm:p-12 text-center shadow-2xl">
+        <div className="mt-20 rounded-2xl border border-white/[0.1] bg-gradient-to-b from-[#0c1428] to-[#070b16] p-8 sm:p-12 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
           <div className="max-w-2xl mx-auto">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-tr from-[#00D2FF]/20 to-[#7C3AED]/20 border border-cyan-500/30 text-cyan-300 mb-4">
-              <HiSparkles className="text-3xl" />
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-white/[0.04] border border-white/[0.08] text-[#00D2FF] mb-4">
+              <HiSparkles className="text-2xl" />
             </div>
-            <h3 className="text-2xl sm:text-3xl font-black text-white font-['Outfit']">
+            <h3 className="text-2xl sm:text-3xl font-bold text-white font-['Outfit']">
               Don't see an exact match for your skills?
             </h3>
-            <p className="mt-3 text-xs sm:text-sm text-slate-300 font-normal leading-relaxed">
-              We are constantly scouting outstanding developers, system architects, and AI researchers. Send your resume and portfolio directly to our engineering leadership.
+            <p className="mt-3 text-xs sm:text-sm text-slate-400 font-normal leading-relaxed">
+              We are constantly looking for strong developers, architects, and AI researchers. Share your resume and portfolio directly with our engineering team.
             </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3.5">
               <a
                 href="mailto:nexoralabtechnologies@gmail.com?subject=General%20Engineering%20Application%20-%20NexoraLab"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] px-8 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-cyan-500/25 transition hover:scale-105 active:scale-95"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-6 py-3.5 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgba(0,102,255,0.45)] transition hover:brightness-110"
               >
                 <HiEnvelope className="text-base" />
-                <span>Email Your Resume (nexoralabtechnologies@gmail.com)</span>
+                <span>Email Your Resume</span>
               </a>
 
               <a
                 href="https://wa.me/917079884369?text=Hi%20NexoraLab%20Recruitment%20Team%2C%20I%20would%20like%20to%20apply%20for%20an%20engineering%20role."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-950/30 px-6 py-3.5 text-xs sm:text-sm font-bold text-emerald-400 transition hover:bg-emerald-900/40"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/[0.08] px-6 py-3.5 text-xs sm:text-sm font-semibold text-emerald-400 transition hover:bg-emerald-500/[0.15]"
               >
                 <FaWhatsapp className="text-base" />
                 <span>Chat with HR on WhatsApp</span>
@@ -691,50 +698,56 @@ const Careers: React.FC = () => {
       {/* JOB DETAILS MODAL */}
       <AnimatePresence>
         {selectedJob && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+          <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl border border-white/15 bg-[#070e1e] p-6 sm:p-10 shadow-2xl text-left"
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-white/[0.12] bg-[#0a0f1d] p-6 sm:p-8 shadow-2xl text-left custom-scrollbar"
             >
               <button
                 onClick={() => setSelectedJob(null)}
-                className="absolute top-6 right-6 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition cursor-pointer"
+                className="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 hover:text-white transition cursor-pointer"
               >
-                <HiXMark className="text-xl" />
+                <HiXMark className="text-lg" />
               </button>
 
               <div className="pr-12">
-                <span className="inline-block rounded-full bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 text-xs font-bold text-[#00D2FF] uppercase tracking-wider mb-2">
+                <span className="inline-block rounded-md bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 text-[10px] font-mono text-[#00D2FF] uppercase tracking-wider mb-2">
                   {selectedJob.department} • {selectedJob.type}
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-black text-white font-['Outfit']">
+                <h2 className="text-xl sm:text-2xl font-bold text-white font-['Outfit']">
                   {selectedJob.title}
                 </h2>
                 <div className="mt-3 flex flex-wrap gap-2 text-xs text-slate-300">
-                  <span className="rounded-lg bg-white/5 border border-white/5 px-2.5 py-1">📍 {selectedJob.location}</span>
-                  <span className="rounded-lg bg-white/5 border border-white/5 px-2.5 py-1">⏳ {selectedJob.experience}</span>
-                  <span className="rounded-lg bg-cyan-500/10 border border-cyan-500/20 px-2.5 py-1 text-cyan-300 font-bold">💰 {selectedJob.salary}</span>
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07] px-2.5 py-1">
+                    <HiMapPin className="text-[#00D2FF]" /> {selectedJob.location}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07] px-2.5 py-1">
+                    <HiClock className="text-[#00D2FF]" /> {selectedJob.experience}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07] px-2.5 py-1 text-[#00D2FF] font-medium">
+                    <HiCurrencyDollar /> {selectedJob.salary}
+                  </span>
                 </div>
               </div>
 
-              <div className="mt-8 space-y-6 text-xs sm:text-sm text-slate-300 font-normal">
+              <div className="mt-7 space-y-6 text-xs sm:text-sm text-slate-300 font-normal">
                 <div>
-                  <h3 className="text-sm sm:text-base font-bold text-white mb-2 font-['Outfit']">
+                  <h3 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
                     Role Overview
                   </h3>
                   <p className="leading-relaxed">{selectedJob.description}</p>
                 </div>
 
                 <div>
-                  <h3 className="text-sm sm:text-base font-bold text-white mb-3 font-['Outfit']">
+                  <h3 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">
                     Key Responsibilities
                   </h3>
                   <div className="space-y-2">
                     {selectedJob.responsibilities.map((resp, i) => (
                       <div key={i} className="flex items-start gap-2.5">
-                        <HiCheckCircle className="text-cyan-400 text-base shrink-0 mt-0.5" />
+                        <HiCheckCircle className="text-[#00D2FF] text-base shrink-0 mt-0.5" />
                         <span>{resp}</span>
                       </div>
                     ))}
@@ -742,7 +755,7 @@ const Careers: React.FC = () => {
                 </div>
 
                 <div>
-                  <h3 className="text-sm sm:text-base font-bold text-white mb-3 font-['Outfit']">
+                  <h3 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">
                     Candidate Requirements
                   </h3>
                   <div className="space-y-2">
@@ -756,13 +769,13 @@ const Careers: React.FC = () => {
                 </div>
 
                 <div>
-                  <h3 className="text-sm sm:text-base font-bold text-white mb-3 font-['Outfit']">
-                    Perks & Benefits
+                  <h3 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">
+                    Perks &amp; Benefits
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {selectedJob.perks.map((p, i) => (
-                      <div key={i} className="flex items-start gap-2 rounded-xl bg-white/[0.03] border border-white/5 p-3">
-                        <HiSparkles className="text-yellow-400 text-base shrink-0 mt-0.5" />
+                      <div key={i} className="flex items-start gap-2 rounded-xl bg-white/[0.02] border border-white/[0.06] p-3">
+                        <HiSparkles className="text-[#00D2FF] text-base shrink-0 mt-0.5" />
                         <span>{p}</span>
                       </div>
                     ))}
@@ -770,14 +783,14 @@ const Careers: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+              <div className="mt-7 pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
                 <button
                   onClick={() => {
                     const jobToApply = selectedJob;
                     setSelectedJob(null);
                     setApplyingJob(jobToApply);
                   }}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] px-8 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-cyan-500/25 transition hover:scale-105 active:scale-95 cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-6 py-3 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgba(0,102,255,0.45)] transition hover:brightness-110 cursor-pointer"
                 >
                   <span>Apply For This Position</span>
                   <HiArrowRight />
@@ -791,25 +804,25 @@ const Careers: React.FC = () => {
       {/* QUICK APPLY FORM MODAL */}
       <AnimatePresence>
         {applyingJob && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+          <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-white/15 bg-[#070e1e] p-6 sm:p-10 shadow-2xl text-left"
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-white/[0.12] bg-[#0a0f1d] p-6 sm:p-8 shadow-2xl text-left custom-scrollbar"
             >
               <button
                 onClick={() => setApplyingJob(null)}
-                className="absolute top-6 right-6 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition cursor-pointer"
+                className="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 hover:text-white transition cursor-pointer"
               >
-                <HiXMark className="text-xl" />
+                <HiXMark className="text-lg" />
               </button>
 
               <div>
-                <span className="text-xs font-bold text-[#00D2FF] uppercase tracking-wider">
-                  QUICK APPLICATION
+                <span className="text-[11px] font-mono text-[#00D2FF] uppercase tracking-wider">
+                  Quick Application
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-black text-white font-['Outfit'] mt-1">
+                <h2 className="text-xl sm:text-2xl font-bold text-white font-['Outfit'] mt-1 pr-10">
                   Apply for {applyingJob.title}
                 </h2>
                 <p className="text-xs text-slate-400 mt-1">
@@ -817,10 +830,10 @@ const Careers: React.FC = () => {
                 </p>
               </div>
 
-              <form onSubmit={handleApplySubmit} className="mt-8 space-y-4">
+              <form onSubmit={handleApplySubmit} className="mt-6 space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
                       Full Name *
                     </label>
                     <input
@@ -829,11 +842,11 @@ const Careers: React.FC = () => {
                       value={applicantName}
                       onChange={(e) => setApplicantName(e.target.value)}
                       placeholder="e.g. Arjun Sharma"
-                      className="w-full rounded-2xl border border-slate-700 bg-[#0a1128] px-4 py-3 text-xs sm:text-sm text-white focus:border-[#00D2FF] focus:outline-none"
+                      className="w-full rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 py-2.5 text-xs sm:text-sm text-white focus:border-[#00D2FF]/60 focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
                       Email Address *
                     </label>
                     <input
@@ -842,14 +855,14 @@ const Careers: React.FC = () => {
                       value={applicantEmail}
                       onChange={(e) => setApplicantEmail(e.target.value)}
                       placeholder="arjun@domain.com"
-                      className="w-full rounded-2xl border border-slate-700 bg-[#0a1128] px-4 py-3 text-xs sm:text-sm text-white focus:border-[#00D2FF] focus:outline-none"
+                      className="w-full rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 py-2.5 text-xs sm:text-sm text-white focus:border-[#00D2FF]/60 focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
                       Phone Number *
                     </label>
                     <input
@@ -858,11 +871,11 @@ const Careers: React.FC = () => {
                       value={applicantPhone}
                       onChange={(e) => setApplicantPhone(e.target.value)}
                       placeholder="+91 98765 43210"
-                      className="w-full rounded-2xl border border-slate-700 bg-[#0a1128] px-4 py-3 text-xs sm:text-sm text-white focus:border-[#00D2FF] focus:outline-none"
+                      className="w-full rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 py-2.5 text-xs sm:text-sm text-white focus:border-[#00D2FF]/60 focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
                       Years of Experience
                     </label>
                     <input
@@ -870,13 +883,13 @@ const Careers: React.FC = () => {
                       value={applicantExperience}
                       onChange={(e) => setApplicantExperience(e.target.value)}
                       placeholder="e.g. 4.5 Years"
-                      className="w-full rounded-2xl border border-slate-700 bg-[#0a1128] px-4 py-3 text-xs sm:text-sm text-white focus:border-[#00D2FF] focus:outline-none"
+                      className="w-full rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 py-2.5 text-xs sm:text-sm text-white focus:border-[#00D2FF]/60 focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
                     Portfolio / GitHub / LinkedIn URL *
                   </label>
                   <input
@@ -885,12 +898,12 @@ const Careers: React.FC = () => {
                     value={applicantPortfolio}
                     onChange={(e) => setApplicantPortfolio(e.target.value)}
                     placeholder="https://github.com/yourhandle or linkedin.com/in/you"
-                    className="w-full rounded-2xl border border-slate-700 bg-[#0a1128] px-4 py-3 text-xs sm:text-sm text-white focus:border-[#00D2FF] focus:outline-none"
+                    className="w-full rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 py-2.5 text-xs sm:text-sm text-white focus:border-[#00D2FF]/60 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
                     Brief Introduction / Highlights (Optional)
                   </label>
                   <textarea
@@ -898,7 +911,7 @@ const Careers: React.FC = () => {
                     value={applicantCover}
                     onChange={(e) => setApplicantCover(e.target.value)}
                     placeholder="Tell us about top projects you have built or why you want to join NexoraLab..."
-                    className="w-full rounded-2xl border border-slate-700 bg-[#0a1128] px-4 py-3 text-xs sm:text-sm text-white focus:border-[#00D2FF] focus:outline-none resize-none font-normal"
+                    className="w-full rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 py-2.5 text-xs sm:text-sm text-white focus:border-[#00D2FF]/60 focus:outline-none resize-none font-normal"
                   />
                 </div>
 
@@ -906,7 +919,7 @@ const Careers: React.FC = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] py-4 text-xs sm:text-sm font-bold text-white shadow-xl shadow-cyan-500/25 transition hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] py-3.5 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(0,102,255,0.45)] transition hover:brightness-110 active:scale-[0.98] disabled:opacity-50 cursor-pointer"
                   >
                     {isSubmitting ? (
                       <>
@@ -916,7 +929,7 @@ const Careers: React.FC = () => {
                     ) : (
                       <>
                         <HiBriefcase className="text-base" />
-                        <span>Submit Application & Connect on WhatsApp</span>
+                        <span>Submit Application &amp; Connect on WhatsApp</span>
                       </>
                     )}
                   </button>

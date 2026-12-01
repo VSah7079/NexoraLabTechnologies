@@ -153,7 +153,7 @@ Would you like a tailored step-by-step 30-day action plan for this specific goal
   };
 
   return (
-    <div className="max-w-4xl mx-auto pt-36 sm:pt-40 md:pt-44 pb-20 px-4">
+    <div className="max-w-4xl mx-auto pt-32 sm:pt-36 md:pt-40 pb-24 px-4 sm:px-6">
       <SEO
         title="AI Career Coach & Strategy Advisor | NexoraLab Technologies"
         description="Chat with an AI-powered executive career coach to negotiate salary hikes, navigate career transitions, and master tech leadership interviews from NexoraLab."
@@ -167,33 +167,33 @@ Would you like a tailored step-by-step 30-day action plan for this specific goal
         canonical="https://nexoralabtechnologies.in/career-coach"
       />
 
-      <div className="text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-[#070e1b] px-4 py-1.5 text-xs font-bold text-cyan-400 mb-4 shadow-[0_0_15px_rgba(0,210,255,0.2)]">
+      <div className="text-center max-w-2xl mx-auto">
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#00D2FF] mb-4">
           <HiSparkles className="text-sm" />
-          <span>AI EXECUTIVE CAREER COACH</span>
+          <span>AI Executive Career Coach</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white font-['Outfit']">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-[-0.03em] leading-[1.1]">
           AI Career{" "}
-          <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
             Strategist & Advisor
           </span>
         </h1>
-        <p className="text-slate-300 text-sm sm:text-base mt-2 max-w-xl mx-auto font-normal">
+        <p className="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed">
           Get real-time personalized salary negotiation scripts, career roadmaps, and interview tactics.
         </p>
       </div>
 
       {/* Main Chat Console */}
-      <div className="mt-8 rounded-3xl border border-slate-800 bg-[#070e1e]/95 backdrop-blur-2xl shadow-2xl relative overflow-hidden flex flex-col h-[600px]">
+      <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] overflow-hidden flex flex-col h-[560px] sm:h-[620px]">
         {/* Chat Header */}
-        <div className="px-6 py-4 border-b border-slate-800/80 bg-[#0a1228] flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold shadow-[0_0_15px_rgba(0,210,255,0.4)]">
+        <div className="px-5 sm:px-6 py-4 border-b border-white/[0.08] bg-[#050814]/80 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="h-9 w-9 rounded-xl bg-gradient-to-r from-[#00D2FF] to-[#0066FF] flex items-center justify-center text-white font-bold shrink-0">
               <HiCpuChip size={20} />
             </div>
-            <div>
-              <h3 className="text-sm font-bold text-white font-['Outfit']">Nexora AI Career Advisor</h3>
-              <p className="text-[10px] text-emerald-400 font-medium flex items-center gap-1">
+            <div className="min-w-0">
+              <h3 className="text-sm font-bold text-white truncate">Nexora AI Career Advisor</h3>
+              <p className="text-[11px] text-emerald-400 font-medium flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 Online & Ready
               </p>
@@ -202,14 +202,14 @@ Would you like a tailored step-by-step 30-day action plan for this specific goal
 
           <button
             onClick={() => setMessages([messages[0]])}
-            className="text-xs text-slate-400 hover:text-white transition-colors"
+            className="text-xs font-medium text-slate-400 hover:text-white transition-colors shrink-0 cursor-pointer"
           >
             Clear Chat
           </button>
         </div>
 
         {/* Chat Message Stream */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-4">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
           {messages.map((msg, index) => (
             <div
               key={index}
@@ -218,7 +218,7 @@ Would you like a tailored step-by-step 30-day action plan for this specific goal
               }`}
             >
               {msg.sender === "ai" && (
-                <div className="h-8 w-8 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center text-white shrink-0 mt-1">
+                <div className="h-8 w-8 rounded-xl bg-gradient-to-r from-[#00D2FF] to-[#0066FF] flex items-center justify-center text-white shrink-0 mt-1">
                   <HiCpuChip size={16} />
                 </div>
               )}
@@ -226,18 +226,18 @@ Would you like a tailored step-by-step 30-day action plan for this specific goal
               <div
                 className={`max-w-[85%] sm:max-w-[75%] rounded-2xl p-4 text-xs sm:text-sm leading-relaxed ${
                   msg.sender === "user"
-                    ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/20"
-                    : "bg-[#0c1630] border border-slate-800 text-slate-200"
+                    ? "bg-gradient-to-r from-[#00D2FF] to-[#0066FF] text-white"
+                    : "bg-[#050814]/90 border border-white/[0.08] text-slate-200"
                 }`}
               >
-                <div className="whitespace-pre-line font-normal">{msg.text}</div>
-                <span className="block text-[10px] text-slate-400 mt-2 text-right opacity-70">
+                <div className="whitespace-pre-line">{msg.text}</div>
+                <span className={`block text-[10px] mt-2 text-right ${msg.sender === "user" ? "text-white/75" : "text-slate-500"}`}>
                   {msg.time}
                 </span>
               </div>
 
               {msg.sender === "user" && (
-                <div className="h-8 w-8 rounded-full bg-slate-700 flex items-center justify-center text-white shrink-0 mt-1">
+                <div className="h-8 w-8 rounded-xl border border-white/[0.1] bg-white/[0.06] flex items-center justify-center text-white shrink-0 mt-1">
                   <HiUser size={16} />
                 </div>
               )}
@@ -246,13 +246,13 @@ Would you like a tailored step-by-step 30-day action plan for this specific goal
 
           {isTyping && (
             <div className="flex items-center gap-3">
-              <div className="h-8 w-8 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center text-white">
+              <div className="h-8 w-8 rounded-xl bg-gradient-to-r from-[#00D2FF] to-[#0066FF] flex items-center justify-center text-white shrink-0">
                 <HiCpuChip size={16} />
               </div>
-              <div className="rounded-2xl bg-[#0c1630] border border-slate-800 p-3.5 flex items-center gap-2">
-                <div className="h-2 w-2 rounded-full bg-cyan-400 animate-bounce" />
-                <div className="h-2 w-2 rounded-full bg-cyan-400 animate-bounce [animation-delay:0.2s]" />
-                <div className="h-2 w-2 rounded-full bg-cyan-400 animate-bounce [animation-delay:0.4s]" />
+              <div className="rounded-2xl bg-[#050814]/90 border border-white/[0.08] p-3.5 flex items-center gap-2">
+                <div className="h-2 w-2 rounded-full bg-[#00D2FF] animate-bounce" />
+                <div className="h-2 w-2 rounded-full bg-[#00D2FF] animate-bounce [animation-delay:0.2s]" />
+                <div className="h-2 w-2 rounded-full bg-[#00D2FF] animate-bounce [animation-delay:0.4s]" />
               </div>
             </div>
           )}
@@ -260,12 +260,12 @@ Would you like a tailored step-by-step 30-day action plan for this specific goal
         </div>
 
         {/* Suggested Quick Prompts */}
-        <div className="px-6 py-2.5 bg-[#080f24] border-t border-slate-800 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <div className="px-4 sm:px-6 py-2.5 bg-[#050814]/60 border-t border-white/[0.08] flex items-center gap-2 overflow-x-auto no-scrollbar">
           {quickPrompts.map((p, idx) => (
             <button
               key={idx}
               onClick={() => handleSend(p)}
-              className="shrink-0 px-3 py-1 rounded-full bg-white/[0.04] hover:bg-cyan-500/20 hover:text-cyan-300 border border-white/[0.08] text-[11px] text-slate-300 transition-all cursor-pointer"
+              className="shrink-0 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-[#00D2FF]/10 hover:text-[#00D2FF] hover:border-[#00D2FF]/30 border border-white/[0.08] text-[11px] text-slate-300 transition-colors cursor-pointer"
             >
               {p}
             </button>
@@ -273,25 +273,26 @@ Would you like a tailored step-by-step 30-day action plan for this specific goal
         </div>
 
         {/* Chat Input Bar */}
-        <div className="p-4 border-t border-slate-800 bg-[#0a1228]">
+        <div className="p-4 border-t border-white/[0.08] bg-[#050814]/80">
           <form
             onSubmit={(e) => {
               e.preventDefault();
               handleSend();
             }}
-            className="flex items-center gap-2"
+            className="flex items-center gap-2.5"
           >
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask for salary negotiation scripts, career transitions, resume framing..."
-              className="flex-1 rounded-2xl border border-slate-700 bg-[#060b18] px-4 py-3 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+              className="flex-1 min-w-0 rounded-xl border border-white/[0.08] bg-[#0a0f1d] px-4 py-3 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:border-[#00D2FF] focus:outline-none"
             />
             <button
               type="submit"
               disabled={!input.trim() || isTyping}
-              className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25 transition-all hover:scale-105 active:scale-95 disabled:opacity-40 cursor-pointer"
+              aria-label="Send message"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-[#00D2FF] to-[#0066FF] text-white shadow-[0_4px_15px_rgba(0,102,255,0.28)] transition-all hover:brightness-110 disabled:opacity-40 cursor-pointer"
             >
               <HiPaperAirplane size={18} className="-rotate-45" />
             </button>

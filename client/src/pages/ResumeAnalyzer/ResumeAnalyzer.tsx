@@ -10,7 +10,7 @@ import {
   HiExclamationTriangle,
   HiLightBulb,
   HiArrowPath,
-  HiDocumentDuplicate,
+  HiXCircle,
 } from "react-icons/hi2";
 
 interface AnalysisResult {
@@ -145,7 +145,7 @@ const ResumeAnalyzer = () => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="max-w-4xl mx-auto pt-36 sm:pt-40 md:pt-44 pb-20 px-4"
+      className="max-w-5xl mx-auto pt-32 sm:pt-36 md:pt-40 pb-24 px-4 sm:px-6"
     >
       <SEO
         title="AI Resume Analyzer & Auditor | Real-Time PDF Parsing - NexoraLab"
@@ -162,44 +162,42 @@ const ResumeAnalyzer = () => {
       />
 
       {/* Header */}
-      <div className="text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-[#070e1b] px-4 py-1.5 text-xs font-bold text-cyan-400 mb-4 shadow-[0_0_15px_rgba(0,210,255,0.2)]">
+      <div className="text-center max-w-2xl mx-auto">
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#00D2FF] mb-4">
           <HiSparkles className="text-sm" />
-          <span>AI RECRUITER AUDITOR</span>
+          <span>AI Recruiter Auditor</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white font-['Outfit']">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-[-0.03em] leading-[1.1]">
           AI Resume{" "}
-          <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
             Analyzer & Auditor
           </span>
         </h1>
-        <p className="text-slate-300 text-sm sm:text-base mt-2 max-w-xl mx-auto font-normal">
+        <p className="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed">
           Upload your resume or paste your text to get real-time recruiter parsing metrics, formatting audits, and keyword match ratings.
         </p>
       </div>
 
       {/* Main Analysis Card */}
-      <div className="mt-8 rounded-3xl border border-slate-800 bg-[#070e1e]/95 p-6 sm:p-10 backdrop-blur-2xl shadow-2xl relative overflow-hidden">
-        <div className="absolute -top-[1px] left-1/4 right-1/4 h-[1px] bg-gradient-to-r from-transparent via-[#00D2FF] to-transparent pointer-events-none" />
-
+      <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-5 sm:p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
         {/* Upload Mode Selector */}
-        <div className="flex items-center justify-center gap-2 mb-6">
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
           <button
             onClick={() => setActiveTab("upload")}
-            className={`px-5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+            className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "upload"
-                ? "bg-[#00D2FF] text-black shadow-lg shadow-cyan-500/25"
-                : "bg-white/[0.04] text-slate-300 hover:bg-white/[0.08]"
+                ? "bg-gradient-to-r from-[#00D2FF] to-[#0066FF] text-white shadow-[0_4px_15px_rgba(0,102,255,0.28)]"
+                : "border border-white/[0.08] bg-white/[0.03] text-slate-300 hover:bg-white/[0.07]"
             }`}
           >
             Upload Resume (PDF/DOC/TXT)
           </button>
           <button
             onClick={() => setActiveTab("paste")}
-            className={`px-5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+            className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "paste"
-                ? "bg-[#00D2FF] text-black shadow-lg shadow-cyan-500/25"
-                : "bg-white/[0.04] text-slate-300 hover:bg-white/[0.08]"
+                ? "bg-gradient-to-r from-[#00D2FF] to-[#0066FF] text-white shadow-[0_4px_15px_rgba(0,102,255,0.28)]"
+                : "border border-white/[0.08] bg-white/[0.03] text-slate-300 hover:bg-white/[0.07]"
             }`}
           >
             Paste Raw Text
@@ -207,9 +205,9 @@ const ResumeAnalyzer = () => {
         </div>
 
         {activeTab === "upload" ? (
-          <div className="group relative border-2 border-dashed border-slate-700 rounded-2xl p-8 sm:p-10 text-center transition-all duration-300 hover:border-[#00D2FF] bg-[#0a1128]/50">
+          <div className="group relative border border-dashed border-white/[0.16] rounded-xl p-6 sm:p-10 text-center transition-colors hover:border-[#00D2FF]/60 bg-[#050814]/60">
             <div className="flex justify-center mb-3">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-r from-[#00D2FF]/20 to-[#7C3AED]/20 border border-cyan-500/30 text-2xl text-cyan-400">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-xl text-[#00D2FF]">
                 <HiArrowUpTray />
               </div>
             </div>
@@ -223,12 +221,12 @@ const ResumeAnalyzer = () => {
               type="file"
               accept=".pdf,.doc,.docx,.txt"
               onChange={handleFileChange}
-              className="mt-4 block w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#00D2FF] file:text-black hover:file:bg-[#00b4db] file:cursor-pointer"
+              className="mt-5 mx-auto block w-full max-w-sm text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border file:border-white/[0.1] file:text-xs file:font-semibold file:bg-white/[0.08] file:text-white hover:file:bg-white/[0.14] file:cursor-pointer"
             />
             {file && (
-              <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1 text-xs font-semibold text-emerald-400">
-                <HiCheckCircle className="text-sm" />
-                <span>{file.name} ({(file.size / 1024).toFixed(1)} KB)</span>
+              <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold text-emerald-400">
+                <HiCheckCircle className="text-sm shrink-0" />
+                <span className="truncate max-w-[260px] sm:max-w-md">{file.name} ({(file.size / 1024).toFixed(1)} KB)</span>
               </div>
             )}
           </div>
@@ -240,9 +238,9 @@ const ResumeAnalyzer = () => {
             <textarea
               value={pastedText}
               onChange={(e) => setPastedText(e.target.value)}
-              rows={6}
+              rows={7}
               placeholder="Paste your complete resume contents here..."
-              className="mt-2 w-full rounded-2xl border border-slate-700 bg-[#0a1128] p-4 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:border-[#00D2FF] focus:outline-none resize-none font-normal"
+              className="mt-2 w-full rounded-xl border border-white/[0.08] bg-[#050814]/80 p-4 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:border-[#00D2FF] focus:outline-none resize-none"
             />
           </div>
         )}
@@ -251,10 +249,10 @@ const ResumeAnalyzer = () => {
         <button
           onClick={runRealAnalysis}
           disabled={(!file && !pastedText.trim()) || loading}
-          className={`mt-6 w-full rounded-full py-3.5 text-sm font-bold text-white transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer ${
+          className={`mt-6 w-full rounded-xl py-3.5 text-sm font-bold text-white transition-all flex items-center justify-center gap-2 cursor-pointer ${
             (file || pastedText.trim()) && !loading
-              ? "bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] shadow-xl shadow-cyan-500/25 hover:scale-[1.02] active:scale-[0.98]"
-              : "bg-slate-800 text-slate-500 cursor-not-allowed"
+              ? "bg-gradient-to-r from-[#00D2FF] to-[#0066FF] shadow-[0_4px_20px_rgba(0,102,255,0.28)] hover:brightness-110"
+              : "border border-white/[0.08] bg-white/[0.04] text-slate-500 cursor-not-allowed"
           }`}
         >
           {loading ? (
@@ -276,93 +274,115 @@ const ResumeAnalyzer = () => {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mt-8 pt-8 border-t border-slate-800 space-y-6"
+              className="mt-8 pt-8 border-t border-white/[0.08] space-y-6"
             >
               {/* Overall Score Header */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="rounded-2xl border border-cyan-500/30 bg-cyan-950/20 p-5 text-center flex flex-col justify-center items-center">
-                  <span className="text-xs font-bold text-cyan-400 uppercase tracking-wider">Overall Health Score</span>
-                  <div className="mt-2 text-4xl sm:text-5xl font-black bg-gradient-to-r from-[#00D2FF] to-[#7C3AED] bg-clip-text text-transparent font-['Outfit']">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch">
+                <div className="rounded-xl border border-[#00D2FF]/25 bg-[#00D2FF]/[0.05] p-5 text-center flex flex-col justify-center items-center h-full">
+                  <span className="text-[11px] font-mono font-semibold text-[#00D2FF] uppercase tracking-[0.14em]">Overall Health Score</span>
+                  <div className="mt-2 text-4xl sm:text-5xl font-black bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
                     {result.overallScore}<span className="text-lg text-slate-400 font-normal">/100</span>
                   </div>
-                  <span className="mt-1 text-[11px] text-emerald-400 font-semibold">
-                    {result.overallScore >= 80 ? "🔥 Top 15% Recruiter Grade" : "⚠️ Needs Optimization"}
+                  <span className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400">
+                    {result.overallScore >= 80 ? (
+                      <>
+                        <HiCheckCircle className="text-sm shrink-0" />
+                        <span>Top 15% Recruiter Grade</span>
+                      </>
+                    ) : (
+                      <>
+                        <HiExclamationTriangle className="text-sm text-amber-400 shrink-0" />
+                        <span className="text-amber-300">Needs Optimization</span>
+                      </>
+                    )}
                   </span>
                 </div>
 
-                <div className="rounded-2xl border border-slate-800 bg-[#0a1128] p-5">
-                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Detected Target Profile</span>
-                  <p className="mt-2 text-sm sm:text-base font-bold text-white font-['Outfit']">{result.detectedRole}</p>
-                  <p className="text-xs text-slate-400 mt-1">Word count: {result.wordCount} words</p>
+                <div className="rounded-xl border border-white/[0.08] bg-[#050814]/70 p-5 flex flex-col justify-between h-full">
+                  <span className="text-[11px] font-mono font-semibold text-slate-400 uppercase tracking-[0.14em]">Detected Target Profile</span>
+                  <div>
+                    <p className="mt-2 text-sm sm:text-base font-bold text-white">{result.detectedRole}</p>
+                    <p className="text-xs text-slate-400 mt-1">Word count: {result.wordCount} words</p>
+                  </div>
                 </div>
 
-                <div className="rounded-2xl border border-slate-800 bg-[#0a1128] p-5">
-                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">ATS Keyword Match</span>
-                  <p className="mt-2 text-sm sm:text-base font-bold text-emerald-400">
-                    {result.keywordMatch.filter((k) => k.found).length} of {result.keywordMatch.length} Core Tech Detected
-                  </p>
-                  <p className="text-xs text-slate-400 mt-1">Weighted against tier-1 job listings</p>
+                <div className="rounded-xl border border-white/[0.08] bg-[#050814]/70 p-5 flex flex-col justify-between h-full">
+                  <span className="text-[11px] font-mono font-semibold text-slate-400 uppercase tracking-[0.14em]">ATS Keyword Match</span>
+                  <div>
+                    <p className="mt-2 text-sm sm:text-base font-bold text-emerald-400">
+                      {result.keywordMatch.filter((k) => k.found).length} of {result.keywordMatch.length} Core Tech Detected
+                    </p>
+                    <p className="text-xs text-slate-400 mt-1">Weighted against tier-1 job listings</p>
+                  </div>
                 </div>
               </div>
 
               {/* Keyword Breakdown */}
-              <div className="rounded-2xl border border-slate-800 bg-[#0a1128] p-5">
-                <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider mb-3">Core Industry Keyword Audit</h4>
+              <div className="rounded-xl border border-white/[0.08] bg-[#050814]/70 p-5">
+                <h4 className="text-[11px] font-mono font-semibold text-slate-300 uppercase tracking-[0.14em] mb-3.5">Core Industry Keyword Audit</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {result.keywordMatch.map((k) => (
                     <div
                       key={k.name}
-                      className={`flex items-center justify-between p-2.5 rounded-xl border text-xs ${
+                      className={`flex items-center justify-between p-3 rounded-xl border text-xs ${
                         k.found
-                          ? "border-emerald-500/30 bg-emerald-950/20 text-emerald-300"
-                          : "border-rose-500/30 bg-rose-950/20 text-rose-300"
+                          ? "border-emerald-500/25 bg-emerald-500/[0.06] text-emerald-300"
+                          : "border-rose-500/25 bg-rose-500/[0.06] text-rose-300"
                       }`}
                     >
-                      <div className="flex items-center gap-2">
-                        <span>{k.found ? "✓" : "✗"}</span>
-                        <span className="font-semibold text-white">{k.name}</span>
+                      <div className="flex items-center gap-2 min-w-0">
+                        {k.found ? (
+                          <HiCheckCircle className="text-sm text-emerald-400 shrink-0" />
+                        ) : (
+                          <HiXCircle className="text-sm text-rose-400 shrink-0" />
+                        )}
+                        <span className="font-semibold text-white truncate">{k.name}</span>
                       </div>
-                      <span className="text-[10px] opacity-80">{k.found ? "Detected" : "Missing"}</span>
+                      <span className="text-[10px] font-medium opacity-80 shrink-0 ml-2">{k.found ? "Detected" : "Missing"}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Section Audit */}
-              <div className="rounded-2xl border border-slate-800 bg-[#0a1128] p-5 space-y-3">
-                <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">Section-by-Section Structural Audit</h4>
+              <div className="rounded-xl border border-white/[0.08] bg-[#050814]/70 p-5 space-y-3">
+                <h4 className="text-[11px] font-mono font-semibold text-slate-300 uppercase tracking-[0.14em]">Section-by-Section Structural Audit</h4>
                 {result.sectionAudit.map((sec) => (
-                  <div key={sec.section} className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04]">
-                    <div className="mt-0.5 text-base">
+                  <div key={sec.section} className="flex items-start gap-3 p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+                    <div className="mt-0.5 text-base shrink-0">
                       {sec.status === "good" ? (
                         <HiCheckCircle className="text-emerald-400" />
                       ) : (
                         <HiExclamationTriangle className="text-amber-400" />
                       )}
                     </div>
-                    <div className="flex-1">
-                      <p className="text-xs font-bold text-white">{sec.section}</p>
-                      <p className="text-xs text-slate-300 mt-0.5">{sec.note}</p>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-xs font-bold text-white flex items-center gap-2">
+                        <HiDocumentText className="text-[#00D2FF] text-sm shrink-0" />
+                        <span>{sec.section}</span>
+                      </p>
+                      <p className="text-xs text-slate-400 mt-1 leading-relaxed">{sec.note}</p>
                     </div>
                   </div>
                 ))}
               </div>
 
               {/* AI Bullet Point Enhancements */}
-              <div className="rounded-2xl border border-purple-500/30 bg-purple-950/20 p-5 space-y-4">
+              <div className="rounded-xl border border-[#00D2FF]/20 bg-[#00D2FF]/[0.04] p-5 space-y-4">
                 <div className="flex items-center gap-2">
-                  <HiLightBulb className="text-purple-400 text-lg" />
-                  <h4 className="text-xs font-bold text-purple-300 uppercase tracking-wider">
+                  <HiLightBulb className="text-[#00D2FF] text-lg shrink-0" />
+                  <h4 className="text-[11px] font-mono font-semibold text-[#00D2FF] uppercase tracking-[0.14em]">
                     High-Impact AI Bullet Point Rewrites
                   </h4>
                 </div>
                 {result.bulletRewrites.map((b, i) => (
-                  <div key={i} className="rounded-xl border border-purple-500/20 bg-[#070e1e] p-3.5 space-y-2 text-xs">
-                    <p className="text-slate-400 line-through">"{b.original}"</p>
-                    <p className="text-emerald-300 font-semibold flex items-start gap-1.5">
-                      <span className="text-[#00D2FF]">→</span> "{b.improved}"
+                  <div key={i} className="rounded-xl border border-white/[0.08] bg-[#0a0f1d] p-4 space-y-2 text-xs">
+                    <p className="text-slate-500 line-through">&quot;{b.original}&quot;</p>
+                    <p className="text-emerald-300 font-semibold flex items-start gap-2">
+                      <span className="text-[#00D2FF] shrink-0">→</span>
+                      <span>&quot;{b.improved}&quot;</span>
                     </p>
-                    <p className="text-[11px] text-purple-300/80 italic">{b.rationale}</p>
+                    <p className="text-[11px] text-slate-400">{b.rationale}</p>
                   </div>
                 ))}
               </div>

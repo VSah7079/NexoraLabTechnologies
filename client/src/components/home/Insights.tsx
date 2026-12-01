@@ -31,36 +31,37 @@ const articles = [
 
 const Insights: React.FC = () => {
   return (
-    <section id="insights" className="relative overflow-hidden bg-transparent py-20 sm:py-28 border-t border-white/10">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-10">
+    <section id="insights" className="relative overflow-hidden bg-transparent py-20 sm:py-28 border-t border-white/[0.06]">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="max-w-4xl">
-          <div className="text-xs font-bold uppercase tracking-wider text-[#00D2FF] mb-2">
-            Engineering Insights
+        <div className="max-w-3xl space-y-3">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
+            <span>Engineering Insights</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white leading-tight font-['Outfit']">
-            Insights on software,{" "}
-            <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
-              AI, and cloud architecture
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-[1.12] tracking-[-0.03em] font-['Outfit']">
+            Notes on software,{" "}
+            <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
+              AI &amp; cloud architecture
             </span>
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-3xl">
-            Practical insights, engineering blueprints, and architectural perspectives from the NexoraLab technical team on building high-performance digital systems.
+          <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-normal max-w-2xl">
+            Architectural blueprints and technical writeups from the NexoraLab engineering team on shipping resilient systems.
           </p>
         </div>
 
         {/* 3 Articles Grid */}
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
           {articles.map((art, idx) => (
             <article
               key={idx}
-              className="group flex flex-col justify-between rounded-3xl border border-white/10 bg-[#070e1e]/90 p-7 backdrop-blur-xl transition hover:border-[#00D2FF]/40 hover:-translate-y-1 shadow-lg"
+              className="group flex flex-col justify-between h-full rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/80 p-6 sm:p-7 backdrop-blur-xl transition-all duration-200 hover:border-white/[0.16] hover:bg-[#0d1426] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
             >
               <div>
-                <span className="inline-block rounded-full bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 text-[11px] font-bold text-[#00D2FF] uppercase tracking-wider mb-4">
+                <span className="inline-block rounded-md bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 text-[10px] font-mono text-[#00D2FF] uppercase tracking-wider mb-4">
                   {art.category}
                 </span>
-                <h3 className="text-lg font-bold text-white group-hover:text-cyan-300 transition leading-snug">
+                <h3 className="text-lg font-semibold text-white group-hover:text-[#00D2FF] transition leading-snug font-['Outfit']">
                   {art.title}
                 </h3>
                 <p className="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed">
@@ -68,10 +69,10 @@ const Insights: React.FC = () => {
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/5">
+              <div className="mt-6 pt-4 border-t border-white/[0.06]">
                 <Link
                   to={art.link}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#00D2FF] hover:text-white transition"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00D2FF] hover:text-white transition"
                 >
                   <span>Read Article</span>
                   <HiArrowRight />
@@ -82,10 +83,10 @@ const Insights: React.FC = () => {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-12 text-center">
+        <div className="mt-10 text-center">
           <Link
             to="/insights"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-8 py-3.5 text-xs sm:text-sm font-semibold text-white backdrop-blur-md transition hover:border-[#00D2FF]/50 hover:bg-white/10"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.03] px-6 py-3 text-xs sm:text-sm font-semibold text-white transition hover:border-white/[0.2] hover:bg-white/[0.07]"
           >
             <span>View All Engineering Blogs</span>
             <HiArrowRight />

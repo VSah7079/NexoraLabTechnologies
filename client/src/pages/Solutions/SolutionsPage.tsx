@@ -1,17 +1,15 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import {
-  HiSparkles,
   HiCheckCircle,
   HiArrowUpRight,
   HiCpuChip,
-  HiDevicePhoneMobile,
-  HiComputerDesktop,
   HiBuildingOffice,
   HiTruck,
   HiShoppingBag,
   HiHeart,
   HiCurrencyDollar,
+  HiClock,
 } from "react-icons/hi2";
 import SEO from "@/components/common/SEO";
 import { useModal } from "@/context/ModalContext";
@@ -139,64 +137,66 @@ const SolutionsPage: React.FC = () => {
         canonical="https://nexoralabtechnologies.in/solutions"
       />
 
-      <div className="relative min-h-screen bg-transparent pt-36 sm:pt-40 md:pt-44 pb-20">
-        {/* Ambient Glows */}
-        <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[850px] h-[450px] rounded-full bg-[#0066FF]/08 blur-[180px] pointer-events-none" />
-        <div className="absolute top-[800px] left-10 w-[500px] h-[450px] rounded-full bg-[#7C3AED]/08 blur-[170px] pointer-events-none" />
+      <div className="relative min-h-screen bg-transparent pt-36 sm:pt-40 md:pt-44 pb-24">
+        {/* Subtle top radial spotlight */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[380px] rounded-full bg-[#0066FF]/[0.08] blur-[160px] pointer-events-none" />
 
-        <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-10">
+        <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-6">
-            <Link to="/" className="hover:text-[#00D2FF]">Home</Link>
+          <div className="flex items-center gap-2 text-xs font-mono text-slate-500 mb-6">
+            <Link to="/" className="hover:text-white transition-colors">Home</Link>
             <span>/</span>
             <span className="text-[#00D2FF]">Enterprise Solutions</span>
           </div>
 
           {/* Hero Header */}
-          <div className="max-w-4xl space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#00D2FF]">
-              <HiSparkles />
+          <div className="max-w-3xl space-y-4">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
               <span>Turnkey Industry Accelerators</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.15]">
-              Pre-Engineered <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">Enterprise Software & Industry Stacks</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.08] tracking-[-0.03em] font-['Outfit']">
+              Pre-engineered{" "}
+              <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
+                enterprise software stacks
+              </span>
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-3xl">
-              Accelerate your time-to-market by up to 60% with our proven, battle-tested architectural frameworks — customized to your exact business rules and branded for your enterprise.
+            <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-normal max-w-2xl">
+              Accelerate time-to-market by up to 60% with battle-tested architectural frameworks customized around your exact business rules and brand.
             </p>
           </div>
 
           {/* Solutions Grid */}
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             {turnkeySolutions.map((sol) => {
               const Icon = sol.icon;
               return (
                 <div
                   key={sol.id}
-                  className="rounded-3xl border border-white/10 bg-[#070e1e]/90 overflow-hidden backdrop-blur-xl transition-all duration-300 hover:border-[#00D2FF]/50 hover:shadow-[0_15px_40px_rgba(0,0,0,0.7),0_0_25px_rgba(0,210,255,0.15)] hover:-translate-y-1.5 flex flex-col justify-between group"
+                  className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 overflow-hidden backdrop-blur-xl transition-all duration-200 hover:border-white/[0.18] hover:bg-[#0d1426] flex flex-col justify-between h-full group shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                 >
                   <div>
                     {/* Visual Mockup Banner */}
-                    <div className="relative h-44 w-full overflow-hidden bg-slate-900 border-b border-white/10">
+                    <div className="relative h-44 w-full overflow-hidden bg-slate-900 border-b border-white/[0.08]">
                       <img
                         src={sol.image}
                         alt={sol.title}
                         className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#070e1e] via-[#070e1e]/30 to-transparent" />
-                      <span className="absolute top-3 right-3 rounded-full bg-[#070e1e]/80 border border-cyan-500/40 px-3 py-1 text-[10px] font-bold text-cyan-300 backdrop-blur-md">
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1d] via-[#0a0f1d]/35 to-transparent" />
+                      <span className="absolute top-3 right-3 rounded-md bg-[#050814]/85 border border-white/[0.12] px-2.5 py-1 text-[10px] font-mono text-[#00D2FF] backdrop-blur-md">
                         {sol.badge}
                       </span>
-                      <div className="absolute bottom-3 left-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#070e1e]/90 border border-cyan-500/30 text-[#00D2FF] text-xl backdrop-blur-md">
+                      <div className="absolute bottom-3 left-4 flex h-9 w-9 items-center justify-center rounded-lg bg-[#050814]/90 border border-white/[0.12] text-[#00D2FF] text-lg backdrop-blur-md">
                         <Icon />
                       </div>
                     </div>
 
                     <div className="p-6 pb-0">
-                      <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-cyan-300 transition-colors leading-snug">
+                      <h3 className="text-lg font-semibold text-white group-hover:text-[#00D2FF] transition-colors leading-snug font-['Outfit']">
                         {sol.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed font-normal">
@@ -205,27 +205,30 @@ const SolutionsPage: React.FC = () => {
                     </div>
 
                     <div className="p-6 pt-5">
-                      <div className="pt-4 border-t border-white/5 space-y-2">
-                      <span className="text-xs font-bold uppercase tracking-wider text-cyan-300 block mb-2">
-                        Core Architecture Features:
-                      </span>
-                      {sol.features.map((feat, idx) => (
-                        <div key={idx} className="flex items-center gap-2 text-xs text-slate-300">
-                          <HiCheckCircle className="text-[#00D2FF] text-sm shrink-0" />
-                          <span>{feat}</span>
-                        </div>
-                      ))}
+                      <div className="pt-4 border-t border-white/[0.06] space-y-2">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block mb-2">
+                          Core Architecture Features
+                        </span>
+                        {sol.features.map((feat, idx) => (
+                          <div key={idx} className="flex items-start gap-2 text-xs text-slate-300">
+                            <HiCheckCircle className="text-[#00D2FF] text-sm shrink-0 mt-0.5" />
+                            <span>{feat}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                  </div>
 
-                  <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <span className="text-xs text-slate-400 font-semibold">⚡ {sol.timeline}</span>
+                  <div className="px-6 py-4 bg-white/[0.02] border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-1.5 text-xs text-slate-400 font-mono">
+                      <HiClock className="text-[#00D2FF]" />
+                      {sol.timeline}
+                    </span>
                     <button
                       onClick={openQuoteModal}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00D2FF] to-[#0066FF] px-6 py-2.5 text-xs font-bold text-white shadow-md hover:brightness-110"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-4 py-2 text-xs font-semibold text-white shadow-[0_6px_18px_-6px_rgba(0,102,255,0.45)] hover:brightness-110 cursor-pointer transition"
                     >
-                      <span>Request Solution Demo</span>
+                      <span>Request Demo</span>
                       <HiArrowUpRight />
                     </button>
                   </div>
@@ -235,16 +238,16 @@ const SolutionsPage: React.FC = () => {
           </div>
 
           {/* Bottom Pre-Footer CTA */}
-          <div className="mt-20 rounded-3xl border border-white/10 bg-gradient-to-r from-[#091630] via-[#060e20] to-[#040914] p-8 sm:p-12 text-center flex flex-col items-center justify-center gap-6 shadow-2xl">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white max-w-2xl">
+          <div className="mt-20 rounded-2xl border border-white/[0.1] bg-gradient-to-b from-[#0c1428] to-[#070b16] p-8 sm:p-14 text-center flex flex-col items-center justify-center gap-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white max-w-2xl font-['Outfit'] tracking-[-0.02em]">
               Need a Custom Stacking Architecture?
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-              We customize any solution to your exact database requirements, branding, and local market payment integrations.
+            <p className="text-xs sm:text-sm text-slate-400 max-w-xl leading-relaxed">
+              We tailor every solution to your exact database schema, branding, and regional payment integrations.
             </p>
             <button
               onClick={openQuoteModal}
-              className="rounded-full bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] px-10 py-4 text-sm font-bold text-white shadow-[0_0_30px_rgba(0,210,255,0.4)] transition hover:scale-105 active:scale-95"
+              className="w-full sm:w-auto rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-8 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(0,102,255,0.5)] transition hover:brightness-110 active:scale-[0.98] cursor-pointer"
             >
               Consult Solutions Team →
             </button>

@@ -201,7 +201,7 @@ const QuotePage: React.FC = () => {
 
 
   return (
-    <div className="relative min-h-screen bg-[#040813] text-slate-100 pt-36 sm:pt-40 md:pt-44 pb-24 overflow-hidden">
+    <div className="relative min-h-screen bg-transparent text-slate-100 pt-36 sm:pt-40 md:pt-44 pb-24 overflow-hidden">
       <SEO
         title="Request Project Quote & Scoping | NexoraLab Technologies"
         description="Get a guaranteed 24-hour custom software, mobile app, or AI project estimate from NexoraLab Technologies in Siwan, Bihar, India. Milestone-driven pricing, strict NDAs, and 100% IP transfer."
@@ -216,112 +216,84 @@ const QuotePage: React.FC = () => {
         canonical="https://nexoralabtechnologies.in/quote"
       />
 
-      {/* Background Ambient Glows */}
-      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full bg-[#00D2FF]/10 blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-20 right-10 w-[600px] h-[400px] rounded-full bg-[#7C3AED]/10 blur-[150px] pointer-events-none" />
+      {/* Subtle top spotlight */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[380px] rounded-full bg-[#0066FF]/[0.08] blur-[160px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header Breadcrumbs & Title */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#00D2FF] mb-4">
-            <HiSparkles className="text-sm" />
-            <span>ENTERPRISE ESTIMATION & SCOPING</span>
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF] mb-4">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
+            <span>Estimation &amp; Scoping</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-black text-white font-['Outfit'] tracking-tight leading-tight">
-            Build Scalable Software with{" "}
-            <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
+          <h1 className="text-3xl sm:text-5xl font-bold text-white font-['Outfit'] tracking-[-0.03em] leading-[1.1]">
+            Build scalable software with{" "}
+            <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
               NexoraLab
             </span>
           </h1>
 
-          <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
-            Turn your product vision into production reality. Receive a comprehensive scope breakdown, milestone timeline, and fixed budget estimate within 24 hours.
+          <p className="mt-4 text-sm sm:text-base text-slate-400 leading-relaxed font-normal">
+            Turn your product vision into production software. Receive a clear scope breakdown, sprint timeline, and budget estimate within 24 hours.
           </p>
         </div>
 
         {/* 2-Column Main Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Guarantees & Lifecycle */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-3xl border border-white/15 bg-gradient-to-br from-[#0c1835] via-[#081226] to-[#040813] p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 -mr-16 -mt-16 w-52 h-52 rounded-full bg-[#00D2FF]/15 blur-3xl pointer-events-none" />
-
-              <h2 className="text-xl font-black text-white font-['Outfit'] mb-4 flex items-center gap-2">
-                <HiShieldCheck className="text-[#00D2FF] text-2xl" />
+          <div className="lg:col-span-5 space-y-5">
+            <div className="rounded-2xl border border-white/[0.09] bg-[#0a0f1d]/90 p-6 sm:p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] relative overflow-hidden">
+              <h2 className="text-lg font-bold text-white font-['Outfit'] mb-4 flex items-center gap-2">
+                <HiShieldCheck className="text-[#00D2FF] text-xl" />
                 <span>Enterprise Delivery Commitments</span>
               </h2>
 
-              <div className="space-y-4 text-xs sm:text-sm text-slate-200">
-                <div className="flex items-start gap-3 rounded-2xl bg-white/[0.03] border border-white/5 p-3.5">
-                  <HiCheckCircle className="text-[#00D2FF] text-xl shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="font-bold text-white">Guaranteed 24-Hour Scoping</h3>
-                    <p className="text-slate-400 text-xs mt-0.5 font-normal">
-                      Receive comprehensive architecture blueprints and milestone-based cost options.
-                    </p>
+              <div className="space-y-3 text-xs sm:text-sm text-slate-200">
+                {[
+                  { title: "Guaranteed 24-Hour Scoping", desc: "Receive clear architecture blueprints and milestone-based cost options." },
+                  { title: "100% IP & Code Ownership", desc: "Full copyright transfer, repository access, and documentation included." },
+                  { title: "ISO 9001 & ISO 27001 Security", desc: "Zero-trust architecture standards, security audits, and bilateral NDAs." },
+                  { title: "Dedicated In-House Pods", desc: "Senior architects, full-stack engineers, designers, and QA specialists." },
+                ].map((item, idx) => (
+                  <div key={idx} className="flex items-start gap-3 rounded-xl bg-white/[0.02] border border-white/[0.06] p-3.5">
+                    <HiCheckCircle className="text-[#00D2FF] text-lg shrink-0 mt-0.5" />
+                    <div>
+                      <h3 className="font-semibold text-white text-xs sm:text-sm">{item.title}</h3>
+                      <p className="text-slate-400 text-xs mt-0.5 font-normal">{item.desc}</p>
+                    </div>
                   </div>
-                </div>
-
-                <div className="flex items-start gap-3 rounded-2xl bg-white/[0.03] border border-white/5 p-3.5">
-                  <HiCheckCircle className="text-[#00D2FF] text-xl shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="font-bold text-white">100% IP & Code Ownership</h3>
-                    <p className="text-slate-400 text-xs mt-0.5 font-normal">
-                      Full copyright transfer, repository access, and all documentation provided.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 rounded-2xl bg-white/[0.03] border border-white/5 p-3.5">
-                  <HiCheckCircle className="text-[#00D2FF] text-xl shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="font-bold text-white">ISO 9001 & ISO 27001 Security</h3>
-                    <p className="text-slate-400 text-xs mt-0.5 font-normal">
-                      Enterprise security guardrails, zero-trust architecture, and strict NDAs.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 rounded-2xl bg-white/[0.03] border border-white/5 p-3.5">
-                  <HiCheckCircle className="text-[#00D2FF] text-xl shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="font-bold text-white">Dedicated In-House Pods</h3>
-                    <p className="text-slate-400 text-xs mt-0.5 font-normal">
-                      Senior architects, full-stack engineers, UI/UX designers, and QA specialists.
-                    </p>
-                  </div>
-                </div>
+                ))}
               </div>
 
               {/* Direct Support Contacts */}
-              <div className="mt-6 pt-5 border-t border-white/10 space-y-3 text-xs">
-                <h4 className="text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+              <div className="mt-6 pt-5 border-t border-white/[0.07] space-y-3 text-xs">
+                <h4 className="text-[11px] font-mono uppercase tracking-wider text-[#00D2FF]">
                   Direct Engineering Inquiries
                 </h4>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-slate-300">
                   <a
                     href="mailto:nexoralabtechnologies@gmail.com"
-                    className="inline-flex items-center gap-2 hover:text-[#00D2FF] transition"
+                    className="inline-flex items-center gap-2 hover:text-white transition break-all"
                   >
-                    <HiEnvelope className="text-cyan-400 text-sm" />
+                    <HiEnvelope className="text-[#00D2FF] text-sm shrink-0" />
                     <span>nexoralabtechnologies@gmail.com</span>
                   </a>
                   <a
                     href="tel:+917079884369"
-                    className="inline-flex items-center gap-2 hover:text-[#00D2FF] transition"
+                    className="inline-flex items-center gap-2 hover:text-white transition shrink-0"
                   >
-                    <HiPhone className="text-cyan-400 text-sm" />
+                    <HiPhone className="text-[#00D2FF] text-sm shrink-0" />
                     <span>+91 70798 84369</span>
                   </a>
                 </div>
 
-                <div className="pt-2 flex items-center justify-between gap-2">
+                <div className="pt-1">
                   <a
                     href="https://wa.me/917079884369?text=Hi%20NexoraLab%2C%20I%20would%20like%20to%20discuss%20a%20project%20quote."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-950/40 border border-emerald-500/30 py-2.5 text-xs font-bold text-emerald-300 hover:bg-emerald-900/40 transition"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500/[0.08] border border-emerald-500/20 py-2.5 text-xs font-semibold text-emerald-400 hover:bg-emerald-500/[0.15] transition"
                   >
                     <FaWhatsapp className="text-base" />
                     <span>Chat on WhatsApp</span>
@@ -331,16 +303,16 @@ const QuotePage: React.FC = () => {
             </div>
 
             {/* Book Engineering Call Card */}
-            <div className="rounded-3xl border border-cyan-500/20 bg-[#07132a]/90 p-6 flex items-center justify-between shadow-lg">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h4 className="text-sm font-bold text-white">Prefer a live architecture call?</h4>
+                <h4 className="text-sm font-semibold text-white">Prefer a live architecture call?</h4>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  Schedule a 30-minute discovery consultation with our principal architect.
+                  Schedule a free 30-minute discovery session with our principal architect.
                 </p>
               </div>
               <Link
                 to="/meeting"
-                className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-cyan-500/15 border border-cyan-500/30 px-4 py-2 text-xs font-bold text-cyan-300 hover:bg-cyan-500/25 transition ml-3"
+                className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/[0.04] border border-white/[0.1] px-4 py-2 text-xs font-semibold text-[#00D2FF] hover:bg-white/[0.08] hover:text-white transition"
               >
                 <span>Book Call</span>
                 <HiArrowRight />
@@ -350,28 +322,28 @@ const QuotePage: React.FC = () => {
 
           {/* Right Column: Full Page Quote Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-white/15 bg-[#060b18]/95 p-6 sm:p-10 shadow-2xl backdrop-blur-2xl">
+            <div className="rounded-2xl border border-white/[0.09] bg-[#0a0f1d]/90 p-6 sm:p-9 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-2xl">
               {isSuccess ? (
-                <div className="text-center py-16 px-4">
-                  <div className="flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 mx-auto mb-6 shadow-[0_0_40px_rgba(16,185,129,0.35)]">
-                    <HiCheckCircle className="text-5xl" />
+                <div className="text-center py-14 px-4">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mx-auto mb-5">
+                    <HiCheckCircle className="text-4xl" />
                   </div>
-                  <h3 className="text-3xl font-black text-white font-['Outfit']">
-                    Request Received Successfully!
+                  <h3 className="text-2xl sm:text-3xl font-bold text-white font-['Outfit']">
+                    Request Received!
                   </h3>
-                  <p className="mt-3 text-base text-slate-300 max-w-lg mx-auto leading-relaxed">
-                    Thank you for reaching out to NexoraLab Technologies. Our principal engineering architect is currently reviewing your project requirements and will respond within <strong>24 hours</strong> with a technical roadmap and estimate.
+                  <p className="mt-3 text-sm sm:text-base text-slate-400 max-w-lg mx-auto leading-relaxed">
+                    Thank you for contacting NexoraLab Technologies. Our solutions architect is reviewing your scope and will respond within <strong className="text-white">24 hours</strong>.
                   </p>
-                  <div className="mt-6 inline-flex items-center gap-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20 px-5 py-2.5 text-xs font-bold text-cyan-300">
-                    <HiClock className="text-base" />
-                    <span>Average Enterprise Response Time: Under 4 Business Hours</span>
+                  <div className="mt-6 inline-flex items-center gap-2 rounded-lg bg-white/[0.04] border border-white/[0.08] px-4 py-2 text-xs font-mono text-[#00D2FF]">
+                    <HiClock className="text-sm" />
+                    <span>Average Response Time: Under 4 Business Hours</span>
                   </div>
-                  <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+                  <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
                     <Link
                       to="/services"
-                      className="rounded-full bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] px-8 py-3 text-sm font-bold text-white shadow-lg hover:scale-105 transition"
+                      className="w-full sm:w-auto rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgba(0,102,255,0.45)] hover:brightness-110 transition"
                     >
-                      Explore Our 12 Services →
+                      Explore All Services →
                     </Link>
                     <button
                       onClick={() => {
@@ -388,7 +360,7 @@ const QuotePage: React.FC = () => {
                           _hp: "",
                         });
                       }}
-                      className="rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-bold text-slate-300 hover:text-white hover:bg-white/10 transition"
+                      className="w-full sm:w-auto rounded-xl border border-white/[0.1] bg-white/[0.03] px-6 py-3 text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/[0.07] transition cursor-pointer"
                     >
                       Submit Another Request
                     </button>
@@ -396,17 +368,16 @@ const QuotePage: React.FC = () => {
                 </div>
               ) : (
                 <div>
-                  <div className="mb-8 pb-4 border-b border-white/10">
-                    <h2 className="text-2xl sm:text-3xl font-black text-white font-['Outfit'] tracking-tight">
+                  <div className="mb-7 pb-4 border-b border-white/[0.06]">
+                    <h2 className="text-xl sm:text-2xl font-bold text-white font-['Outfit'] tracking-tight">
                       Request a Project Quote
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-400 mt-1">
-                      Fill out the form below to receive a custom architecture blueprint and budget estimate.
+                      Fill out the form below to receive a tailored architecture plan and estimate.
                     </p>
                   </div>
 
                   <form onSubmit={handleSubmit} className="space-y-5">
-                    {/* Anti-Spam Bot Honeypot Field */}
                     <input
                       type="text"
                       name="_hp"
@@ -421,19 +392,19 @@ const QuotePage: React.FC = () => {
                     {/* Full Name & Email */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-medium text-slate-300 mb-1.5">
                           Full Name <span className="text-rose-400">*</span>
                         </label>
                         <div className="relative flex items-center">
-                          <HiUser className="absolute left-3.5 text-slate-400 text-base pointer-events-none" />
+                          <HiUser className="absolute left-3.5 text-slate-500 text-base pointer-events-none" />
                           <input
                             type="text"
                             name="name"
                             value={formData.name}
                             onChange={handleChange}
                             placeholder="John Doe"
-                            className={`w-full rounded-xl border bg-[#091122] py-3 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none transition focus:border-[#00D2FF] focus:bg-[#0c1830] focus:ring-2 focus:ring-cyan-500/20 ${
-                              errors.name ? "border-rose-500" : "border-white/15"
+                            className={`w-full rounded-xl border bg-white/[0.03] py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none transition ${
+                              errors.name ? "border-rose-500" : "border-white/[0.1] focus:border-[#00D2FF]/60"
                             }`}
                           />
                         </div>
@@ -441,19 +412,19 @@ const QuotePage: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-medium text-slate-300 mb-1.5">
                           Work Email <span className="text-rose-400">*</span>
                         </label>
                         <div className="relative flex items-center">
-                          <HiEnvelope className="absolute left-3.5 text-slate-400 text-base pointer-events-none" />
+                          <HiEnvelope className="absolute left-3.5 text-slate-500 text-base pointer-events-none" />
                           <input
                             type="email"
                             name="email"
                             value={formData.email}
                             onChange={handleChange}
                             placeholder="name@company.com"
-                            className={`w-full rounded-xl border bg-[#091122] py-3 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none transition focus:border-[#00D2FF] focus:bg-[#0c1830] focus:ring-2 focus:ring-cyan-500/20 ${
-                              errors.email ? "border-rose-500" : "border-white/15"
+                            className={`w-full rounded-xl border bg-white/[0.03] py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none transition ${
+                              errors.email ? "border-rose-500" : "border-white/[0.1] focus:border-[#00D2FF]/60"
                             }`}
                           />
                         </div>
@@ -464,17 +435,17 @@ const QuotePage: React.FC = () => {
                     {/* Country Code & Phone */}
                     <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
                       <div className="sm:col-span-5">
-                        <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-medium text-slate-300 mb-1.5">
                           Country Code
                         </label>
                         <select
                           name="countryCode"
                           value={formData.countryCode}
                           onChange={handleChange}
-                          className="w-full rounded-xl border border-white/15 bg-[#091122] py-3 px-3.5 text-sm text-white outline-none transition focus:border-[#00D2FF] focus:bg-[#0c1830] cursor-pointer"
+                          className="w-full rounded-xl border border-white/[0.1] bg-[#0d1426] py-2.5 px-3.5 text-sm text-white outline-none transition focus:border-[#00D2FF]/60 cursor-pointer"
                         >
                           {Object.entries(phoneRules).map(([code, rule]) => (
-                            <option key={code} value={code} className="bg-[#091122] text-white">
+                            <option key={code} value={code} className="bg-[#0a0f1d] text-white">
                               {rule.label}
                             </option>
                           ))}
@@ -482,11 +453,11 @@ const QuotePage: React.FC = () => {
                       </div>
 
                       <div className="sm:col-span-7">
-                        <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-medium text-slate-300 mb-1.5">
                           Mobile / WhatsApp Number <span className="text-rose-400">*</span>
                         </label>
                         <div className="relative flex items-center">
-                          <HiPhone className="absolute left-3.5 text-slate-400 text-base pointer-events-none" />
+                          <HiPhone className="absolute left-3.5 text-slate-500 text-base pointer-events-none" />
                           <input
                             type="tel"
                             name="phone"
@@ -494,8 +465,8 @@ const QuotePage: React.FC = () => {
                             onChange={handleChange}
                             placeholder={currentRule.placeholder}
                             maxLength={currentRule.max}
-                            className={`w-full rounded-xl border bg-[#091122] py-3 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none transition focus:border-[#00D2FF] focus:bg-[#0c1830] focus:ring-2 focus:ring-cyan-500/20 ${
-                              errors.phone ? "border-rose-500" : "border-white/15"
+                            className={`w-full rounded-xl border bg-white/[0.03] py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none transition ${
+                              errors.phone ? "border-rose-500" : "border-white/[0.1] focus:border-[#00D2FF]/60"
                             }`}
                           />
                         </div>
@@ -506,22 +477,22 @@ const QuotePage: React.FC = () => {
                     {/* Service & Budget */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-medium text-slate-300 mb-1.5">
                           Select Service <span className="text-rose-400">*</span>
                         </label>
                         <select
                           name="service"
                           value={formData.service}
                           onChange={handleChange}
-                          className={`w-full rounded-xl border bg-[#091122] py-3 px-3.5 text-sm text-white outline-none transition focus:border-[#00D2FF] focus:bg-[#0c1830] cursor-pointer ${
-                            errors.service ? "border-rose-500" : "border-white/15"
+                          className={`w-full rounded-xl border bg-[#0d1426] py-2.5 px-3.5 text-sm text-white outline-none transition cursor-pointer ${
+                            errors.service ? "border-rose-500" : "border-white/[0.1] focus:border-[#00D2FF]/60"
                           }`}
                         >
-                          <option value="" disabled className="bg-[#091122] text-slate-400">
+                          <option value="" disabled className="bg-[#0a0f1d] text-slate-400">
                             Select Engineering Service
                           </option>
                           {serviceOptions.map((svc) => (
-                            <option key={svc} value={svc} className="bg-[#091122] text-white">
+                            <option key={svc} value={svc} className="bg-[#0a0f1d] text-white">
                               {svc}
                             </option>
                           ))}
@@ -530,20 +501,20 @@ const QuotePage: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-medium text-slate-300 mb-1.5">
                           Estimated Budget
                         </label>
                         <select
                           name="budget"
                           value={formData.budget}
                           onChange={handleChange}
-                          className="w-full rounded-xl border border-white/15 bg-[#091122] py-3 px-3.5 text-sm text-white outline-none transition focus:border-[#00D2FF] focus:bg-[#0c1830] cursor-pointer"
+                          className="w-full rounded-xl border border-white/[0.1] bg-[#0d1426] py-2.5 px-3.5 text-sm text-white outline-none transition focus:border-[#00D2FF]/60 cursor-pointer"
                         >
-                          <option value="" className="bg-[#091122] text-slate-400">
+                          <option value="" className="bg-[#0a0f1d] text-slate-400">
                             Select Budget Range
                           </option>
                           {budgetOptions.map((b) => (
-                            <option key={b} value={b} className="bg-[#091122] text-white">
+                            <option key={b} value={b} className="bg-[#0a0f1d] text-white">
                               {b}
                             </option>
                           ))}
@@ -553,7 +524,7 @@ const QuotePage: React.FC = () => {
 
                     {/* Timeline Selection */}
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                      <label className="block text-xs font-medium text-slate-300 mb-1.5">
                         Target Launch Timeline
                       </label>
                       <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -562,10 +533,10 @@ const QuotePage: React.FC = () => {
                             key={t}
                             type="button"
                             onClick={() => setFormData((prev) => ({ ...prev, timeline: t }))}
-                            className={`py-2 px-2.5 rounded-xl text-xs font-bold border transition text-center cursor-pointer ${
+                            className={`py-2 px-2.5 rounded-lg text-xs font-medium border transition text-center cursor-pointer ${
                               formData.timeline === t
-                                ? "bg-cyan-500/20 border-cyan-400 text-cyan-300 shadow-sm"
-                                : "border-white/10 bg-white/[0.02] text-slate-300 hover:bg-white/5 hover:text-white"
+                                ? "bg-white text-[#050814] border-white font-semibold"
+                                : "border-white/[0.08] bg-white/[0.02] text-slate-400 hover:bg-white/[0.06] hover:text-white"
                             }`}
                           >
                             {t}
@@ -576,8 +547,8 @@ const QuotePage: React.FC = () => {
 
                     {/* Project Message / Brief */}
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
-                        Project Brief & Technical Requirements
+                      <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                        Project Brief &amp; Technical Requirements
                       </label>
                       <textarea
                         name="message"
@@ -585,7 +556,7 @@ const QuotePage: React.FC = () => {
                         value={formData.message}
                         onChange={handleChange}
                         placeholder="Describe your product vision, key features, target audience, preferred tech stack, or existing architecture..."
-                        className="w-full rounded-xl border border-white/15 bg-[#091122] py-3 px-4 text-sm text-white placeholder-slate-500 outline-none transition focus:border-[#00D2FF] focus:bg-[#0c1830] focus:ring-2 focus:ring-cyan-500/20"
+                        className="w-full rounded-xl border border-white/[0.1] bg-white/[0.03] py-3 px-4 text-sm text-white placeholder-slate-500 outline-none transition focus:border-[#00D2FF]/60"
                       />
                     </div>
 
@@ -599,14 +570,15 @@ const QuotePage: React.FC = () => {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full rounded-2xl bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] py-4 text-sm font-black tracking-wider uppercase text-white shadow-[0_0_30px_rgba(0,210,255,0.4)] transition-all hover:shadow-[0_0_50px_rgba(0,102,255,0.6)] hover:brightness-110 active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
+                      className="w-full rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(0,102,255,0.5)] transition-all hover:brightness-110 active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
                     >
-                      <span>{isSubmitting ? "Generating Custom Estimate..." : "SUBMIT PROJECT ESTIMATION REQUEST"}</span>
+                      <span>{isSubmitting ? "Generating Custom Estimate..." : "Submit Project Estimate Request"}</span>
                       <HiArrowRight className="text-base" />
                     </button>
 
-                    <p className="text-[11px] text-center text-slate-500 mt-2 font-normal">
-                      🔒 Your data is protected by strict mutual NDAs and will never be shared.
+                    <p className="text-[11px] text-center text-slate-500 mt-2 font-normal inline-flex items-center justify-center gap-1.5 w-full">
+                      <HiShieldCheck className="text-[#00D2FF]" />
+                      <span>Protected by strict mutual NDAs and never shared.</span>
                     </p>
                   </form>
                 </div>
@@ -616,23 +588,23 @@ const QuotePage: React.FC = () => {
         </div>
 
         {/* FAQs Section */}
-        <div className="mt-20 pt-12 border-t border-white/10">
+        <div className="mt-20 pt-16 border-t border-white/[0.06]">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#00D2FF]">
-              FREQUENTLY ASKED QUESTIONS
+            <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
+              Frequently Asked Questions
             </span>
-            <h3 className="text-2xl sm:text-3xl font-black text-white font-['Outfit'] mt-1">
-              Project Estimation & Scoping FAQs
+            <h3 className="text-2xl sm:text-3xl font-bold text-white font-['Outfit'] mt-2">
+              Project Estimation &amp; Scoping FAQs
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl mx-auto items-stretch">
             {quoteFaqs.map((faq, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl border border-white/10 bg-[#060b18]/80 p-6 backdrop-blur-sm"
+                className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/80 p-6 backdrop-blur-sm h-full"
               >
-                <h4 className="text-sm font-bold text-white mb-2">{faq.q}</h4>
+                <h4 className="text-sm font-semibold text-white mb-2 font-['Outfit']">{faq.q}</h4>
                 <p className="text-xs text-slate-400 leading-relaxed font-normal">{faq.a}</p>
               </div>
             ))}

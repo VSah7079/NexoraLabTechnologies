@@ -123,50 +123,46 @@ const Process: React.FC = () => {
   };
 
   return (
-    <section id="how-we-work" className="relative overflow-hidden bg-transparent py-20 sm:py-28 border-t border-white/10">
-      {/* Background Lighting */}
-      <div className="absolute top-1/3 left-10 w-96 h-96 rounded-full bg-[#00D2FF]/5 blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-[#7C3AED]/5 blur-[140px] pointer-events-none" />
-
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-10">
+    <section id="how-we-work" className="relative overflow-hidden bg-transparent py-20 sm:py-28 border-t border-white/[0.06]">
+      <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-4xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#00D2FF]">
+          <div className="max-w-3xl space-y-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
-              <span>ENGINEERING METHODOLOGY</span>
+              <span>Engineering Methodology</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.18] font-['Outfit'] tracking-tight">
-              How We Build &{" "}
-              <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
-                Scale Your Software
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.12] tracking-[-0.03em] font-['Outfit']">
+              How we build &amp;{" "}
+              <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
+                scale your software
               </span>
             </h2>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-3xl">
-              We follow a milestone-driven product engineering lifecycle that combines strategic discovery, user-centric design, robust full-stack engineering, and continuous SLA monitoring.
+            <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-normal max-w-2xl">
+              A milestone-driven engineering lifecycle combining technical discovery, clean system design, agile sprints, and 24/7 SRE reliability.
             </p>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               onClick={prevStep}
               aria-label="Previous step"
-              className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-[#070e1e]/80 text-white transition hover:border-[#00D2FF] hover:text-[#00D2FF] hover:bg-[#00D2FF]/10 active:scale-95 cursor-pointer shadow-lg"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.1] bg-[#0a0f1d] text-slate-300 transition hover:border-white/[0.2] hover:text-white cursor-pointer"
             >
-              <HiArrowLeft className="text-lg" />
+              <HiArrowLeft className="text-base" />
             </button>
             <button
               onClick={nextStep}
               aria-label="Next step"
-              className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-[#070e1e]/80 text-white transition hover:border-[#00D2FF] hover:text-[#00D2FF] hover:bg-[#00D2FF]/10 active:scale-95 cursor-pointer shadow-lg"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.1] bg-[#0a0f1d] text-slate-300 transition hover:border-white/[0.2] hover:text-white cursor-pointer"
             >
-              <HiArrowRight className="text-lg" />
+              <HiArrowRight className="text-base" />
             </button>
           </div>
         </div>
 
         {/* Step Progression Tabs Rail */}
-        <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 items-stretch">
+        <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 items-stretch">
           {steps.map((item, index) => {
             const StepIcon = item.icon;
             const isActive = activeStep === index;
@@ -174,30 +170,29 @@ const Process: React.FC = () => {
               <button
                 key={item.id}
                 onClick={() => setActiveStep(index)}
-                className={`group relative flex flex-col justify-between h-full min-h-[140px] sm:min-h-[148px] rounded-2xl border p-4 sm:p-5 text-left transition-all duration-300 cursor-pointer overflow-hidden backdrop-blur-xl ${
+                className={`group relative flex flex-col justify-between h-full min-h-[136px] rounded-2xl border p-4 sm:p-5 text-left transition-all duration-200 cursor-pointer overflow-hidden backdrop-blur-xl ${
                   isActive
-                    ? "border-cyan-400 bg-gradient-to-b from-[#0c2246] via-[#081530] to-[#050b18] shadow-[0_0_30px_rgba(0,210,255,0.28),0_10px_25px_rgba(0,0,0,0.8)]"
-                    : "border-white/10 bg-[#070e1e]/85 hover:border-cyan-500/40 hover:bg-[#0a1530] shadow-md"
+                    ? "border-[#00D2FF]/50 bg-[#0d162c] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                    : "border-white/[0.08] bg-[#0a0f1d]/80 hover:border-white/[0.16] hover:bg-[#0d1426]"
                 }`}
               >
-                {/* Active Top Glow Line */}
                 {isActive && (
-                  <div className="absolute -top-[1px] left-1/4 right-1/4 h-[2px] bg-gradient-to-r from-transparent via-[#00D2FF] to-transparent pointer-events-none" />
+                  <div className="absolute -top-[1px] left-1/4 right-1/4 h-[1px] bg-gradient-to-r from-transparent via-[#00D2FF] to-transparent pointer-events-none" />
                 )}
 
                 <div className="flex items-center justify-between mb-3 w-full">
                   <div
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-300 ${
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all duration-200 ${
                       isActive
-                        ? "bg-gradient-to-tr from-[#00D2FF] to-[#0066FF] text-white shadow-[0_0_15px_rgba(0,210,255,0.4)]"
-                        : "bg-white/[0.05] border border-white/10 text-slate-300 group-hover:border-cyan-400/40 group-hover:text-cyan-300 group-hover:bg-cyan-500/10"
+                        ? "bg-white text-[#050814]"
+                        : "bg-white/[0.04] border border-white/[0.08] text-[#00D2FF]"
                     }`}
                   >
-                    <StepIcon className="text-lg" />
+                    <StepIcon className="text-base" />
                   </div>
                   <span
-                    className={`font-mono text-xs font-black transition-colors ${
-                      isActive ? "text-[#00D2FF]" : "text-slate-500 group-hover:text-slate-400"
+                    className={`font-mono text-xs font-semibold transition-colors ${
+                      isActive ? "text-[#00D2FF]" : "text-slate-500"
                     }`}
                   >
                     {item.step}
@@ -206,17 +201,13 @@ const Process: React.FC = () => {
 
                 <div className="w-full">
                   <h3
-                    className={`text-xs sm:text-sm font-bold leading-snug transition-colors line-clamp-2 ${
-                      isActive ? "text-white" : "text-slate-200 group-hover:text-white"
+                    className={`text-xs sm:text-sm font-semibold leading-snug transition-colors line-clamp-2 ${
+                      isActive ? "text-white" : "text-slate-300 group-hover:text-white"
                     }`}
                   >
                     {item.title}
                   </h3>
-                  <p
-                    className={`text-[11px] mt-1.5 font-medium transition-colors ${
-                      isActive ? "text-cyan-300" : "text-slate-400 group-hover:text-slate-300"
-                    }`}
-                  >
+                  <p className="text-[11px] font-mono mt-1.5 text-slate-500">
                     {item.duration}
                   </p>
                 </div>
@@ -226,51 +217,51 @@ const Process: React.FC = () => {
         </div>
 
         {/* Interactive Active Step Detail Card */}
-        <div className="mt-8">
+        <div className="mt-6">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeStep}
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.35 }}
-              className="rounded-3xl border border-white/15 bg-gradient-to-br from-[#091632] via-[#060e20] to-[#030610] p-6 sm:p-10 lg:p-12 shadow-2xl backdrop-blur-2xl"
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.25 }}
+              className="rounded-2xl border border-white/[0.09] bg-[#0a0f1d]/90 p-6 sm:p-10 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                 {/* Left Overview */}
                 <div className="lg:col-span-7">
-                  <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span className="flex h-8 items-center gap-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 px-3.5 text-xs font-bold text-[#00D2FF]">
-                      <Icon className="text-sm" />
+                  <div className="flex flex-wrap items-center gap-2.5 mb-4">
+                    <span className="inline-flex h-7 items-center gap-1.5 rounded-lg bg-[#00D2FF]/10 border border-[#00D2FF]/20 px-3 text-[11px] font-mono font-semibold text-[#00D2FF]">
+                      <Icon className="text-xs" />
                       <span>STEP {current.step}</span>
                     </span>
-                    <span className="flex h-8 items-center gap-1.5 rounded-full bg-white/5 border border-white/10 px-3.5 text-xs font-semibold text-slate-300">
-                      <HiClock className="text-cyan-400 text-sm" />
+                    <span className="inline-flex h-7 items-center gap-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08] px-3 text-[11px] font-mono text-slate-300">
+                      <HiClock className="text-slate-400 text-xs" />
                       <span>{current.duration}</span>
                     </span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white font-['Outfit'] leading-tight">
+                  <h3 className="text-2xl sm:text-3xl font-bold text-white font-['Outfit'] leading-tight">
                     {current.title}
                   </h3>
-                  <p className="text-sm sm:text-base text-[#00D2FF] font-semibold mt-1">
+                  <p className="text-sm text-[#00D2FF] font-medium mt-1">
                     {current.tagline}
                   </p>
 
-                  <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
+                  <p className="mt-4 text-sm sm:text-base text-slate-400 leading-relaxed font-normal">
                     {current.description}
                   </p>
 
                   {/* Deliverables List */}
                   <div className="mt-8">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+                    <h4 className="text-[11px] font-mono uppercase tracking-[0.14em] text-slate-500 mb-3">
                       Key Milestone Deliverables
                     </h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch">
                       {current.deliverables.map((item, idx) => (
                         <div
                           key={idx}
-                          className="flex items-start gap-2.5 rounded-xl border border-white/5 bg-white/[0.02] p-3 text-xs sm:text-sm text-slate-200"
+                          className="flex items-start gap-2.5 h-full rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5 text-xs sm:text-sm text-slate-300"
                         >
                           <HiCheckCircle className="text-emerald-400 text-base shrink-0 mt-0.5" />
                           <span className="leading-snug">{item}</span>
@@ -281,41 +272,41 @@ const Process: React.FC = () => {
                 </div>
 
                 {/* Right Stack & CTA Box */}
-                <div className="lg:col-span-5 flex flex-col justify-between h-full rounded-2xl border border-white/10 bg-[#070e1e]/90 p-6 sm:p-8 backdrop-blur-xl">
+                <div className="lg:col-span-5 flex flex-col justify-between h-full rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 sm:p-7">
                   <div>
-                    <div className="flex items-center justify-between pb-4 border-b border-white/10">
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#00D2FF]">
-                        Tooling & Frameworks
+                    <div className="flex items-center justify-between pb-4 border-b border-white/[0.07]">
+                      <span className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#00D2FF]">
+                        Tooling &amp; Stack
                       </span>
-                      <span className="text-xs text-slate-400 font-mono">Stage {current.step}/05</span>
+                      <span className="text-[11px] text-slate-500 font-mono">Stage {current.step}/05</span>
                     </div>
 
                     <div className="mt-5 flex flex-wrap gap-2">
                       {current.techStack.map((tech, idx) => (
                         <span
                           key={idx}
-                          className="rounded-xl border border-cyan-500/20 bg-cyan-500/5 px-3 py-1.5 text-xs font-semibold text-cyan-300"
+                          className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-xs font-mono text-slate-300"
                         >
                           {tech}
                         </span>
                       ))}
                     </div>
 
-                    <div className="mt-8 p-4 rounded-xl border border-white/5 bg-white/[0.03]">
-                      <div className="flex items-center gap-2 text-xs font-bold text-white mb-1">
+                    <div className="mt-7 p-4 rounded-xl border border-white/[0.06] bg-white/[0.02]">
+                      <div className="flex items-center gap-2 text-xs font-semibold text-white mb-1">
                         <HiSparkles className="text-[#00D2FF]" />
-                        <span>NexoraLab Quality Guarantee</span>
+                        <span>NexoraLab Quality Gate</span>
                       </div>
                       <p className="text-xs text-slate-400 leading-relaxed">
-                        Every milestone undergoes automated regression suites, code reviews, and stakeholder approval before advancing to the next stage.
+                        Every milestone passes automated regression suites, peer code reviews, and stakeholder sign-off before advancing.
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-3">
+                  <div className="mt-7 pt-5 border-t border-white/[0.07]">
                     <button
                       onClick={openQuoteModal}
-                      className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] px-6 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-cyan-500/25 transition hover:scale-105 active:scale-95"
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-6 py-3.5 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(0,102,255,0.45)] transition hover:brightness-110 active:scale-[0.98] cursor-pointer"
                     >
                       <span>Start Discovery Phase</span>
                       <HiArrowRight />

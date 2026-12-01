@@ -4,13 +4,10 @@ import SEO from "@/components/common/SEO";
 import { aiAPI } from "@/services/api";
 import {
   HiSparkles,
-  HiArrowRight,
-  HiAcademicCap,
-  HiBriefcase,
   HiCheckCircle,
   HiArrowPath,
   HiClock,
-  HiCurrencyRupee,
+  HiXCircle,
 } from "react-icons/hi2";
 
 interface RoadmapPhase {
@@ -146,7 +143,7 @@ const SkillGap = () => {
   };
 
   return (
-    <div className="max-w-5xl mx-auto pt-36 sm:pt-40 md:pt-44 pb-20 px-4">
+    <div className="max-w-5xl mx-auto pt-32 sm:pt-36 md:pt-40 pb-24 px-4 sm:px-6">
       <SEO
         title="AI Skill Gap Benchmark & Career Roadmap | NexoraLab Technologies"
         description="Benchmark your current skillset against staff engineering requirements. Get an algorithmic 90-day learning roadmap and market compensation delta from NexoraLab AI."
@@ -160,25 +157,23 @@ const SkillGap = () => {
         canonical="https://nexoralabtechnologies.in/skill-gap"
       />
 
-      <div className="text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-[#070e1b] px-4 py-1.5 text-xs font-bold text-cyan-400 mb-4 shadow-[0_0_15px_rgba(0,210,255,0.2)]">
+      <div className="text-center max-w-2xl mx-auto">
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#00D2FF] mb-4">
           <HiSparkles className="text-sm" />
-          <span>SKILL GAP BENCHMARK ENGINE</span>
+          <span>Skill Gap Benchmark Engine</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white font-['Outfit']">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-[-0.03em] leading-[1.1]">
           AI Skill Gap{" "}
-          <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
             & Learning Roadmap
           </span>
         </h1>
-        <p className="text-slate-300 text-sm sm:text-base mt-2 max-w-xl mx-auto font-normal">
+        <p className="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed">
           Identify high-leverage technical proficiencies needed to transition into senior and staff engineering roles.
         </p>
       </div>
 
-      <div className="mt-8 rounded-3xl border border-slate-800 bg-[#070e1e]/95 p-6 sm:p-10 backdrop-blur-2xl shadow-2xl relative overflow-hidden space-y-6">
-        <div className="absolute -top-[1px] left-1/4 right-1/4 h-[1px] bg-gradient-to-r from-transparent via-[#00D2FF] to-transparent pointer-events-none" />
-
+      <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-5 sm:p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] space-y-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="text-xs font-semibold text-slate-300">Your Current Role Title *</label>
@@ -186,7 +181,7 @@ const SkillGap = () => {
               type="text"
               value={currentRole}
               onChange={(e) => setCurrentRole(e.target.value)}
-              className="mt-1.5 w-full rounded-2xl border border-slate-700 bg-[#0a1128] px-4 py-3 text-xs sm:text-sm text-white focus:border-cyan-400 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#050814]/80 px-4 py-3 text-xs sm:text-sm text-white focus:border-[#00D2FF] focus:outline-none"
             />
           </div>
 
@@ -196,7 +191,7 @@ const SkillGap = () => {
               type="text"
               value={targetRole}
               onChange={(e) => setTargetRole(e.target.value)}
-              className="mt-1.5 w-full rounded-2xl border border-slate-700 bg-[#0a1128] px-4 py-3 text-xs sm:text-sm text-white focus:border-cyan-400 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#050814]/80 px-4 py-3 text-xs sm:text-sm text-white focus:border-[#00D2FF] focus:outline-none"
             />
           </div>
         </div>
@@ -208,7 +203,7 @@ const SkillGap = () => {
               type="text"
               value={currentSkills}
               onChange={(e) => setCurrentSkills(e.target.value)}
-              className="mt-1.5 w-full rounded-2xl border border-slate-700 bg-[#0a1128] px-4 py-3 text-xs sm:text-sm text-white focus:border-cyan-400 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#050814]/80 px-4 py-3 text-xs sm:text-sm text-white focus:border-[#00D2FF] focus:outline-none"
             />
           </div>
           <div>
@@ -217,7 +212,7 @@ const SkillGap = () => {
               type="number"
               value={experienceYears}
               onChange={(e) => setExperienceYears(e.target.value)}
-              className="mt-1.5 w-full rounded-2xl border border-slate-700 bg-[#0a1128] px-4 py-3 text-xs sm:text-sm text-white focus:border-cyan-400 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#050814]/80 px-4 py-3 text-xs sm:text-sm text-white focus:border-[#00D2FF] focus:outline-none"
             />
           </div>
         </div>
@@ -225,10 +220,10 @@ const SkillGap = () => {
         <button
           onClick={handleAnalyze}
           disabled={!targetRole.trim() || !currentSkills.trim() || loading}
-          className={`w-full inline-flex items-center justify-center gap-2 rounded-full py-4 text-sm font-bold text-white transition-all duration-300 cursor-pointer ${
+          className={`w-full inline-flex items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-bold text-white transition-all cursor-pointer ${
             targetRole.trim() && currentSkills.trim() && !loading
-              ? "bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] shadow-xl shadow-cyan-500/25 hover:scale-[1.02] active:scale-[0.98]"
-              : "bg-slate-800 text-slate-500 cursor-not-allowed"
+              ? "bg-gradient-to-r from-[#00D2FF] to-[#0066FF] shadow-[0_4px_20px_rgba(0,102,255,0.28)] hover:brightness-110"
+              : "border border-white/[0.08] bg-white/[0.04] text-slate-500 cursor-not-allowed"
           }`}
         >
           {loading ? (
@@ -250,55 +245,59 @@ const SkillGap = () => {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mt-8 pt-8 border-t border-slate-800 space-y-6"
+              className="mt-8 pt-8 border-t border-white/[0.08] space-y-6"
             >
               {/* Metric Highlights Banner */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="rounded-2xl border border-cyan-500/30 bg-cyan-950/20 p-5 text-center flex flex-col items-center justify-center">
-                  <span className="text-xs font-bold text-cyan-400 uppercase tracking-wider">Role Preparedness</span>
-                  <div className="mt-2 text-4xl font-black bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent font-['Outfit']">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch">
+                <div className="rounded-xl border border-[#00D2FF]/25 bg-[#00D2FF]/[0.05] p-5 text-center flex flex-col items-center justify-center h-full">
+                  <span className="text-[11px] font-mono font-semibold text-[#00D2FF] uppercase tracking-[0.14em]">Role Preparedness</span>
+                  <div className="mt-2 text-4xl font-black bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
                     {result.matchPercentage}%
                   </div>
                   <span className="text-[11px] text-slate-400 mt-1">Ready for Transition</span>
                 </div>
 
-                <div className="rounded-2xl border border-slate-800 bg-[#0a1128] p-5">
-                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Current Market Bracket</span>
-                  <p className="mt-2 text-xl font-black text-white font-['Outfit']">{result.salaryCurrent}</p>
-                  <p className="text-xs text-slate-400 mt-1">Based on {experienceYears} yrs experience</p>
+                <div className="rounded-xl border border-white/[0.08] bg-[#050814]/70 p-5 flex flex-col justify-between h-full">
+                  <span className="text-[11px] font-mono font-semibold text-slate-400 uppercase tracking-[0.14em]">Current Market Bracket</span>
+                  <div>
+                    <p className="mt-2 text-xl font-black text-white">{result.salaryCurrent}</p>
+                    <p className="text-xs text-slate-400 mt-1">Based on {experienceYears} yrs experience</p>
+                  </div>
                 </div>
 
-                <div className="rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-5">
-                  <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">Target Role Market Cap</span>
-                  <p className="mt-2 text-xl font-black text-emerald-300 font-['Outfit']">{result.salaryTarget}</p>
-                  <p className="text-xs text-emerald-400/80 mt-1">~+180% Compensation Growth</p>
+                <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.05] p-5 flex flex-col justify-between h-full">
+                  <span className="text-[11px] font-mono font-semibold text-emerald-400 uppercase tracking-[0.14em]">Target Role Market Cap</span>
+                  <div>
+                    <p className="mt-2 text-xl font-black text-emerald-300">{result.salaryTarget}</p>
+                    <p className="text-xs text-emerald-400/80 mt-1">~+180% Compensation Growth</p>
+                  </div>
                 </div>
               </div>
 
               {/* Priority Gaps Breakdown */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="rounded-2xl border border-rose-500/30 bg-rose-950/20 p-5 space-y-3">
-                  <span className="text-xs font-bold text-rose-400 uppercase tracking-wider">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+                <div className="rounded-xl border border-rose-500/25 bg-rose-500/[0.05] p-5 space-y-3 h-full">
+                  <span className="text-[11px] font-mono font-semibold text-rose-400 uppercase tracking-[0.14em] block">
                     P0: High-Priority Missing Competencies ({result.criticalMissing.length})
                   </span>
                   <div className="space-y-2">
                     {result.criticalMissing.map((skill, i) => (
                       <div key={i} className="flex items-start gap-2 text-xs text-slate-200">
-                        <span className="text-rose-400 font-bold">✕</span>
+                        <HiXCircle className="text-rose-400 text-sm shrink-0 mt-0.5" />
                         <span>{skill}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-cyan-500/30 bg-cyan-950/20 p-5 space-y-3">
-                  <span className="text-xs font-bold text-cyan-400 uppercase tracking-wider">
+                <div className="rounded-xl border border-[#00D2FF]/25 bg-[#00D2FF]/[0.05] p-5 space-y-3 h-full">
+                  <span className="text-[11px] font-mono font-semibold text-[#00D2FF] uppercase tracking-[0.14em] block">
                     P1: Recommended Architecture Skills
                   </span>
                   <div className="space-y-2">
                     {result.recommendedSkills.map((skill, i) => (
                       <div key={i} className="flex items-start gap-2 text-xs text-slate-200">
-                        <span className="text-cyan-400 font-bold">✓</span>
+                        <HiCheckCircle className="text-[#00D2FF] text-sm shrink-0 mt-0.5" />
                         <span>{skill}</span>
                       </div>
                     ))}
@@ -307,9 +306,9 @@ const SkillGap = () => {
               </div>
 
               {/* Step-by-Step 90-Day Timeline */}
-              <div className="rounded-3xl border border-slate-800 bg-[#0a1128] p-6 space-y-6">
-                <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                  <HiClock className="text-cyan-400 text-base" />
+              <div className="rounded-xl border border-white/[0.08] bg-[#050814]/70 p-5 sm:p-6 space-y-5">
+                <h3 className="text-xs font-mono font-semibold text-white uppercase tracking-[0.14em] flex items-center gap-2">
+                  <HiClock className="text-[#00D2FF] text-base" />
                   Your 90-Day Execution Roadmap
                 </h3>
 
@@ -317,26 +316,26 @@ const SkillGap = () => {
                   {result.phases.map((ph, idx) => (
                     <div
                       key={idx}
-                      className="p-5 rounded-2xl border border-slate-800 bg-[#060b18] space-y-3"
+                      className="p-5 rounded-xl border border-white/[0.08] bg-[#0a0f1d] space-y-3"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
-                        <h4 className="text-sm font-bold text-white font-['Outfit']">{ph.phase}</h4>
-                        <span className="px-3 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold border border-cyan-500/30">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-3">
+                        <h4 className="text-sm font-bold text-white">{ph.phase}</h4>
+                        <span className="px-3 py-1 rounded-lg bg-[#00D2FF]/10 text-[#00D2FF] text-xs font-semibold border border-[#00D2FF]/25">
                           {ph.duration}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-300 leading-relaxed font-normal">{ph.focus}</p>
+                      <p className="text-xs text-slate-300 leading-relaxed">{ph.focus}</p>
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {ph.topics.map((t, i) => (
                           <span
                             key={i}
-                            className="px-2.5 py-0.5 rounded-full bg-white/[0.04] text-[11px] text-slate-300"
+                            className="px-2.5 py-1 rounded-md border border-white/[0.06] bg-white/[0.03] text-[11px] text-slate-300"
                           >
                             {t}
                           </span>
                         ))}
                       </div>
-                      <div className="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30 text-xs text-emerald-300 font-medium">
+                      <div className="p-3 rounded-lg bg-emerald-500/[0.06] border border-emerald-500/25 text-xs text-emerald-300 font-medium">
                         <strong>Milestone Deliverable:</strong> {ph.deliverable}
                       </div>
                     </div>

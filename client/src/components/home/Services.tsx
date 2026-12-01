@@ -698,40 +698,36 @@ const Services: React.FC = () => {
   };
 
   return (
-    <section id="services" className="relative overflow-hidden bg-transparent py-20 sm:py-28">
-      {/* Background Lighting Effects */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[850px] h-[450px] rounded-full bg-[#0066FF]/08 blur-[180px] pointer-events-none" />
-      <div className="absolute top-2/3 right-10 w-[400px] h-[350px] rounded-full bg-[#7C3AED]/08 blur-[150px] pointer-events-none" />
-
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-10">
+    <section id="services" className="relative overflow-hidden bg-transparent py-20 sm:py-28 border-t border-white/[0.06]">
+      <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-2">
-          <div className="max-w-4xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#00D2FF]">
-              <HiSparkles />
-              <span>Full-Spectrum Enterprise Services</span>
+          <div className="max-w-3xl space-y-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
+              <span>Enterprise Capabilities</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.18] font-['Outfit'] tracking-tight">
-              End-to-End Software,{" "}
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.12] tracking-[-0.03em] font-['Outfit']">
+              End-to-end software,{" "}
               <br className="hidden sm:inline" />
-              <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
-                Cloud & AI Engineering
+              <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
+                cloud &amp; AI engineering
               </span>
             </h2>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-3xl">
-              10 specialized engineering divisions and 70+ deliverables — engineered to scale startups, growth brands, and enterprise platforms worldwide.
+            <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-normal max-w-2xl">
+              10 specialized engineering divisions and 70+ production deliverables designed to scale startups, growth brands, and global enterprises.
             </p>
           </div>
 
           {/* Quick Search Input */}
           <div className="relative w-full lg:w-80 shrink-0">
-            <HiMagnifyingGlass className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none" />
+            <HiMagnifyingGlass className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-base pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={`Search in ${currentCategory.shortName}...`}
-              className="w-full rounded-2xl border border-white/10 bg-[#070e1e]/90 py-3 pl-10 pr-4 text-xs sm:text-sm text-white placeholder-slate-400 backdrop-blur-md outline-none transition focus:border-[#00D2FF] focus:bg-[#0c1835]"
+              className="w-full rounded-xl border border-white/[0.1] bg-[#0a0f1d]/90 py-2.5 pl-10 pr-14 text-xs sm:text-sm text-white placeholder-slate-500 backdrop-blur-md outline-none transition focus:border-[#00D2FF]/60"
             />
             {searchQuery && (
               <button
@@ -744,8 +740,8 @@ const Services: React.FC = () => {
           </div>
         </div>
 
-        {/* 10 Category Divisions Matrix (All 10 Visible at Once - Zero Awkward Scroller) */}
-        <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+        {/* 10 Category Divisions Matrix */}
+        <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 items-stretch">
           {serviceCategories.map((cat, idx) => {
             const Icon = cat.icon;
             const isActive = activeTab === cat.id;
@@ -756,35 +752,45 @@ const Services: React.FC = () => {
                   setActiveTab(cat.id);
                   setSearchQuery("");
                 }}
-                className={`group flex items-center justify-between p-3 rounded-2xl text-xs font-bold transition-all duration-300 cursor-pointer border ${
+                className={`group flex items-center justify-between h-full p-3 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer border ${
                   isActive
-                    ? "bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] text-white shadow-[0_0_25px_rgba(0,210,255,0.4)] border-cyan-400/40 scale-[1.02]"
-                    : "bg-[#070e1e]/90 text-slate-300 hover:text-white hover:bg-white/[0.07] hover:border-cyan-500/40 border-white/10 backdrop-blur-md"
+                    ? "bg-white text-[#050814] border-white shadow-[0_8px_24px_-8px_rgba(255,255,255,0.25)]"
+                    : "bg-[#0a0f1d]/80 text-slate-300 hover:text-white hover:bg-[#0e1528] hover:border-white/[0.16] border-white/[0.08]"
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div
-                    className={`flex h-8 w-8 items-center justify-center rounded-xl shrink-0 transition-colors ${
+                    className={`flex h-8 w-8 items-center justify-center rounded-lg shrink-0 transition-colors ${
                       isActive
-                        ? "bg-white/20 text-white"
-                        : "bg-cyan-500/10 border border-cyan-500/20 text-[#00D2FF] group-hover:bg-[#00D2FF] group-hover:text-black"
+                        ? "bg-[#050814] text-[#00D2FF]"
+                        : "bg-white/[0.04] border border-white/[0.08] text-[#00D2FF]"
                     }`}
                   >
                     <Icon className="text-sm" />
                   </div>
-                  <div className="text-left truncate">
-                    <span className="block truncate font-medium text-[10px] uppercase tracking-wider text-cyan-300/80">
+                  <div className="text-left min-w-0">
+                    <span
+                      className={`block truncate font-mono text-[10px] uppercase tracking-wider ${
+                        isActive ? "text-slate-600" : "text-slate-500"
+                      }`}
+                    >
                       0{idx + 1}. {cat.shortName}
                     </span>
-                    <span className="block truncate font-bold text-xs text-white">
+                    <span
+                      className={`block truncate font-semibold text-xs ${
+                        isActive ? "text-[#050814]" : "text-white"
+                      }`}
+                    >
                       {cat.name}
                     </span>
                   </div>
                 </div>
 
                 <span
-                  className={`ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] font-mono shrink-0 ${
-                    isActive ? "bg-white/25 text-white" : "bg-white/5 text-slate-400 border border-white/5"
+                  className={`ml-1.5 px-1.5 py-0.5 rounded-md text-[10px] font-mono shrink-0 ${
+                    isActive
+                      ? "bg-[#050814]/10 text-[#050814]"
+                      : "bg-white/[0.04] text-slate-400"
                   }`}
                 >
                   {cat.subservices.length}
@@ -795,49 +801,49 @@ const Services: React.FC = () => {
         </div>
 
         {/* Active Category Description Banner */}
-        <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-3xl border border-white/10 bg-[#070e1e]/85 p-6 backdrop-blur-xl">
+        <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-6 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-cyan-300">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#00D2FF]">
                 Division 0{serviceCategories.findIndex((c) => c.id === activeTab) + 1}
               </span>
-              <span className="text-slate-500">•</span>
+              <span className="text-slate-600">/</span>
               <span className="text-xs text-slate-400">{currentCategory.tagline}</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-black text-white mt-1">
+            <h3 className="text-xl sm:text-2xl font-bold text-white mt-1 font-['Outfit']">
               {currentCategory.name}
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-3xl font-normal leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-3xl font-normal leading-relaxed">
               {currentCategory.description}
             </p>
           </div>
 
           <button
             onClick={openQuoteModal}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00D2FF] to-[#0066FF] px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-lg hover:brightness-110 active:scale-95 shrink-0 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-5 py-3 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgba(0,102,255,0.45)] hover:brightness-110 active:scale-[0.98] shrink-0 cursor-pointer transition"
           >
-            <span>Request Estimate for {currentCategory.shortName}</span>
+            <span>Estimate {currentCategory.shortName}</span>
             <HiArrowUpRight className="text-base" />
           </button>
         </div>
 
         {/* Sub-Services Grid */}
-        <div className="mt-8">
+        <div className="mt-6">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab + searchQuery}
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.25 }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.2 }}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 items-stretch"
             >
               {filteredSubservices.length === 0 ? (
-                <div className="col-span-full py-12 text-center rounded-3xl border border-white/10 bg-white/[0.02]">
+                <div className="col-span-full py-12 text-center rounded-2xl border border-white/[0.08] bg-white/[0.02]">
                   <p className="text-sm text-slate-400">No services matching "{searchQuery}" in this category.</p>
                   <button
                     onClick={() => setSearchQuery("")}
-                    className="mt-3 text-xs font-bold text-[#00D2FF] hover:underline"
+                    className="mt-3 text-xs font-semibold text-[#00D2FF] hover:underline cursor-pointer"
                   >
                     View All {currentCategory.shortName} Services
                   </button>
@@ -846,31 +852,30 @@ const Services: React.FC = () => {
                 filteredSubservices.map((svc, idx) => (
                   <div
                     key={idx}
-                    className="group relative flex flex-col justify-between rounded-3xl border border-white/10 bg-[#070e1e]/90 p-6 backdrop-blur-xl transition-all duration-300 hover:border-[#00D2FF]/50 hover:bg-[#0c1835] hover:shadow-[0_15px_40px_rgba(0,0,0,0.6),0_0_25px_rgba(0,210,255,0.15)] hover:-translate-y-1.5"
+                    className="group relative flex flex-col justify-between h-full rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/80 p-5 sm:p-6 backdrop-blur-xl transition-all duration-200 hover:border-white/[0.18] hover:bg-[#0d1527] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                   >
-                    {/* Popular Pill Badge */}
-                    {svc.isPopular && (
-                      <div className="absolute top-4 right-14 inline-flex items-center gap-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 px-2.5 py-0.5 text-[10px] font-bold text-cyan-300">
-                        <HiSparkles className="text-[10px]" />
-                        <span>Featured</span>
-                      </div>
-                    )}
-
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 font-mono text-xs font-bold">
-                          0{idx + 1}
-                        </span>
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-xs font-semibold text-slate-500">
+                            0{idx + 1}
+                          </span>
+                          {svc.isPopular && (
+                            <span className="inline-flex items-center gap-1 rounded-md bg-[#00D2FF]/10 border border-[#00D2FF]/20 px-2 py-0.5 text-[10px] font-mono text-[#00D2FF]">
+                              Featured
+                            </span>
+                          )}
+                        </div>
                         <button
                           onClick={openQuoteModal}
                           aria-label={`Get quote for ${svc.title}`}
-                          className="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 border border-white/10 text-slate-400 group-hover:bg-[#00D2FF] group-hover:text-black group-hover:border-transparent transition-all"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-400 group-hover:bg-white group-hover:text-[#050814] group-hover:border-transparent transition-all cursor-pointer"
                         >
-                          <HiArrowUpRight />
+                          <HiArrowUpRight className="text-sm" />
                         </button>
                       </div>
 
-                      <h4 className="text-base font-bold text-white group-hover:text-cyan-300 transition-colors leading-snug">
+                      <h4 className="text-base font-semibold text-white group-hover:text-[#00D2FF] transition-colors leading-snug font-['Outfit']">
                         {svc.title}
                       </h4>
 
@@ -880,12 +885,12 @@ const Services: React.FC = () => {
                     </div>
 
                     {/* Capability Tags */}
-                    <div className="mt-5 pt-3.5 border-t border-white/5">
+                    <div className="mt-5 pt-3.5 border-t border-white/[0.06]">
                       <div className="flex flex-wrap gap-1.5">
                         {svc.tags.map((t, i) => (
                           <span
                             key={i}
-                            className="rounded-md bg-white/5 border border-white/10 px-2 py-0.5 text-[10px] font-semibold text-slate-300"
+                            className="rounded-md bg-white/[0.03] border border-white/[0.07] px-2 py-0.5 text-[10px] font-mono text-slate-300"
                           >
                             {t}
                           </span>
@@ -899,35 +904,35 @@ const Services: React.FC = () => {
           </AnimatePresence>
         </div>
 
-        {/* Bottom Comprehensive Engineering Guarantee Banner */}
-        <div className="mt-16 rounded-3xl border border-white/10 bg-gradient-to-r from-[#091630] via-[#060e20] to-[#040914] p-8 lg:p-10 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-2xl">
+        {/* Bottom Guarantee Banner */}
+        <div className="mt-12 rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/90 p-7 lg:p-10 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
           <div className="space-y-3 text-center lg:text-left max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#00D2FF]">
-              ✦ Turnkey Delivery SLA
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-[11px] font-mono uppercase tracking-[0.12em] text-[#00D2FF]">
+              Turnkey Delivery SLA
             </div>
-            <h4 className="text-2xl sm:text-3xl font-black text-white">
+            <h4 className="text-2xl sm:text-3xl font-bold text-white font-['Outfit']">
               Need a Custom Architecture or Cross-Division Pod?
             </h4>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              We combine software engineers, cloud architects, AI researchers, and certified QA testers into custom dedicated pods configured for your project milestones.
+            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              We assemble dedicated senior software engineers, cloud architects, AI researchers, and QA engineers around your delivery milestones.
             </p>
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2 text-xs text-slate-300">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-1 text-xs text-slate-300">
               <span className="flex items-center gap-1.5">
-                <HiCheckCircle className="text-cyan-400 text-sm" /> 24-Hour Scope Estimation
+                <HiCheckCircle className="text-[#00D2FF] text-sm" /> 24-Hour Scope Estimation
               </span>
               <span className="flex items-center gap-1.5">
-                <HiCheckCircle className="text-cyan-400 text-sm" /> 100% Source Code Ownership
+                <HiCheckCircle className="text-[#00D2FF] text-sm" /> 100% Source Code Ownership
               </span>
               <span className="flex items-center gap-1.5">
-                <HiCheckCircle className="text-cyan-400 text-sm" /> Non-Disclosure Agreement (NDA)
+                <HiCheckCircle className="text-[#00D2FF] text-sm" /> Bilateral NDA Protection
               </span>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
+          <div className="shrink-0 w-full sm:w-auto">
             <button
               onClick={openQuoteModal}
-              className="w-full sm:w-auto rounded-full bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] px-8 py-4 text-xs sm:text-sm font-bold text-white shadow-[0_0_30px_rgba(0,210,255,0.4)] transition hover:scale-105 active:scale-95"
+              className="w-full sm:w-auto rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-7 py-3.5 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(0,102,255,0.45)] transition hover:brightness-110 active:scale-[0.98] cursor-pointer"
             >
               Consult Our Solutions Architects →
             </button>

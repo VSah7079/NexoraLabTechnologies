@@ -109,52 +109,52 @@ const FAQ: React.FC = () => {
   });
 
   return (
-    <section id="faq" className="relative overflow-hidden bg-transparent py-20 sm:py-28 border-t border-white/10">
-      {/* Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] rounded-full bg-[#00D2FF]/5 blur-[150px] pointer-events-none" />
-
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-10">
+    <section id="faq" className="relative overflow-hidden bg-transparent py-20 sm:py-28 border-t border-white/[0.06]">
+      <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#00D2FF] mb-3">
+          <div className="max-w-3xl space-y-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
-              FREQUENTLY ASKED QUESTIONS
+              <span>Frequently Asked Questions</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white leading-tight font-['Outfit']">
-              Answers to common <em className="not-italic bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">technical questions</em>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-[1.12] tracking-[-0.03em] font-['Outfit']">
+              Answers to common{" "}
+              <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
+                technical questions
+              </span>
             </h2>
-            <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
-              Find answers regarding custom software engineering, proprietary AI integration, pricing timelines, IP ownership, and dedicated developer pods.
+            <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-normal max-w-2xl">
+              Clarity on custom software engineering, AI integration, delivery timelines, IP ownership, and dedicated engineering pods.
             </p>
           </div>
 
           {/* Search Box */}
-          <div className="w-full lg:w-96 shrink-0">
+          <div className="w-full lg:w-80 shrink-0">
             <div className="relative">
-              <HiMagnifyingGlass className="absolute left-4 top-1/2 -translate-y-1/2 text-cyan-400 text-lg" />
+              <HiMagnifyingGlass className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-base pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search questions or keywords..."
-                className="w-full rounded-2xl border border-white/15 bg-[#070e1e]/90 pl-11 pr-4 py-3.5 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:border-[#00D2FF] focus:outline-none focus:ring-1 focus:ring-[#00D2FF] backdrop-blur-xl"
+                placeholder="Search questions..."
+                className="w-full rounded-xl border border-white/[0.1] bg-[#0a0f1d]/90 pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:border-[#00D2FF]/60 focus:outline-none backdrop-blur-xl"
               />
             </div>
           </div>
         </div>
 
         {/* Category Tabs & Expand/Collapse All */}
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.06] pb-4">
           <div className="flex flex-wrap items-center gap-2">
             {categories.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`rounded-full px-4 py-2 text-xs font-bold transition-all duration-300 ${
+                className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer ${
                   activeCategory === cat.id
-                    ? "bg-gradient-to-r from-[#00D2FF] to-[#0066FF] text-white shadow-[0_0_18px_rgba(0,210,255,0.35)]"
-                    : "border border-white/10 bg-[#070e1e]/80 text-slate-300 hover:border-white/20 hover:text-white"
+                    ? "bg-white text-[#050814]"
+                    : "border border-white/[0.08] bg-white/[0.02] text-slate-400 hover:border-white/[0.18] hover:text-white"
                 }`}
               >
                 {cat.label}
@@ -162,17 +162,17 @@ const FAQ: React.FC = () => {
             ))}
           </div>
 
-          <div className="flex items-center gap-3 text-xs font-semibold text-slate-400">
+          <div className="flex items-center gap-3 text-xs font-mono text-slate-500">
             <button
               onClick={expandAll}
-              className="hover:text-[#00D2FF] transition-colors cursor-pointer"
+              className="hover:text-white transition-colors cursor-pointer"
             >
               Expand All
             </button>
-            <span>•</span>
+            <span>/</span>
             <button
               onClick={collapseAll}
-              className="hover:text-[#00D2FF] transition-colors cursor-pointer"
+              className="hover:text-white transition-colors cursor-pointer"
             >
               Collapse All
             </button>
@@ -180,9 +180,9 @@ const FAQ: React.FC = () => {
         </div>
 
         {/* FAQ Accordion List */}
-        <div className="mt-8 grid grid-cols-1 gap-4">
+        <div className="mt-6 grid grid-cols-1 gap-3">
           {filteredFaqs.length === 0 ? (
-            <div className="text-center py-16 rounded-3xl border border-white/10 bg-[#070e1e]/70">
+            <div className="text-center py-14 rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/70">
               <p className="text-base text-slate-300 font-semibold">No questions matched your search.</p>
               <p className="text-xs text-slate-500 mt-1">Try another keyword or reach out directly to our engineering team.</p>
             </div>
@@ -192,10 +192,10 @@ const FAQ: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className={`group rounded-2xl border transition-all duration-300 ${
+                  className={`group rounded-2xl border transition-all duration-200 ${
                     isOpen
-                      ? "border-[#00D2FF]/60 bg-gradient-to-br from-[#0a1b38] to-[#070e1e] shadow-[0_0_25px_rgba(0,210,255,0.15)]"
-                      : "border-white/10 bg-[#070e1e]/80 hover:border-white/20 hover:bg-[#09152b]"
+                      ? "border-[#00D2FF]/40 bg-[#0d1527]"
+                      : "border-white/[0.08] bg-[#0a0f1d]/80 hover:border-white/[0.16] hover:bg-[#0c1324]"
                   }`}
                 >
                   <button
@@ -204,27 +204,27 @@ const FAQ: React.FC = () => {
                   >
                     <div className="flex items-start gap-4 pr-4">
                       <span
-                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-black font-mono transition-colors ${
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-semibold font-mono transition-colors ${
                           isOpen
-                            ? "bg-[#00D2FF] text-black"
-                            : "bg-white/5 text-slate-400 group-hover:text-white"
+                            ? "bg-white text-[#050814]"
+                            : "bg-white/[0.04] border border-white/[0.08] text-slate-400 group-hover:text-white"
                         }`}
                       >
                         {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
                       </span>
                       <div>
                         <h3
-                          className={`text-sm sm:text-base font-bold leading-snug transition-colors ${
+                          className={`text-sm sm:text-base font-semibold leading-snug transition-colors ${
                             isOpen ? "text-white" : "text-slate-200 group-hover:text-white"
                           }`}
                         >
                           {faq.q}
                         </h3>
-                        <div className="flex flex-wrap items-center gap-2 mt-2">
+                        <div className="flex flex-wrap items-center gap-1.5 mt-2">
                           {faq.tags.map((tag, tIdx) => (
                             <span
                               key={tIdx}
-                              className="rounded-md bg-white/5 border border-white/5 px-2 py-0.5 text-[10px] font-medium text-slate-400"
+                              className="rounded-md bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 text-[10px] font-mono text-slate-400"
                             >
                               {tag}
                             </span>
@@ -234,13 +234,13 @@ const FAQ: React.FC = () => {
                     </div>
 
                     <div
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-all duration-300 ${
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-all duration-200 ${
                         isOpen
-                          ? "border-[#00D2FF] bg-[#00D2FF]/20 text-[#00D2FF] rotate-180"
-                          : "border-white/10 bg-white/5 text-slate-400 group-hover:text-white"
+                          ? "border-[#00D2FF]/40 bg-[#00D2FF]/10 text-[#00D2FF] rotate-180"
+                          : "border-white/[0.08] bg-white/[0.03] text-slate-400 group-hover:text-white"
                       }`}
                     >
-                      <HiChevronDown className="text-base" />
+                      <HiChevronDown className="text-sm" />
                     </div>
                   </button>
 
@@ -250,10 +250,10 @@ const FAQ: React.FC = () => {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.25 }}
+                        transition={{ duration: 0.2 }}
                         className="overflow-hidden"
                       >
-                        <div className="px-5 sm:px-6 pb-6 pt-2 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5 font-normal">
+                        <div className="px-5 sm:px-6 pb-5 pt-3 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/[0.06] font-normal">
                           {faq.a}
                         </div>
                       </motion.div>
@@ -266,35 +266,35 @@ const FAQ: React.FC = () => {
         </div>
 
         {/* Still Have Questions Box */}
-        <div className="mt-14 rounded-3xl border border-white/10 bg-gradient-to-r from-[#081734] via-[#070e1e] to-[#0d162e] p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
+        <div className="mt-12 rounded-2xl border border-white/[0.09] bg-[#0a0f1d]/90 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
           <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-[#00D2FF]/20 to-[#0066FF]/20 text-[#00D2FF] border border-cyan-500/30">
-              <HiChatBubbleLeftRight className="text-3xl" />
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/[0.04] text-[#00D2FF] border border-white/[0.08]">
+              <HiChatBubbleLeftRight className="text-2xl" />
             </div>
             <div>
-              <h4 className="text-base sm:text-lg font-bold text-white font-['Outfit']">
-                Have a unique architecture or scaling question?
+              <h4 className="text-base sm:text-lg font-semibold text-white font-['Outfit']">
+                Have a specific architecture or scaling question?
               </h4>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1 font-normal">
+              <p className="text-xs sm:text-sm text-slate-400 mt-0.5 font-normal">
                 Our solutions architects are available for direct 1-on-1 consultations.
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-3 shrink-0 w-full md:w-auto justify-end">
             <a
               href="https://wa.me/917079884369?text=Hi%20NexoraLab%20Technologies%2C%20I%20have%20a%20technical%20question%20regarding%20my%20project."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-950/30 px-5 py-3 text-xs font-bold text-emerald-400 transition hover:bg-emerald-900/40"
+              className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/[0.08] px-4 py-2.5 text-xs font-semibold text-emerald-400 transition hover:bg-emerald-500/[0.15]"
             >
-              <FaWhatsapp className="text-base" />
+              <FaWhatsapp className="text-sm" />
               <span>Ask on WhatsApp</span>
             </a>
 
             <button
               onClick={openQuoteModal}
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] px-6 py-3 text-xs font-bold text-white shadow-lg shadow-cyan-500/25 transition hover:scale-105 active:scale-95"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_8px_20px_-6px_rgba(0,102,255,0.45)] transition hover:brightness-110 active:scale-[0.98] cursor-pointer"
             >
               <span>Request Consultation</span>
               <HiArrowRight />

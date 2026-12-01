@@ -51,7 +51,7 @@
 @layer components {
   /* Nexora Signature Gradient Text */
   .gradient-text {
-    @apply bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-[#00D2FF] via-[#3B82F6] to-[#0066FF] bg-clip-text text-transparent;
   }
 
   .gradient-text-cyan-blue {
@@ -59,7 +59,18 @@
   }
 
   .gradient-text-blue-purple {
-    @apply bg-gradient-to-r from-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-[#0066FF] to-[#00D2FF] bg-clip-text text-transparent;
+  }
+
+  /* Linear / Vercel Minimalist Bento Surface */
+  .bento-card {
+    @apply relative rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 backdrop-blur-xl transition-all duration-300;
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .bento-card:hover {
+    @apply border-white/[0.16] bg-[#0d1426]/95;
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 20px 40px -20px rgba(0, 102, 255, 0.25);
   }
 
   /* Ultra-Premium Glass Card */
@@ -74,53 +85,52 @@
   }
 
   .glass-card-dark {
-    background: rgba(10, 17, 40, 0.75);
+    background: rgba(10, 15, 29, 0.85);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(0, 210, 255, 0.12);
-    border-radius: var(--radius-xl);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     transition: all var(--transition-normal);
   }
 
   /* Gradient Border Cyber Card */
   .cyber-card {
     position: relative;
-    border-radius: 1.5rem;
-    background: rgba(12, 20, 48, 0.8);
+    border-radius: 1rem;
+    background: rgba(10, 15, 29, 0.85);
     backdrop-filter: blur(16px);
-    border: 1px solid rgba(0, 210, 255, 0.15);
-    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .cyber-card:hover {
-    border-color: rgba(0, 210, 255, 0.45);
-    box-shadow: 0 12px 35px rgba(0, 102, 255, 0.2), 0 0 25px rgba(0, 210, 255, 0.15);
-    transform: translateY(-4px);
+    border-color: rgba(0, 210, 255, 0.3);
+    box-shadow: 0 20px 40px -20px rgba(0, 102, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
   }
 
-  /* Primary Gradient Button */
+  /* Primary Minimalist CTA Button */
   .btn-primary {
-    @apply px-6 py-3 rounded-full font-semibold 
-           bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] 
-           text-white transition-all duration-300 
-           shadow-[0_4px_20px_rgba(0,210,255,.35)]
-           hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,102,255,.5)]
-           hover:brightness-110 active:scale-95;
+    @apply px-6 py-3 rounded-xl font-semibold text-sm
+           bg-gradient-to-r from-[#0066FF] to-[#00A3FF]
+           text-white transition-all duration-200
+           shadow-[0_1px_2px_rgba(0,0,0,0.4),0_8px_24px_-6px_rgba(0,102,255,0.45),inset_0_1px_0_rgba(255,255,255,0.2)]
+           hover:brightness-110 active:scale-[0.98];
   }
 
   /* Outline Glass Button */
   .btn-outline {
-    @apply px-6 py-3 rounded-full font-semibold 
-           border border-slate-700/70 bg-slate-900/60 text-slate-200 
-           backdrop-blur-md transition-all duration-300 
-           hover:border-cyan-400/60 hover:text-white hover:bg-slate-800/80
-           hover:shadow-[0_0_20px_rgba(0,210,255,0.2)];
+    @apply px-6 py-3 rounded-xl font-semibold text-sm
+           border border-white/[0.1] bg-white/[0.03] text-slate-200
+           backdrop-blur-md transition-all duration-200
+           hover:border-white/[0.2] hover:text-white hover:bg-white/[0.06];
   }
 
   /* Container */
   .container-custom {
-    @apply max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10;
+    @apply max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8;
   }
 
   .section-padding {

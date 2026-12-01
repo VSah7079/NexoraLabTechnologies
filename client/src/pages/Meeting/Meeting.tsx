@@ -17,6 +17,7 @@ import {
   HiDevicePhoneMobile,
   HiCloud,
   HiUserGroup,
+  HiMapPin,
 } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa";
 import SEO from "@/components/common/SEO";
@@ -147,45 +148,45 @@ const Meeting = () => {
         />
         <div className="max-w-2xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="text-center p-8 sm:p-14 rounded-3xl border border-white/15 bg-gradient-to-br from-[#0a1e42] via-[#070e1e] to-[#040814] backdrop-blur-2xl shadow-2xl space-y-5"
+            className="text-center p-8 sm:p-12 rounded-2xl border border-white/[0.1] bg-[#0a0f1d]/90 backdrop-blur-2xl shadow-2xl space-y-5"
           >
-            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 shadow-[0_0_30px_rgba(16,185,129,0.3)]">
-              <HiCheckCircle className="text-5xl" />
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
+              <HiCheckCircle className="text-4xl" />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl font-black text-white font-['Outfit']">
+            <h2 className="text-2xl sm:text-4xl font-bold text-white font-['Outfit']">
               Consultation Scheduled!
             </h2>
 
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-normal">
+            <p className="text-slate-400 text-sm sm:text-base leading-relaxed font-normal">
               Thank you, <strong className="text-white">{formData.name}</strong>. Your session for{" "}
-              <span className="text-cyan-300 font-semibold">{formData.date}</span> at{" "}
-              <span className="text-cyan-300 font-semibold">{formData.time} IST</span> has been received. Our lead solutions architect is preparing your tailored discovery agenda.
+              <span className="text-[#00D2FF] font-semibold">{formData.date}</span> at{" "}
+              <span className="text-[#00D2FF] font-semibold">{formData.time} IST</span> has been received.
             </p>
 
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-xs text-slate-300 text-left space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-slate-400">Consultation Channel:</span>
-                <span className="font-bold text-white capitalize">{formData.meetingType}</span>
+            <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 text-xs text-slate-300 text-left space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-slate-400">Channel:</span>
+                <span className="font-semibold text-white capitalize">{formData.meetingType}</span>
               </div>
-              <div className="flex items-center justify-between">
-                <span className="text-slate-400">Direct Support Hotline:</span>
-                <a href="tel:+917079884369" className="font-bold text-[#00D2FF] hover:underline">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-slate-400">Direct Hotline:</span>
+                <a href="tel:+917079884369" className="font-semibold text-[#00D2FF] hover:underline">
                   +91 70798 84369
                 </a>
               </div>
-              <div className="flex items-center justify-between">
-                <span className="text-slate-400">Official Email:</span>
-                <span className="font-bold text-white">nexoralabtechnologies@gmail.com</span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-slate-400">Email:</span>
+                <span className="font-semibold text-white break-all">nexoralabtechnologies@gmail.com</span>
               </div>
             </div>
 
-            <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
+            <div className="pt-2">
               <button
                 onClick={() => setIsSubmitted(false)}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] px-8 py-3.5 text-xs sm:text-sm font-bold text-white shadow-xl shadow-cyan-500/25 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-6 py-3 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgba(0,102,255,0.45)] transition hover:brightness-110 cursor-pointer"
               >
                 <span>Book Another Session</span>
               </button>
@@ -197,7 +198,7 @@ const Meeting = () => {
   }
 
   return (
-    <div className="min-h-screen pt-36 sm:pt-40 md:pt-44 pb-20 px-4">
+    <div className="relative min-h-screen pt-36 sm:pt-40 md:pt-44 pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
       <SEO
         title="Book a Technical Consultation | NexoraLab Technologies"
         description="Schedule a free 30-minute technical architecture, scoping, and feasibility review with senior solutions architects at NexoraLab Technologies in Siwan, Bihar, India."
@@ -211,42 +212,41 @@ const Meeting = () => {
         canonical="https://nexoralabtechnologies.in/meeting"
       />
 
-      {/* Ambient Lighting */}
-      <div className="absolute top-20 left-1/3 w-[600px] h-[300px] rounded-full bg-[#00D2FF]/10 blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-20 right-1/4 w-[500px] h-[300px] rounded-full bg-[#7C3AED]/10 blur-[150px] pointer-events-none" />
+      {/* Subtle top spotlight */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[380px] rounded-full bg-[#0066FF]/[0.08] blur-[160px] pointer-events-none" />
 
-      <div className="relative z-10 max-w-6xl mx-auto">
+      <div className="relative z-10 max-w-[1360px] mx-auto">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-center max-w-3xl mx-auto mb-12"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#00D2FF] mb-4">
-            <HiCalendar className="text-sm" />
-            <span>FREE 30-MINUTE DISCOVERY SESSION</span>
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF] mb-4">
+            <HiCalendar className="text-xs" />
+            <span>Free 30-Minute Discovery Session</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white leading-tight font-['Outfit']">
-            Book an Engineering{" "}
-            <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
-              Consultation
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-[1.1] tracking-[-0.03em] font-['Outfit']">
+            Book an engineering{" "}
+            <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
+              consultation
             </span>
           </h1>
 
-          <p className="mt-4 text-sm sm:text-base text-slate-300 font-normal leading-relaxed">
-            Select your preferred time slot for an in-depth architecture review, technical scoping, and milestone budget estimation with our senior engineering team.
+          <p className="mt-4 text-sm sm:text-base text-slate-400 font-normal leading-relaxed">
+            Pick a slot for an architecture review, technical scoping, and milestone estimation with our senior engineering team.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-slate-300">
-            <span className="flex items-center gap-1.5 rounded-full bg-white/5 border border-white/10 px-3.5 py-1">
-              <HiShieldCheck className="text-cyan-400" /> 100% Free & Under Strict NDA
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs font-mono text-slate-300">
+            <span className="flex items-center gap-1.5 rounded-lg bg-white/[0.03] border border-white/[0.08] px-3 py-1.5">
+              <HiShieldCheck className="text-[#00D2FF]" /> 100% Free &amp; Under NDA
             </span>
-            <span className="flex items-center gap-1.5 rounded-full bg-white/5 border border-white/10 px-3.5 py-1">
-              <HiClock className="text-cyan-400" /> 30-Minute Focused Agenda
+            <span className="flex items-center gap-1.5 rounded-lg bg-white/[0.03] border border-white/[0.08] px-3 py-1.5">
+              <HiClock className="text-[#00D2FF]" /> 30-Minute Agenda
             </span>
-            <span className="flex items-center gap-1.5 rounded-full bg-white/5 border border-white/10 px-3.5 py-1">
-              <HiSparkles className="text-cyan-400" /> Actionable Architecture Blueprint
+            <span className="flex items-center gap-1.5 rounded-lg bg-white/[0.03] border border-white/[0.08] px-3 py-1.5">
+              <HiSparkles className="text-[#00D2FF]" /> Architecture Blueprint
             </span>
           </div>
         </motion.div>
@@ -255,13 +255,12 @@ const Meeting = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Form (8 cols) */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="lg:col-span-8 rounded-3xl border border-white/15 bg-[#070e1e]/95 backdrop-blur-2xl shadow-2xl p-6 sm:p-10"
+            transition={{ delay: 0.08 }}
+            className="lg:col-span-8 rounded-2xl border border-white/[0.09] bg-[#0a0f1d]/90 backdrop-blur-2xl shadow-[0_24px_60px_-16px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.05)] p-6 sm:p-9"
           >
-            <form onSubmit={handleSubmit} className="space-y-8">
-              {/* Anti-Spam Bot Honeypot Field */}
+            <form onSubmit={handleSubmit} className="space-y-7">
               <input
                 type="text"
                 name="_hp"
@@ -275,12 +274,12 @@ const Meeting = () => {
 
               {/* Step 1: Project Topic */}
               <div>
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#00D2FF] text-black font-mono text-xs font-black">
+                <div className="flex items-center gap-2.5 mb-3">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-white text-[#050814] font-mono text-xs font-bold">
                     1
                   </span>
-                  <h3 className="text-sm sm:text-base font-bold text-white font-['Outfit']">
-                    What is the primary focus of your project?
+                  <h3 className="text-sm sm:text-base font-semibold text-white font-['Outfit']">
+                    Primary Project Focus
                   </h3>
                 </div>
 
@@ -293,18 +292,18 @@ const Meeting = () => {
                         key={topic.id}
                         type="button"
                         onClick={() => setFormData({ ...formData, topic: topic.id })}
-                        className={`flex items-center gap-2.5 rounded-2xl border p-3.5 text-left transition-all duration-200 cursor-pointer ${
+                        className={`flex items-center gap-2.5 rounded-xl border p-3.5 text-left transition-all duration-200 cursor-pointer ${
                           isSelected
-                            ? "border-[#00D2FF] bg-cyan-500/10 text-white shadow-[0_0_15px_rgba(0,210,255,0.2)]"
-                            : "border-white/10 bg-[#0a1128]/70 text-slate-300 hover:border-white/20 hover:text-white"
+                            ? "border-[#00D2FF]/60 bg-[#0d1830] text-white"
+                            : "border-white/[0.08] bg-white/[0.02] text-slate-400 hover:border-white/[0.16] hover:text-white"
                         }`}
                       >
                         <TopicIcon
-                          className={`text-lg shrink-0 ${
-                            isSelected ? "text-[#00D2FF]" : "text-slate-400"
+                          className={`text-base shrink-0 ${
+                            isSelected ? "text-[#00D2FF]" : "text-slate-500"
                           }`}
                         />
-                        <span className="text-xs font-bold leading-tight">{topic.label}</span>
+                        <span className="text-xs font-medium leading-tight">{topic.label}</span>
                       </button>
                     );
                   })}
@@ -313,18 +312,18 @@ const Meeting = () => {
 
               {/* Step 2: Contact Details */}
               <div>
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#00D2FF] text-black font-mono text-xs font-black">
+                <div className="flex items-center gap-2.5 mb-3">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-white text-[#050814] font-mono text-xs font-bold">
                     2
                   </span>
-                  <h3 className="text-sm sm:text-base font-bold text-white font-['Outfit']">
-                    Your Contact Information
+                  <h3 className="text-sm sm:text-base font-semibold text-white font-['Outfit']">
+                    Contact Information
                   </h3>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
                       Your Name *
                     </label>
                     <input
@@ -334,12 +333,12 @@ const Meeting = () => {
                       onChange={handleChange}
                       required
                       placeholder="e.g. Rachel Adams"
-                      className="w-full rounded-2xl border border-slate-700 bg-[#0a1128] px-4 py-3 text-xs sm:text-sm text-white focus:border-[#00D2FF] focus:outline-none"
+                      className="w-full rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 py-2.5 text-xs sm:text-sm text-white focus:border-[#00D2FF]/60 focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
                       Company / Organization
                     </label>
                     <input
@@ -348,12 +347,12 @@ const Meeting = () => {
                       value={formData.company}
                       onChange={handleChange}
                       placeholder="e.g. Apex HealthTech Inc"
-                      className="w-full rounded-2xl border border-slate-700 bg-[#0a1128] px-4 py-3 text-xs sm:text-sm text-white focus:border-[#00D2FF] focus:outline-none"
+                      className="w-full rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 py-2.5 text-xs sm:text-sm text-white focus:border-[#00D2FF]/60 focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
                       Work Email *
                     </label>
                     <input
@@ -363,12 +362,12 @@ const Meeting = () => {
                       onChange={handleChange}
                       required
                       placeholder="rachel@domain.com"
-                      className="w-full rounded-2xl border border-slate-700 bg-[#0a1128] px-4 py-3 text-xs sm:text-sm text-white focus:border-[#00D2FF] focus:outline-none"
+                      className="w-full rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 py-2.5 text-xs sm:text-sm text-white focus:border-[#00D2FF]/60 focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
                       Phone Number / WhatsApp *
                     </label>
                     <input
@@ -378,7 +377,7 @@ const Meeting = () => {
                       onChange={handleChange}
                       required
                       placeholder="+91 70798 84369"
-                      className="w-full rounded-2xl border border-slate-700 bg-[#0a1128] px-4 py-3 text-xs sm:text-sm text-white focus:border-[#00D2FF] focus:outline-none"
+                      className="w-full rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 py-2.5 text-xs sm:text-sm text-white focus:border-[#00D2FF]/60 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -386,11 +385,11 @@ const Meeting = () => {
 
               {/* Step 3: Preferred Channel */}
               <div>
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#00D2FF] text-black font-mono text-xs font-black">
+                <div className="flex items-center gap-2.5 mb-3">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-white text-[#050814] font-mono text-xs font-bold">
                     3
                   </span>
-                  <h3 className="text-sm sm:text-base font-bold text-white font-['Outfit']">
+                  <h3 className="text-sm sm:text-base font-semibold text-white font-['Outfit']">
                     Preferred Communication Medium
                   </h3>
                 </div>
@@ -404,21 +403,21 @@ const Meeting = () => {
                         key={type.id}
                         type="button"
                         onClick={() => setFormData({ ...formData, meetingType: type.id })}
-                        className={`flex flex-col items-center justify-center p-4 rounded-2xl border text-center transition-all duration-200 cursor-pointer ${
+                        className={`flex flex-col items-center justify-center p-4 rounded-xl border text-center transition-all duration-200 cursor-pointer ${
                           isSelected
-                            ? "border-[#00D2FF] bg-gradient-to-b from-[#0b1b38] to-[#070e1e] shadow-[0_0_20px_rgba(0,210,255,0.2)]"
-                            : "border-white/10 bg-[#0a1128]/70 hover:border-white/20"
+                            ? "border-[#00D2FF]/60 bg-[#0d1830]"
+                            : "border-white/[0.08] bg-white/[0.02] hover:border-white/[0.16]"
                         }`}
                       >
                         <TypeIcon
-                          className={`text-2xl mb-1.5 ${
+                          className={`text-xl mb-1.5 ${
                             isSelected ? "text-[#00D2FF]" : "text-slate-400"
                           }`}
                         />
-                        <span className="text-xs font-bold text-white leading-tight">
+                        <span className="text-xs font-semibold text-white leading-tight">
                           {type.label}
                         </span>
-                        <span className="text-[10px] text-slate-400 mt-1">
+                        <span className="text-[10px] text-slate-500 mt-1">
                           {type.description}
                         </span>
                       </button>
@@ -429,18 +428,18 @@ const Meeting = () => {
 
               {/* Step 4: Date & Time */}
               <div>
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#00D2FF] text-black font-mono text-xs font-black">
+                <div className="flex items-center gap-2.5 mb-3">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-white text-[#050814] font-mono text-xs font-bold">
                     4
                   </span>
-                  <h3 className="text-sm sm:text-base font-bold text-white font-['Outfit']">
-                    Select Date & Time Window (IST / UTC+5:30)
+                  <h3 className="text-sm sm:text-base font-semibold text-white font-['Outfit']">
+                    Select Date &amp; Time Window (IST)
                   </h3>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-3.5">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
                       Preferred Date *
                     </label>
                     <input
@@ -450,12 +449,12 @@ const Meeting = () => {
                       onChange={handleChange}
                       required
                       min={new Date().toISOString().split("T")[0]}
-                      className="w-full rounded-2xl border border-slate-700 bg-[#0a1128] px-4 py-3 text-xs sm:text-sm text-white focus:border-[#00D2FF] focus:outline-none"
+                      className="w-full rounded-xl border border-white/[0.1] bg-[#0d1426] px-4 py-2.5 text-xs sm:text-sm text-white focus:border-[#00D2FF]/60 focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
                       Select Slot *
                     </label>
                     <select
@@ -463,11 +462,11 @@ const Meeting = () => {
                       value={formData.time}
                       onChange={handleChange}
                       required
-                      className="w-full rounded-2xl border border-slate-700 bg-[#0a1128] px-4 py-3 text-xs sm:text-sm text-white focus:border-[#00D2FF] focus:outline-none cursor-pointer"
+                      className="w-full rounded-xl border border-white/[0.1] bg-[#0d1426] px-4 py-2.5 text-xs sm:text-sm text-white focus:border-[#00D2FF]/60 focus:outline-none cursor-pointer"
                     >
                       <option value="">Choose a time slot</option>
                       {timeSlots.map((ts) => (
-                        <option key={ts.slot} value={ts.slot} className="bg-[#070e1e] text-white">
+                        <option key={ts.slot} value={ts.slot} className="bg-[#0a0f1d] text-white">
                           {ts.slot} ({ts.period})
                         </option>
                       ))}
@@ -482,10 +481,10 @@ const Meeting = () => {
                       key={ts.slot}
                       type="button"
                       onClick={() => setFormData({ ...formData, time: ts.slot })}
-                      className={`rounded-xl px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
+                      className={`rounded-lg px-3 py-1.5 text-xs font-mono transition cursor-pointer ${
                         formData.time === ts.slot
-                          ? "bg-[#00D2FF] text-black font-bold"
-                          : "border border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/20"
+                          ? "bg-white text-[#050814] font-semibold"
+                          : "border border-white/[0.08] bg-white/[0.02] text-slate-400 hover:border-white/[0.18] hover:text-white"
                       }`}
                     >
                       {ts.slot}
@@ -496,8 +495,8 @@ const Meeting = () => {
 
               {/* Step 5: Project Scope */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                  Project Background or Specific Technical Questions (Optional)
+                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  Project Background or Technical Questions (Optional)
                 </label>
                 <textarea
                   name="message"
@@ -505,14 +504,14 @@ const Meeting = () => {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Share a high-level summary of your requirements, current tech stack, or deadlines..."
-                  className="w-full rounded-2xl border border-slate-700 bg-[#0a1128] px-4 py-3 text-xs sm:text-sm text-white focus:border-[#00D2FF] focus:outline-none resize-none font-normal"
+                  className="w-full rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 py-3 text-xs sm:text-sm text-white focus:border-[#00D2FF]/60 focus:outline-none resize-none font-normal"
                 />
               </div>
 
               {/* Error Box */}
               {error && (
-                <div className="flex items-center gap-2 text-red-300 bg-red-950/40 border border-red-800 rounded-2xl p-4 text-xs">
-                  <HiXCircle className="text-lg shrink-0 text-red-400" />
+                <div className="flex items-center gap-2 text-rose-300 bg-rose-500/10 border border-rose-500/25 rounded-xl p-3.5 text-xs">
+                  <HiXCircle className="text-base shrink-0 text-rose-400" />
                   <span>{error}</span>
                 </div>
               )}
@@ -521,7 +520,7 @@ const Meeting = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] py-4 text-xs sm:text-sm font-bold text-white shadow-xl shadow-cyan-500/25 transition hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] py-3.5 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(0,102,255,0.5)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-50 cursor-pointer"
               >
                 {isSubmitting ? (
                   <>
@@ -530,8 +529,8 @@ const Meeting = () => {
                   </>
                 ) : (
                   <>
-                    <HiCalendar className="text-lg" />
-                    <span>Confirm Free 30-Min Engineering Consultation</span>
+                    <HiCalendar className="text-base" />
+                    <span>Confirm 30-Min Engineering Consultation</span>
                   </>
                 )}
               </button>
@@ -540,43 +539,43 @@ const Meeting = () => {
 
           {/* Right Host & Trust Sidebar (4 cols) */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="lg:col-span-4 space-y-6"
+            transition={{ delay: 0.14 }}
+            className="lg:col-span-4 space-y-5"
           >
             {/* Host Card */}
-            <div className="rounded-3xl border border-white/10 bg-[#070e1e]/90 p-6 sm:p-8 backdrop-blur-xl shadow-2xl">
-              <div className="flex items-center gap-4 pb-5 border-b border-white/10">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-[#00D2FF]/20 to-[#0066FF]/20 border border-cyan-500/30 text-[#00D2FF]">
-                  <HiUser className="text-2xl" />
+            <div className="rounded-2xl border border-white/[0.09] bg-[#0a0f1d]/90 p-6 sm:p-7 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+              <div className="flex items-center gap-3.5 pb-5 border-b border-white/[0.07]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/[0.04] border border-white/[0.08] text-[#00D2FF]">
+                  <HiUser className="text-xl" />
                 </div>
                 <div>
-                  <h4 className="text-base font-black text-white font-['Outfit']">
+                  <h4 className="text-base font-semibold text-white font-['Outfit']">
                     Solutions Architecture Team
                   </h4>
-                  <p className="text-xs text-cyan-400 font-semibold">
+                  <p className="text-xs text-[#00D2FF] font-mono">
                     NexoraLab Technologies HQ
                   </p>
                 </div>
               </div>
 
-              <div className="mt-5 space-y-3.5 text-xs text-slate-300 font-normal">
+              <div className="mt-5 space-y-3 text-xs text-slate-300 font-normal">
                 <div className="flex items-start gap-2.5">
-                  <HiCheckCircle className="text-cyan-400 text-base shrink-0 mt-0.5" />
-                  <span>Discussion with senior architects, not junior sales reps</span>
+                  <HiCheckCircle className="text-[#00D2FF] text-base shrink-0 mt-0.5" />
+                  <span>Direct session with senior architects, not sales reps</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <HiCheckCircle className="text-cyan-400 text-base shrink-0 mt-0.5" />
-                  <span>Live feedback on tech stack selection & scalability</span>
+                  <HiCheckCircle className="text-[#00D2FF] text-base shrink-0 mt-0.5" />
+                  <span>Live feedback on stack selection &amp; scalability</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <HiCheckCircle className="text-cyan-400 text-base shrink-0 mt-0.5" />
-                  <span>Estimated timeline & transparent milestone budgets</span>
+                  <HiCheckCircle className="text-[#00D2FF] text-base shrink-0 mt-0.5" />
+                  <span>Estimated timeline &amp; transparent milestone budgets</span>
                 </div>
               </div>
 
-              <div className="mt-6 pt-5 border-t border-white/10">
+              <div className="mt-6 pt-5 border-t border-white/[0.07]">
                 <p className="text-[11px] text-slate-400">
                   Prefer instant messaging without scheduling?
                 </p>
@@ -584,7 +583,7 @@ const Meeting = () => {
                   href="https://wa.me/917079884369?text=Hi%20NexoraLab%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20technical%20project%20immediately."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2.5 w-full inline-flex items-center justify-center gap-2 rounded-2xl border border-emerald-500/40 bg-emerald-950/20 py-3 text-xs font-bold text-emerald-400 hover:bg-emerald-900/30 transition"
+                  className="mt-2.5 w-full inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/[0.08] py-2.5 text-xs font-semibold text-emerald-400 hover:bg-emerald-500/[0.15] transition"
                 >
                   <FaWhatsapp className="text-base" />
                   <span>WhatsApp Direct Discussion</span>
@@ -593,23 +592,26 @@ const Meeting = () => {
             </div>
 
             {/* Direct Contact Card */}
-            <div className="rounded-3xl border border-white/10 bg-[#070e1e]/80 p-6 backdrop-blur-xl">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#00D2FF] mb-3">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-6 backdrop-blur-xl">
+              <h4 className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF] mb-3.5">
                 Headquarters Details
               </h4>
               <div className="space-y-2.5 text-xs text-slate-300">
-                <p>📍 Siwan, Bihar 841226, India</p>
-                <p>
-                  📞 Phone:{" "}
-                  <a href="tel:+917079884369" className="text-white hover:text-cyan-300">
+                <p className="flex items-center gap-2">
+                  <HiMapPin className="text-[#00D2FF] shrink-0" />
+                  <span>Siwan, Bihar 841226, India</span>
+                </p>
+                <p className="flex items-center gap-2">
+                  <HiPhone className="text-[#00D2FF] shrink-0" />
+                  <a href="tel:+917079884369" className="text-white hover:text-[#00D2FF] transition">
                     +91 70798 84369
                   </a>
                 </p>
-                <p>
-                  ✉️ Email:{" "}
+                <p className="flex items-center gap-2">
+                  <HiEnvelope className="text-[#00D2FF] shrink-0" />
                   <a
                     href="mailto:nexoralabtechnologies@gmail.com"
-                    className="text-white hover:text-cyan-300"
+                    className="text-white hover:text-[#00D2FF] transition break-all"
                   >
                     nexoralabtechnologies@gmail.com
                   </a>

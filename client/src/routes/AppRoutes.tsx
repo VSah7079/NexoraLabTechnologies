@@ -235,19 +235,19 @@ const HomeRouteWrapper = () => (
 );
 
 const NotFound = () => (
-  <div className="flex min-h-[75vh] items-center justify-center bg-transparent pt-36 sm:pt-40 md:pt-44 pb-20 px-4">
+  <div className="flex min-h-[75vh] items-center justify-center bg-transparent pt-32 sm:pt-36 md:pt-40 pb-20 px-4">
     <SEO
       title="404 - Page Not Found | NexoraLab Technologies"
       description="The page you are looking for does not exist on NexoraLab Technologies."
       robots="noindex, follow"
     />
-    <div className="text-center rounded-3xl border border-slate-800 bg-[#0b132b]/85 p-8 sm:p-12 shadow-2xl backdrop-blur-2xl max-w-lg w-full">
-      <h1 className="text-6xl md:text-8xl font-black bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 bg-clip-text text-transparent">404</h1>
-      <p className="mt-4 text-2xl font-bold text-white">Page Not Found</p>
-      <p className="mt-2 text-sm text-slate-300">The page you are looking for doesn't exist or has been moved.</p>
+    <div className="text-center rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-8 sm:p-12 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] max-w-lg w-full">
+      <h1 className="text-6xl md:text-8xl font-black tracking-[-0.04em] bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">404</h1>
+      <p className="mt-4 text-2xl font-bold text-white tracking-[-0.02em]">Page Not Found</p>
+      <p className="mt-2 text-sm text-slate-400">The page you are looking for doesn&apos;t exist or has been moved.</p>
       <a 
         href="/" 
-        className="mt-8 inline-block rounded-full bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 px-8 py-3.5 text-sm font-bold text-white shadow-[0_0_25px_rgba(0,210,255,0.4)] transition-all duration-300 hover:scale-105 active:scale-95"
+        className="mt-8 inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#00D2FF] to-[#0066FF] px-7 py-3 text-sm font-bold text-white shadow-[0_4px_20px_rgba(0,102,255,0.28)] transition-all hover:brightness-110"
       >
         Go Back Home
       </a>
