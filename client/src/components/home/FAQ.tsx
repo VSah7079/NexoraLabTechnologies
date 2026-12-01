@@ -250,7 +250,7 @@ const FAQ: React.FC = () => {
                         transition={{ duration: 0.2 }}
                         className="overflow-hidden"
                       >
-                        <div className="px-5 sm:px-6 pb-5 pt-3 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/[0.06] font-normal">
+                        <div className="px-5 sm:px-6 pb-5 pt-3 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/[0.06] font-normal text-justify">
                           {faq.a}
                         </div>
                       </motion.div>

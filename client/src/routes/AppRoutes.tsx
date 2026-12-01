@@ -280,8 +280,9 @@ const AppRoutes = () => {
       <Route path="/portfolio" element={<PortfolioPage />} />
       <Route path="/projects" element={<PortfolioPage />} />
       
-      {/* ✅ CAREERS, INSIGHTS & TESTIMONIALS ROUTE */}
+      {/* ✅ CAREERS, INTERNSHIPS, INSIGHTS & TESTIMONIALS ROUTE */}
       <Route path="/careers" element={<Careers />} />
+      <Route path="/internships" element={<Careers />} />
       <Route path="/insights" element={<InsightsPage />} />
       <Route path="/testimonials" element={<TestimonialsPage />} />
       <Route path="/reviews" element={<TestimonialsPage />} />

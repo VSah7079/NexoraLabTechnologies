@@ -8,4 +8,15 @@
   body, p, span, a, button, input, textarea, select {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
+
+  /* Global clean justified prose across all pages while protecting centered titles and single-line badges */
+  main p:not(.truncate):not(.line-clamp-1):not(.text-center):not(.text-left):not(.text-right):not(.no-justify):not([class*="text-[10px]"]):not([class*="text-[11px]"]),
+  article p:not(.truncate):not(.line-clamp-1):not(.text-center):not(.text-left):not(.text-right):not(.no-justify) {
+    text-align: justify;
+    text-justify: inter-word;
+  }
+
+  main :where(.text-center:not([class*="sm:text-left"]):not([class*="md:text-left"]):not([class*="lg:text-left"])) > p:not(.text-justify) {
+    text-align: center;
+  }
 }

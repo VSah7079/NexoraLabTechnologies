@@ -637,17 +637,32 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
                 <span className="text-[#00D2FF]">→</span>
               </Link>
 
-              {/* 6. Careers */}
+              {/* 6. Internships Campaign */}
+              <Link
+                to="/internships"
+                onClick={onClose}
+                className="flex items-center justify-between p-3.5 rounded-2xl border border-[#38BDF8]/25 bg-[#38BDF8]/[0.06] text-xs sm:text-sm font-bold text-[#38BDF8] hover:text-white transition"
+              >
+                <div className="flex items-center gap-2">
+                  <HiSparkles />
+                  <span>Internship Campaign 2026</span>
+                </div>
+                <span className="text-[10px] bg-white text-[#07080D] px-2 py-0.5 rounded-md font-bold">
+                  Open
+                </span>
+              </Link>
+
+              {/* 6B. Careers */}
               <Link
                 to="/careers"
                 onClick={onClose}
-                className="flex items-center justify-between p-3.5 rounded-2xl border border-cyan-500/20 bg-cyan-500/5 text-xs sm:text-sm font-bold text-cyan-300 hover:text-white transition"
+                className="flex items-center justify-between p-3.5 rounded-2xl border border-white/10 bg-white/[0.03] text-xs sm:text-sm font-bold text-white hover:text-[#38BDF8] transition"
               >
                 <div className="flex items-center gap-2">
-                  <HiBriefcase />
-                  <span>Careers & Active Openings</span>
+                  <HiBriefcase className="text-[#38BDF8]" />
+                  <span>Full-Time Careers</span>
                 </div>
-                <span className="text-[10px] bg-cyan-400 text-black px-2 py-0.5 rounded-full font-bold">
+                <span className="text-[10px] bg-[#2563EB]/25 border border-[#38BDF8]/30 text-[#38BDF8] px-2 py-0.5 rounded-md font-bold">
                   Hiring
                 </span>
               </Link>
@@ -676,8 +691,9 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
               </a>
 
               <div className="flex items-center justify-between pt-2 text-[11px] text-slate-400">
-                <a href="tel:+917079884369" className="hover:text-white">
-                  📞 +91 70798 84369
+                <a href="tel:+917079884369" className="inline-flex items-center gap-1.5 hover:text-white">
+                  <HiPhone className="text-[#38BDF8]" />
+                  <span>+91 70798 84369</span>
                 </a>
                 <a href="mailto:nexoralabtechnologies@gmail.com" className="hover:text-white">
                   ✉️ nexoralabtechnologies@gmail.com

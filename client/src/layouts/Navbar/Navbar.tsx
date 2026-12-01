@@ -60,9 +60,18 @@ const Navbar: React.FC = () => {
               </a>
             </div>
 
-            <div className="hidden lg:flex items-center gap-2 text-slate-300 font-mono text-[10px]">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              <span>Dedicated Software Teams &amp; Fixed-Scope Builds Open for Q2</span>
+            <div className="hidden lg:flex items-center gap-4 text-slate-300 font-mono text-[10px]">
+              <div className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <span>Dedicated Teams Open for Q2</span>
+              </div>
+              <span className="text-slate-700">|</span>
+              <Link
+                to="/internships"
+                className="inline-flex items-center gap-1 text-[#38BDF8] hover:text-white transition-colors font-semibold"
+              >
+                <span>Internship Campaign 2026 Open →</span>
+              </Link>
             </div>
           </div>
 

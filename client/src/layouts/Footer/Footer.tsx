@@ -25,6 +25,7 @@ const companyLinks = [
   { name: "Technical Resources", path: "/resources" },
   { name: "Client Portfolio", path: "/portfolio" },
   { name: "Engineering Insights", path: "/insights" },
+  { name: "Internship Campaign 2026", path: "/internships" },
   { name: "Careers (We're Hiring)", path: "/careers" },
   { name: "Contact Headquarters", path: "/contact" },
   { name: "Book Engineering Call", path: "/meeting" },
