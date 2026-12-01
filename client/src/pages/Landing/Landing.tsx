@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import {
   Hero,
-  TrustedCompanies,
   About,
   Services,
   Process,
@@ -29,7 +28,6 @@ const Landing = () => {
         canonical="https://nexoralabtechnologies.in/landing"
       />
       <Hero />
-      <TrustedCompanies />
       <About />
       <Services />
       <Process />

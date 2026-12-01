@@ -6,7 +6,6 @@ import SEO from "@/components/common/SEO";
 // ============================================
 import { 
   Hero, 
-  TrustedCompanies,
   About, 
   Services, 
   Process,
@@ -20,8 +19,9 @@ import {
   ContactCTA,
 } from "@/components/home";
 
-// ✅ Career Page Import
+// ✅ Career & Internship Page Imports
 import Careers from "@/components/home/Careers";
+import InternshipApplyPage from "../pages/Internships/InternshipApplyPage";
 
 // ============================================
 // STANDALONE PAGES (Direct Imports)
@@ -78,7 +78,6 @@ import AdminSettings from "../pages/Admin/AdminSettings";
 const HomePage = () => (
   <>
     <Hero />
-    <TrustedCompanies />
     <About />
     <Services />
     <Process />
@@ -283,6 +282,7 @@ const AppRoutes = () => {
       {/* ✅ CAREERS, INTERNSHIPS, INSIGHTS & TESTIMONIALS ROUTE */}
       <Route path="/careers" element={<Careers />} />
       <Route path="/internships" element={<Careers />} />
+      <Route path="/internships/apply" element={<InternshipApplyPage />} />
       <Route path="/insights" element={<InsightsPage />} />
       <Route path="/testimonials" element={<TestimonialsPage />} />
       <Route path="/reviews" element={<TestimonialsPage />} />

@@ -2,7 +2,6 @@ import React from "react";
 import { motion } from "framer-motion";
 import {
   Hero,
-  TrustedCompanies,
   About,
   Services,
   Process,
@@ -27,10 +26,7 @@ const Home: React.FC = () => {
       {/* 1. Hero Section */}
       <Hero />
 
-      {/* 2. Trusted By / Client Logos */}
-      <TrustedCompanies />
-
-      {/* 3. Why Partner / About */}
+      {/* 2. Why Partner / About */}
       <About />
 
       {/* 4. Core Services Matrix Grid */}

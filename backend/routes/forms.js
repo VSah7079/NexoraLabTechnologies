@@ -312,7 +312,104 @@ router.post(
   }
 );
 
-// 5. Submit Career Application (with Honeypot & Validation)
+// 5. Upload Candidate Resume (Accepts Base64 Data URI for PDF, DOC, DOCX up to 5MB)
+router.post('/upload-resume', async (req, res) => {
+  try {
+    const { fileData, filename } = req.body;
+
+    if (!fileData || typeof fileData !== 'string') {
+      return res.status(400).json({
+        success: false,
+        message: 'Resume file data is required.',
+      });
+    }
+
+    const path = require('path');
+    const fs = require('fs');
+
+    const allowedExtensions = ['.pdf', '.doc', '.docx'];
+    const rawExt = filename ? path.extname(filename).toLowerCase() : '';
+
+    let extension = allowedExtensions.includes(rawExt) ? rawExt : '';
+    let base64Content = fileData;
+
+    if (fileData.startsWith('data:')) {
+      const match = fileData.match(/^data:([^;]+);base64,(.+)$/);
+      if (!match) {
+        return res.status(400).json({
+          success: false,
+          message: 'Invalid file format. Please upload PDF, DOC, or DOCX.',
+        });
+      }
+      const mimeType = match[1].toLowerCase();
+      base64Content = match[2];
+
+      if (!extension) {
+        if (mimeType === 'application/pdf') extension = '.pdf';
+        else if (mimeType === 'application/msword') extension = '.doc';
+        else if (
+          mimeType ===
+          'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        ) {
+          extension = '.docx';
+        }
+      }
+    }
+
+    if (!extension || !allowedExtensions.includes(extension)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Only PDF, DOC, and DOCX resume files are allowed.',
+      });
+    }
+
+    const buffer = Buffer.from(base64Content, 'base64');
+    if (!buffer.length) {
+      return res.status(400).json({
+        success: false,
+        message: 'Uploaded resume file appears to be empty.',
+      });
+    }
+
+    const maxBytes = 5 * 1024 * 1024;
+    if (buffer.length > maxBytes) {
+      return res.status(400).json({
+        success: false,
+        message: 'Resume file size must be 5MB or less.',
+      });
+    }
+
+    const baseName = filename
+      ? path
+          .basename(filename, path.extname(filename))
+          .replace(/[^a-zA-Z0-9_-]/g, '_')
+          .slice(0, 60) || 'resume'
+      : 'resume';
+    const safeName = `${baseName}_${Date.now()}${extension}`;
+
+    const resumesDir = path.join(__dirname, '../uploads/resumes');
+    if (!fs.existsSync(resumesDir)) {
+      fs.mkdirSync(resumesDir, { recursive: true });
+    }
+
+    fs.writeFileSync(path.join(resumesDir, safeName), buffer);
+
+    return res.status(201).json({
+      success: true,
+      message: 'Resume uploaded successfully!',
+      url: `/uploads/resumes/${safeName}`,
+      filename: safeName,
+    });
+  } catch (error) {
+    console.error('Error uploading resume:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to upload resume. Please try again.',
+    });
+  }
+});
+
+// 6. Submit Career / Internship Application (with Honeypot & Validation)
 router.post(
   '/career',
   verifyHoneypot,
@@ -321,9 +418,9 @@ router.post(
     body('email').trim().isEmail().withMessage('Valid email is required.').normalizeEmail(),
     body('roleApplied').trim().notEmpty().withMessage('Role applied is required.').isLength({ max: 150 }).escape(),
     body('phone').optional().trim().isLength({ max: 25 }).escape(),
-    body('experience').optional().trim().isLength({ max: 50 }).escape(),
-    body('portfolioUrl').optional().trim().isLength({ max: 300 }).escape(),
-    body('resumeUrl').optional().trim().isLength({ max: 500 }).escape(),
+    body('experience').optional().trim().isLength({ max: 200 }).escape(),
+    body('portfolioUrl').optional().trim().isLength({ max: 300 }),
+    body('resumeUrl').optional().trim().isLength({ max: 500 }),
     body('message').optional().trim().isLength({ max: 3000 }).escape(),
   ],
   validateRequest,

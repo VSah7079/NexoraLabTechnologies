@@ -660,11 +660,9 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
               >
                 <div className="flex items-center gap-2">
                   <HiBriefcase className="text-[#38BDF8]" />
-                  <span>Full-Time Careers</span>
+                  <span>Careers</span>
                 </div>
-                <span className="text-[10px] bg-[#2563EB]/25 border border-[#38BDF8]/30 text-[#38BDF8] px-2 py-0.5 rounded-md font-bold">
-                  Hiring
-                </span>
+                <span className="text-[#38BDF8]">→</span>
               </Link>
 
               {/* 7. Contact */}

@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext } from "react";
+import { useNavigate } from "react-router-dom";
 
 interface ModalContextType {
   isQuoteModalOpen: boolean;
@@ -12,22 +13,29 @@ interface ModalContextType {
 const ModalContext = createContext<ModalContextType | undefined>(undefined);
 
 export const ModalProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
-  const [isBrochureModalOpen, setIsBrochureModalOpen] = useState(false);
+  const navigate = useNavigate();
 
-  const openQuoteModal = () => setIsQuoteModalOpen(true);
-  const closeQuoteModal = () => setIsQuoteModalOpen(false);
+  const openQuoteModal = () => {
+    navigate("/quote");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
-  const openBrochureModal = () => setIsBrochureModalOpen(true);
-  const closeBrochureModal = () => setIsBrochureModalOpen(false);
+  const closeQuoteModal = () => {};
+
+  const openBrochureModal = () => {
+    navigate("/contact");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const closeBrochureModal = () => {};
 
   return (
     <ModalContext.Provider
       value={{
-        isQuoteModalOpen,
+        isQuoteModalOpen: false,
         openQuoteModal,
         closeQuoteModal,
-        isBrochureModalOpen,
+        isBrochureModalOpen: false,
         openBrochureModal,
         closeBrochureModal,
       }}

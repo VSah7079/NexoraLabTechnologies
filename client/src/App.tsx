@@ -8,8 +8,6 @@ import NetworkBackground from "@/components/common/NetworkBackground";
 import FloatingWhatsApp from "@/components/common/FloatingWhatsApp";
 import { ModalProvider } from "@/context/ModalContext";
 import { SEOProvider } from "@/context/SEOContext";
-import RequestQuoteModal from "@/components/modals/RequestQuoteModal";
-import BrochureModal from "@/components/modals/BrochureModal";
 
 function App() {
   const location = useLocation();
@@ -38,9 +36,7 @@ function App() {
         </main>
         <Footer />
 
-        {/* Global Interactive Modals & Widgets */}
-        <RequestQuoteModal />
-        <BrochureModal />
+        {/* Global Floating Quick Support Widget */}
         <FloatingWhatsApp />
       </ModalProvider>
     </SEOProvider>

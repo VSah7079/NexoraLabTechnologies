@@ -19,14 +19,12 @@ import { FaWhatsapp } from "react-icons/fa6";
 import SEO from "@/components/common/SEO";
 import { formsService } from "@/services/forms.service";
 
-
 interface PhoneRule {
   min: number;
   max: number;
   label: string;
   placeholder: string;
 }
-
 const phoneRules: Record<string, PhoneRule> = {
   "+91": { min: 10, max: 10, label: "India (+91)", placeholder: "9876543210" },
   "+1": { min: 10, max: 10, label: "USA/Canada (+1)", placeholder: "2025551234" },
@@ -403,9 +401,8 @@ const QuotePage: React.FC = () => {
                             value={formData.name}
                             onChange={handleChange}
                             placeholder="John Doe"
-                            className={`w-full rounded-xl border bg-white/[0.03] py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none transition ${
-                              errors.name ? "border-rose-500" : "border-white/[0.1] focus:border-[#00D2FF]/60"
-                            }`}
+                            className={`w-full rounded-xl border bg-white/[0.03] py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none transition ${errors.name ? "border-rose-500" : "border-white/[0.1] focus:border-[#00D2FF]/60"
+                              }`}
                           />
                         </div>
                         {errors.name && <p className="mt-1 text-xs text-rose-400">{errors.name}</p>}
@@ -423,9 +420,8 @@ const QuotePage: React.FC = () => {
                             value={formData.email}
                             onChange={handleChange}
                             placeholder="name@company.com"
-                            className={`w-full rounded-xl border bg-white/[0.03] py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none transition ${
-                              errors.email ? "border-rose-500" : "border-white/[0.1] focus:border-[#00D2FF]/60"
-                            }`}
+                            className={`w-full rounded-xl border bg-white/[0.03] py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none transition ${errors.email ? "border-rose-500" : "border-white/[0.1] focus:border-[#00D2FF]/60"
+                              }`}
                           />
                         </div>
                         {errors.email && <p className="mt-1 text-xs text-rose-400">{errors.email}</p>}
@@ -465,9 +461,8 @@ const QuotePage: React.FC = () => {
                             onChange={handleChange}
                             placeholder={currentRule.placeholder}
                             maxLength={currentRule.max}
-                            className={`w-full rounded-xl border bg-white/[0.03] py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none transition ${
-                              errors.phone ? "border-rose-500" : "border-white/[0.1] focus:border-[#00D2FF]/60"
-                            }`}
+                            className={`w-full rounded-xl border bg-white/[0.03] py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none transition ${errors.phone ? "border-rose-500" : "border-white/[0.1] focus:border-[#00D2FF]/60"
+                              }`}
                           />
                         </div>
                         {errors.phone && <p className="mt-1 text-xs text-rose-400">{errors.phone}</p>}
@@ -484,9 +479,8 @@ const QuotePage: React.FC = () => {
                           name="service"
                           value={formData.service}
                           onChange={handleChange}
-                          className={`w-full rounded-xl border bg-[#0d1426] py-2.5 px-3.5 text-sm text-white outline-none transition cursor-pointer ${
-                            errors.service ? "border-rose-500" : "border-white/[0.1] focus:border-[#00D2FF]/60"
-                          }`}
+                          className={`w-full rounded-xl border bg-[#0d1426] py-2.5 px-3.5 text-sm text-white outline-none transition cursor-pointer ${errors.service ? "border-rose-500" : "border-white/[0.1] focus:border-[#00D2FF]/60"
+                            }`}
                         >
                           <option value="" disabled className="bg-[#0a0f1d] text-slate-400">
                             Select Engineering Service
@@ -533,11 +527,10 @@ const QuotePage: React.FC = () => {
                             key={t}
                             type="button"
                             onClick={() => setFormData((prev) => ({ ...prev, timeline: t }))}
-                            className={`py-2 px-2.5 rounded-lg text-xs font-medium border transition text-center cursor-pointer ${
-                              formData.timeline === t
-                                ? "bg-white text-[#050814] border-white font-semibold"
-                                : "border-white/[0.08] bg-white/[0.02] text-slate-400 hover:bg-white/[0.06] hover:text-white"
-                            }`}
+                            className={`py-2 px-2.5 rounded-lg text-xs font-medium border transition text-center cursor-pointer ${formData.timeline === t
+                              ? "bg-white text-[#050814] border-white font-semibold"
+                              : "border-white/[0.08] bg-white/[0.02] text-slate-400 hover:bg-white/[0.06] hover:text-white"
+                              }`}
                           >
                             {t}
                           </button>

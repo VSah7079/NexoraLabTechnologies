@@ -53,8 +53,8 @@ export const navItems: NavMenuType[] = [
   { title: "Portfolio", hasMega: false, path: "/portfolio" },
   { title: "About", hasMega: false, path: "/about" },
   { title: "Resources", hasMega: true, megaType: "resources", path: "/resources" },
-  { title: "Internships", hasMega: false, path: "/internships", badge: "2026" },
-  { title: "Careers", hasMega: false, path: "/careers", badge: "Hiring" },
+  { title: "Internships", hasMega: false, path: "/internships", badge: "Open" },
+  { title: "Careers", hasMega: false, path: "/careers" },
   { title: "Contact", hasMega: false, path: "/contact" },
 ];
 
