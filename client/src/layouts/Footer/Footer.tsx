@@ -51,14 +51,14 @@ const serviceLinks = [
   { name: "Digital Marketing, SEO & PPC", path: "/services#marketing" },
 ];
 
-const aiSuiteLinks = [
-  { name: "AI Resume Analyzer & Auditor", path: "/resume-analyzer" },
-  { name: "ATS Score Checker & Matcher", path: "/ats-score" },
-  { name: "AI Resume Builder (Gemini)", path: "/resume-builder" },
-  { name: "AI Portfolio Builder for Devs", path: "/portfolio-builder" },
-  { name: "Skill Gap Benchmarker", path: "/skill-gap" },
-  { name: "AI Executive Career Coach", path: "/career-coach" },
-  { name: "AI Voice & Text Mock Interview", path: "/interview" },
+const engagementAndResourcesLinks = [
+  { name: "Dedicated Development Teams", path: "/services" },
+  { name: "Fixed-Scope MVP Delivery", path: "/quote" },
+  { name: "IT Staff Augmentation Pods", path: "/contact" },
+  { name: "SaaS MVP Cost Estimator", path: "/resources#budget-calculators" },
+  { name: "Cloud & Terraform Blueprints", path: "/resources#cloud-iac-blueprints" },
+  { name: "Security & Compliance Guides", path: "/resources#security-compliance" },
+  { name: "Free Developer & AI Tools", path: "/resources#interactive-ai-tools" },
 ];
 
 const socialLinks = [
@@ -81,38 +81,38 @@ const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="relative overflow-hidden bg-[#040711] pt-20 pb-10 border-t border-white/[0.06] text-slate-300">
+    <footer className="relative overflow-hidden bg-[#05060A] pt-20 pb-10 border-t border-white/[0.08] text-slate-300">
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
-        {/* Top Grid (Brand, Links, Map/Brochure) */}
+        {/* Top Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 pb-14 border-b border-white/[0.06]">
-          {/* 1. Brand Col (3 cols) */}
+          {/* 1. Brand Col */}
           <div className="lg:col-span-3 space-y-4">
             <Logo />
-            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
-              Innovate • Build • Elevate
+            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#38BDF8]">
+              Custom Software &amp; Product Agency
             </p>
             <p className="text-xs text-slate-400 leading-relaxed font-normal">
-              Software engineering & AI architecture studio based in Siwan, Bihar, India. Building scalable web platforms, mobile apps, and cloud-native systems.
+              Full-cycle software development agency in Siwan, Bihar, India. We engineer custom web apps, mobile apps, enterprise SaaS, and cloud infrastructure for global clients.
             </p>
 
             {/* Direct Contacts */}
             <div className="space-y-2 text-xs pt-2">
               <div className="flex items-start gap-2 text-slate-300">
-                <HiMapPin className="text-[#00D2FF] text-sm shrink-0 mt-0.5" />
+                <HiMapPin className="text-[#38BDF8] text-sm shrink-0 mt-0.5" />
                 <span>Siwan, Bihar 841226, India</span>
               </div>
               <a
                 href="mailto:nexoralabtechnologies@gmail.com"
                 className="flex items-center gap-2 text-slate-300 hover:text-white transition"
               >
-                <HiEnvelope className="text-[#00D2FF] text-sm shrink-0" />
+                <HiEnvelope className="text-[#38BDF8] text-sm shrink-0" />
                 <span>nexoralabtechnologies@gmail.com</span>
               </a>
               <a
                 href="tel:+917079884369"
                 className="flex items-center gap-2 text-slate-300 hover:text-white transition"
               >
-                <HiPhone className="text-[#00D2FF] text-sm shrink-0" />
+                <HiPhone className="text-[#38BDF8] text-sm shrink-0" />
                 <span>+91 70798 84369</span>
               </a>
             </div>
@@ -134,7 +134,7 @@ const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* 2. Solutions Links (2 cols) */}
+          {/* 2. Solutions Links */}
           <div className="lg:col-span-2">
             <h4 className="text-[11px] font-mono uppercase tracking-[0.12em] text-slate-200 mb-4">
               Solutions
@@ -153,7 +153,7 @@ const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* 3. Services Links (2 cols) */}
+          {/* 3. Services Links */}
           <div className="lg:col-span-2">
             <h4 className="text-[11px] font-mono uppercase tracking-[0.12em] text-slate-200 mb-4">
               Services
@@ -172,16 +172,16 @@ const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* 4. AI Talent Suite (3 cols) */}
+          {/* 4. Engagement & Resources */}
           <div className="lg:col-span-3">
             <h4 className="text-[11px] font-mono uppercase tracking-[0.12em] text-slate-200 mb-4">
-              AI Suite Utilities
+              Engagement &amp; Blueprints
             </h4>
             <ul className="space-y-2.5 text-xs text-slate-400 mb-4">
-              {aiSuiteLinks.map((tool, idx) => (
+              {engagementAndResourcesLinks.map((tool, idx) => (
                 <li key={idx}>
                   <Link to={tool.path} className="hover:text-white transition flex items-center gap-2">
-                    <span className="h-1 w-1 rounded-full bg-[#00D2FF]/70" />
+                    <span className="h-1 w-1 rounded-full bg-[#38BDF8]/70 shrink-0" />
                     <span>{tool.name}</span>
                   </Link>
                 </li>

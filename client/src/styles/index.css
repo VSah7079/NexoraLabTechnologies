@@ -62,15 +62,21 @@
     @apply bg-gradient-to-r from-[#0066FF] to-[#00D2FF] bg-clip-text text-transparent;
   }
 
-  /* Linear / Vercel Minimalist Bento Surface */
+  /* Linear / Architectural Studio Bento Surface */
   .bento-card {
-    @apply relative rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 backdrop-blur-xl transition-all duration-300;
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+    @apply relative rounded-2xl border border-white/[0.08] bg-[#0D1017]/90 backdrop-blur-xl transition-all duration-300;
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
   }
 
   .bento-card:hover {
-    @apply border-white/[0.16] bg-[#0d1426]/95;
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 20px 40px -20px rgba(0, 102, 255, 0.25);
+    @apply border-white/[0.16] bg-[#121621];
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 24px 48px -24px rgba(37, 99, 235, 0.25);
+  }
+
+  /* Studio High-Contrast Surface */
+  .studio-panel {
+    @apply relative rounded-2xl border border-white/[0.09] bg-[#0D1017] transition-all duration-200;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   }
 
   /* Ultra-Premium Glass Card */

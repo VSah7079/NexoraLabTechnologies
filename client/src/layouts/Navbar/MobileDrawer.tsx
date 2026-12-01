@@ -348,7 +348,7 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 28, stiffness: 280 }}
-            className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#060b18] border-l border-white/10 shadow-2xl p-5 sm:p-6 overflow-y-auto custom-scrollbar"
+            className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#07080D] border-l border-white/[0.08] shadow-2xl p-5 sm:p-6 overflow-y-auto custom-scrollbar"
           >
             {/* Header */}
             <div className="flex items-center justify-between pb-4 border-b border-white/10">
@@ -498,9 +498,8 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
                           <Link
                             to={cat.path}
                             onClick={onClose}
-                            className="font-bold text-slate-200 hover:text-[#00D2FF] text-xs transition flex items-center gap-1.5"
+                            className="font-semibold text-slate-200 hover:text-[#38BDF8] text-xs transition flex items-center gap-2"
                           >
-                            <span>{cat.emoji}</span>
                             <span>{cat.title}</span>
                           </Link>
                           <button
@@ -575,9 +574,8 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
                           <Link
                             to={cat.path}
                             onClick={onClose}
-                            className="font-bold text-slate-200 hover:text-[#00D2FF] text-xs transition flex items-center gap-1.5"
+                            className="font-semibold text-slate-200 hover:text-[#38BDF8] text-xs transition flex items-center gap-2"
                           >
-                            <span>{cat.emoji}</span>
                             <span>{cat.title}</span>
                           </Link>
                           <button

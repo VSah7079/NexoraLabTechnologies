@@ -18,20 +18,20 @@ const steps = [
   {
     step: "01",
     id: "discovery",
-    title: "Discovery & AI Feasibility",
-    shortDesc: "Understand business goals, technical boundaries, and AI feasibility parameters.",
+    title: "Discovery, SRS & Architecture",
+    shortDesc: "Align on business goals, system requirements, technical feasibility, and sprint estimates.",
     icon: HiMagnifyingGlass,
     duration: "Week 1",
-    tagline: "Laying the Technical Foundation",
+    tagline: "Laying the Product & Technical Foundation",
     description:
-      "We begin every engagement with an intensive technical discovery phase. Our solutions architects audit your functional specifications, target audience demographics, high-throughput scaling requirements, and third-party API dependencies to eliminate architectural risks upfront.",
+      "Every successful software build begins with deep discovery. Our solutions architects map your functional requirements, user personas, scalability targets, and third-party integrations into a concrete Software Requirements Specification (SRS) and fixed milestone plan.",
     deliverables: [
-      "Technical Architecture Blueprint & System Flow",
-      "AI Model Feasibility & Latency Benchmarks",
-      "Detailed Fixed-Scope Milestone Roadmap & SLA",
-      "Non-Disclosure Agreement (NDA) & IP Handover Guarantee",
+      "Software Requirements Specification (SRS) & User Flows",
+      "System Architecture Blueprint & Stack Selection",
+      "Fixed-Scope Milestone Roadmap & Budget Estimate",
+      "Bilateral NDA & Full IP Transfer Agreement",
     ],
-    techStack: ["Miro", "Jira", "Notion", "Postman", "OpenAI API", "Draw.io"],
+    techStack: ["Miro", "Jira", "Notion", "Postman", "Swagger", "Draw.io"],
   },
   {
     step: "02",
@@ -128,18 +128,17 @@ const Process: React.FC = () => {
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
-              <span>Engineering Methodology</span>
+            <div className="inline-flex items-center border-l-2 border-[#38BDF8] pl-3 text-[11px] font-mono uppercase tracking-[0.14em] text-[#38BDF8]">
+              <span>Software Development Lifecycle</span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.12] tracking-[-0.03em] font-['Outfit']">
               How we build &amp;{" "}
-              <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
-                scale your software
+              <span className="bg-gradient-to-r from-[#38BDF8] to-[#2563EB] bg-clip-text text-transparent">
+                ship your product
               </span>
             </h2>
             <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-normal max-w-2xl">
-              A milestone-driven engineering lifecycle combining technical discovery, clean system design, agile sprints, and 24/7 SRE reliability.
+              A milestone-driven SDLC workflow spanning discovery, UI/UX prototyping, 2-week agile sprints, automated QA, and 24/7 post-launch support.
             </p>
           </div>
 
@@ -147,14 +146,14 @@ const Process: React.FC = () => {
             <button
               onClick={prevStep}
               aria-label="Previous step"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.1] bg-[#0a0f1d] text-slate-300 transition hover:border-white/[0.2] hover:text-white cursor-pointer"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.1] bg-[#0D1017] text-slate-300 transition hover:border-white/[0.2] hover:text-white cursor-pointer"
             >
               <HiArrowLeft className="text-base" />
             </button>
             <button
               onClick={nextStep}
               aria-label="Next step"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.1] bg-[#0a0f1d] text-slate-300 transition hover:border-white/[0.2] hover:text-white cursor-pointer"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.1] bg-[#0D1017] text-slate-300 transition hover:border-white/[0.2] hover:text-white cursor-pointer"
             >
               <HiArrowRight className="text-base" />
             </button>
@@ -170,29 +169,25 @@ const Process: React.FC = () => {
               <button
                 key={item.id}
                 onClick={() => setActiveStep(index)}
-                className={`group relative flex flex-col justify-between h-full min-h-[136px] rounded-2xl border p-4 sm:p-5 text-left transition-all duration-200 cursor-pointer overflow-hidden backdrop-blur-xl ${
+                className={`group relative flex flex-col justify-between h-full min-h-[136px] rounded-2xl border p-4 sm:p-5 text-left transition-all duration-200 cursor-pointer overflow-hidden ${
                   isActive
-                    ? "border-[#00D2FF]/50 bg-[#0d162c] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-                    : "border-white/[0.08] bg-[#0a0f1d]/80 hover:border-white/[0.16] hover:bg-[#0d1426]"
+                    ? "border-[#38BDF8]/50 bg-[#121723]"
+                    : "border-white/[0.08] bg-[#0D1017] hover:border-white/[0.16] hover:bg-[#121620]"
                 }`}
               >
-                {isActive && (
-                  <div className="absolute -top-[1px] left-1/4 right-1/4 h-[1px] bg-gradient-to-r from-transparent via-[#00D2FF] to-transparent pointer-events-none" />
-                )}
-
                 <div className="flex items-center justify-between mb-3 w-full">
                   <div
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all duration-200 ${
                       isActive
-                        ? "bg-white text-[#050814]"
-                        : "bg-white/[0.04] border border-white/[0.08] text-[#00D2FF]"
+                        ? "bg-white text-[#07080D]"
+                        : "bg-white/[0.04] border border-white/[0.08] text-[#38BDF8]"
                     }`}
                   >
                     <StepIcon className="text-base" />
                   </div>
                   <span
                     className={`font-mono text-xs font-semibold transition-colors ${
-                      isActive ? "text-[#00D2FF]" : "text-slate-500"
+                      isActive ? "text-[#38BDF8]" : "text-slate-500"
                     }`}
                   >
                     {item.step}
@@ -225,15 +220,15 @@ const Process: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.25 }}
-              className="rounded-2xl border border-white/[0.09] bg-[#0a0f1d]/90 p-6 sm:p-10 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl"
+              className="rounded-2xl border border-white/[0.09] bg-[#0D1017] p-6 sm:p-10 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.05)]"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                 {/* Left Overview */}
                 <div className="lg:col-span-7">
                   <div className="flex flex-wrap items-center gap-2.5 mb-4">
-                    <span className="inline-flex h-7 items-center gap-1.5 rounded-lg bg-[#00D2FF]/10 border border-[#00D2FF]/20 px-3 text-[11px] font-mono font-semibold text-[#00D2FF]">
+                    <span className="inline-flex h-7 items-center gap-1.5 rounded-lg bg-[#38BDF8]/10 border border-[#38BDF8]/20 px-3 text-[11px] font-mono font-semibold text-[#38BDF8]">
                       <Icon className="text-xs" />
-                      <span>STEP {current.step}</span>
+                      <span>STAGE {current.step}</span>
                     </span>
                     <span className="inline-flex h-7 items-center gap-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08] px-3 text-[11px] font-mono text-slate-300">
                       <HiClock className="text-slate-400 text-xs" />
@@ -244,7 +239,7 @@ const Process: React.FC = () => {
                   <h3 className="text-2xl sm:text-3xl font-bold text-white font-['Outfit'] leading-tight">
                     {current.title}
                   </h3>
-                  <p className="text-sm text-[#00D2FF] font-medium mt-1">
+                  <p className="text-sm text-[#38BDF8] font-medium mt-1">
                     {current.tagline}
                   </p>
 
@@ -306,7 +301,7 @@ const Process: React.FC = () => {
                   <div className="mt-7 pt-5 border-t border-white/[0.07]">
                     <button
                       onClick={openQuoteModal}
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-6 py-3.5 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(0,102,255,0.45)] transition hover:brightness-110 active:scale-[0.98] cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[#07080D] px-6 py-3.5 text-xs sm:text-sm font-bold transition hover:bg-slate-200 active:scale-[0.98] cursor-pointer"
                     >
                       <span>Start Discovery Phase</span>
                       <HiArrowRight />

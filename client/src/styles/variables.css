@@ -130,24 +130,24 @@
 
 .dark, [data-theme="dark"] {
   /* ==============================
-      Dark Theme Colors
+      Dark Studio Theme Colors
   ============================== */
-  --bg: #050814;
-  --bg-secondary: #080e22;
-  --bg-tertiary: #0c1533;
+  --bg: #07080D;
+  --bg-secondary: #0B0D14;
+  --bg-tertiary: #10131D;
   
-  --surface: #0a1128;
-  --surface-light: #101c42;
-  --surface-dark: #040712;
+  --surface: #0D1017;
+  --surface-light: #131722;
+  --surface-dark: #05060A;
   
-  --card: #0c1430;
-  --card-hover: #121e45;
+  --card: #0D1017;
+  --card-hover: #141926;
 
   --text: #ffffff;
-  --text-primary: #ffffff;
-  --text-secondary: #cbd5e1;
-  --text-light: #94a3b8;
-  --text-muted: #64748b;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-light: #94A3B8;
+  --text-muted: #64748B;
   --text-white: #ffffff;
 
   --border: rgba(255, 255, 255, .08);

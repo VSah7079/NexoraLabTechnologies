@@ -31,6 +31,9 @@ import {
   HiShoppingBag,
   HiHeart,
   HiMegaphone,
+  HiTruck,
+  HiLightBulb,
+  HiBookOpen,
 } from "react-icons/hi2";
 import { FaWhatsapp, FaBrain, FaReact, FaAws, FaDocker, FaPython, FaSalesforce } from "react-icons/fa6";
 import { useModal } from "@/context/ModalContext";
@@ -44,13 +47,11 @@ export interface NavMenuType {
 }
 
 export const navItems: NavMenuType[] = [
-  { title: "Home", hasMega: false, path: "/" },
-  { title: "About", hasMega: false, path: "/about" },
   { title: "Services", hasMega: true, megaType: "services", path: "/services" },
   { title: "Solutions", hasMega: false, path: "/solutions" },
   { title: "Products", hasMega: true, megaType: "products", path: "/products", badge: "Turnkey" },
   { title: "Portfolio", hasMega: false, path: "/portfolio" },
-  { title: "Reviews", hasMega: false, path: "/testimonials" },
+  { title: "About", hasMega: false, path: "/about" },
   { title: "Resources", hasMega: true, megaType: "resources", path: "/resources" },
   { title: "Careers", hasMega: false, path: "/careers", badge: "Hiring" },
   { title: "Contact", hasMega: false, path: "/contact" },
@@ -182,7 +183,7 @@ const serviceCategories = [
     id: "ai",
     label: "AI & Data Intelligence",
     icon: FaBrain,
-    iconColor: "text-purple-400",
+    iconColor: "text-[#38BDF8]",
     description: "Enterprise machine learning, GenAI and big data analytics",
     header: "AI & DATA INTELLIGENCE",
     items: [
@@ -916,6 +917,21 @@ const ourResourceEdgePoints = [
   "Direct Principal Architect Advisory",
 ];
 
+export const megaIconMap: Record<string, React.ReactNode> = {
+  "on-demand": <HiTruck />,
+  "booking-services": <HiCalendarDays />,
+  "ecommerce-marketplace": <HiShoppingBag />,
+  "education-entertainment": <HiAcademicCap />,
+  "healthcare-wellness": <HiHeart />,
+  "social-media": <HiMegaphone />,
+  "guides-whitepapers": <HiLightBulb />,
+  "interactive-ai-tools": <HiCpuChip />,
+  "budget-calculators": <HiCurrencyDollar />,
+  "cloud-iac-blueprints": <HiCloud />,
+  "security-compliance": <HiShieldCheck />,
+  "downloads-deck": <HiBookOpen />,
+};
+
 const MegaMenu: React.FC = () => {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [activeServiceTab, setActiveServiceTab] = useState<string>("cloud");
@@ -977,14 +993,14 @@ const MegaMenu: React.FC = () => {
               <span className="whitespace-nowrap">{item.title}</span>
 
               {item.badge && (
-                <span className="hidden 2xl:inline-flex rounded-full bg-gradient-to-r from-[#00D2FF]/20 to-[#7C3AED]/20 border border-cyan-500/30 px-1.5 py-0.5 text-[9px] font-bold text-cyan-300 leading-none whitespace-nowrap shrink-0">
+                <span className="hidden 2xl:inline-flex rounded-md bg-white/[0.06] border border-white/[0.1] px-1.5 py-0.5 text-[9px] font-semibold text-[#38BDF8] leading-none whitespace-nowrap shrink-0">
                   {item.badge}
                 </span>
               )}
 
               {item.hasMega && (
                 <HiChevronDown
-                  className={`text-[11px] shrink-0 transition-transform duration-200 ${activeDropdown === item.title ? "rotate-180 text-[#00D2FF]" : "text-slate-400"
+                  className={`text-[11px] shrink-0 transition-transform duration-200 ${activeDropdown === item.title ? "rotate-180 text-[#38BDF8]" : "text-slate-400"
                     }`}
                 />
               )}
@@ -1001,25 +1017,22 @@ const MegaMenu: React.FC = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="absolute top-[52px] left-1/2 -translate-x-1/2 w-[98vw] max-w-[1280px] z-[9999] rounded-2xl border border-white/[0.1] bg-[#070b16]/98 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.95)] backdrop-blur-3xl overflow-hidden"
+            className="absolute top-[52px] left-1/2 -translate-x-1/2 w-[98vw] max-w-[1280px] z-[9999] rounded-2xl border border-white/[0.1] bg-[#090B11]/98 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.95)] backdrop-blur-3xl overflow-hidden"
           >
-            {/* Top Light Accent */}
-            <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#00D2FF]/50 to-transparent" />
-
             {/* ==================== 1. SERVICES MEGA MENU ==================== */}
             {activeDropdown === "Services" && (
               <div className="p-0">
                 <div className="flex flex-col lg:flex-row min-h-[460px]">
                   {/* Left Column: 6 Category Items */}
-                  <div className="w-full lg:w-[320px] 2xl:w-[340px] shrink-0 border-r border-white/10 p-5 sm:p-6 bg-[#040814]">
+                  <div className="w-full lg:w-[320px] 2xl:w-[340px] shrink-0 border-r border-white/[0.08] p-5 sm:p-6 bg-[#06070B]">
                     <div className="flex items-center justify-between mb-3 px-1">
-                      <span className="text-xs font-black uppercase tracking-wider text-[#00D2FF]">
-                        SERVICES
+                      <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#38BDF8]">
+                        Engineering Services
                       </span>
                       <Link
                         to="/services"
                         onClick={() => setActiveDropdown(null)}
-                        className="text-[11px] font-bold text-slate-400 hover:text-[#00D2FF] transition"
+                        className="text-[11px] font-semibold text-slate-400 hover:text-white transition"
                       >
                         View All →
                       </Link>
@@ -1036,22 +1049,22 @@ const MegaMenu: React.FC = () => {
                             onMouseEnter={() => setActiveServiceTab(cat.id)}
                             onClick={() => setActiveDropdown(null)}
                             className={`w-full text-left p-2.5 rounded-xl text-xs transition-all flex items-center justify-between gap-2.5 cursor-pointer border ${isSelected
-                              ? "bg-[#0c1a36] border-cyan-400/60 text-white shadow-[0_0_20px_rgba(0,210,255,0.2)]"
-                              : "border-transparent bg-white/[0.02] text-slate-300 hover:bg-[#0a152c] hover:text-white"
+                              ? "bg-white/[0.06] border-white/[0.16] text-white"
+                              : "border-transparent bg-transparent text-slate-300 hover:bg-white/[0.03] hover:text-white"
                               }`}
                           >
                             <div className="flex items-start gap-2.5 min-w-0">
                               <div
                                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-base mt-0.5 ${isSelected
-                                  ? "bg-[#00D2FF]/20 border-cyan-400 text-[#00D2FF]"
-                                  : "bg-white/5 border-white/10 text-slate-400"
+                                  ? "bg-[#2563EB]/20 border-[#38BDF8]/40 text-[#38BDF8]"
+                                  : "bg-white/[0.04] border-white/[0.08] text-slate-400"
                                   }`}
                               >
                                 <CatIcon />
                               </div>
                               <div className="min-w-0">
                                 <div
-                                  className={`font-bold leading-tight truncate ${isSelected ? "text-white" : "text-slate-200"
+                                  className={`font-semibold leading-tight truncate ${isSelected ? "text-white" : "text-slate-200"
                                     }`}
                                 >
                                   {cat.label}
@@ -1063,7 +1076,7 @@ const MegaMenu: React.FC = () => {
                             </div>
 
                             <HiChevronRight
-                              className={`text-sm shrink-0 transition-transform ${isSelected ? "text-[#00D2FF] translate-x-0.5" : "text-slate-600 opacity-50"
+                              className={`text-sm shrink-0 transition-transform ${isSelected ? "text-[#38BDF8] translate-x-0.5" : "text-slate-600 opacity-50"
                                 }`}
                             />
                           </Link>
@@ -1072,33 +1085,33 @@ const MegaMenu: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Middle Column: Active Category Sub-Services 2-Col Grid */}
-                  <div className="flex-1 p-5 sm:p-6 flex flex-col justify-between bg-[#060c1c]">
+                  {/* Middle Column */}
+                  <div className="flex-1 p-5 sm:p-6 flex flex-col justify-between bg-[#090B11]">
                     <div>
-                      <div className="flex items-center justify-between mb-4 pb-2 border-b border-white/10">
-                        <span className="text-xs font-black uppercase tracking-wider text-[#00D2FF]">
+                      <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-white/[0.08]">
+                        <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#38BDF8]">
                           {currentCategory.header}
                         </span>
                         <span className="text-[11px] text-slate-400 font-mono">
-                          {currentCategory.items.length} Solutions Available
+                          {currentCategory.items.length} Capabilities
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
                         {currentCategory.items.map((sub) => (
                           <Link
                             key={sub.id}
                             to={`/services#${sub.id}`}
                             onClick={() => setActiveDropdown(null)}
-                            className="group block p-2.5 rounded-xl transition-all duration-200 hover:bg-[#0a152d] border border-transparent hover:border-cyan-500/30"
+                            className="group block p-2.5 rounded-xl transition-all duration-200 hover:bg-white/[0.04] border border-transparent hover:border-white/[0.08]"
                           >
-                            <div className="text-xs font-bold text-white group-hover:text-[#00D2FF] transition flex items-center justify-between">
+                            <div className="text-xs font-semibold text-white group-hover:text-[#38BDF8] transition flex items-center justify-between">
                               <span>{sub.title}</span>
-                              <span className="text-[10px] text-slate-500 opacity-0 group-hover:opacity-100 group-hover:text-[#00D2FF] transition group-hover:translate-x-0.5">
+                              <span className="text-[10px] text-slate-500 opacity-0 group-hover:opacity-100 group-hover:text-[#38BDF8] transition group-hover:translate-x-0.5">
                                 →
                               </span>
                             </div>
-                            <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed group-hover:text-slate-200 font-normal">
+                            <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed group-hover:text-slate-300 font-normal">
                               {sub.desc}
                             </p>
                           </Link>
@@ -1106,34 +1119,34 @@ const MegaMenu: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                    <div className="mt-4 pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs">
                       <span className="text-[11px] text-slate-400 font-normal">
-                        Enterprise architectures engineered with production-grade SLAs.
+                        Full-cycle software engineering backed by NDA &amp; production SLAs.
                       </span>
                       <Link
                         to="/services"
                         onClick={() => setActiveDropdown(null)}
-                        className="font-bold text-[#00D2FF] hover:underline"
+                        className="font-semibold text-[#38BDF8] hover:underline"
                       >
-                        Explore All 50 Services →
+                        Explore All Services →
                       </Link>
                     </div>
                   </div>
 
-                  {/* Right Column: WHY NEXORALAB? Dedicated Minimalist Sidebar */}
-                  <div className="w-full lg:w-[280px] 2xl:w-[310px] shrink-0 bg-gradient-to-b from-[#0b162f] to-[#070d1d] p-5 sm:p-6 flex flex-col justify-between text-white border-l border-white/[0.08]">
+                  {/* Right Column */}
+                  <div className="w-full lg:w-[280px] 2xl:w-[300px] shrink-0 bg-[#0D1017] p-5 sm:p-6 flex flex-col justify-between text-white border-l border-white/[0.08]">
                     <div>
-                      <h3 className="text-xs font-black uppercase tracking-widest text-white/95 mb-5">
-                        WHY NEXORALAB?
+                      <h3 className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#38BDF8] mb-5">
+                        Agency Standards
                       </h3>
 
                       <div className="space-y-4">
                         {whyNexoraLabPoints.map((point, idx) => (
                           <div key={idx} className="flex items-start gap-2.5">
-                            <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/15 text-cyan-300 mt-0.5">
-                              <HiCheckCircle className="text-sm text-cyan-300" />
+                            <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-[#38BDF8] mt-0.5">
+                              <HiCheckCircle className="text-sm" />
                             </div>
-                            <span className="text-xs font-semibold leading-snug text-white/95">
+                            <span className="text-xs font-medium leading-snug text-slate-200">
                               {point}
                             </span>
                           </div>
@@ -1141,11 +1154,11 @@ const MegaMenu: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-white/15 space-y-2">
+                    <div className="mt-6 pt-4 border-t border-white/[0.08] space-y-2.5">
                       <Link
                         to="/services"
                         onClick={() => setActiveDropdown(null)}
-                        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[#0B3B95] py-2.5 text-xs font-black hover:bg-cyan-50 shadow-md transition hover:scale-[1.02] cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[#07080D] py-2.5 text-xs font-bold hover:bg-slate-200 transition cursor-pointer"
                       >
                         <span>Explore All Services</span>
                         <HiArrowRight className="text-sm" />
@@ -1156,9 +1169,9 @@ const MegaMenu: React.FC = () => {
                           setActiveDropdown(null);
                           openQuoteModal();
                         }}
-                        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-400/20 border border-cyan-300/40 text-cyan-200 py-2 text-[11px] font-bold hover:bg-cyan-400/30 transition cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white/[0.04] border border-white/[0.1] text-slate-200 py-2 text-[11px] font-semibold hover:bg-white/[0.08] transition cursor-pointer"
                       >
-                        <span>Request Project Quote</span>
+                        <span>Request Project Estimate</span>
                       </button>
                     </div>
                   </div>
@@ -1166,20 +1179,20 @@ const MegaMenu: React.FC = () => {
               </div>
             )}
 
-            {/* ==================== 2. PRODUCTS MEGA MENU (3-COLUMN LAYOUT) ==================== */}
+            {/* ==================== 2. PRODUCTS MEGA MENU ==================== */}
             {activeDropdown === "Products" && (
               <div className="p-0">
                 <div className="flex flex-col lg:flex-row min-h-[460px]">
-                  {/* Left Column: 6 Product Categories */}
-                  <div className="w-full lg:w-[320px] 2xl:w-[340px] shrink-0 border-r border-white/10 p-5 sm:p-6 bg-[#040814]">
+                  {/* Left Column */}
+                  <div className="w-full lg:w-[320px] 2xl:w-[340px] shrink-0 border-r border-white/[0.08] p-5 sm:p-6 bg-[#06070B]">
                     <div className="flex items-center justify-between mb-3 px-1">
-                      <span className="text-xs font-black uppercase tracking-wider text-[#00D2FF]">
-                        PRODUCTS
+                      <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#38BDF8]">
+                        Turnkey Products
                       </span>
                       <Link
                         to="/products"
                         onClick={() => setActiveDropdown(null)}
-                        className="text-[11px] font-bold text-slate-400 hover:text-[#00D2FF] transition"
+                        className="text-[11px] font-semibold text-slate-400 hover:text-white transition"
                       >
                         View All →
                       </Link>
@@ -1195,22 +1208,22 @@ const MegaMenu: React.FC = () => {
                             onMouseEnter={() => setActiveProductTab(pCat.id)}
                             onClick={() => setActiveDropdown(null)}
                             className={`w-full text-left p-2.5 rounded-xl text-xs transition-all flex items-center justify-between gap-2.5 cursor-pointer border ${isSelected
-                              ? "bg-[#0c1a36] border-cyan-400/60 text-white shadow-[0_0_20px_rgba(0,210,255,0.2)]"
-                              : "border-transparent bg-white/[0.02] text-slate-300 hover:bg-[#0a152c] hover:text-white"
+                              ? "bg-white/[0.06] border-white/[0.16] text-white"
+                              : "border-transparent bg-transparent text-slate-300 hover:bg-white/[0.03] hover:text-white"
                               }`}
                           >
                             <div className="flex items-start gap-2.5 min-w-0">
                               <div
                                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-base mt-0.5 ${isSelected
-                                  ? "bg-[#00D2FF]/20 border-cyan-400 text-white"
-                                  : "bg-white/5 border-white/10 text-slate-300"
+                                  ? "bg-[#2563EB]/20 border-[#38BDF8]/40 text-[#38BDF8]"
+                                  : "bg-white/[0.04] border-white/[0.08] text-slate-400"
                                   }`}
                               >
-                                <span>{pCat.emoji}</span>
+                                {megaIconMap[pCat.id] || <HiSparkles />}
                               </div>
                               <div className="min-w-0">
                                 <div
-                                  className={`font-bold leading-tight truncate ${isSelected ? "text-white" : "text-slate-200"
+                                  className={`font-semibold leading-tight truncate ${isSelected ? "text-white" : "text-slate-200"
                                     }`}
                                 >
                                   {pCat.label}
@@ -1222,7 +1235,7 @@ const MegaMenu: React.FC = () => {
                             </div>
 
                             <HiChevronRight
-                              className={`text-sm shrink-0 transition-transform ${isSelected ? "text-[#00D2FF] translate-x-0.5" : "text-slate-600 opacity-50"
+                              className={`text-sm shrink-0 transition-transform ${isSelected ? "text-[#38BDF8] translate-x-0.5" : "text-slate-600 opacity-50"
                                 }`}
                             />
                           </Link>
@@ -1231,33 +1244,33 @@ const MegaMenu: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Middle Column: Active Product Category Sub-Products 2-Col Grid */}
-                  <div className="flex-1 p-5 sm:p-6 flex flex-col justify-between bg-[#060c1c]">
+                  {/* Middle Column */}
+                  <div className="flex-1 p-5 sm:p-6 flex flex-col justify-between bg-[#090B11]">
                     <div>
-                      <div className="flex items-center justify-between mb-4 pb-2 border-b border-white/10">
-                        <span className="text-xs font-black uppercase tracking-wider text-[#00D2FF]">
+                      <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-white/[0.08]">
+                        <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#38BDF8]">
                           {currentProductCategory.header}
                         </span>
                         <span className="text-[11px] text-slate-400 font-mono">
-                          {currentProductCategory.items.length} Ready Turnkey Stacks
+                          {currentProductCategory.items.length} White-Label Builds
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
                         {currentProductCategory.items.map((sub) => (
                           <Link
                             key={sub.id}
                             to={`/products#${sub.id}`}
                             onClick={() => setActiveDropdown(null)}
-                            className="group block p-2.5 rounded-xl transition-all duration-200 hover:bg-[#0a152d] border border-transparent hover:border-cyan-500/30"
+                            className="group block p-2.5 rounded-xl transition-all duration-200 hover:bg-white/[0.04] border border-transparent hover:border-white/[0.08]"
                           >
-                            <div className="text-xs font-bold text-white group-hover:text-[#00D2FF] transition flex items-center justify-between">
+                            <div className="text-xs font-semibold text-white group-hover:text-[#38BDF8] transition flex items-center justify-between">
                               <span>{sub.title}</span>
-                              <span className="text-[10px] text-slate-500 opacity-0 group-hover:opacity-100 group-hover:text-[#00D2FF] transition group-hover:translate-x-0.5">
+                              <span className="text-[10px] text-slate-500 opacity-0 group-hover:opacity-100 group-hover:text-[#38BDF8] transition group-hover:translate-x-0.5">
                                 →
                               </span>
                             </div>
-                            <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed group-hover:text-slate-200 font-normal">
+                            <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed group-hover:text-slate-300 font-normal">
                               {sub.desc}
                             </p>
                           </Link>
@@ -1265,34 +1278,34 @@ const MegaMenu: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                    <div className="mt-4 pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs">
                       <span className="text-[11px] text-slate-400 font-normal">
-                        Ready-to-deploy enterprise turnkey products with full source code & IP transfer.
+                        Launch-ready platforms customized to your brand with full IP ownership.
                       </span>
                       <Link
                         to="/products"
                         onClick={() => setActiveDropdown(null)}
-                        className="font-bold text-[#00D2FF] hover:underline"
+                        className="font-semibold text-[#38BDF8] hover:underline"
                       >
-                        Explore All Products Catalog →
+                        Explore Products Catalog →
                       </Link>
                     </div>
                   </div>
 
-                  {/* Right Column: OUR PRODUCT EDGE Dedicated Minimalist Sidebar */}
-                  <div className="w-full lg:w-[280px] 2xl:w-[310px] shrink-0 bg-gradient-to-b from-[#0b162f] to-[#070d1d] p-5 sm:p-6 flex flex-col justify-between text-white border-l border-white/[0.08]">
+                  {/* Right Column */}
+                  <div className="w-full lg:w-[280px] 2xl:w-[300px] shrink-0 bg-[#0D1017] p-5 sm:p-6 flex flex-col justify-between text-white border-l border-white/[0.08]">
                     <div>
-                      <h3 className="text-xs font-black uppercase tracking-widest text-white/95 mb-5">
-                        OUR PRODUCT EDGE
+                      <h3 className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#38BDF8] mb-5">
+                        Product Advantage
                       </h3>
 
                       <div className="space-y-4">
                         {ourProductEdgePoints.map((point, idx) => (
                           <div key={idx} className="flex items-start gap-2.5">
-                            <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/15 text-cyan-300 mt-0.5">
-                              <HiCheckCircle className="text-sm text-cyan-300" />
+                            <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-[#38BDF8] mt-0.5">
+                              <HiCheckCircle className="text-sm" />
                             </div>
-                            <span className="text-xs font-semibold leading-snug text-white/95">
+                            <span className="text-xs font-medium leading-snug text-slate-200">
                               {point}
                             </span>
                           </div>
@@ -1300,11 +1313,11 @@ const MegaMenu: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-white/15 space-y-2">
+                    <div className="mt-6 pt-4 border-t border-white/[0.08] space-y-2.5">
                       <Link
                         to="/products"
                         onClick={() => setActiveDropdown(null)}
-                        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[#0B3B95] py-2.5 text-xs font-black hover:bg-cyan-50 shadow-md transition hover:scale-[1.02] cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[#07080D] py-2.5 text-xs font-bold hover:bg-slate-200 transition cursor-pointer"
                       >
                         <span>Explore All Products</span>
                         <HiArrowRight className="text-sm" />
@@ -1315,9 +1328,9 @@ const MegaMenu: React.FC = () => {
                           setActiveDropdown(null);
                           openQuoteModal();
                         }}
-                        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-400/20 border border-cyan-300/40 text-cyan-200 py-2 text-[11px] font-bold hover:bg-cyan-400/30 transition cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white/[0.04] border border-white/[0.1] text-slate-200 py-2 text-[11px] font-semibold hover:bg-white/[0.08] transition cursor-pointer"
                       >
-                        <span>Request Project Quote</span>
+                        <span>Request Custom Demo</span>
                       </button>
                     </div>
                   </div>
@@ -1325,20 +1338,20 @@ const MegaMenu: React.FC = () => {
               </div>
             )}
 
-            {/* ==================== 3. RESOURCES MEGA MENU (3-COLUMN LAYOUT) ==================== */}
+            {/* ==================== 3. RESOURCES MEGA MENU ==================== */}
             {activeDropdown === "Resources" && (
               <div className="p-0">
                 <div className="flex flex-col lg:flex-row min-h-[460px]">
-                  {/* Left Column: 6 Resource Categories */}
-                  <div className="w-full lg:w-[320px] 2xl:w-[340px] shrink-0 border-r border-white/10 p-5 sm:p-6 bg-[#040814]">
+                  {/* Left Column */}
+                  <div className="w-full lg:w-[320px] 2xl:w-[340px] shrink-0 border-r border-white/[0.08] p-5 sm:p-6 bg-[#06070B]">
                     <div className="flex items-center justify-between mb-3 px-1">
-                      <span className="text-xs font-black uppercase tracking-wider text-[#00D2FF]">
-                        RESOURCES
+                      <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#38BDF8]">
+                        Agency Resources
                       </span>
                       <Link
                         to="/resources"
                         onClick={() => setActiveDropdown(null)}
-                        className="text-[11px] font-bold text-slate-400 hover:text-[#00D2FF] transition"
+                        className="text-[11px] font-semibold text-slate-400 hover:text-white transition"
                       >
                         View All →
                       </Link>
@@ -1354,22 +1367,22 @@ const MegaMenu: React.FC = () => {
                             onMouseEnter={() => setActiveResourceTab(rCat.id)}
                             onClick={() => setActiveDropdown(null)}
                             className={`w-full text-left p-2.5 rounded-xl text-xs transition-all flex items-center justify-between gap-2.5 cursor-pointer border ${isSelected
-                              ? "bg-[#0c1a36] border-cyan-400/60 text-white shadow-[0_0_20px_rgba(0,210,255,0.2)]"
-                              : "border-transparent bg-white/[0.02] text-slate-300 hover:bg-[#0a152c] hover:text-white"
+                              ? "bg-white/[0.06] border-white/[0.16] text-white"
+                              : "border-transparent bg-transparent text-slate-300 hover:bg-white/[0.03] hover:text-white"
                               }`}
                           >
                             <div className="flex items-start gap-2.5 min-w-0">
                               <div
                                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-base mt-0.5 ${isSelected
-                                  ? "bg-[#00D2FF]/20 border-cyan-400 text-white"
-                                  : "bg-white/5 border-white/10 text-slate-300"
+                                  ? "bg-[#2563EB]/20 border-[#38BDF8]/40 text-[#38BDF8]"
+                                  : "bg-white/[0.04] border-white/[0.08] text-slate-400"
                                   }`}
                               >
-                                <span>{rCat.emoji}</span>
+                                {megaIconMap[rCat.id] || <HiDocumentText />}
                               </div>
                               <div className="min-w-0">
                                 <div
-                                  className={`font-bold leading-tight truncate ${isSelected ? "text-white" : "text-slate-200"
+                                  className={`font-semibold leading-tight truncate ${isSelected ? "text-white" : "text-slate-200"
                                     }`}
                                 >
                                   {rCat.label}
@@ -1381,7 +1394,7 @@ const MegaMenu: React.FC = () => {
                             </div>
 
                             <HiChevronRight
-                              className={`text-sm shrink-0 transition-transform ${isSelected ? "text-[#00D2FF] translate-x-0.5" : "text-slate-600 opacity-50"
+                              className={`text-sm shrink-0 transition-transform ${isSelected ? "text-[#38BDF8] translate-x-0.5" : "text-slate-600 opacity-50"
                                 }`}
                             />
                           </Link>
@@ -1390,33 +1403,33 @@ const MegaMenu: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Middle Column: Active Resource Category Sub-Items 2-Col Grid */}
-                  <div className="flex-1 p-5 sm:p-6 flex flex-col justify-between bg-[#060c1c]">
+                  {/* Middle Column */}
+                  <div className="flex-1 p-5 sm:p-6 flex flex-col justify-between bg-[#090B11]">
                     <div>
-                      <div className="flex items-center justify-between mb-4 pb-2 border-b border-white/10">
-                        <span className="text-xs font-black uppercase tracking-wider text-[#00D2FF]">
+                      <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-white/[0.08]">
+                        <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#38BDF8]">
                           {currentResourceCategory.header}
                         </span>
                         <span className="text-[11px] text-slate-400 font-mono">
-                          {currentResourceCategory.items.length} Developer Resources
+                          {currentResourceCategory.items.length} Guides &amp; Tools
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
                         {currentResourceCategory.items.map((sub) => (
                           <Link
                             key={sub.id}
                             to={sub.path}
                             onClick={() => setActiveDropdown(null)}
-                            className="group block p-2.5 rounded-xl transition-all duration-200 hover:bg-[#0a152d] border border-transparent hover:border-cyan-500/30"
+                            className="group block p-2.5 rounded-xl transition-all duration-200 hover:bg-white/[0.04] border border-transparent hover:border-white/[0.08]"
                           >
-                            <div className="text-xs font-bold text-white group-hover:text-[#00D2FF] transition flex items-center justify-between">
+                            <div className="text-xs font-semibold text-white group-hover:text-[#38BDF8] transition flex items-center justify-between">
                               <span>{sub.title}</span>
-                              <span className="text-[10px] text-slate-500 opacity-0 group-hover:opacity-100 group-hover:text-[#00D2FF] transition group-hover:translate-x-0.5">
+                              <span className="text-[10px] text-slate-500 opacity-0 group-hover:opacity-100 group-hover:text-[#38BDF8] transition group-hover:translate-x-0.5">
                                 →
                               </span>
                             </div>
-                            <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed group-hover:text-slate-200 font-normal">
+                            <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed group-hover:text-slate-300 font-normal">
                               {sub.desc}
                             </p>
                           </Link>
@@ -1424,34 +1437,34 @@ const MegaMenu: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                    <div className="mt-4 pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs">
                       <span className="text-[11px] text-slate-400 font-normal">
-                        Engineering playbooks, IaC Terraform templates & AI talent intelligence.
+                        Engineering playbooks, budget calculators &amp; cloud architecture guides.
                       </span>
                       <Link
                         to="/resources"
                         onClick={() => setActiveDropdown(null)}
-                        className="font-bold text-[#00D2FF] hover:underline"
+                        className="font-semibold text-[#38BDF8] hover:underline"
                       >
-                        Explore All Resources Hub →
+                        Explore Resources Hub →
                       </Link>
                     </div>
                   </div>
 
-                  {/* Right Column: OUR RESOURCE EDGE Dedicated Minimalist Sidebar */}
-                  <div className="w-full lg:w-[280px] 2xl:w-[310px] shrink-0 bg-gradient-to-b from-[#0b162f] to-[#070d1d] p-5 sm:p-6 flex flex-col justify-between text-white border-l border-white/[0.08]">
+                  {/* Right Column */}
+                  <div className="w-full lg:w-[280px] 2xl:w-[300px] shrink-0 bg-[#0D1017] p-5 sm:p-6 flex flex-col justify-between text-white border-l border-white/[0.08]">
                     <div>
-                      <h3 className="text-xs font-black uppercase tracking-widest text-white/95 mb-5">
-                        OUR RESOURCE EDGE
+                      <h3 className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#38BDF8] mb-5">
+                        Resource Advantage
                       </h3>
 
                       <div className="space-y-4">
                         {ourResourceEdgePoints.map((point, idx) => (
                           <div key={idx} className="flex items-start gap-2.5">
-                            <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/15 text-cyan-300 mt-0.5">
-                              <HiCheckCircle className="text-sm text-cyan-300" />
+                            <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-[#38BDF8] mt-0.5">
+                              <HiCheckCircle className="text-sm" />
                             </div>
-                            <span className="text-xs font-semibold leading-snug text-white/95">
+                            <span className="text-xs font-medium leading-snug text-slate-200">
                               {point}
                             </span>
                           </div>
@@ -1459,22 +1472,22 @@ const MegaMenu: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-white/15 space-y-2">
+                    <div className="mt-6 pt-4 border-t border-white/[0.08] space-y-2.5">
                       <Link
-                        to="/resources"
+                        to="/testimonials"
                         onClick={() => setActiveDropdown(null)}
-                        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[#0B3B95] py-2.5 text-xs font-black hover:bg-cyan-50 shadow-md transition hover:scale-[1.02] cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[#07080D] py-2.5 text-xs font-bold hover:bg-slate-200 transition cursor-pointer"
                       >
-                        <span>Explore All Resources</span>
+                        <span>Client Reviews &amp; Ratings</span>
                         <HiArrowRight className="text-sm" />
                       </Link>
 
                       <Link
                         to="/meeting"
                         onClick={() => setActiveDropdown(null)}
-                        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-400/20 border border-cyan-300/40 text-cyan-200 py-2 text-[11px] font-bold hover:bg-cyan-400/30 transition cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white/[0.04] border border-white/[0.1] text-slate-200 py-2 text-[11px] font-semibold hover:bg-white/[0.08] transition cursor-pointer"
                       >
-                        <span>Book 30-Min Tech Call</span>
+                        <span>Book Discovery Call</span>
                       </Link>
                     </div>
                   </div>

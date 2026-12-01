@@ -17,32 +17,32 @@ import { useModal } from "@/context/ModalContext";
 import aboutTechImg from "@/assets/images/about_tech_showcase_1788590253278.jpg";
 
 const stats = [
-  { value: "99.9%", label: "Platform Uptime SLA", sub: "Enterprise standard availability" },
-  { value: "40+", label: "Scalable Production Systems", sub: "Web, mobile & cloud products" },
-  { value: "50K+", label: "AI Resumes & Tests Processed", sub: "Proprietary AI Talent Suite" },
-  { value: "24/7", label: "Client Support & Monitoring", sub: "Real-time incident response" },
+  { value: "250+", label: "Custom Systems Shipped", sub: "Web, mobile & enterprise software" },
+  { value: "98%", label: "On-Time Sprint Delivery", sub: "Fixed milestones & weekly demos" },
+  { value: "100%", label: "IP & Source Ownership", sub: "Full repository & NDA protection" },
+  { value: "24/7", label: "Post-Launch Support & SLA", sub: "Monitoring & rapid incident response" },
 ];
 
 const corePillars = [
   {
     icon: HiCpuChip,
-    title: "Modern Full-Stack Engineering",
-    desc: "We build on clean, typed codebases using React 19, Next.js, Node.js, FastAPI, Flutter, and PostgreSQL designed for sub-100ms response times.",
+    title: "Custom Web & SaaS Architecture",
+    desc: "Clean, maintainable platforms built on React, Next.js, TypeScript, Node.js, Python, and PostgreSQL engineered for rapid growth.",
   },
   {
     icon: HiRocketLaunch,
-    title: "Proprietary AI & Talent Intelligence",
-    desc: "From sub-15ms ATS resume parsers to conversational mock interviewers, we harness cutting-edge LLMs and vector search for breakthrough efficiency.",
+    title: "Mobile & Cross-Platform Apps",
+    desc: "Native iOS, Android, Flutter, and React Native apps designed for 60fps mobile interactions, offline sync, and App Store reliability.",
   },
   {
     icon: HiShieldCheck,
-    title: "Security-First Architecture",
-    desc: "Zero-Trust RBAC, AES-256 data encryption at rest, automated vulnerability scanning (VAPT), and strict SOC2/HIPAA compliance standards.",
+    title: "Security-First Engineering",
+    desc: "Role-based access controls, AES-256 encryption, OWASP security audits, and automated regression testing before every production release.",
   },
   {
     icon: HiUsers,
     title: "Dedicated Agile Engineering Pods",
-    desc: "Our agile pods function as an extension of your in-house team with daily standups, Jira/Linear task transparency, and bi-weekly sprint demos.",
+    desc: "Cross-functional pods integrated directly into your Slack, Jira, and GitHub workflows with transparent bi-weekly staging releases.",
   },
 ];
 

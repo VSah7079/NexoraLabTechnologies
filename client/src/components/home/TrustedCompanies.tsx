@@ -202,18 +202,18 @@ const stats = [
     color: "text-emerald-400",
   },
   {
-    label: "AI Neural Latency",
-    value: "<15ms",
-    sub: "Sub-Second LLM & OCR Engines",
+    label: "Sprint Cadence",
+    value: "2 Wks",
+    sub: "Agile Releases & Live Staging Demos",
     icon: FaBolt,
-    color: "text-[#3B82F6]",
+    color: "text-[#38BDF8]",
   },
   {
     label: "IP & Code Transfer",
     value: "100%",
     sub: "Full Source & Commercial Rights",
     icon: HiSparkles,
-    color: "text-[#00D2FF]",
+    color: "text-[#38BDF8]",
   },
 ];
 
@@ -249,26 +249,25 @@ const TrustedCompanies: React.FC = () => {
       : partners.filter((p) => p.category === activeFilter);
 
   return (
-    <section className="relative overflow-hidden border-y border-white/[0.06] bg-[#040711]/70 py-20 sm:py-24 backdrop-blur-xl">
+    <section className="relative overflow-hidden border-b border-white/[0.06] bg-[#05060A] py-20 sm:py-24">
       <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         {/* Header Section: 2-Column Balanced Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column */}
           <div className="lg:col-span-6 xl:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
-              <span>Enterprise Tech Ecosystem</span>
+            <div className="inline-flex items-center border-l-2 border-[#38BDF8] pl-3 text-[11px] font-mono uppercase tracking-[0.14em] text-[#38BDF8]">
+              <span>Engineering Tech Ecosystem</span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-[1.12] tracking-[-0.03em] font-['Outfit']">
-              Trusted across modern{" "}
-              <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
-                cloud &amp; AI stacks
+              Production stacks trusted across{" "}
+              <span className="bg-gradient-to-r from-[#38BDF8] to-[#2563EB] bg-clip-text text-transparent">
+                modern digital platforms
               </span>
             </h2>
 
             <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-normal max-w-2xl">
-              High-growth startups and global teams partner with NexoraLab Technologies to architect resilient microservices, scalable web platforms, and production AI pipelines.
+              From React, Next.js, and Flutter frontends to Node.js, Python microservices, and multi-region AWS Kubernetes infrastructure—we choose proven technology tailored to your scale.
             </p>
 
             {/* Value Trust Tags */}
@@ -277,9 +276,9 @@ const TrustedCompanies: React.FC = () => {
                 (label, i) => (
                   <span
                     key={i}
-                    className="inline-flex items-center gap-2 rounded-lg bg-white/[0.03] border border-white/[0.08] px-3 py-1.5 text-xs font-medium text-slate-300"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#0D1017] border border-white/[0.08] px-3 py-1.5 text-xs font-medium text-slate-300"
                   >
-                    <span className="h-1 w-1 rounded-full bg-[#00D2FF]" />
+                    <span className="h-1 w-1 rounded-full bg-[#38BDF8]" />
                     <span>{label}</span>
                   </span>
                 )
@@ -294,7 +293,7 @@ const TrustedCompanies: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="flex flex-col justify-between h-full rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-4 sm:p-5 backdrop-blur-xl transition-all duration-200 hover:border-white/[0.16] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
+                  className="flex flex-col justify-between h-full rounded-2xl border border-white/[0.08] bg-[#0D1017] p-4 sm:p-5 transition-all duration-200 hover:border-white/[0.16] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                 >
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-[11px] font-mono text-slate-400">
@@ -349,7 +348,7 @@ const TrustedCompanies: React.FC = () => {
                 return (
                   <div
                     key={item.name}
-                    className="group flex flex-col justify-between h-full rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/80 p-4 sm:p-5 backdrop-blur-xl transition-all duration-200 hover:border-white/[0.18] hover:bg-[#0e1528] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+                    className="group flex flex-col justify-between h-full rounded-2xl border border-white/[0.08] bg-[#0D1017] p-4 sm:p-5 transition-all duration-200 hover:border-white/[0.18] hover:bg-[#131722] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-4">
@@ -385,8 +384,8 @@ const TrustedCompanies: React.FC = () => {
 
         {/* Clean Marquee Ticker */}
         <div className="mt-14 pt-8 border-t border-white/[0.06] relative overflow-hidden">
-          <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-[#050814] to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-[#050814] to-transparent z-10 pointer-events-none" />
+          <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-[#05060A] to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-[#05060A] to-transparent z-10 pointer-events-none" />
 
           <motion.div
             animate={{ x: ["0%", "-50%"] }}

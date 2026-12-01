@@ -5,62 +5,73 @@ import {
   HiCpuChip,
   HiRocketLaunch,
   HiShieldCheck,
-  HiCloudArrowUp,
   HiUserGroup,
   HiClock,
-  HiSparkles,
+  HiCheckCircle,
+  HiDocumentCheck,
 } from "react-icons/hi2";
 import { useModal } from "@/context/ModalContext";
 
-const reasons = [
-  {
-    icon: HiCpuChip,
-    number: "01",
-    title: "Proprietary AI Intelligence",
-    desc: "In-house expertise in sub-15ms semantic OCR resume parsing, automated ATS scoring, dynamic skill gap radars, and LLM automation fine-tuned for enterprise production.",
-    color: "from-cyan-500/20 to-blue-500/20",
-    iconColor: "text-cyan-400",
-  },
+const engagementModels = [
   {
     icon: HiRocketLaunch,
-    number: "02",
-    title: "High-Velocity Sprint Delivery",
-    desc: "Agile 2-week sprint cycles with continuous integration, automated unit and regression testing, and guaranteed on-time milestone delivery with zero scope drift.",
-    color: "from-blue-500/20 to-indigo-500/20",
-    iconColor: "text-blue-400",
-  },
-  {
-    icon: HiShieldCheck,
-    number: "03",
-    title: "100% IP & Source Code Transfer",
-    desc: "You retain full intellectual property rights, repository ownership, custom licenses, and strict non-disclosure agreement (NDA) legal protection upon project handover.",
-    color: "from-emerald-500/20 to-teal-500/20",
-    iconColor: "text-emerald-400",
-  },
-  {
-    icon: HiCloudArrowUp,
-    number: "04",
-    title: "Scalable Cloud Architecture",
-    desc: "Distributed microservices engineered with AWS EKS, Docker, Kubernetes, and Redis caching for sub-20ms response latencies and a strict 99.99% uptime guarantee.",
-    color: "from-purple-500/20 to-pink-500/20",
-    iconColor: "text-purple-400",
+    number: "01",
+    title: "Fixed-Scope MVP & Project Build",
+    bestFor: "Startups & defined product launches",
+    billing: "Milestone-Based",
+    desc: "Ideal when requirements are clear. We lock in an exact architecture, delivery timeline, and fixed cost upfront with staged milestone approvals.",
+    bullets: [
+      "Detailed SRS & UI/UX wireframes first",
+      "Fixed budget with zero surprise overruns",
+      "Full source code transfer on completion",
+    ],
   },
   {
     icon: HiUserGroup,
-    number: "05",
-    title: "Flexible Engagement Frameworks",
-    desc: "Choose between fixed-scope milestone delivery, dedicated senior full-stack developer pods, or on-demand hourly engineering support with zero overhead friction.",
-    color: "from-amber-500/20 to-orange-500/20",
-    iconColor: "text-amber-400",
+    number: "02",
+    title: "Dedicated Development Team",
+    bestFor: "Growing SaaS & ongoing roadmaps",
+    billing: "Monthly Retainer",
+    desc: "A self-managed cross-functional pod (Full-Stack, Mobile, UI/UX, QA & PM) embedded directly into your Slack, Jira, and weekly release cadence.",
+    bullets: [
+      "Direct communication with your engineers",
+      "Flexible backlog prioritization every sprint",
+      "Scale team headcount up or down monthly",
+    ],
   },
   {
-    icon: HiClock,
-    number: "06",
-    title: "Global 24/7 SLA & SRE Support",
-    desc: "Round-the-clock infrastructure telemetry monitoring with Prometheus, proactive security patches, automated backups, and guaranteed emergency response under 15 minutes.",
-    color: "from-rose-500/20 to-red-500/20",
-    iconColor: "text-rose-400",
+    icon: HiCpuChip,
+    number: "03",
+    title: "IT Staff Augmentation",
+    bestFor: "Internal engineering teams scaling fast",
+    billing: "Per-Engineer Monthly",
+    desc: "Bridge critical skill gaps within 48–72 hours. Integrate our pre-vetted React, Node.js, Python, Flutter, or DevOps specialists into your team.",
+    bullets: [
+      "Zero recruitment or payroll overhead",
+      "Time-zone overlap across India, EU & US",
+      "NDA-protected senior-level contributors",
+    ],
   },
+  {
+    icon: HiShieldCheck,
+    number: "04",
+    title: "Modernization & Product Rescue",
+    bestFor: "Legacy platforms & technical debt",
+    billing: "Audit + Sprint Retainer",
+    desc: "Fix stalled third-party builds, refactor unstable monoliths into scalable microservices, optimize cloud bills, and establish CI/CD reliability.",
+    bullets: [
+      "Codebase, DB & security vulnerability audit",
+      "Zero-downtime cloud & version upgrades",
+      "Long-term 24/7 SLA maintenance coverage",
+    ],
+  },
+];
+
+const guarantees = [
+  { icon: HiDocumentCheck, label: "Strict Bilateral NDA", sub: "Signed before discovery begins" },
+  { icon: HiShieldCheck, label: "100% IP Ownership", sub: "Full Git repo & commercial rights" },
+  { icon: HiClock, label: "2-Week Agile Sprints", sub: "Live staging demos every Friday" },
+  { icon: HiCheckCircle, label: "30-Day Bug Warranty", sub: "Post-launch stabilization included" },
 ];
 
 const WhyChooseUs: React.FC = () => {
@@ -70,68 +81,100 @@ const WhyChooseUs: React.FC = () => {
     <section id="why-choose-us" className="relative overflow-hidden bg-transparent py-20 sm:py-28 border-t border-white/[0.06]">
       <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
-            <span>Why Partner With Us</span>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="max-w-3xl space-y-3">
+            <div className="inline-flex items-center border-l-2 border-[#38BDF8] pl-3 text-[11px] font-mono uppercase tracking-[0.14em] text-[#38BDF8]">
+              <span>Flexible Engagement Models</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-[1.12] tracking-[-0.03em] font-['Outfit']">
+              How companies work{" "}
+              <span className="bg-gradient-to-r from-[#38BDF8] to-[#2563EB] bg-clip-text text-transparent">
+                with NexoraLab
+              </span>
+            </h2>
+            <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-normal max-w-2xl">
+              Choose an engagement structure tailored to your product stage—whether shipping an urgent 6-week MVP or scaling a dedicated software squad.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-[1.12] tracking-[-0.03em] font-['Outfit']">
-            Why high-growth companies{" "}
-            <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
-              choose NexoraLab
-            </span>
-          </h2>
-          <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-normal max-w-2xl">
-            Product design discipline, full-stack engineering rigor, and practical AI automation built to drive measurable business value.
-          </p>
+
+          <button
+            onClick={openQuoteModal}
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[#07080D] px-6 py-3.5 text-xs sm:text-sm font-bold transition hover:bg-slate-200 cursor-pointer shrink-0 w-full sm:w-auto"
+          >
+            <span>Compare Models With Us</span>
+            <HiArrowRight className="text-base" />
+          </button>
         </div>
 
-        {/* 6-Grid Feature Matrix */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
-          {reasons.map((item, idx) => {
-            const Icon = item.icon;
+        {/* 4 Engagement Model Cards */}
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+          {engagementModels.map((model, idx) => {
+            const Icon = model.icon;
             return (
               <motion.article
                 key={idx}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.06, duration: 0.4 }}
-                className="group relative rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/80 p-7 backdrop-blur-xl transition-all duration-200 hover:border-white/[0.16] hover:bg-[#0d1426] flex flex-col justify-between h-full shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+                transition={{ delay: idx * 0.06, duration: 0.35 }}
+                className="group relative rounded-2xl border border-white/[0.08] bg-[#0D1017] p-6 sm:p-8 transition-all duration-200 hover:border-white/[0.18] flex flex-col justify-between h-full shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04] border border-white/[0.08]">
-                      <Icon className={`text-lg ${item.iconColor}`} />
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04] border border-white/[0.08] text-[#38BDF8]">
+                        <Icon className="text-lg" />
+                      </div>
+                      <span className="font-mono text-xs font-semibold text-slate-500">
+                        MODEL {model.number}
+                      </span>
                     </div>
-                    <span className="font-mono text-xs font-semibold text-slate-500 group-hover:text-[#00D2FF] transition">
-                      {item.number}
+                    <span className="rounded-md border border-[#38BDF8]/25 bg-[#38BDF8]/10 px-2.5 py-1 text-[11px] font-mono font-semibold text-[#38BDF8]">
+                      {model.billing}
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-semibold text-white group-hover:text-[#00D2FF] transition-colors leading-snug font-['Outfit']">
-                    {item.title}
+                  <h3 className="text-xl font-bold text-white group-hover:text-[#38BDF8] transition-colors font-['Outfit']">
+                    {model.title}
                   </h3>
+                  <p className="text-[11px] font-mono text-slate-400 mt-1">
+                    Best for: {model.bestFor}
+                  </p>
 
-                  <p className="mt-2.5 text-xs sm:text-sm text-slate-400 leading-relaxed font-normal">
-                    {item.desc}
+                  <p className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+                    {model.desc}
                   </p>
                 </div>
+
+                <ul className="mt-6 pt-5 border-t border-white/[0.07] space-y-2.5 text-xs text-slate-300">
+                  {model.bullets.map((b, bIdx) => (
+                    <li key={bIdx} className="flex items-start gap-2">
+                      <HiCheckCircle className="text-[#38BDF8] text-sm shrink-0 mt-0.5" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
               </motion.article>
             );
           })}
         </div>
 
-        {/* Bottom CTA */}
-        <div className="mt-12 text-center">
-          <button
-            onClick={openQuoteModal}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-7 py-3.5 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(0,102,255,0.45)] transition hover:brightness-110 active:scale-[0.98] cursor-pointer"
-          >
-            <span>Consult Our Solutions Architects</span>
-            <HiArrowRight className="text-base" />
-          </button>
+        {/* Bottom Agency Guarantee Bar */}
+        <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#0D1017] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
+          {guarantees.map((g, idx) => {
+            const GIcon = g.icon;
+            return (
+              <div key={idx} className="p-5 flex items-center gap-3.5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-[#38BDF8]">
+                  <GIcon className="text-base" />
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-white">{g.label}</div>
+                  <div className="text-[11px] text-slate-400 mt-0.5">{g.sub}</div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -139,4 +182,3 @@ const WhyChooseUs: React.FC = () => {
 };
 
 export default WhyChooseUs;
-

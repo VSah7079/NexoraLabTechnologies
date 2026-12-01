@@ -109,7 +109,7 @@ const Testimonials = () => {
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden bg-transparent py-20 sm:py-28 border-t border-white/[0.06]"
+      className="relative overflow-hidden bg-[#05060A] py-20 sm:py-28 border-t border-white/[0.06]"
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -119,10 +119,9 @@ const Testimonials = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45 }}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]"
+            className="inline-flex items-center justify-center rounded-md border border-white/[0.1] bg-[#0D1017] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#38BDF8]"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
-            <span>Client Testimonials &amp; Reputation</span>
+            <span>Client Reviews &amp; Delivery Record</span>
           </motion.div>
 
           <motion.h2
@@ -132,9 +131,9 @@ const Testimonials = () => {
             transition={{ delay: 0.08, duration: 0.45 }}
             className="mt-4 text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-[1.12] tracking-[-0.03em] font-['Outfit']"
           >
-            Trusted by high-growth{" "}
-            <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
-              global brands
+            Trusted by founders &amp;{" "}
+            <span className="bg-gradient-to-r from-[#38BDF8] to-[#2563EB] bg-clip-text text-transparent">
+              engineering leaders
             </span>
           </motion.h2>
 
@@ -145,7 +144,7 @@ const Testimonials = () => {
             transition={{ delay: 0.14, duration: 0.45 }}
             className="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-slate-400 leading-relaxed font-normal"
           >
-            Discover why industry leaders, tech scaleups, and enterprises partner with NexoraLab Technologies for their mission-critical platforms.
+            See why startups and global organizations partner with NexoraLab Technologies for dependable custom software delivery.
           </motion.p>
         </div>
 
@@ -174,7 +173,7 @@ const Testimonials = () => {
           >
             {items.map((item) => (
               <SwiperSlide key={item.id} className="!h-auto flex">
-                <div className="group relative w-full h-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 p-6 md:p-7 backdrop-blur-xl transition-all duration-200 hover:border-white/[0.16] hover:bg-[#0d1426] flex flex-col justify-between text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+                <div className="group relative w-full h-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0D1017] p-6 md:p-7 transition-all duration-200 hover:border-white/[0.18] flex flex-col justify-between text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
                   <div className="relative z-10 flex-1">
                     {/* Rating Stars */}
                     <div className="flex items-center gap-1 mb-4">
@@ -220,7 +219,7 @@ const Testimonials = () => {
                         <h3 className="text-sm sm:text-base font-semibold text-white truncate font-['Outfit']">
                           {item.name}
                         </h3>
-                        <p className="text-xs text-[#00D2FF] font-medium truncate">
+                        <p className="text-xs text-[#38BDF8] font-medium truncate">
                           {item.role}
                         </p>
                         <p className="text-[11px] text-slate-500 truncate">{item.company}</p>
@@ -246,7 +245,7 @@ const Testimonials = () => {
             return (
               <div
                 key={index}
-                className="flex flex-col items-center justify-center h-full rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/80 backdrop-blur-xl p-5 md:p-6 text-center transition-all duration-200 hover:border-white/[0.16] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+                className="flex flex-col items-center justify-center h-full rounded-2xl border border-white/[0.08] bg-[#0D1017] p-5 md:p-6 text-center transition-all duration-200 hover:border-white/[0.16] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
               >
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.04] border border-white/[0.08] text-[#00D2FF] mb-3">
                   <Icon className="text-base" />

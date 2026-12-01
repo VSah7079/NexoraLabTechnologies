@@ -19,7 +19,7 @@ import {
 
 const industries = [
   { name: "FinTech & Banking", icon: HiCurrencyDollar },
-  { name: "HRTech & Talent Intelligence", icon: HiUserGroup },
+  { name: "Enterprise SaaS & CRM", icon: HiCpuChip },
   { name: "Healthcare & MedTech", icon: HiHeart },
   { name: "E-Commerce & Marketplaces", icon: HiShoppingBag },
   { name: "EdTech & Learning Platforms", icon: HiAcademicCap },
@@ -31,28 +31,28 @@ const industries = [
 const audiences = [
   {
     icon: HiRocketLaunch,
-    title: "Startups & Founders",
-    desc: "Turn product ideas into production-ready MVPs with rapid 4-week sprint execution.",
+    title: "Funded Startups & Founders",
+    desc: "Turn product specs into production-ready web & mobile MVPs with disciplined 4–8 week sprints.",
   },
   {
     icon: HiBuildingStorefront,
     title: "Mid-Market Scaleups",
-    desc: "Automate complex workflows, modernize architectures, and eliminate technical debt.",
+    desc: "Automate manual workflows, modernize aging tech stacks, and eliminate technical bottlenecks.",
   },
   {
     icon: HiBuildingOffice2,
-    title: "Global Enterprises",
-    desc: "Scale distributed microservices, integrate secure APIs, and protect corporate data.",
+    title: "Enterprise IT Teams",
+    desc: "Architect distributed APIs, integrate ERP/CRM platforms, and deploy secure cloud infrastructure.",
   },
   {
-    icon: HiUserGroup,
-    title: "Recruitment & HR Agencies",
-    desc: "Deploy neural ATS screening, resume parsing, and automated candidate evaluations.",
+    icon: HiShoppingBag,
+    title: "D2C & Retail Brands",
+    desc: "Launch high-converting custom storefronts, omnichannel inventory sync, and seamless checkouts.",
   },
   {
     icon: HiSquare3Stack3D,
-    title: "Product Companies",
-    desc: "Augment engineering capacity with dedicated full-stack and AI developer pods.",
+    title: "Software Product Companies",
+    desc: "Scale roadmap velocity immediately with dedicated senior full-stack, mobile, and QA engineers.",
   },
 ];
 
@@ -81,18 +81,17 @@ const Industries: React.FC = () => {
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
-            <span>Industry Domains</span>
+          <div className="inline-flex items-center border-l-2 border-[#38BDF8] pl-3 text-[11px] font-mono uppercase tracking-[0.14em] text-[#38BDF8]">
+            <span>Industries &amp; Clients</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-[1.12] tracking-[-0.03em] font-['Outfit']">
-            Tailored software across{" "}
-            <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
-              global industries
+            Software tailored across{" "}
+            <span className="bg-gradient-to-r from-[#38BDF8] to-[#2563EB] bg-clip-text text-transparent">
+              high-growth industries
             </span>
           </h2>
           <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-normal max-w-2xl">
-            We engineer custom platforms and AI pipelines aligned with the compliance, security, and scalability requirements of each vertical.
+            We engineer custom platforms and cloud systems aligned with the compliance, security, and performance demands of each vertical.
           </p>
         </div>
 
@@ -103,9 +102,9 @@ const Industries: React.FC = () => {
             return (
               <div
                 key={idx}
-                className="flex items-center gap-3 h-full rounded-xl border border-white/[0.08] bg-[#0a0f1d]/80 p-4 backdrop-blur-md transition-all duration-200 hover:border-white/[0.18] hover:bg-[#0d1527]"
+                className="flex items-center gap-3 h-full rounded-xl border border-white/[0.08] bg-[#0D1017] p-4 transition-all duration-200 hover:border-white/[0.18] hover:bg-[#131722]"
               >
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.04] text-[#00D2FF] border border-white/[0.08]">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.04] text-[#38BDF8] border border-white/[0.08]">
                   <Icon className="text-lg" />
                 </div>
                 <span className="text-xs sm:text-sm font-semibold text-white leading-snug">
@@ -118,7 +117,7 @@ const Industries: React.FC = () => {
 
         {/* Who We Work With */}
         <div className="mt-20">
-          <h3 className="text-xl sm:text-2xl font-bold text-white mb-6 font-['Outfit']">Who We Work With</h3>
+          <h3 className="text-xl sm:text-2xl font-bold text-white mb-6 font-['Outfit']">Who We Partner With</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
             {audiences.map((aud, idx) => {
               const Icon = aud.icon;
@@ -129,10 +128,10 @@ const Industries: React.FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.06, duration: 0.35 }}
-                  className="flex flex-col justify-between h-full rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/80 p-5 sm:p-6 backdrop-blur-xl transition-all duration-200 hover:border-white/[0.16] hover:bg-[#0d1426] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+                  className="flex flex-col justify-between h-full rounded-2xl border border-white/[0.08] bg-[#0D1017] p-5 sm:p-6 transition-all duration-200 hover:border-white/[0.16] hover:bg-[#131722] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                 >
                   <div>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04] text-[#00D2FF] border border-white/[0.08] mb-4">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04] text-[#38BDF8] border border-white/[0.08] mb-4">
                       <Icon className="text-lg" />
                     </div>
                     <h4 className="text-base font-semibold text-white font-['Outfit']">{aud.title}</h4>
@@ -147,18 +146,18 @@ const Industries: React.FC = () => {
         </div>
 
         {/* Built With Proven Technologies Card */}
-        <div className="mt-14 rounded-2xl border border-white/[0.09] bg-[#0a0f1d]/90 p-7 sm:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+        <div className="mt-14 rounded-2xl border border-white/[0.09] bg-[#0D1017] p-7 sm:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5">
               <h3 className="text-2xl sm:text-3xl font-bold text-white leading-snug font-['Outfit']">
-                Built with <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">proven technologies</span>
+                Built with <span className="bg-gradient-to-r from-[#38BDF8] to-[#2563EB] bg-clip-text text-transparent">proven technologies</span>
               </h3>
               <p className="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed">
                 Modern frameworks, fault-tolerant cloud infrastructure, and battle-tested databases built for long-term scale.
               </p>
               <Link
                 to="/services"
-                className="mt-6 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#00D2FF] hover:text-white transition"
+                className="mt-6 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#38BDF8] hover:text-white transition"
               >
                 <span>View Full Technology Stack</span>
                 <HiArrowRight />
@@ -171,7 +170,7 @@ const Industries: React.FC = () => {
                   key={idx}
                   className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
-                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#00D2FF] w-32 shrink-0">
+                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#38BDF8] w-32 shrink-0">
                     {stack.category}
                   </span>
                   <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
