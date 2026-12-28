@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { HiStar, HiArrowUpRight } from "react-icons/hi2";
+import { Reveal, SpotlightCard } from "@/components/common/MotionPrimitives";
 
 const reviews = [
   {
@@ -33,58 +34,59 @@ const Testimonials: React.FC = () => {
   return (
     <section className="relative bg-[#F6F8FC] py-20 lg:py-28 border-b border-[#E2E8F0]">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-          <div className="max-w-2xl space-y-4">
-            <span className="nx-eyebrow">
-              <span className="h-2 w-2 rounded-[2px] bg-[#5B2EFF]" />
-              07 / Client Voices
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#0A0F1F] tracking-[-0.035em] leading-[1.08] font-['Space_Grotesk']">
-              Trusted by founders and teams who value clarity.
-            </h2>
-          </div>
+        <Reveal>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div className="max-w-2xl space-y-4">
+              <span className="nx-eyebrow">
+                <span className="h-2 w-2 rounded-[2px] bg-[#5B2EFF]" />
+                07 / Client Voices
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#0A0F1F] tracking-[-0.035em] leading-[1.08] font-['Space_Grotesk']">
+                Trusted by founders and teams who value clarity.
+              </h2>
+            </div>
 
-          <Link
-            to="/testimonials"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052FF] hover:text-[#003FD1] self-start md:self-auto"
-          >
-            <span>Read all reviews</span>
-            <HiArrowUpRight className="text-sm" />
-          </Link>
-        </div>
+            <Link
+              to="/testimonials"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052FF] hover:text-[#003FD1] self-start md:self-auto"
+            >
+              <span>Read all reviews</span>
+              <HiArrowUpRight className="text-sm" />
+            </Link>
+          </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {reviews.map((r) => (
-            <figure
-              key={r.name}
-              className="nx-card p-7 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center gap-1 text-[#F59E0B] mb-5">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <HiStar key={i} className="text-base" />
-                  ))}
-                </div>
-                <blockquote className="text-[15px] text-[#0A0F1F] leading-[1.7]">
-                  &ldquo;{r.quote}&rdquo;
-                </blockquote>
-              </div>
-
-              <figcaption className="mt-7 pt-5 border-t border-[#EEF2F6] flex items-center gap-3.5">
-                <span
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xs font-bold text-white font-['Space_Grotesk']"
-                  style={{ backgroundColor: r.accent }}
-                >
-                  {r.initials}
-                </span>
+          {reviews.map((r, idx) => (
+            <Reveal key={r.name} delay={idx * 0.08} y={20}>
+              <SpotlightCard className="nx-card p-7 h-full flex flex-col justify-between">
                 <div>
-                  <div className="text-sm font-bold text-[#0A0F1F]">
-                    {r.name}
+                  <div className="flex items-center gap-1 text-[#F59E0B] mb-5">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <HiStar key={i} className="text-base" />
+                    ))}
                   </div>
-                  <div className="text-xs text-[#64748B]">{r.role}</div>
+                  <blockquote className="text-[15px] text-[#0A0F1F] leading-[1.7]">
+                    &ldquo;{r.quote}&rdquo;
+                  </blockquote>
                 </div>
-              </figcaption>
-            </figure>
+
+                <figcaption className="mt-7 pt-5 border-t border-[#EEF2F6] flex items-center gap-3.5">
+                  <span
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xs font-bold text-white font-['Space_Grotesk'] shadow-sm"
+                    style={{ backgroundColor: r.accent }}
+                  >
+                    {r.initials}
+                  </span>
+                  <div>
+                    <div className="text-sm font-bold text-[#0A0F1F]">
+                      {r.name}
+                    </div>
+                    <div className="text-xs text-[#64748B]">{r.role}</div>
+                  </div>
+                </figcaption>
+              </SpotlightCard>
+            </Reveal>
           ))}
         </div>
       </div>

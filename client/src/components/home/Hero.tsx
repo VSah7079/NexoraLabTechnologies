@@ -1,6 +1,8 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   HiArrowRight,
   HiArrowUpRight,
@@ -8,35 +10,108 @@ import {
   HiSparkles,
 } from "react-icons/hi2";
 import { useModal } from "@/context/ModalContext";
+import { MagneticButton } from "@/components/common/MotionPrimitives";
 import {
   cloudSaasImg,
   mobileFintechImg,
   aiSolutionsImg,
 } from "@/assets/images";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const stats = [
-  { value: "60+", label: "Products Shipped", note: "Web, Mobile & SaaS" },
-  { value: "98.6%", label: "On-Time Delivery", note: "Sprint-tracked milestones" },
-  { value: "4.9/5", label: "Client Rating", note: "Across global founders" },
-  { value: "100%", label: "Code & IP Ownership", note: "Clean repo handover" },
+  { target: 60, decimals: 0, suffix: "+", label: "Products Shipped", note: "Web, Mobile & SaaS" },
+  { target: 98.6, decimals: 1, suffix: "%", label: "On-Time Delivery", note: "Sprint-tracked milestones" },
+  { target: 4.9, decimals: 1, suffix: "/5", label: "Client Rating", note: "Across global founders" },
+  { target: 100, decimals: 0, suffix: "%", label: "Code & IP Ownership", note: "Clean repo handover" },
 ];
 
 const Hero: React.FC = () => {
   const { openQuoteModal } = useModal();
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Staggered hero entrance timeline
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+      tl.from(".hero-pill", { y: 16, opacity: 0, duration: 0.45 })
+        .from(
+          ".hero-line",
+          { y: 38, opacity: 0, duration: 0.65, stagger: 0.08 },
+          "-=0.25"
+        )
+        .from(".hero-sub", { y: 20, opacity: 0, duration: 0.5 }, "-=0.35")
+        .from(".hero-cta", { y: 16, opacity: 0, duration: 0.45 }, "-=0.3")
+        .from(
+          ".hero-showcase",
+          { y: 32, scale: 0.97, opacity: 0, duration: 0.75 },
+          "-=0.65"
+        )
+        .from(
+          ".hero-pixel",
+          {
+            scale: 0,
+            opacity: 0,
+            duration: 0.45,
+            stagger: { amount: 0.3, from: "random" },
+            ease: "back.out(1.9)",
+          },
+          "-=0.45"
+        );
+
+      // Gentle ScrollTrigger parallax scrub on showcase panel
+      gsap.to(".hero-showcase-parallax", {
+        y: -36,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.8,
+        },
+      });
+
+      // Live GSAP numeric count-up for stats strip
+      gsap.utils.toArray<HTMLElement>(".hero-stat-num").forEach((el) => {
+        const end = parseFloat(el.dataset.target || "0");
+        const decimals = parseInt(el.dataset.decimals || "0", 10);
+        const suffix = el.dataset.suffix || "";
+        const counter = { val: 0 };
+
+        gsap.to(counter, {
+          val: end,
+          duration: 1.5,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 92%",
+            once: true,
+          },
+          onUpdate: () => {
+            el.textContent = `${counter.val.toFixed(decimals)}${suffix}`;
+          },
+        });
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <section className="relative overflow-hidden pt-28 sm:pt-32 lg:pt-36 pb-16 lg:pb-20 border-b border-[#E2E8F0]">
+    <section
+      ref={sectionRef}
+      className="relative overflow-hidden pt-28 sm:pt-32 lg:pt-36 pb-16 lg:pb-20 border-b border-[#E2E8F0]"
+    >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* LEFT: Editorial Copy */}
           <div className="lg:col-span-6 space-y-7">
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35 }}
-              className="inline-flex items-center gap-2.5 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 shadow-[0_1px_2px_rgba(10,15,31,0.04)]"
-            >
-              <span className="flex h-2 w-2 rounded-full bg-[#10B981]" />
+            <div className="hero-pill inline-flex items-center gap-2.5 rounded-full nx-glass-pill px-4 py-1.5">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]" />
+              </span>
               <span className="text-[11.5px] font-semibold text-[#0A0F1F]">
                 Booking Q1 &amp; Q2 builds
               </span>
@@ -44,51 +119,36 @@ const Hero: React.FC = () => {
               <span className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#0052FF]">
                 Product Studio
               </span>
-            </motion.div>
+            </div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.05 }}
-              className="text-[42px] sm:text-[54px] lg:text-[62px] font-bold text-[#0A0F1F] tracking-[-0.04em] leading-[1.03] font-['Space_Grotesk']"
-            >
-              Software built to{" "}
-              <span
-                className="bg-clip-text text-transparent"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(120deg, #00A8FF 0%, #0052FF 48%, #5B2EFF 100%)",
-                }}
-              >
-                ship fast
-              </span>{" "}
-              and scale cleanly.
-            </motion.h1>
+            <h1 className="text-[42px] sm:text-[54px] lg:text-[62px] font-bold text-[#0A0F1F] tracking-[-0.04em] leading-[1.03] font-['Space_Grotesk']">
+              <span className="hero-line block overflow-hidden">
+                Software built to
+              </span>
+              <span className="hero-line block overflow-hidden">
+                <span className="nx-shimmer-text">ship fast</span> and
+              </span>
+              <span className="hero-line block overflow-hidden">
+                scale cleanly.
+              </span>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.1 }}
-              className="text-base sm:text-[17.5px] text-[#475569] leading-[1.65] max-w-xl"
-            >
+            <p className="hero-sub text-base sm:text-[17.5px] text-[#475569] leading-[1.65] max-w-xl">
               NexoraLab Technologies partners with ambitious startups and
               growing businesses to design, engineer, and launch custom web
               platforms, mobile apps, cloud backends, and practical AI systems.
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.15 }}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1"
-            >
-              <button
-                onClick={openQuoteModal}
-                className="nx-btn-primary px-7 py-3.5 text-[14.5px]"
-              >
-                <span>Start Your Project</span>
-                <HiArrowRight className="text-base" />
-              </button>
+            <div className="hero-cta flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+              <MagneticButton strength={0.2}>
+                <button
+                  onClick={openQuoteModal}
+                  className="nx-btn-primary w-full sm:w-auto px-7 py-3.5 text-[14.5px]"
+                >
+                  <span>Start Your Project</span>
+                  <HiArrowRight className="text-base" />
+                </button>
+              </MagneticButton>
 
               <Link
                 to="/portfolio"
@@ -97,12 +157,12 @@ const Hero: React.FC = () => {
                 <span>Explore Selected Work</span>
                 <HiArrowUpRight className="text-sm text-[#64748B]" />
               </Link>
-            </motion.div>
+            </div>
 
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.45, delay: 0.22 }}
+              transition={{ duration: 0.5, delay: 0.6 }}
               className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-[12.5px] font-medium text-[#475569]"
             >
               {[
@@ -118,138 +178,154 @@ const Hero: React.FC = () => {
             </motion.div>
           </div>
 
-          {/* RIGHT: Architectural Product Showcase Stack (Logo pixel-ribbon inspired) */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.12 }}
-            className="lg:col-span-6 relative"
-          >
-            {/* Dissolving pixel accent cluster echoing NexoraIcon.png */}
-            <div
-              className="hidden sm:grid grid-cols-4 gap-1.5 absolute -top-5 -right-3 z-20"
-              aria-hidden="true"
-            >
-              {[0, 0, 1, 2, 0, 1, 3, 0, 2, 0, 0, 1].map((v, i) => (
-                <span
-                  key={i}
-                  className="h-3.5 w-3.5 rounded-[3px]"
-                  style={{
-                    backgroundColor:
-                      v === 1
-                        ? "#00B8FF"
-                        : v === 2
-                        ? "#0052FF"
-                        : v === 3
-                        ? "#5B2EFF"
-                        : "transparent",
-                    opacity: v === 0 ? 0 : 0.9,
-                  }}
-                />
-              ))}
-            </div>
-
-            <div className="relative rounded-3xl border border-[#E2E8F0] bg-[#F6F8FC] p-3.5 sm:p-4 shadow-[0_28px_64px_-24px_rgba(10,15,31,0.18)]">
-              {/* Primary Browser Frame */}
-              <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
-                <div className="flex items-center justify-between border-b border-[#EEF2F6] bg-[#FAFCFF] px-4 py-2.5">
-                  <div className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#E2E8F0]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#E2E8F0]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#E2E8F0]" />
-                  </div>
-                  <span className="text-[10.5px] font-mono text-[#64748B]">
-                    nexoralab.studio / flagship-release
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold text-[#059669]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
-                    LIVE
-                  </span>
-                </div>
-
-                <div className="relative h-56 sm:h-64 overflow-hidden bg-[#0A0F1F]">
-                  <img
-                    src={cloudSaasImg}
-                    alt="Enterprise SaaS platform engineered by NexoraLab"
-                    className="h-full w-full object-cover opacity-95"
+          {/* RIGHT: Architectural Product Showcase Stack */}
+          <div className="lg:col-span-6 relative hero-showcase">
+            <div className="hero-showcase-parallax relative">
+              {/* Dissolving pixel accent cluster echoing NexoraIcon.png */}
+              <div
+                className="hidden sm:grid grid-cols-4 gap-1.5 absolute -top-5 -right-3 z-20"
+                aria-hidden="true"
+              >
+                {[0, 0, 1, 2, 0, 1, 3, 0, 2, 0, 0, 1].map((v, i) => (
+                  <span
+                    key={i}
+                    className={`h-3.5 w-3.5 rounded-[3px] ${
+                      v > 0 ? "hero-pixel nx-pixel-float" : ""
+                    }`}
+                    style={{
+                      backgroundColor:
+                        v === 1
+                          ? "#00B8FF"
+                          : v === 2
+                          ? "#0052FF"
+                          : v === 3
+                          ? "#5B2EFF"
+                          : "transparent",
+                      animationDelay: `${i * 0.22}s`,
+                      boxShadow:
+                        v > 0 ? "0 6px 14px -4px rgba(0, 82, 255, 0.4)" : "none",
+                    }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#070B18]/85 via-[#070B18]/20 to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
-                    <div>
-                      <span className="inline-flex items-center gap-1 rounded-md bg-white/15 backdrop-blur-md px-2 py-0.5 text-[10px] font-mono uppercase tracking-[0.1em] text-white">
-                        SaaS Platform
-                      </span>
-                      <p className="mt-1.5 text-sm sm:text-base font-bold text-white font-['Space_Grotesk']">
-                        Multi-Tenant Operations &amp; Analytics Suite
-                      </p>
+                ))}
+              </div>
+
+              <div className="relative rounded-3xl border border-[#E2E8F0] bg-[#F6F8FC]/90 backdrop-blur-sm p-3.5 sm:p-4 shadow-[0_32px_70px_-26px_rgba(0,82,255,0.22)]">
+                {/* Primary Browser Frame */}
+                <motion.div
+                  whileHover={{ y: -3 }}
+                  transition={{ type: "spring", stiffness: 280, damping: 24 }}
+                  className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm"
+                >
+                  <div className="flex items-center justify-between border-b border-[#EEF2F6] bg-[#FAFCFF] px-4 py-2.5">
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]/70" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]/70" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]/70" />
                     </div>
-                    <span className="hidden sm:inline-flex shrink-0 rounded-lg bg-[#0052FF] px-3 py-1.5 text-[11px] font-semibold text-white">
-                      99.98% Uptime
+                    <span className="text-[10.5px] font-mono text-[#64748B]">
+                      nexoralab.studio / flagship-release
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold text-[#059669]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+                      LIVE
                     </span>
                   </div>
+
+                  <div className="relative h-56 sm:h-64 overflow-hidden bg-[#0A0F1F] group">
+                    <img
+                      src={cloudSaasImg}
+                      alt="Enterprise SaaS platform engineered by NexoraLab"
+                      className="h-full w-full object-cover opacity-95 transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#070B18]/85 via-[#070B18]/20 to-transparent" />
+                    <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                      <div>
+                        <span className="inline-flex items-center gap-1 rounded-md bg-white/15 backdrop-blur-md px-2 py-0.5 text-[10px] font-mono uppercase tracking-[0.1em] text-white border border-white/20">
+                          SaaS Platform
+                        </span>
+                        <p className="mt-1.5 text-sm sm:text-base font-bold text-white font-['Space_Grotesk']">
+                          Multi-Tenant Operations &amp; Analytics Suite
+                        </p>
+                      </div>
+                      <span className="hidden sm:inline-flex shrink-0 rounded-lg bg-[#0052FF] px-3 py-1.5 text-[11px] font-semibold text-white shadow-lg">
+                        99.98% Uptime
+                      </span>
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* Bottom 2 compact product previews */}
+                <div className="mt-3.5 grid grid-cols-2 gap-3.5">
+                  <motion.div
+                    whileHover={{ y: -4 }}
+                    transition={{ type: "spring", stiffness: 320, damping: 22 }}
+                  >
+                    <Link
+                      to="/portfolio"
+                      className="group block overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white transition-all hover:border-[#0052FF]/45 hover:shadow-[0_14px_30px_-14px_rgba(0,82,255,0.25)]"
+                    >
+                      <div className="relative h-28 overflow-hidden bg-[#0A0F1F]">
+                        <img
+                          src={mobileFintechImg}
+                          alt="Fintech mobile app UI"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="p-3">
+                        <p className="text-[10px] font-mono uppercase tracking-[0.1em] text-[#0052FF]">
+                          iOS &amp; Android
+                        </p>
+                        <p className="mt-0.5 text-xs sm:text-[13px] font-bold text-[#0A0F1F] truncate">
+                          PayFlow Mobile Wallet
+                        </p>
+                      </div>
+                    </Link>
+                  </motion.div>
+
+                  <motion.div
+                    whileHover={{ y: -4 }}
+                    transition={{ type: "spring", stiffness: 320, damping: 22 }}
+                  >
+                    <Link
+                      to="/resume-analyzer"
+                      className="group block overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white transition-all hover:border-[#5B2EFF]/45 hover:shadow-[0_14px_30px_-14px_rgba(91,46,255,0.25)]"
+                    >
+                      <div className="relative h-28 overflow-hidden bg-[#0A0F1F]">
+                        <img
+                          src={aiSolutionsImg}
+                          alt="AI talent intelligence system"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="p-3">
+                        <p className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-[0.1em] text-[#5B2EFF]">
+                          <HiSparkles className="text-[11px]" />
+                          AI Engine
+                        </p>
+                        <p className="mt-0.5 text-xs sm:text-[13px] font-bold text-[#0A0F1F] truncate">
+                          Smart ATS &amp; Hiring Suite
+                        </p>
+                      </div>
+                    </Link>
+                  </motion.div>
                 </div>
               </div>
-
-              {/* Bottom 2 compact product previews */}
-              <div className="mt-3.5 grid grid-cols-2 gap-3.5">
-                <Link
-                  to="/portfolio"
-                  className="group overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white transition-all hover:border-[#0052FF]/40 hover:shadow-md"
-                >
-                  <div className="relative h-28 overflow-hidden bg-[#0A0F1F]">
-                    <img
-                      src={mobileFintechImg}
-                      alt="Fintech mobile app UI"
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-3">
-                    <p className="text-[10px] font-mono uppercase tracking-[0.1em] text-[#0052FF]">
-                      iOS &amp; Android
-                    </p>
-                    <p className="mt-0.5 text-xs sm:text-[13px] font-bold text-[#0A0F1F] truncate">
-                      PayFlow Mobile Wallet
-                    </p>
-                  </div>
-                </Link>
-
-                <Link
-                  to="/resume-analyzer"
-                  className="group overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white transition-all hover:border-[#5B2EFF]/40 hover:shadow-md"
-                >
-                  <div className="relative h-28 overflow-hidden bg-[#0A0F1F]">
-                    <img
-                      src={aiSolutionsImg}
-                      alt="AI talent intelligence system"
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-3">
-                    <p className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-[0.1em] text-[#5B2EFF]">
-                      <HiSparkles className="text-[11px]" />
-                      AI Engine
-                    </p>
-                    <p className="mt-0.5 text-xs sm:text-[13px] font-bold text-[#0A0F1F] truncate">
-                      Smart ATS &amp; Hiring Suite
-                    </p>
-                  </div>
-                </Link>
-              </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Clean Hairline Metrics Strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.28 }}
-          className="mt-14 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 border-t border-[#E2E8F0] pt-8 gap-y-6 gap-x-8"
-        >
+        {/* Clean Hairline Metrics Strip with GSAP Counters */}
+        <div className="mt-14 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 border-t border-[#E2E8F0] pt-8 gap-y-6 gap-x-8">
           {stats.map((stat) => (
             <div key={stat.label}>
-              <div className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] text-[#0A0F1F] font-['Space_Grotesk']">
-                {stat.value}
+              <div
+                className="hero-stat-num text-3xl sm:text-4xl font-bold tracking-[-0.04em] text-[#0A0F1F] font-['Space_Grotesk'] tabular-nums"
+                data-target={stat.target}
+                data-decimals={stat.decimals}
+                data-suffix={stat.suffix}
+              >
+                {stat.target}
+                {stat.suffix}
               </div>
               <div className="mt-1 text-[13px] font-semibold text-[#0052FF]">
                 {stat.label}
@@ -257,7 +333,7 @@ const Hero: React.FC = () => {
               <div className="mt-0.5 text-xs text-[#64748B]">{stat.note}</div>
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

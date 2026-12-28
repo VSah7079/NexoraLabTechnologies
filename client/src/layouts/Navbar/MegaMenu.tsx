@@ -164,12 +164,19 @@ const MegaMenu: React.FC = () => {
             <Link
               key={item.title}
               to={item.path || "/"}
-              className={`px-3.5 py-2 rounded-lg text-[13.5px] font-medium transition-colors whitespace-nowrap ${
+              className={`relative px-3.5 py-2 rounded-lg text-[13.5px] font-medium transition-colors whitespace-nowrap ${
                 isActive
-                  ? "text-[#0052FF] bg-[#0052FF]/[0.06]"
-                  : "text-[#334155] hover:text-[#0A0F1F] hover:bg-[#F1F5F9]"
+                  ? "text-[#0052FF]"
+                  : "text-[#334155] hover:text-[#0A0F1F]"
               }`}
             >
+              {isActive && (
+                <motion.span
+                  layoutId="nav-active-pill"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  className="absolute inset-0 rounded-lg bg-[#0052FF]/[0.07] -z-10"
+                />
+              )}
               {item.title}
             </Link>
           );

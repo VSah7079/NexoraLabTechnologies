@@ -9,6 +9,7 @@ import {
   HiCpuChip,
   HiArrowUpRight,
 } from "react-icons/hi2";
+import { Reveal, SpotlightCard } from "@/components/common/MotionPrimitives";
 
 const domains = [
   {
@@ -54,7 +55,7 @@ const Industries: React.FC = () => {
     <section className="relative bg-[#F6F8FC] py-20 lg:py-28 border-b border-[#E2E8F0]">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-          <div className="lg:col-span-4 space-y-5">
+          <Reveal className="lg:col-span-4 space-y-5 lg:sticky lg:top-28 lg:self-start">
             <span className="nx-eyebrow">
               <span className="h-2 w-2 rounded-[2px] bg-[#0052FF]" />
               05 / Domains
@@ -70,43 +71,42 @@ const Industries: React.FC = () => {
             <div className="pt-2">
               <Link
                 to="/solutions"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052FF] hover:text-[#003FD1]"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052FF] hover:text-[#003FD1] group"
               >
                 <span>Explore industry solutions</span>
-                <HiArrowUpRight className="text-sm" />
+                <HiArrowUpRight className="text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
-          </div>
+          </Reveal>
 
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {domains.map((d) => {
+            {domains.map((d, idx) => {
               const Icon = d.icon;
               return (
-                <div
-                  key={d.title}
-                  className="nx-card p-6 flex flex-col justify-between gap-4"
-                >
-                  <div className="flex items-center justify-between">
-                    <div
-                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F6F8FC]"
-                      style={{ color: d.accent }}
-                    >
-                      <Icon className="text-xl" />
+                <Reveal key={d.title} delay={idx * 0.05} y={18}>
+                  <SpotlightCard className="nx-card p-6 h-full flex flex-col justify-between gap-4 group">
+                    <div className="flex items-center justify-between">
+                      <div
+                        className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] transition-transform duration-300 group-hover:scale-110"
+                        style={{ color: d.accent }}
+                      >
+                        <Icon className="text-xl" />
+                      </div>
+                      <span
+                        className="h-2.5 w-2.5 rounded-[2px] transition-transform duration-300 group-hover:rotate-45"
+                        style={{ backgroundColor: d.accent, opacity: 0.75 }}
+                      />
                     </div>
-                    <span
-                      className="h-2 w-2 rounded-[2px]"
-                      style={{ backgroundColor: d.accent, opacity: 0.7 }}
-                    />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-[#0A0F1F] font-['Space_Grotesk']">
-                      {d.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm text-[#475569] leading-relaxed">
-                      {d.desc}
-                    </p>
-                  </div>
-                </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-[#0A0F1F] font-['Space_Grotesk'] group-hover:text-[#0052FF] transition-colors">
+                        {d.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm text-[#475569] leading-relaxed">
+                        {d.desc}
+                      </p>
+                    </div>
+                  </SpotlightCard>
+                </Reveal>
               );
             })}
           </div>

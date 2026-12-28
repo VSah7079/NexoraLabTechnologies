@@ -1,4 +1,9 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SpotlightCard, Reveal } from "@/components/common/MotionPrimitives";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const steps = [
   {
@@ -32,43 +37,96 @@ const steps = [
 ];
 
 const Process: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Scrubbed brand-ribbon progress track drawing left -> right
+      gsap.fromTo(
+        ".process-progress-line",
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 75%",
+            end: "center 55%",
+            scrub: 0.6,
+          },
+        }
+      );
+
+      // Staggered phase card rise
+      gsap.from(".process-card", {
+        y: 34,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".process-grid",
+          start: "top 82%",
+          once: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="relative overflow-hidden bg-[#070B18] py-20 lg:py-28 text-white">
+    <section
+      ref={sectionRef}
+      className="relative overflow-hidden bg-[#070B18] py-20 lg:py-28 text-white"
+    >
       <div className="absolute inset-0 nx-grid-dark opacity-45 pointer-events-none" />
+      <div
+        className="nx-aurora-orb -top-24 left-1/3 h-[340px] w-[520px] opacity-[0.16]"
+        style={{
+          background:
+            "radial-gradient(circle, #0052FF 0%, #5B2EFF 50%, transparent 75%)",
+        }}
+      />
 
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
-          <div className="max-w-2xl space-y-4">
-            <span className="nx-eyebrow-dark">
-              <span className="h-2 w-2 rounded-[2px] bg-[#00B8FF]" />
-              03 / Delivery Model
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-[-0.035em] leading-[1.08] font-['Space_Grotesk']">
-              Predictable execution from sketch to production.
-            </h2>
-          </div>
+        <Reveal>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+            <div className="max-w-2xl space-y-4">
+              <span className="nx-eyebrow-dark">
+                <span className="h-2 w-2 rounded-[2px] bg-[#00B8FF]" />
+                03 / Delivery Model
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-[-0.035em] leading-[1.08] font-['Space_Grotesk']">
+                Predictable execution from sketch to production.
+              </h2>
+            </div>
 
-          <p className="text-sm sm:text-[15px] text-slate-400 max-w-md leading-relaxed">
-            Every engagement runs in transparent weekly cycles with direct
-            access to engineers, clear deliverables, and live demos you can
-            click through.
-          </p>
+            <p className="text-sm sm:text-[15px] text-slate-400 max-w-md leading-relaxed">
+              Every engagement runs in transparent weekly cycles with direct
+              access to engineers, clear deliverables, and live demos you can
+              click through.
+            </p>
+          </div>
+        </Reveal>
+
+        {/* Scroll-Scrubbed Ribbon Gradient Track */}
+        <div className="hidden lg:block h-[3px] w-full rounded-full bg-white/[0.08] overflow-hidden mb-10">
+          <div
+            className="process-progress-line h-full w-full origin-left rounded-full"
+            style={{
+              background:
+                "linear-gradient(90deg, #00B8FF 0%, #0052FF 48%, #5B2EFF 100%)",
+            }}
+          />
         </div>
 
-        {/* Ribbon Gradient Progress Track */}
-        <div
-          className="hidden lg:block h-[2px] w-full rounded-full mb-10 opacity-80"
-          style={{
-            background:
-              "linear-gradient(90deg, #00B8FF 0%, #0052FF 48%, #5B2EFF 100%)",
-          }}
-        />
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div className="process-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
           {steps.map((s) => (
-            <div
+            <SpotlightCard
               key={s.phase}
-              className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.1] bg-white/[0.03] p-6 transition-colors hover:border-[#00B8FF]/45 hover:bg-white/[0.055]"
+              dark
+              className="process-card flex flex-col justify-between rounded-2xl border border-white/[0.1] bg-white/[0.035] p-6 backdrop-blur-sm transition-colors hover:border-[#00B8FF]/45"
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
@@ -97,7 +155,7 @@ const Process: React.FC = () => {
                   {s.output}
                 </span>
               </div>
-            </div>
+            </SpotlightCard>
           ))}
         </div>
       </div>

@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import { HiArrowUpRight } from "react-icons/hi2";
+import { Reveal, SpotlightCard } from "@/components/common/MotionPrimitives";
 import {
   ecommerceMarketplaceImg,
   telehealthImg,
@@ -19,7 +21,6 @@ interface CaseStudy {
   metricLabel: string;
   image: string;
   tags: string[];
-  featured?: boolean;
 }
 
 const projects: CaseStudy[] = [
@@ -35,7 +36,6 @@ const projects: CaseStudy[] = [
     metricLabel: "Faster checkout load time",
     image: ecommerceMarketplaceImg,
     tags: ["Next.js", "Node.js", "PostgreSQL", "Razorpay"],
-    featured: true,
   },
   {
     id: "nexora-ats",
@@ -49,7 +49,6 @@ const projects: CaseStudy[] = [
     metricLabel: "Resumes analyzed",
     image: aiSolutionsImg,
     tags: ["React 19", "Gemini AI", "TypeScript", "REST API"],
-    featured: true,
   },
   {
     id: "carebridge",
@@ -92,110 +91,135 @@ const Portfolio: React.FC = () => {
   return (
     <section className="relative bg-white py-20 lg:py-28 border-b border-[#E2E8F0]">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-          <div className="max-w-2xl space-y-4">
-            <span className="nx-eyebrow">
-              <span className="h-2 w-2 rounded-[2px] bg-[#5B2EFF]" />
-              04 / Selected Work
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#0A0F1F] tracking-[-0.035em] leading-[1.08] font-['Space_Grotesk']">
-              Products shipped with measurable business impact.
-            </h2>
-          </div>
+        <Reveal>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div className="max-w-2xl space-y-4">
+              <span className="nx-eyebrow">
+                <span className="h-2 w-2 rounded-[2px] bg-[#5B2EFF]" />
+                04 / Selected Work
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#0A0F1F] tracking-[-0.035em] leading-[1.08] font-['Space_Grotesk']">
+                Products shipped with measurable business impact.
+              </h2>
+            </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {filters.map((f) => (
-              <button
-                key={f}
-                onClick={() => setActiveFilter(f)}
-                className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                  activeFilter === f
-                    ? "bg-[#0A0F1F] text-white"
-                    : "border border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0A0F1F] hover:text-[#0A0F1F]"
-                }`}
+            {/* Animated layoutId filter pills */}
+            <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] p-1">
+              {filters.map((f) => {
+                const isActive = activeFilter === f;
+                return (
+                  <button
+                    key={f}
+                    onClick={() => setActiveFilter(f)}
+                    className={`relative rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                      isActive
+                        ? "text-white"
+                        : "text-[#475569] hover:text-[#0A0F1F]"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="portfolio-filter-pill"
+                        transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                        className="absolute inset-0 rounded-lg bg-[#0A0F1F]"
+                      />
+                    )}
+                    <span className="relative z-10">{f}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </Reveal>
+
+        <motion.div
+          layout
+          className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
+        >
+          <AnimatePresence mode="popLayout">
+            {visible.map((item) => (
+              <motion.div
+                layout
+                key={item.id}
+                initial={{ opacity: 0, scale: 0.96, y: 16 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               >
-                {f}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {visible.map((item) => (
-            <Link
-              key={item.id}
-              to="/portfolio"
-              className="group flex flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white transition-all duration-200 hover:border-[#CBD5E1] hover:shadow-[0_24px_48px_-20px_rgba(10,15,31,0.16)]"
-            >
-              <div className="relative h-64 sm:h-72 overflow-hidden bg-[#0A0F1F]">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-                <div className="absolute top-4 left-4 flex items-center gap-2">
-                  <span className="rounded-md bg-white/95 backdrop-blur-sm px-2.5 py-1 text-[10.5px] font-mono font-semibold uppercase tracking-[0.08em] text-[#0A0F1F]">
-                    {item.category}
-                  </span>
-                  <span className="rounded-md bg-[#070B18]/80 backdrop-blur-sm px-2.5 py-1 text-[10.5px] font-mono text-white">
-                    {item.year}
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
-                <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <p className="text-xs font-mono text-[#64748B]">
-                        {item.client}
-                      </p>
-                      <h3 className="mt-1 text-xl sm:text-2xl font-bold text-[#0A0F1F] tracking-[-0.025em] font-['Space_Grotesk'] group-hover:text-[#0052FF] transition-colors">
-                        {item.title}
-                      </h3>
+                <SpotlightCard className="h-full rounded-2xl border border-[#E2E8F0] bg-white transition-all duration-300 hover:border-[#0052FF]/35 hover:shadow-[0_24px_52px_-22px_rgba(0,82,255,0.2)]">
+                  <Link to="/portfolio" className="group flex h-full flex-col">
+                    <div className="relative h-64 sm:h-72 overflow-hidden bg-[#0A0F1F]">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className="absolute top-4 left-4 flex items-center gap-2">
+                        <span className="rounded-md bg-white/95 backdrop-blur-sm px-2.5 py-1 text-[10.5px] font-mono font-semibold uppercase tracking-[0.08em] text-[#0A0F1F]">
+                          {item.category}
+                        </span>
+                        <span className="rounded-md bg-[#070B18]/80 backdrop-blur-sm px-2.5 py-1 text-[10.5px] font-mono text-white">
+                          {item.year}
+                        </span>
+                      </div>
                     </div>
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E2E8F0] text-[#0A0F1F] group-hover:border-[#0052FF] group-hover:bg-[#0052FF] group-hover:text-white transition-colors">
-                      <HiArrowUpRight className="text-sm" />
-                    </span>
-                  </div>
 
-                  <p className="mt-3 text-sm text-[#475569] leading-relaxed">
-                    {item.summary}
-                  </p>
-                </div>
+                    <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                      <div>
+                        <div className="flex items-start justify-between gap-4">
+                          <div>
+                            <p className="text-xs font-mono text-[#64748B]">
+                              {item.client}
+                            </p>
+                            <h3 className="mt-1 text-xl sm:text-2xl font-bold text-[#0A0F1F] tracking-[-0.025em] font-['Space_Grotesk'] group-hover:text-[#0052FF] transition-colors">
+                              {item.title}
+                            </h3>
+                          </div>
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E2E8F0] text-[#0A0F1F] group-hover:border-[#0052FF] group-hover:bg-[#0052FF] group-hover:text-white group-hover:rotate-45 transition-all duration-300">
+                            <HiArrowUpRight className="text-sm" />
+                          </span>
+                        </div>
 
-                <div className="mt-6 pt-5 border-t border-[#EEF2F6] flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex flex-wrap gap-1.5">
-                    {item.tags.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-md bg-[#F6F8FC] border border-[#E2E8F0] px-2 py-0.5 text-[10.5px] font-mono text-[#334155]"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
+                        <p className="mt-3 text-sm text-[#475569] leading-relaxed">
+                          {item.summary}
+                        </p>
+                      </div>
 
-                  <div className="text-right">
-                    <span className="text-xl font-bold text-[#0052FF] font-['Space_Grotesk']">
-                      {item.metric}
-                    </span>
-                    <span className="block text-[10.5px] text-[#64748B]">
-                      {item.metricLabel}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
+                      <div className="mt-6 pt-5 border-t border-[#EEF2F6] flex flex-wrap items-center justify-between gap-4">
+                        <div className="flex flex-wrap gap-1.5">
+                          {item.tags.map((t) => (
+                            <span
+                              key={t}
+                              className="rounded-md bg-[#F6F8FC] border border-[#E2E8F0] px-2 py-0.5 text-[10.5px] font-mono text-[#334155]"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
 
-        <div className="mt-12 text-center">
+                        <div className="text-right">
+                          <span className="text-xl font-bold text-[#0052FF] font-['Space_Grotesk']">
+                            {item.metric}
+                          </span>
+                          <span className="block text-[10.5px] text-[#64748B]">
+                            {item.metricLabel}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
+                </SpotlightCard>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+
+        <Reveal delay={0.1} className="mt-12 text-center">
           <Link to="/portfolio" className="nx-btn-dark px-7 py-3.5">
             <span>View Full Case Studies</span>
             <HiArrowUpRight className="text-sm" />
           </Link>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

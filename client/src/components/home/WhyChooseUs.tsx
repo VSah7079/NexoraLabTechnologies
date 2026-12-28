@@ -1,5 +1,10 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HiCheck, HiXMark } from "react-icons/hi2";
+import { Reveal } from "@/components/common/MotionPrimitives";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const rows = [
   {
@@ -30,10 +35,31 @@ const rows = [
 ];
 
 const WhyChooseUs: React.FC = () => {
+  const tableRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(".compare-row", {
+        x: -20,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.08,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: tableRef.current,
+          start: "top 82%",
+          once: true,
+        },
+      });
+    }, tableRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section className="relative bg-white py-20 lg:py-28 border-b border-[#E2E8F0]">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl space-y-4 mb-12">
+        <Reveal className="max-w-2xl space-y-4 mb-12">
           <span className="nx-eyebrow">
             <span className="h-2 w-2 rounded-[2px] bg-[#00B8FF]" />
             06 / Why NexoraLab
@@ -41,9 +67,12 @@ const WhyChooseUs: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#0A0F1F] tracking-[-0.035em] leading-[1.08] font-['Space_Grotesk']">
             Built like an internal product team, priced like a smart partner.
           </h2>
-        </div>
+        </Reveal>
 
-        <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_12px_36px_-20px_rgba(10,15,31,0.1)]">
+        <div
+          ref={tableRef}
+          className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_18px_46px_-24px_rgba(10,15,31,0.14)]"
+        >
           <div className="grid grid-cols-12 border-b border-[#E2E8F0] bg-[#F6F8FC] px-6 py-4 text-[11px] font-mono uppercase tracking-[0.12em]">
             <div className="col-span-5 sm:col-span-4 text-[#64748B]">
               Dimension
@@ -60,13 +89,13 @@ const WhyChooseUs: React.FC = () => {
             {rows.map((r) => (
               <div
                 key={r.feature}
-                className="grid grid-cols-12 gap-y-2 px-6 py-5 items-center hover:bg-[#FAFCFF] transition-colors"
+                className="compare-row grid grid-cols-12 gap-y-2 px-6 py-5 items-center hover:bg-[#F5F8FF]/80 transition-colors"
               >
                 <div className="col-span-12 sm:col-span-4 text-sm font-bold text-[#0A0F1F] font-['Space_Grotesk']">
                   {r.feature}
                 </div>
                 <div className="col-span-12 sm:col-span-4 flex items-center gap-2.5 text-sm font-medium text-[#0A0F1F]">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0052FF]/10 text-[#0052FF]">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0052FF]/12 text-[#0052FF]">
                     <HiCheck className="text-xs font-bold" />
                   </span>
                   <span>{r.nexora}</span>
