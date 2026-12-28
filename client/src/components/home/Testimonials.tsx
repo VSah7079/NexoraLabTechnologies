@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { HiStar, HiArrowUpRight } from "react-icons/hi2";
 import { Reveal, SpotlightCard } from "@/components/common/MotionPrimitives";
+import { contentService } from "@/services/content.service";
 
-const reviews = [
+const defaultReviews = [
   {
     quote:
       "NexoraLab rebuilt our customer portal and billing workflow in seven weeks. Every Friday we clicked through real working code — zero fluff, zero missed milestones.",
@@ -30,7 +31,43 @@ const reviews = [
   },
 ];
 
+interface CmsReview {
+  title?: string;
+  subtitle?: string;
+  description?: string;
+  isActive?: boolean;
+}
+
+const accents = ["#0052FF", "#5B2EFF", "#00A8FF"];
+
 const Testimonials: React.FC = () => {
+  const [reviews, setReviews] = useState(defaultReviews);
+
+  useEffect(() => {
+    let active = true;
+    contentService.getContent("testimonials").then((items: CmsReview[]) => {
+      if (!active || !items.length) return;
+      const mapped = items
+        .filter((i) => i.isActive !== false && i.title && i.description)
+        .slice(0, 3)
+        .map((i, idx) => ({
+          quote: i.description || "",
+          name: i.title || "Verified Client",
+          role: i.subtitle || "Partner",
+          initials: (i.title || "VC")
+            .split(" ")
+            .map((w) => w[0])
+            .join("")
+            .slice(0, 2)
+            .toUpperCase(),
+          accent: accents[idx % accents.length],
+        }));
+      if (mapped.length >= 2) setReviews(mapped);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
   return (
     <section className="relative bg-[#F6F8FC] py-20 lg:py-28 border-b border-[#E2E8F0]">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">

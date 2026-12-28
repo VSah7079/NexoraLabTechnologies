@@ -16,4 +16,3 @@ export { default as Pricing } from "./Pricing";
 export { default as Testimonials } from "./Testimonials";
 export { default as Solutions } from "./Solutions";
 export { default as Technologies } from "./Technologies";
-export { default as Careers } from "./Careers";

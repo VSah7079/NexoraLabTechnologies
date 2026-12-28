@@ -1,49 +1,49 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'  // ✅ Tailwind CSS v4
+import tailwindcss from '@tailwindcss/vite'
 import path from 'path'
 
 export default defineConfig({
   plugins: [
-    react(),        // ✅ React support
-    tailwindcss(),  // ✅ Tailwind CSS v4
+    react(),
+    tailwindcss(),
   ],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),  // ✅ Path alias for imports
+      '@': path.resolve(__dirname, './src'),
     },
   },
   server: {
-    host: true,     // ✅ Listen on all network interfaces
-    port: 5173,     // ✅ Dev server port
+    host: true,
+    port: 5173,
     allowedHosts: [
-      'b5b4-152-58-188-131.ngrok-free.app',
-      '.ngrok-free.app',  // ✅ Allow all ngrok subdomains
+      '.ngrok-free.app',
       'localhost',
-      '127.0.0.1'
+      '127.0.0.1',
     ],
-    // Optional: Better HMR (Hot Module Replacement) for ngrok
-    hmr: {
-      host: 'b5b4-152-58-188-131.ngrok-free.app',
-      protocol: 'wss',
-      port: 5173
-    },
-    // Optional: CORS configuration if needed
-    cors: {
-      origin: 'https://b5b4-152-58-188-131.ngrok-free.app',
-      methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-      allowedHeaders: ['Content-Type', 'Authorization']
-    }
   },
-  // Optional: Preview server config for production builds
   preview: {
     host: true,
     port: 4173,
     allowedHosts: [
-      'b5b4-152-58-188-131.ngrok-free.app',
       '.ngrok-free.app',
       'localhost',
-      '127.0.0.1'
-    ]
-  }
+      '127.0.0.1',
+    ],
+  },
+  build: {
+    chunkSizeWarningLimit: 600,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('framer-motion')) return 'vendor-motion'
+            if (id.includes('gsap')) return 'vendor-gsap'
+            if (id.includes('react-icons')) return 'vendor-icons'
+            if (id.includes('react-router') || id.includes('react-dom')) return 'vendor-react'
+          }
+        },
+      },
+    },
+  },
 })
