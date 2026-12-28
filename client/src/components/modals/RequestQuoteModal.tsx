@@ -2,61 +2,43 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   HiXMark,
-  HiUser,
+  HiCheckCircle,
+  HiClock,
+  HiArrowRight,
   HiEnvelope,
   HiPhone,
-  HiCheckCircle,
-  HiSparkles,
-  HiClock,
+  HiShieldCheck,
 } from "react-icons/hi2";
 import { useModal } from "@/context/ModalContext";
 import { formsService } from "@/services/forms.service";
 
-
-interface PhoneRule {
-  min: number;
-  max: number;
-  label: string;
-  placeholder: string;
-}
-
-const phoneRules: Record<string, PhoneRule> = {
-  "+91": { min: 10, max: 10, label: "India (+91)", placeholder: "9876543210" },
-  "+1": { min: 10, max: 10, label: "USA/Canada (+1)", placeholder: "2025551234" },
+const phoneRules: Record<string, { min: number; max: number; label: string; placeholder: string }> = {
+  "+91": { min: 10, max: 10, label: "IN (+91)", placeholder: "9876543210" },
+  "+1": { min: 10, max: 10, label: "US (+1)", placeholder: "2025551234" },
   "+44": { min: 10, max: 11, label: "UK (+44)", placeholder: "7911123456" },
   "+971": { min: 9, max: 9, label: "UAE (+971)", placeholder: "501234567" },
-  "+65": { min: 8, max: 8, label: "Singapore (+65)", placeholder: "91234567" },
-  "+61": { min: 9, max: 9, label: "Australia (+61)", placeholder: "412345678" },
-  "+49": { min: 10, max: 11, label: "Germany (+49)", placeholder: "15112345678" },
-  "+33": { min: 9, max: 9, label: "France (+33)", placeholder: "612345678" },
-  "+81": { min: 10, max: 11, label: "Japan (+81)", placeholder: "9012345678" },
-  "+86": { min: 11, max: 11, label: "China (+86)", placeholder: "13812345678" },
-  "+966": { min: 9, max: 9, label: "Saudi (+966)", placeholder: "512345678" },
-  "+974": { min: 8, max: 8, label: "Qatar (+974)", placeholder: "55123456" },
+  "+65": { min: 8, max: 8, label: "SG (+65)", placeholder: "91234567" },
+  "+61": { min: 9, max: 9, label: "AU (+61)", placeholder: "412345678" },
+  "+49": { min: 10, max: 11, label: "DE (+49)", placeholder: "15112345678" },
 };
 
 const serviceOptions = [
-  "Custom Software & Web Engineering",
-  "Cloud Infrastructure, AWS & DevOps CI/CD",
-  "Mobile App Development (iOS & Android)",
-  "Generative AI, Agents & Custom LLMs",
-  "Enterprise SaaS Multi-Tenant Platforms",
-  "Salesforce Consulting & LWC Integration",
-  "UI/UX Product Design & Figma Systems",
-  "AI Talent Intelligence & ATS Scoring",
-  "QA Automation & Software Testing",
-  "Cybersecurity, VAPT & DevSecOps",
-  "Digital Marketing & High-ROAS PPC",
-  "Dedicated Developer Pods",
+  "Website / Web App Redesign",
+  "Custom Web or SaaS Engineering",
+  "Mobile App Development (Flutter / React Native)",
+  "Applied AI & Workflow Automation",
+  "Cloud Infrastructure & DevOps",
+  "Product Design & Design Systems",
+  "Dedicated Engineering Pod",
   "Other Custom Project",
 ];
 
 const budgetOptions = [
-  "Under $5,000 / ₹40K – ₹1.5L (Starter)",
-  "$5,000 – $15,000 / ₹1.5L – ₹4L (Growth)",
-  "$15,000 – $35,000 / ₹4L – ₹10L (Scale)",
-  "$35,000 – $75,000 / ₹10L – ₹25L (Enterprise)",
-  "$75,000+ / ₹25L+ (Transformation)",
+  "Under ₹1.5L / $2K",
+  "₹1.5L – ₹4L / $2K – $5K",
+  "₹4L – ₹10L / $5K – $12K",
+  "₹10L – ₹25L / $12K – $30K",
+  "₹25L+ / $30K+",
   "Flexible / Discussion Based",
 ];
 
@@ -71,7 +53,7 @@ const RequestQuoteModal: React.FC = () => {
     service: "",
     budget: "",
     message: "",
-    _hp: "", // Anti-spam bot honeypot
+    _hp: "",
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -81,41 +63,23 @@ const RequestQuoteModal: React.FC = () => {
   const currentRule = phoneRules[formData.countryCode] || {
     min: 7,
     max: 15,
-    label: "Selected Country",
+    label: "Phone",
     placeholder: "Phone number",
   };
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
-    const trimmedName = formData.name.trim();
-    const trimmedEmail = formData.email.trim();
-
-    if (!trimmedName || trimmedName.length < 2) {
-      newErrors.name = "Full name must be at least 2 characters.";
-    } else if (trimmedName.length > 100) {
-      newErrors.name = "Full name cannot exceed 100 characters.";
+    if (formData.name.trim().length < 2) newErrors.name = "Enter at least 2 characters.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim()))
+      newErrors.email = "Enter a valid business email.";
+    const digits = formData.phone.replace(/\D/g, "");
+    if (!digits || digits.length < currentRule.min || digits.length > currentRule.max) {
+      newErrors.phone =
+        currentRule.min === currentRule.max
+          ? `Must be ${currentRule.min} digits.`
+          : `Must be ${currentRule.min}–${currentRule.max} digits.`;
     }
-
-    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    if (!trimmedEmail || !emailRegex.test(trimmedEmail)) {
-      newErrors.email = "Please enter a valid business email address.";
-    }
-
-    const phoneDigits = formData.phone.replace(/\D/g, "");
-    if (!phoneDigits) {
-      newErrors.phone = "Mobile number is required.";
-    } else if (phoneDigits.length < currentRule.min || phoneDigits.length > currentRule.max) {
-      if (currentRule.min === currentRule.max) {
-        newErrors.phone = `${currentRule.label} must be ${currentRule.min} digits.`;
-      } else {
-        newErrors.phone = `${currentRule.label} must be ${currentRule.min}–${currentRule.max} digits.`;
-      }
-    }
-
-    if (!formData.service) {
-      newErrors.service = "Please select a service.";
-    }
-
+    if (!formData.service) newErrors.service = "Select a service.";
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -124,12 +88,10 @@ const RequestQuoteModal: React.FC = () => {
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
-    if (name === "phone") {
-      const sanitized = value.replace(/\D/g, "").slice(0, currentRule.max);
-      setFormData((prev) => ({ ...prev, phone: sanitized }));
-    } else {
-      setFormData((prev) => ({ ...prev, [name]: value }));
-    }
+    setFormData((prev) => ({
+      ...prev,
+      [name]: name === "phone" ? value.replace(/\D/g, "").slice(0, currentRule.max) : value,
+    }));
     if (errors[name]) {
       setErrors((prev) => {
         const next = { ...prev };
@@ -142,7 +104,6 @@ const RequestQuoteModal: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
-
     setIsSubmitting(true);
     try {
       await formsService.submitQuote({
@@ -158,7 +119,7 @@ const RequestQuoteModal: React.FC = () => {
       setIsSuccess(true);
     } catch {
       setErrors({
-        global: "Submission failed. Please connect directly at nexoralabtechnologies@gmail.com",
+        global: "Could not submit right now. Email us at nexoralabtechnologies@gmail.com.",
       });
     } finally {
       setIsSubmitting(false);
@@ -180,277 +141,252 @@ const RequestQuoteModal: React.FC = () => {
         _hp: "",
       });
       setErrors({});
-    }, 300);
+    }, 260);
   };
+
+  const inputClass =
+    "w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 text-[13px] text-[#0A0F1F] placeholder:text-[#94A3B8] outline-none transition focus:border-[#0052FF] focus:bg-white focus:ring-2 focus:ring-[#0052FF]/15";
 
   return (
     <AnimatePresence>
       {isQuoteModalOpen && (
-        <div className="fixed inset-0 z-[100000] flex items-center justify-center p-3 sm:p-5 overflow-hidden">
-          {/* Backdrop */}
+        <div className="fixed inset-0 z-[100000] flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={handleClose}
-            className="fixed inset-0 bg-black/85 backdrop-blur-md"
+            className="fixed inset-0 bg-[#0A0F1F]/60 backdrop-blur-sm"
           />
 
-          {/* Modal Container — 100% fits without internal scrollbar */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 15 }}
+            initial={{ opacity: 0, scale: 0.94, y: 18 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 15 }}
-            transition={{ duration: 0.22, ease: "easeOut" }}
-            className="relative z-10 w-full max-w-4xl lg:max-w-5xl overflow-hidden rounded-3xl border border-white/15 bg-[#060b18] shadow-[0_30px_90px_rgba(0,0,0,0.95),0_0_40px_rgba(0,210,255,0.12)] my-auto flex flex-col md:flex-row"
+            exit={{ opacity: 0, scale: 0.95, y: 12 }}
+            transition={{ type: "spring", stiffness: 320, damping: 28 }}
+            className="relative z-10 w-full max-w-4xl overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white shadow-[0_32px_90px_-20px_rgba(10,15,31,0.35)] my-auto flex flex-col md:flex-row"
           >
-            {/* Top Accent Line */}
-            <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#00D2FF] to-[#7C3AED] z-30" />
+            {/* Top Brand Ribbon Hairline */}
+            <div
+              className="absolute top-0 left-0 right-0 h-[3px] z-30"
+              style={{
+                background:
+                  "linear-gradient(90deg, #00B8FF 0%, #0052FF 48%, #5B2EFF 100%)",
+              }}
+            />
 
-            {/* Close Button */}
             <button
               onClick={handleClose}
               aria-label="Close modal"
-              className="absolute top-3.5 right-3.5 z-30 flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 hover:scale-110 cursor-pointer shadow-md"
+              className="absolute top-4 right-4 z-30 flex h-9 w-9 items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[#0A0F1F] transition hover:bg-[#F1F5F9] cursor-pointer"
             >
               <HiXMark className="text-lg" />
             </button>
 
-            {/* Left Column: Showcase Art & Guarantees */}
-            <div className="hidden md:flex md:w-[40%] flex-col justify-between bg-gradient-to-br from-[#0a1835] via-[#071124] to-[#030712] p-6 lg:p-7 border-r border-white/10 relative overflow-hidden">
-              <div className="absolute top-0 right-0 -mr-16 -mt-16 w-60 h-60 rounded-full bg-[#00D2FF]/20 blur-3xl pointer-events-none" />
-              <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-60 h-60 rounded-full bg-[#7C3AED]/20 blur-3xl pointer-events-none" />
+            {/* Left Brand Trust Panel */}
+            <div className="hidden md:flex md:w-[38%] flex-col justify-between bg-[#070B18] p-7 text-white relative overflow-hidden">
+              <div
+                className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full opacity-35 blur-3xl"
+                style={{
+                  background:
+                    "radial-gradient(circle, #00B8FF 0%, #0052FF 50%, #5B2EFF 85%, transparent 100%)",
+                }}
+              />
+              <div className="pointer-events-none absolute inset-0 nx-grid-dark opacity-35" />
 
-              <div className="relative z-10">
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#00D2FF]">
-                  <HiSparkles className="text-xs" />
-                  <span>Enterprise Estimation</span>
-                </div>
-
-                <h3 className="mt-3 text-xl lg:text-2xl font-black text-white font-['Outfit'] leading-snug tracking-tight">
-                  Build scalable software with{" "}
-                  <span className="bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] bg-clip-text text-transparent">
-                    NexoraLab
-                  </span>
+              <div className="relative z-10 space-y-3">
+                <span className="nx-eyebrow-dark">
+                  <span className="h-2 w-2 rounded-[2px] bg-[#00B8FF]" />
+                  Free Estimate
+                </span>
+                <h3 className="text-2xl font-bold leading-tight tracking-[-0.03em] font-['Space_Grotesk']">
+                  Scope your next build in under 24 hours.
                 </h3>
-
-                <p className="mt-2 text-xs text-slate-300 leading-relaxed font-normal">
-                  Turn your product vision into reality. We sign strict NDAs and deliver milestone-driven software architecture with guaranteed SLAs.
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Share your requirements and our lead engineers will respond
+                  with milestones, stack advice, and honest pricing.
                 </p>
               </div>
 
-              {/* Feature Points */}
-              <div className="relative z-10 space-y-2.5 my-4">
+              <div className="relative z-10 space-y-3 my-6">
                 {[
-                  "Guaranteed 24-Hour Scope & Cost Estimation",
-                  "100% IP & Source Code Ownership",
-                  "ISO 9001 & ISO 27001 Certified Practices",
-                  "Dedicated Full-Stack & AI Architects",
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-2.5 text-xs text-slate-200">
-                    <div className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-cyan-500/20 text-[#00D2FF] font-bold text-[10px] border border-cyan-500/40">
-                      ✓
-                    </div>
-                    <span className="font-medium leading-snug">{item}</span>
+                  "Fixed milestones or monthly pod",
+                  "100% source code & IP ownership",
+                  "NDA signed before deep scoping",
+                  "Weekly live Friday demos",
+                ].map((item) => (
+                  <div key={item} className="flex items-center gap-2.5 text-xs text-slate-200">
+                    <HiShieldCheck className="text-[#38C9FF] text-base shrink-0" />
+                    <span>{item}</span>
                   </div>
                 ))}
               </div>
 
-              {/* Bottom Info Pills */}
-              <div className="relative z-10 pt-3 border-t border-white/10 space-y-1.5 text-[11px] text-slate-300">
-                <div className="flex items-center justify-between gap-2">
-                  <a
-                    href="mailto:nexoralabtechnologies@gmail.com"
-                    className="inline-flex items-center gap-1.5 text-slate-300 hover:text-cyan-300 transition truncate"
-                  >
-                    <HiEnvelope className="text-cyan-400 text-xs shrink-0" />
-                    <span className="truncate">nexoralabtechnologies@gmail.com</span>
-                  </a>
-                  <a
-                    href="tel:+917079884369"
-                    className="inline-flex items-center gap-1.5 text-slate-300 hover:text-cyan-300 transition shrink-0 whitespace-nowrap"
-                  >
-                    <HiPhone className="text-cyan-400 text-xs shrink-0" />
-                    <span>+91 70798 84369</span>
-                  </a>
-                </div>
+              <div className="relative z-10 pt-4 border-t border-white/[0.1] space-y-2 text-[11.5px] text-slate-300">
+                <a
+                  href="mailto:nexoralabtechnologies@gmail.com"
+                  className="flex items-center gap-2 hover:text-white transition-colors"
+                >
+                  <HiEnvelope className="text-[#38C9FF] shrink-0" />
+                  <span className="truncate">nexoralabtechnologies@gmail.com</span>
+                </a>
+                <a
+                  href="tel:+917079884369"
+                  className="flex items-center gap-2 hover:text-white transition-colors"
+                >
+                  <HiPhone className="text-[#38C9FF] shrink-0" />
+                  <span>+91 70798 84369</span>
+                </a>
               </div>
             </div>
 
-            {/* Right Form Column — Zero Scrollbar */}
-            <div className="w-full md:w-[60%] p-5 sm:p-6 lg:p-7 bg-[#060b18] flex flex-col justify-center overflow-hidden">
+            {/* Right Clean Light Form Panel */}
+            <div className="w-full md:w-[62%] p-6 sm:p-8 bg-white">
               {isSuccess ? (
-                <div className="flex flex-col items-center justify-center text-center py-8 px-2">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 mb-3 shadow-[0_0_30px_rgba(16,185,129,0.35)]">
+                <div className="py-12 text-center space-y-4">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#10B981]/10 text-[#059669]">
                     <HiCheckCircle className="text-3xl" />
                   </div>
-                  <h4 className="text-xl font-black text-white font-['Outfit']">
-                    Request Received Successfully!
+                  <h4 className="text-2xl font-bold text-[#0A0F1F] font-['Space_Grotesk']">
+                    Estimate request sent!
                   </h4>
-                  <p className="mt-1.5 text-xs text-slate-300 max-w-sm leading-relaxed font-normal">
-                    Thank you for contacting NexoraLab Technologies. Our principal solutions architect will review your project requirements and share a custom estimate within <strong>24 hours</strong>.
+                  <p className="text-sm text-[#475569] max-w-sm mx-auto leading-relaxed">
+                    Thank you, {formData.name}. Our team will review your brief
+                    and follow up at <strong>{formData.email}</strong> within 24
+                    hours.
                   </p>
-                  <div className="mt-4 flex items-center gap-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20 px-3.5 py-1.5 text-[11px] text-cyan-300">
-                    <HiClock className="text-sm shrink-0" />
-                    <span>Estimated response time: Under 4 business hours</span>
+                  <div className="inline-flex items-center gap-2 rounded-full bg-[#F6F8FC] border border-[#E2E8F0] px-4 py-1.5 text-xs text-[#475569]">
+                    <HiClock className="text-[#0052FF]" />
+                    <span>Typical reply: under 4 business hours</span>
                   </div>
-                  <button
-                    onClick={handleClose}
-                    className="mt-6 rounded-full bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] px-7 py-2.5 text-xs font-bold text-white shadow-lg transition hover:scale-105 active:scale-95 cursor-pointer"
-                  >
-                    Done & Close
-                  </button>
+                  <div className="pt-2">
+                    <button onClick={handleClose} className="nx-btn-dark px-7">
+                      Done
+                    </button>
+                  </div>
                 </div>
               ) : (
-                <div>
-                  <div className="mb-3.5">
-                    <h2 className="text-xl sm:text-2xl font-black text-white font-['Outfit'] tracking-tight">
-                      Request Quote
+                <>
+                  <div className="mb-5 pr-8">
+                    <h2 className="text-2xl font-bold text-[#0A0F1F] tracking-[-0.03em] font-['Space_Grotesk']">
+                      Start a Project
                     </h2>
-                    <p className="text-xs text-slate-400 mt-0.5 font-normal">
-                      Fill out the details below to receive a custom project estimate within 24 hours.
+                    <p className="text-xs text-[#64748B] mt-1">
+                      Tell us briefly about what you want to build or redesign.
                     </p>
                   </div>
 
-                  <form onSubmit={handleSubmit} className="space-y-3">
-                    {/* Anti-Spam Bot Honeypot Field */}
+                  <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
                     <input
                       type="text"
                       name="_hp"
                       value={formData._hp}
                       onChange={handleChange}
-                      style={{ display: "none", position: "absolute", left: "-9999px" }}
+                      className="hidden"
                       tabIndex={-1}
                       autoComplete="off"
-                      aria-hidden="true"
                     />
 
-                    {/* Row 1: Full Name & Email */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">
-                          Full Name <span className="text-rose-400">*</span>
+                        <label className="block text-[11px] font-semibold text-[#0A0F1F] mb-1">
+                          Full Name *
                         </label>
-                        <div className="relative flex items-center">
-                          <HiUser className="absolute left-3 text-slate-400 text-sm pointer-events-none" />
-                          <input
-                            type="text"
-                            name="name"
-                            value={formData.name}
-                            onChange={handleChange}
-                            placeholder="Your Full Name"
-                            className={`w-full rounded-xl border bg-[#091122] py-2 pl-9 pr-3 text-xs text-white placeholder-slate-500 outline-none transition focus:border-[#00D2FF] focus:bg-[#0c1830] ${
-                              errors.name ? "border-rose-500" : "border-white/10"
-                            }`}
-                          />
-                        </div>
-                        {errors.name && <p className="mt-0.5 text-[10px] text-rose-400">{errors.name}</p>}
+                        <input
+                          name="name"
+                          value={formData.name}
+                          onChange={handleChange}
+                          placeholder="Your name"
+                          className={`${inputClass} ${errors.name ? "border-red-500" : ""}`}
+                        />
+                        {errors.name && <p className="mt-1 text-[11px] text-red-600">{errors.name}</p>}
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">
-                          Your Email <span className="text-rose-400">*</span>
+                        <label className="block text-[11px] font-semibold text-[#0A0F1F] mb-1">
+                          Work Email *
                         </label>
-                        <div className="relative flex items-center">
-                          <HiEnvelope className="absolute left-3 text-slate-400 text-sm pointer-events-none" />
-                          <input
-                            type="email"
-                            name="email"
-                            value={formData.email}
-                            onChange={handleChange}
-                            placeholder="name@company.com"
-                            className={`w-full rounded-xl border bg-[#091122] py-2 pl-9 pr-3 text-xs text-white placeholder-slate-500 outline-none transition focus:border-[#00D2FF] focus:bg-[#0c1830] ${
-                              errors.email ? "border-rose-500" : "border-white/10"
-                            }`}
-                          />
-                        </div>
-                        {errors.email && <p className="mt-0.5 text-[10px] text-rose-400">{errors.email}</p>}
+                        <input
+                          type="email"
+                          name="email"
+                          value={formData.email}
+                          onChange={handleChange}
+                          placeholder="you@company.com"
+                          className={`${inputClass} ${errors.email ? "border-red-500" : ""}`}
+                        />
+                        {errors.email && <p className="mt-1 text-[11px] text-red-600">{errors.email}</p>}
                       </div>
                     </div>
 
-                    {/* Row 2: Country Code & Mobile Number */}
-                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                      <div className="sm:col-span-5">
-                        <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">
-                          Country Code
+                    <div className="grid grid-cols-12 gap-3">
+                      <div className="col-span-5 sm:col-span-4">
+                        <label className="block text-[11px] font-semibold text-[#0A0F1F] mb-1">
+                          Code
                         </label>
                         <select
                           name="countryCode"
                           value={formData.countryCode}
                           onChange={handleChange}
-                          className="w-full rounded-xl border border-white/10 bg-[#091122] py-2 px-2.5 text-xs text-white outline-none transition focus:border-[#00D2FF] focus:bg-[#0c1830] cursor-pointer"
+                          className={inputClass}
                         >
-                          {Object.entries(phoneRules).map(([code, rule]) => (
-                            <option key={code} value={code} className="bg-[#091122] text-white">
-                              {rule.label}
+                          {Object.entries(phoneRules).map(([code, r]) => (
+                            <option key={code} value={code}>
+                              {r.label}
                             </option>
                           ))}
                         </select>
                       </div>
 
-                      <div className="sm:col-span-7">
-                        <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">
-                          Mobile Number <span className="text-rose-400">*</span>
+                      <div className="col-span-7 sm:col-span-8">
+                        <label className="block text-[11px] font-semibold text-[#0A0F1F] mb-1">
+                          Phone / WhatsApp *
                         </label>
-                        <div className="relative flex items-center">
-                          <HiPhone className="absolute left-3 text-slate-400 text-sm pointer-events-none" />
-                          <input
-                            type="tel"
-                            name="phone"
-                            value={formData.phone}
-                            onChange={handleChange}
-                            placeholder={currentRule.placeholder}
-                            maxLength={currentRule.max}
-                            className={`w-full rounded-xl border bg-[#091122] py-2 pl-9 pr-3 text-xs text-white placeholder-slate-500 outline-none transition focus:border-[#00D2FF] focus:bg-[#0c1830] ${
-                              errors.phone ? "border-rose-500" : "border-white/10"
-                            }`}
-                          />
-                        </div>
-                        {errors.phone && <p className="mt-0.5 text-[10px] text-rose-400">{errors.phone}</p>}
+                        <input
+                          type="tel"
+                          name="phone"
+                          value={formData.phone}
+                          onChange={handleChange}
+                          placeholder={currentRule.placeholder}
+                          className={`${inputClass} ${errors.phone ? "border-red-500" : ""}`}
+                        />
+                        {errors.phone && <p className="mt-1 text-[11px] text-red-600">{errors.phone}</p>}
                       </div>
                     </div>
 
-                    {/* Row 3: Service & Budget */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">
-                          Select Service <span className="text-rose-400">*</span>
+                        <label className="block text-[11px] font-semibold text-[#0A0F1F] mb-1">
+                          Service *
                         </label>
                         <select
                           name="service"
                           value={formData.service}
                           onChange={handleChange}
-                          className={`w-full rounded-xl border bg-[#091122] py-2 px-2.5 text-xs text-white outline-none transition focus:border-[#00D2FF] focus:bg-[#0c1830] cursor-pointer ${
-                            errors.service ? "border-rose-500" : "border-white/10"
-                          }`}
+                          className={`${inputClass} ${errors.service ? "border-red-500" : ""}`}
                         >
-                          <option value="" disabled className="bg-[#091122] text-slate-400">
-                            Select Service
-                          </option>
+                          <option value="">Choose service</option>
                           {serviceOptions.map((svc) => (
-                            <option key={svc} value={svc} className="bg-[#091122] text-white">
+                            <option key={svc} value={svc}>
                               {svc}
                             </option>
                           ))}
                         </select>
-                        {errors.service && <p className="mt-0.5 text-[10px] text-rose-400">{errors.service}</p>}
+                        {errors.service && <p className="mt-1 text-[11px] text-red-600">{errors.service}</p>}
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">
-                          Estimated Budget
+                        <label className="block text-[11px] font-semibold text-[#0A0F1F] mb-1">
+                          Budget Range
                         </label>
                         <select
                           name="budget"
                           value={formData.budget}
                           onChange={handleChange}
-                          className="w-full rounded-xl border border-white/10 bg-[#091122] py-2 px-2.5 text-xs text-white outline-none transition focus:border-[#00D2FF] focus:bg-[#0c1830] cursor-pointer"
+                          className={inputClass}
                         >
-                          <option value="" className="bg-[#091122] text-slate-400">
-                            Select Budget Range
-                          </option>
+                          <option value="">Select range</option>
                           {budgetOptions.map((b) => (
-                            <option key={b} value={b} className="bg-[#091122] text-white">
+                            <option key={b} value={b}>
                               {b}
                             </option>
                           ))}
@@ -458,37 +394,36 @@ const RequestQuoteModal: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Row 4: Project Brief / Message */}
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">
-                        Project Brief / Message
+                      <label className="block text-[11px] font-semibold text-[#0A0F1F] mb-1">
+                        Project Brief
                       </label>
                       <textarea
                         name="message"
-                        rows={2}
+                        rows={3}
                         value={formData.message}
                         onChange={handleChange}
-                        placeholder="Tell us about your project requirements, features, timeline..."
-                        className="w-full rounded-xl border border-white/10 bg-[#091122] py-2 px-3 text-xs text-white placeholder-slate-500 outline-none transition focus:border-[#00D2FF] focus:bg-[#0c1830] resize-none"
+                        placeholder="Goals, features, current URL (if redesigning), or target launch window..."
+                        className={`${inputClass} resize-none`}
                       />
                     </div>
 
                     {errors.global && (
-                      <p className="text-[11px] text-rose-400 bg-rose-500/10 p-2 rounded-lg border border-rose-500/20">
+                      <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
                         {errors.global}
                       </p>
                     )}
 
-                    {/* Submit Button */}
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full rounded-xl bg-gradient-to-r from-[#00D2FF] via-[#0066FF] to-[#7C3AED] py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-white shadow-[0_0_20px_rgba(0,210,255,0.35)] transition-all hover:shadow-[0_0_35px_rgba(0,102,255,0.5)] hover:brightness-110 active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                      className="nx-btn-primary w-full py-3 text-sm disabled:opacity-60"
                     >
-                      {isSubmitting ? "Generating Quote..." : "SUBMIT NOW →"}
+                      <span>{isSubmitting ? "Submitting..." : "Get Free Project Estimate"}</span>
+                      <HiArrowRight className="text-sm" />
                     </button>
                   </form>
-                </div>
+                </>
               )}
             </div>
           </motion.div>

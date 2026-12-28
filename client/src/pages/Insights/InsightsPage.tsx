@@ -1,353 +1,270 @@
-import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import {
-  HiSparkles,
-  HiClock,
-  HiArrowUpRight,
-  HiUser,
-  HiTag,
-  HiEnvelope,
-  HiCheckCircle,
-} from "react-icons/hi2";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { HiXMark, HiArrowUpRight } from "react-icons/hi2";
 import SEO from "@/components/common/SEO";
-import { useModal } from "@/context/ModalContext";
-import { contentService } from "@/services/content.service";
-
+import { SpotlightCard } from "@/components/common/MotionPrimitives";
 import {
   insightsNextjsReactImg,
   insightsAiAgentsImg,
   insightsCloudDevopsImg,
+  cloudSaasImg,
   mobileFintechImg,
-  enterpriseErpImg,
+  webSaasImg,
 } from "@/assets/images";
 
 interface Article {
   id: string;
-  title: string;
-  category: "ai" | "cloud" | "mobile" | "frontend" | "security" | string;
-  categoryLabel: string;
-  image: string;
-  readTime: string;
+  tag: "Frontend" | "Applied AI" | "Cloud" | "Design";
   date: string;
-  author: string;
-  authorRole: string;
-  summary: string;
-  tags: string[];
+  readTime: string;
+  title: string;
+  excerpt: string;
+  body: string[];
+  image: string;
 }
 
-const defaultArticlesData: Article[] = [
+const articles: Article[] = [
   {
-    id: "nextjs16-react19-enterprise",
-    title: "Next.js 16 & React 19: Why Modern Full-Stack Dominates Enterprise SaaS in 2026",
-    category: "frontend",
-    categoryLabel: "Full-Stack Architecture",
-    image: insightsNextjsReactImg,
+    id: "react-19-scale",
+    tag: "Frontend",
+    date: "Dec 2026",
     readTime: "6 min read",
-    date: "Sep 12, 2026",
-    author: "Vivek Kumar",
-    authorRole: "Principal Solutions Architect",
-    summary:
-      "A technical deep-dive into Server Actions, Partial Prerendering (PPR), React Compiler optimizations, and how they reduce TTFB by 45% in high-load enterprise dashboards.",
-    tags: ["Next.js 16", "React 19", "Performance", "SaaS Architecture"],
+    title: "Designing React 19 apps that stay fast past 100 screens",
+    excerpt:
+      "Practical patterns for route code-splitting, crisp motion, and zero-jank state updates in real SaaS codebases.",
+    body: [
+      "As SaaS products grow, the first performance bottleneck is rarely React rendering — it's shipping every route, chart library, and admin console inside one monolithic bundle.",
+      "Splitting secondary, AI, and admin routes with React.lazy + Suspense immediately cuts initial JavaScript in half. Pair that with GPU-composited transforms (opacity, transform, clip-path) and your interface stays locked at 60fps even on mid-tier laptops.",
+      "Finally, establish reusable design primitives early: consistent spacing, typographic rhythm, and token-driven colors eliminate visual drift and speed up every feature sprint.",
+    ],
+    image: insightsNextjsReactImg,
   },
   {
-    id: "sub-15ms-ats-parsing-nlp",
-    title: "Sub-15ms Neural ATS Parsing: Harnessing Vector Embeddings and OCR for Smart Hiring",
-    category: "ai",
-    categoryLabel: "AI & Data Intelligence",
-    image: insightsAiAgentsImg,
-    readTime: "8 min read",
-    date: "Sep 08, 2026",
-    author: "AI Research Pod",
-    authorRole: "NexoraLab AI Labs",
-    summary:
-      "How NexoraLab engineered proprietary OCR tokenizers and vector similarity pipelines in PostgreSQL to benchmark candidates against complex job descriptions in milliseconds.",
-    tags: ["AI ATS", "FastAPI", "Vector Embeddings", "pgvector"],
-  },
-  {
-    id: "kubernetes-cost-optimization-sre",
-    title: "Kubernetes FinOps: Cutting AWS Multi-Region Cluster Spend by 64% without Sacrificing Uptime",
-    category: "cloud",
-    categoryLabel: "Cloud & DevOps",
-    image: insightsCloudDevopsImg,
-    readTime: "7 min read",
-    date: "Aug 29, 2026",
-    author: "DevOps Infrastructure Team",
-    authorRole: "Site Reliability Engineers",
-    summary:
-      "A practical blueprint on spot instance orchestration, Karpenter horizontal auto-scaling, Helm chart governance, and Prometheus telemetry alerting.",
-    tags: ["AWS EKS", "Kubernetes", "FinOps", "DevOps CI/CD"],
-  },
-  {
-    id: "flutter-vs-react-native-2026",
-    title: "Flutter vs. React Native in 2026: Architectural Benchmarks for Enterprise Mobile Apps",
-    category: "mobile",
-    categoryLabel: "Mobile Engineering",
-    image: mobileFintechImg,
+    id: "reliable-ai-features",
+    tag: "Applied AI",
+    date: "Nov 2026",
     readTime: "5 min read",
-    date: "Aug 15, 2026",
-    author: "Mobile Engineering Pod",
-    authorRole: "Senior Mobile Architects",
-    summary:
-      "Comparing Impeller rendering engine performance with React Native Fabric architecture across battery drain, startup cold boot times, and cross-platform native bridging.",
-    tags: ["Flutter", "React Native", "iOS", "Android"],
+    title: "Shipping reliable AI features without runaway API bills",
+    excerpt:
+      "Structured JSON schemas, smart fallback models, and caching lessons from our production hiring tools.",
+    body: [
+      "Demoing an LLM prompt takes ten minutes. Making it dependable for thousands of users takes disciplined engineering: strict JSON schema extraction, fallback model lists, and graceful error handling.",
+      "For cost control, keep system prompts concise, truncate excessive user input safely, and cache deterministic outputs where appropriate. Track latency and token usage per endpoint right from week one.",
+    ],
+    image: insightsAiAgentsImg,
   },
   {
-    id: "zero-trust-devsecops-pipeline",
-    title: "Zero Trust DevSecOps: Automated SAST/DAST and Secret Hardening in GitHub Actions",
-    category: "security",
-    categoryLabel: "Cybersecurity",
-    image: enterpriseErpImg,
-    readTime: "9 min read",
-    date: "Aug 02, 2026",
-    author: "Security & Compliance Lead",
-    authorRole: "ISO 27001 Auditor",
-    summary:
-      "Integrating automated vulnerability scanning (Snyk, SonarQube, GitGuardian) into continuous release pipelines to achieve ISO 27001 and SOC 2 readiness seamlessly.",
-    tags: ["DevSecOps", "ISO 27001", "OWASP Top 10", "GitHub Actions"],
+    id: "pragmatic-cloud",
+    tag: "Cloud",
+    date: "Oct 2026",
+    readTime: "7 min read",
+    title: "Simple zero-downtime deployment setups for growing teams",
+    excerpt:
+      "Why most early products don't need complex Kubernetes clusters — and when it actually makes sense to scale up.",
+    body: [
+      "Over-engineering infrastructure kills velocity. A clean Node.js API with Helmet, rate limiting, automated health checks, managed MongoDB/PostgreSQL, and CDN-hosted static builds serves tens of thousands of users comfortably.",
+      "Graduate to containers and horizontal orchestration only when real traffic patterns, compliance isolation, or multi-region latency demand it.",
+    ],
+    image: insightsCloudDevopsImg,
+  },
+  {
+    id: "light-first-b2b",
+    tag: "Design",
+    date: "Sep 2026",
+    readTime: "4 min read",
+    title: "Why crisp light-first interfaces convert better for agencies",
+    excerpt:
+      "Replacing noisy neon gradients with clear hierarchy, breathing room, and logo-driven accent restraint.",
+    body: [
+      "When every software website uses dark neon gradients and glowing boxes, visitors stop noticing the brand. Restraint stands out instantly.",
+      "Pairing a calm porcelain/white canvas with sharp ink typography, generous spacing, and one high-contrast dark anchor band gives your logo colors genuine authority.",
+    ],
+    image: cloudSaasImg,
+  },
+  {
+    id: "mobile-ux-speed",
+    tag: "Frontend",
+    date: "Aug 2026",
+    readTime: "5 min read",
+    title: "Shipping smooth Flutter & React Native fintech flows",
+    excerpt:
+      "Optimistic states, skeleton feedback, and resilient offline caching for everyday mobile payments.",
+    body: [
+      "Perceived speed matters more than raw benchmarks. Instant button feedback, clear loading states, and safe idempotency keys on payment calls make mobile finance apps feel trustworthy.",
+    ],
+    image: mobileFintechImg,
+  },
+  {
+    id: "redesign-without-breakage",
+    tag: "Design",
+    date: "Jul 2026",
+    readTime: "6 min read",
+    title: "Executing a 100% website redesign without breaking APIs",
+    excerpt:
+      "How we separate presentation tokens from backend services so redesign sprints ship safely and fast.",
+    body: [
+      "A complete visual overhaul should never put live forms, authentication, or CMS data at risk. Keep service modules untouched, define fresh CSS tokens, migrate page layouts in focused batches, and verify every build cleanly with TypeScript.",
+    ],
+    image: webSaasImg,
   },
 ];
 
+const tags = ["All", "Frontend", "Applied AI", "Cloud", "Design"] as const;
+
 const InsightsPage: React.FC = () => {
-  const [articles, setArticles] = useState<Article[]>(defaultArticlesData);
-  const [activeCategory, setActiveCategory] = useState<string>("all");
-  const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [isSubscribed, setIsSubscribed] = useState(false);
-  const { openQuoteModal } = useModal();
+  const [filter, setFilter] = useState<(typeof tags)[number]>("All");
+  const [selected, setSelected] = useState<Article | null>(null);
 
-  useEffect(() => {
-    const fetchDynamicInsights = async () => {
-      try {
-        const dynamicItems = await contentService.getContent("insights");
-        if (dynamicItems && dynamicItems.length > 0) {
-          const mappedDynamic: Article[] = dynamicItems.map((item: any) => ({
-            id: item._id || item.slug || String(Date.now()),
-            title: item.title,
-            category: (item.category || "ai").toLowerCase(),
-            categoryLabel: item.category || "Engineering",
-            image: item.imageUrl || insightsAiAgentsImg,
-            readTime: item.readTime || "5 min read",
-            date: new Date(item.createdAt || Date.now()).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
-            author: item.author?.name || item.authorName || "Vikram Sah",
-            authorRole: item.author?.role || "Principal Architect",
-            summary: item.excerpt || item.description || item.content?.substring(0, 150) + "..." || "",
-            tags: Array.isArray(item.tags) ? item.tags : (item.tags ? String(item.tags).split(",").map((t: string) => t.trim()) : ["Engineering"]),
-          }));
-          setArticles([...mappedDynamic, ...defaultArticlesData]);
-        }
-      } catch (e) {
-        console.warn("Using default articles data:", e);
-      }
-    };
-    fetchDynamicInsights();
-  }, []);
-
-  const filteredArticles =
-    activeCategory === "all"
-      ? articles
-      : articles.filter((a) => a.category.toLowerCase().includes(activeCategory.toLowerCase()));
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newsletterEmail.trim()) return;
-    setIsSubscribed(true);
-  };
+  const visible = filter === "All" ? articles : articles.filter((a) => a.tag === filter);
 
   return (
-    <>
+    <div className="pt-28 sm:pt-32">
       <SEO
-        title="Engineering Insights & Tech Blogs | NexoraLab Technologies"
-        description="Read technical articles, architecture teardowns, and engineering insights on Next.js 16, React 19, Generative AI, Cloud DevOps, and Mobile Engineering from NexoraLab Technologies."
-        keywords={[
-          "software engineering blog",
-          "React 19 architecture insights",
-          "Next.js performance optimization",
-          "AI engineering articles India",
-          "cloud infrastructure best practices",
-          "tech insights Siwan Bihar",
-          "NexoraLab technology articles",
-        ]}
-        canonical="https://nexoralabtechnologies.in/insights"
+        title="Engineering Insights & Blog — NexoraLab Technologies"
+        description="Practical essays on React 19, product design, applied AI engineering, and scalable cloud architecture."
       />
 
-      <div className="relative min-h-screen bg-transparent pt-36 sm:pt-40 md:pt-44 pb-24">
-        {/* Subtle top radial spotlight */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[380px] rounded-full bg-[#0066FF]/[0.08] blur-[160px] pointer-events-none" />
-
-        <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs font-mono text-slate-500 mb-6">
-            <Link to="/" className="hover:text-white transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-[#00D2FF]">Engineering Insights</span>
-          </div>
-
-          {/* Header */}
-          <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#00D2FF]" />
-              <span>Engineering Knowledge Base</span>
-            </div>
-
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.08] tracking-[-0.03em] font-['Outfit']">
-              Architectural insights &amp;{" "}
-              <span className="bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">
-                tech blueprints
-              </span>
+      <section className="pb-12 border-b border-[#E2E8F0]">
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="max-w-2xl space-y-4">
+            <span className="nx-eyebrow">
+              <span className="h-2 w-2 rounded-[2px] bg-[#0052FF]" />
+              Engineering Journal
+            </span>
+            <h1 className="text-4xl sm:text-5xl font-bold text-[#0A0F1F] tracking-[-0.04em] leading-[1.06] font-['Space_Grotesk']">
+              Practical notes from our{" "}
+              <span className="nx-shimmer-text">build desk.</span>
             </h1>
-
-            <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-normal max-w-2xl">
-              Technical deep-dives, production retrospectives, and practical architecture guides from our principal software engineers.
-            </p>
           </div>
 
-          {/* Category Filter */}
-          <div className="mt-10 flex flex-wrap gap-2 pb-4 border-b border-white/[0.06]">
-            {[
-              { id: "all", label: "All Insights" },
-              { id: "frontend", label: "Full-Stack & Web" },
-              { id: "ai", label: "AI & ATS Intelligence" },
-              { id: "cloud", label: "Cloud & DevOps" },
-              { id: "mobile", label: "Mobile Engineering" },
-              { id: "security", label: "Cybersecurity" },
-            ].map((tab) => {
-              const isActive = activeCategory === tab.id;
+          <div className="inline-flex flex-wrap gap-1 rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] p-1">
+            {tags.map((t) => {
+              const active = filter === t;
               return (
                 <button
-                  key={tab.id}
-                  onClick={() => setActiveCategory(tab.id)}
-                  className={`px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ${
-                    isActive
-                      ? "bg-white text-[#050814]"
-                      : "bg-white/[0.02] text-slate-400 hover:text-white hover:bg-white/[0.06] border border-white/[0.08]"
+                  key={t}
+                  onClick={() => setFilter(t)}
+                  className={`relative rounded-lg px-3.5 py-2 text-xs font-semibold cursor-pointer ${
+                    active ? "text-white" : "text-[#475569] hover:text-[#0A0F1F]"
                   }`}
                 >
-                  {tab.label}
+                  {active && (
+                    <motion.span
+                      layoutId="insights-filter"
+                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-[#0A0F1F]"
+                    />
+                  )}
+                  <span className="relative z-10">{t}</span>
                 </button>
               );
             })}
           </div>
-
-          {/* Articles Grid */}
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-            {filteredArticles.map((art) => (
-              <article
-                key={art.id}
-                className="group rounded-2xl border border-white/[0.08] bg-[#0a0f1d]/85 overflow-hidden backdrop-blur-xl transition-all duration-200 hover:border-white/[0.18] hover:bg-[#0d1426] flex flex-col justify-between h-full shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
-              >
-                <div>
-                  {/* Article Cover Image */}
-                  <div className="relative h-48 w-full overflow-hidden bg-slate-900 border-b border-white/[0.08]">
-                    <img
-                      src={art.image}
-                      alt={art.title}
-                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1d] via-[#0a0f1d]/35 to-transparent" />
-                    <span className="absolute top-3.5 left-3.5 rounded-md bg-[#050814]/85 border border-white/[0.12] px-2.5 py-1 text-[10px] font-mono text-[#00D2FF] backdrop-blur-md">
-                      {art.categoryLabel}
-                    </span>
-                    <span className="absolute top-3.5 right-3.5 flex items-center gap-1 rounded-md bg-[#050814]/85 border border-white/[0.1] px-2.5 py-1 text-[10px] font-mono text-slate-300 backdrop-blur-md">
-                      <HiClock className="text-[#00D2FF]" /> {art.readTime}
-                    </span>
-                  </div>
-
-                  <div className="p-6 pb-0">
-                    <h3 className="text-base sm:text-lg font-semibold text-white group-hover:text-[#00D2FF] transition-colors leading-snug font-['Outfit']">
-                      {art.title}
-                    </h3>
-
-                    <p className="mt-2.5 text-xs sm:text-sm text-slate-400 leading-relaxed font-normal line-clamp-3">
-                      {art.summary}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="p-6 pt-5">
-                  <div className="pt-4 border-t border-white/[0.06]">
-                    <div className="flex items-center justify-between text-xs text-slate-400 mb-3.5">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] border border-white/[0.08] text-[#00D2FF] font-semibold text-[11px]">
-                          {art.author.charAt(0)}
-                        </div>
-                        <div className="min-w-0">
-                          <span className="font-semibold text-slate-200 block text-[11px] truncate">{art.author}</span>
-                          <span className="text-[10px] font-mono text-slate-500">{art.date}</span>
-                        </div>
-                      </div>
-
-                      <button
-                        onClick={openQuoteModal}
-                        aria-label="Discuss architecture"
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-400 group-hover:bg-white group-hover:text-[#050814] group-hover:border-transparent transition-all cursor-pointer"
-                      >
-                        <HiArrowUpRight />
-                      </button>
-                    </div>
-
-                    <div className="flex flex-wrap gap-1.5">
-                      {art.tags.slice(0, 3).map((t, idx) => (
-                        <span
-                          key={idx}
-                          className="rounded-md bg-white/[0.03] border border-white/[0.07] px-2 py-0.5 text-[10px] font-mono text-slate-300"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          {/* Newsletter Lead Magnet */}
-          <div className="mt-20 rounded-2xl border border-white/[0.1] bg-gradient-to-b from-[#0c1428] to-[#070b16] p-7 sm:p-12 backdrop-blur-xl flex flex-col lg:flex-row items-center justify-between gap-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-            <div className="max-w-xl text-center lg:text-left">
-              <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#00D2FF] block mb-2">
-                Engineering Dispatch
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-bold text-white font-['Outfit']">
-                Get Bi-Weekly Architecture Blueprints
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-400 mt-2">
-                Join 12,000+ tech leaders receiving deep-dives on Next.js, LLMs, microservices, and cloud optimization.
-              </p>
-            </div>
-
-            <div className="w-full lg:w-auto shrink-0">
-              {isSubscribed ? (
-                <div className="flex items-center justify-center gap-2 rounded-xl bg-emerald-500/[0.1] border border-emerald-500/25 px-6 py-3.5 text-emerald-400 text-xs sm:text-sm font-semibold">
-                  <HiCheckCircle className="text-lg shrink-0" />
-                  <span>Subscribed! Check your inbox for the welcome pack.</span>
-                </div>
-              ) : (
-                <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3">
-                  <div className="relative flex items-center">
-                    <HiEnvelope className="absolute left-3.5 text-slate-500 text-base pointer-events-none" />
-                    <input
-                      type="email"
-                      value={newsletterEmail}
-                      onChange={(e) => setNewsletterEmail(e.target.value)}
-                      placeholder="Enter your work email"
-                      required
-                      className="w-full sm:w-72 rounded-xl border border-white/[0.1] bg-[#0a0f1d] py-3 pl-10 pr-4 text-xs sm:text-sm text-white placeholder-slate-500 outline-none focus:border-[#00D2FF]/60"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    className="w-full sm:w-auto rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00A3FF] px-6 py-3 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgba(0,102,255,0.45)] transition hover:brightness-110 active:scale-[0.98] shrink-0 cursor-pointer"
-                  >
-                    Subscribe Free →
-                  </button>
-                </form>
-              )}
-            </div>
-          </div>
         </div>
-      </div>
-    </>
+      </section>
+
+      <section className="bg-[#F6F8FC] py-16 lg:py-24">
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <AnimatePresence mode="popLayout">
+            {visible.map((a) => (
+              <motion.article
+                layout
+                key={a.id}
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.25 }}
+              >
+                <SpotlightCard className="nx-card h-full overflow-hidden flex flex-col">
+                  <button
+                    onClick={() => setSelected(a)}
+                    className="group flex h-full flex-col text-left cursor-pointer"
+                  >
+                    <div className="h-48 overflow-hidden bg-[#0A0F1F]">
+                      <img
+                        src={a.image}
+                        alt={a.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col justify-between p-6">
+                      <div>
+                        <div className="flex items-center gap-2 text-[11px] font-mono text-[#64748B]">
+                          <span className="font-semibold text-[#0052FF] uppercase">{a.tag}</span>
+                          <span>•</span>
+                          <span>{a.date}</span>
+                          <span>•</span>
+                          <span>{a.readTime}</span>
+                        </div>
+                        <h2 className="mt-3 text-lg font-bold text-[#0A0F1F] group-hover:text-[#0052FF] transition-colors font-['Space_Grotesk']">
+                          {a.title}
+                        </h2>
+                        <p className="mt-2 text-sm text-[#475569] leading-relaxed">
+                          {a.excerpt}
+                        </p>
+                      </div>
+                      <span className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-[#0052FF]">
+                        <span>Read note</span>
+                        <HiArrowUpRight className="text-xs" />
+                      </span>
+                    </div>
+                  </button>
+                </SpotlightCard>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </div>
+      </section>
+
+      {/* Reader Modal */}
+      <AnimatePresence>
+        {selected && (
+          <div className="fixed inset-0 z-[100000] flex items-center justify-center p-4 overflow-y-auto">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelected(null)}
+              className="fixed inset-0 bg-[#0A0F1F]/65 backdrop-blur-sm"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: 20, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.96 }}
+              className="relative z-10 w-full max-w-2xl overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white shadow-2xl my-auto"
+            >
+              <button
+                onClick={() => setSelected(null)}
+                aria-label="Close article"
+                className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 border border-[#E2E8F0] text-[#0A0F1F] cursor-pointer hover:bg-[#F1F5F9]"
+              >
+                <HiXMark className="text-lg" />
+              </button>
+              <div className="h-56 overflow-hidden bg-[#0A0F1F]">
+                <img src={selected.image} alt={selected.title} className="h-full w-full object-cover" />
+              </div>
+              <div className="p-7 sm:p-9 space-y-4">
+                <div className="flex items-center gap-2 text-xs font-mono text-[#64748B]">
+                  <span className="font-semibold text-[#0052FF] uppercase">{selected.tag}</span>
+                  <span>•</span>
+                  <span>{selected.date}</span>
+                  <span>•</span>
+                  <span>{selected.readTime}</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#0A0F1F] leading-tight font-['Space_Grotesk']">
+                  {selected.title}
+                </h2>
+                <div className="space-y-4 text-[15px] text-[#334155] leading-[1.75] pt-2">
+                  {selected.body.map((para, i) => (
+                    <p key={i}>{para}</p>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 };
 
