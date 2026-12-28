@@ -19,19 +19,20 @@ interface SEOProps {
 
 const defaultKeywords = [
   "NexoraLab Technologies",
-  "software company in Siwan Bihar",
+  "software company in Bihar",
   "best IT company in Bihar",
-  "custom software development company India",
-  "full stack web development",
-  "React Next.js development agency",
-  "mobile app development Flutter React Native",
-  "AI software solutions",
-  "ATS resume score checker AI",
-  "cloud DevOps AWS architecture",
-  "hire dedicated software engineers",
-  "enterprise ERP CRM software solutions",
-  "smart AI hiring platform",
-  "software developers in Siwan",
+  "software company in Siwan",
+  "web development company in Patna",
+  "digital marketing agency in Bihar",
+  "Google Ads agency Bihar",
+  "Meta Ads agency Bihar",
+  "SEO services in Bihar",
+  "mobile app development company in Bihar",
+  "IT company in Muzaffarpur",
+  "software company in Chapra",
+  "software company in Gopalganj",
+  "AI solutions Bihar",
+  "custom software development India",
 ];
 
 const SEO: React.FC<SEOProps> = ({

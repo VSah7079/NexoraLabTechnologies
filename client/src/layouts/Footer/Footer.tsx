@@ -231,6 +231,16 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
+        {/* Local Service Coverage Strip (Bihar & Global) */}
+        <div className="py-5 border-b border-[#DCE5F5] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#475569]">
+          <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#0052FF]">
+            Serving Across Bihar &amp; Worldwide
+          </span>
+          <p className="sm:text-right">
+            Siwan • Patna • Muzaffarpur • Gaya • Chapra • Gopalganj • Darbhanga • Bhagalpur • Purnia • Remote Global
+          </p>
+        </div>
+
         {/* Bottom Legal Bar */}
         <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#64748B]">
           <p>

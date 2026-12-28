@@ -105,7 +105,7 @@ const HomePageWithSEO = () => {
     url: "https://nexoralabtechnologies.in",
     logo: "https://nexoralabtechnologies.in/Circlelogo.png",
     description:
-      "Software engineering & AI product studio headquartered in Siwan, Bihar, India. Custom web apps, mobile platforms, cloud systems, and applied AI tools.",
+      "Full-service software development, AI automation, and digital marketing agency headquartered in Siwan, Bihar, India. Serving Patna, Muzaffarpur, Gaya, Chapra, Gopalganj, Darbhanga, Bhagalpur, and global clients.",
     founder: { "@type": "Person", name: "Vikram Sah" },
     address: {
       "@type": "PostalAddress",
@@ -123,22 +123,137 @@ const HomePageWithSEO = () => {
       areaServed: "IN",
       availableLanguage: ["English", "Hindi"],
     },
+    sameAs: [
+      "https://www.linkedin.com/company/135297535/",
+      "https://www.instagram.com/nexoralabtechnology/",
+      "https://www.facebook.com/profile.php?id=61592465423073",
+      "https://www.youtube.com/@NexoraLabTechnologies",
+      "https://x.com/nexoralab",
+      "https://github.com/NexoraLab",
+    ],
+  };
+
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: "NexoraLab Technologies",
+    image: "https://nexoralabtechnologies.in/Circlelogo.png",
+    url: "https://nexoralabtechnologies.in",
+    telephone: "+91 7079884369",
+    email: "nexoralabtechnologies@gmail.com",
+    priceRange: "₹₹",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Siwan",
+      addressLocality: "Siwan",
+      addressRegion: "Bihar",
+      postalCode: "841226",
+      addressCountry: "IN",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 26.2196,
+      longitude: 84.3567,
+    },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "09:00",
+      closes: "20:00",
+    },
+    areaServed: [
+      { "@type": "State", name: "Bihar" },
+      { "@type": "City", name: "Siwan" },
+      { "@type": "City", name: "Patna" },
+      { "@type": "City", name: "Muzaffarpur" },
+      { "@type": "City", name: "Gaya" },
+      { "@type": "City", name: "Bhagalpur" },
+      { "@type": "City", name: "Darbhanga" },
+      { "@type": "City", name: "Purnia" },
+      { "@type": "City", name: "Chapra" },
+      { "@type": "City", name: "Gopalganj" },
+      { "@type": "City", name: "Begusarai" },
+      { "@type": "Country", name: "India" },
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Software, AI & Digital Marketing Services in Bihar",
+      itemListElement: [
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom Website & SaaS Development" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mobile App Development (Android & iOS)" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Digital Marketing, Google Ads & Meta Ads" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Local SEO & Social Media Management" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Automation & WhatsApp Chatbots" } },
+      ],
+    },
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Which is the best software development and digital marketing company in Siwan, Bihar?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "NexoraLab Technologies is a full-service software, AI, and digital marketing agency headquartered in Siwan, Bihar, serving businesses across Patna, Muzaffarpur, Gaya, Chapra, Gopalganj, and worldwide.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Do you provide Google Ads, Meta Ads, and SEO services in Bihar?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. We manage Google Search & YouTube Ads, Instagram & Facebook lead generation campaigns, Local SEO (Google Business Profile), and social media growth.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Do we own 100% of our website or app source code?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Every project includes full Git repository, design files, and 100% intellectual property ownership upon completion.",
+        },
+      },
+    ],
+  };
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "NexoraLab Technologies",
+    url: "https://nexoralabtechnologies.in",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: "https://nexoralabtechnologies.in/services?q={search_term_string}",
+      "query-input": "required name=search_term_string",
+    },
   };
 
   return (
     <>
       <SEO
-        title="NexoraLab Technologies — Software Engineering & AI Product Studio"
-        description="NexoraLab Technologies designs, architects, and ships custom web platforms, mobile apps, cloud infrastructure, and practical AI systems."
+        title="NexoraLab Technologies — Best Software, AI & Digital Marketing Agency in Bihar"
+        description="Leading software company in Siwan, Bihar serving Patna, Muzaffarpur, Gaya, Chapra, Gopalganj & Bhagalpur. Custom websites, mobile apps, AI automation, Google & Meta Ads, and Local SEO."
         keywords={[
           "NexoraLab Technologies",
-          "software development studio",
-          "custom web application development",
-          "mobile app development Flutter React Native",
-          "AI product engineering",
-          "software company in Siwan Bihar",
+          "software company in Bihar",
+          "best IT company in Bihar",
+          "software company in Siwan",
+          "web development company in Bihar",
+          "web development company in Patna",
+          "digital marketing agency in Bihar",
+          "Google Ads agency Bihar",
+          "Meta Ads agency Bihar",
+          "SEO services in Bihar",
+          "mobile app development Bihar",
+          "software company in Chapra",
+          "software company in Gopalganj",
+          "IT company in Muzaffarpur",
+          "AI solutions Bihar",
         ]}
-        schema={[orgSchema]}
+        schema={[orgSchema, localBusinessSchema, faqSchema, websiteSchema]}
       />
       <HomePage />
     </>

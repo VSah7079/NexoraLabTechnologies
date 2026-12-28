@@ -1,16 +1,19 @@
 User-agent: *
 Allow: /
-Allow: /about
 Allow: /services
+Allow: /pricing
+Allow: /portfolio
 Allow: /products
 Allow: /solutions
 Allow: /resources
-Allow: /portfolio
 Allow: /insights
-Allow: /careers
+Allow: /testimonials
+Allow: /about
 Allow: /contact
 Allow: /quote
 Allow: /meeting
+Allow: /careers
+Allow: /internships
 Allow: /resume-analyzer
 Allow: /ats-score
 Allow: /resume-builder
@@ -20,17 +23,9 @@ Allow: /career-coach
 Allow: /salary-prediction
 Allow: /interview
 
-# Block Auth & Private Dashboard Paths
-Disallow: /login
-Disallow: /register
-Disallow: /forgot-password
-Disallow: /reset-password
-Disallow: /verify-otp
-Disallow: /verify-email
-Disallow: /candidate/
-Disallow: /recruiter/
-Disallow: /company/
+# Block private & API routes
 Disallow: /admin/
-Disallow: /super-admin/
+Disallow: /admin
+Disallow: /api/
 
 Sitemap: https://nexoralabtechnologies.in/sitemap.xml
