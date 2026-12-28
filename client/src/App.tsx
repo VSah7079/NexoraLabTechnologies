@@ -9,16 +9,32 @@ import FloatingWhatsApp from "@/components/common/FloatingWhatsApp";
 import { ModalProvider } from "@/context/ModalContext";
 import { SEOProvider } from "@/context/SEOContext";
 
+// Core routes redesigned with the new Architectural Light-First Studio system
+const LIGHT_ROUTES = new Set([
+  "/",
+  "/home",
+  "/about",
+  "/services",
+  "/divisions",
+  "/portfolio",
+  "/projects",
+  "/contact",
+  "/quote",
+  "/request-quote",
+]);
+
 function App() {
   const location = useLocation();
-  const isAdminRoute = location.pathname.startsWith("/admin");
+  const pathname = location.pathname.replace(/\/+$/, "") || "/";
+  const isAdminRoute = pathname.startsWith("/admin");
+  const isLightRoute = LIGHT_ROUTES.has(pathname);
 
-  // Pure isolated Admin Console (Zero public elements, Navbar, Footer, or WhatsApp widgets)
+  // Isolated Admin Console (zero public chrome)
   if (isAdminRoute) {
     return (
       <SEOProvider>
         <ModalProvider>
-          <main className="min-h-screen bg-[#02050e] text-slate-100">
+          <main className="min-h-screen bg-[#070B18] text-slate-100 nx-dark-surface dark">
             <AppRoutes />
           </main>
         </ModalProvider>
@@ -29,14 +45,18 @@ function App() {
   return (
     <SEOProvider>
       <ModalProvider>
-        <NetworkBackground />
+        {isLightRoute ? <NetworkBackground /> : null}
         <Navbar />
-        <main className="min-h-screen bg-transparent text-slate-100 transition-colors duration-300">
+        <main
+          className={
+            isLightRoute
+              ? "min-h-screen bg-transparent text-[#0A0F1F]"
+              : "min-h-screen bg-[#070B18] text-slate-100 nx-dark-surface dark"
+          }
+        >
           <AppRoutes />
         </main>
         <Footer />
-
-        {/* Global Floating Quick Support Widget */}
         <FloatingWhatsApp />
       </ModalProvider>
     </SEOProvider>

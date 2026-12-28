@@ -92,16 +92,22 @@ app.use('/api', globalLimiter);
 const { seedInitialData } = require('./utils/seedData');
 
 // Database connection with error tolerance
-mongoose
-  .connect(process.env.MONGODB_URI)
-  .then(async () => {
-    console.log('MongoDB connected successfully');
-    await seedInitialData();
-  })
-  .catch((err) => {
-    console.warn('MongoDB connection warning (resilient disk fallback active):', err.message);
-    seedInitialData();
-  });
+const mongoUri = process.env.MONGODB_URI && process.env.MONGODB_URI.trim();
+if (mongoUri) {
+  mongoose
+    .connect(mongoUri, { serverSelectionTimeoutMS: 3000 })
+    .then(async () => {
+      console.log('MongoDB connected successfully');
+      await seedInitialData();
+    })
+    .catch((err) => {
+      console.warn('MongoDB unavailable (resilient disk fallback active):', err.message);
+      seedInitialData();
+    });
+} else {
+  console.warn('MONGODB_URI not configured in backend/.env — running with resilient disk fallback.');
+  seedInitialData();
+}
 
 // 8. Mount Routes with Targeted Security Limiters
 app.use('/api/forms', formsLimiter, formsRoutes);

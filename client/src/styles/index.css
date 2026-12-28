@@ -1,168 +1,205 @@
-/* src/styles/index.css */
+/* src/styles/index.css — Modern CSS, Tailwind v4 & Motion Utilities */
 
-/* ✅ Import all styles */
 @import "./variables.css";
 @import "./typography.css";
 @import "./scrollbar.css";
 @import "./animations.css";
 @import "tailwindcss";
 
-/* ✅ Configure Tailwind v4 class-based dark mode */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ============================================ */
-/* BASE STYLES - Light Mode Default */
-/* ============================================ */
+/* CSS Houdini animatable properties for modern gradient borders & shimmer */
+@property --nx-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
 
 @layer base {
   * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
   }
 
   html {
     scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--text);
   }
 
   body {
     @apply bg-[var(--bg)] text-[var(--text)];
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Selection Color */
   ::selection {
     background: var(--nexora-blue);
-    color: white;
+    color: #ffffff;
   }
 
   :focus-visible {
-    outline: 2px solid var(--nexora-cyan);
+    outline: 2px solid var(--nexora-blue);
     outline-offset: 2px;
   }
 }
 
-/* ============================================ */
-/* COMPONENTS */
-/* ============================================ */
-
 @layer components {
-  /* Nexora Signature Gradient Text */
-  .gradient-text {
-    @apply bg-gradient-to-r from-[#00D2FF] via-[#3B82F6] to-[#0066FF] bg-clip-text text-transparent;
+  /* Animated NexoraLab Ribbon Gradient Text */
+  .gradient-text,
+  .nx-shimmer-text {
+    background: linear-gradient(
+      115deg,
+      #00a8ff 0%,
+      #0052ff 30%,
+      #5b2eff 58%,
+      #00a8ff 85%,
+      #0052ff 100%
+    );
+    background-size: 240% 240%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: nx-gradient-shift 7s ease-in-out infinite;
   }
 
   .gradient-text-cyan-blue {
-    @apply bg-gradient-to-r from-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent;
+    background: linear-gradient(120deg, #00b8ff 0%, #0052ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   .gradient-text-blue-purple {
-    @apply bg-gradient-to-r from-[#0066FF] to-[#00D2FF] bg-clip-text text-transparent;
+    background: linear-gradient(120deg, #0052ff 0%, #5b2eff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
-  /* Linear / Architectural Studio Bento Surface */
-  .bento-card {
-    @apply relative rounded-2xl border border-white/[0.08] bg-[#0D1017]/90 backdrop-blur-xl transition-all duration-300;
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
-  }
-
-  .bento-card:hover {
-    @apply border-white/[0.16] bg-[#121621];
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 24px 48px -24px rgba(37, 99, 235, 0.25);
-  }
-
-  /* Studio High-Contrast Surface */
-  .studio-panel {
-    @apply relative rounded-2xl border border-white/[0.09] bg-[#0D1017] transition-all duration-200;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  }
-
-  /* Ultra-Premium Glass Card */
-  .glass-card {
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: var(--radius-xl);
-    box-shadow: 0 10px 30px rgba(0, 102, 255, 0.06);
-    transition: all var(--transition-normal);
-  }
-
-  .glass-card-dark {
-    background: rgba(10, 15, 29, 0.85);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: var(--radius-lg);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    transition: all var(--transition-normal);
-  }
-
-  /* Gradient Border Cyber Card */
-  .cyber-card {
-    position: relative;
-    border-radius: 1rem;
-    background: rgba(10, 15, 29, 0.85);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .cyber-card:hover {
-    border-color: rgba(0, 210, 255, 0.3);
-    box-shadow: 0 20px 40px -20px rgba(0, 102, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    transform: translateY(-2px);
-  }
-
-  /* Primary Minimalist CTA Button */
-  .btn-primary {
-    @apply px-6 py-3 rounded-xl font-semibold text-sm
-           bg-gradient-to-r from-[#0066FF] to-[#00A3FF]
-           text-white transition-all duration-200
-           shadow-[0_1px_2px_rgba(0,0,0,0.4),0_8px_24px_-6px_rgba(0,102,255,0.45),inset_0_1px_0_rgba(255,255,255,0.2)]
-           hover:brightness-110 active:scale-[0.98];
-  }
-
-  /* Outline Glass Button */
-  .btn-outline {
-    @apply px-6 py-3 rounded-xl font-semibold text-sm
-           border border-white/[0.1] bg-white/[0.03] text-slate-200
-           backdrop-blur-md transition-all duration-200
-           hover:border-white/[0.2] hover:text-white hover:bg-white/[0.06];
-  }
-
-  /* Container */
+  /* Studio Container */
+  .nx-container,
   .container-custom {
-    @apply max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8;
   }
 
   .section-padding {
     @apply py-20 md:py-28;
   }
 
-  /* Glow Elements */
-  .glow-cyan {
-    box-shadow: 0 0 40px rgba(0, 210, 255, 0.35);
+  /* Eyebrow Label */
+  .nx-eyebrow {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0052FF];
   }
 
-  .glow-purple {
-    box-shadow: 0 0 40px rgba(124, 58, 237, 0.35);
+  .nx-eyebrow-dark {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#38C9FF];
   }
 
-  .glow-nexora {
-    box-shadow: 0 0 45px rgba(0, 210, 255, 0.25), 0 0 35px rgba(124, 58, 237, 0.25);
+  /* Architectural White Card with refined hover depth */
+  .nx-card {
+    @apply relative rounded-2xl border border-[#E2E8F0] bg-white transition-all duration-300;
+    box-shadow: 0 1px 2px rgba(10, 15, 31, 0.03), 0 4px 14px -8px rgba(10, 15, 31, 0.05);
   }
-}
 
-/* ============================================ */
-/* DARK MODE OVERRIDES */
-/* ============================================ */
+  .nx-card:hover {
+    @apply border-[#CBD5E1] -translate-y-0.5;
+    box-shadow: 0 18px 40px -18px rgba(0, 82, 255, 0.16), 0 4px 12px rgba(10, 15, 31, 0.04);
+  }
 
-.dark .glass-card, [data-theme="dark"] .glass-card {
-  background: rgba(10, 17, 40, 0.75);
-  border-color: rgba(0, 210, 255, 0.12);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
+  /* Interactive pointer-tracking spotlight card */
+  .nx-spotlight-card {
+    position: relative;
+    overflow: hidden;
+    --mx: 50%;
+    --my: 50%;
+  }
+
+  .nx-spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      340px circle at var(--mx) var(--my),
+      rgba(0, 82, 255, 0.09),
+      rgba(0, 184, 255, 0.04) 40%,
+      transparent 70%
+    );
+    z-index: 0;
+  }
+
+  .nx-spotlight-card:hover::before {
+    opacity: 1;
+  }
+
+  .nx-spotlight-card-dark::before {
+    background: radial-gradient(
+      360px circle at var(--mx) var(--my),
+      rgba(0, 184, 255, 0.18),
+      rgba(91, 46, 255, 0.1) 42%,
+      transparent 72%
+    );
+  }
+
+  .nx-spotlight-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Animated Conic-Gradient Border Beam (Modern CSS @property) */
+  .nx-border-beam {
+    position: relative;
+    padding: 1.5px;
+    border-radius: 1.5rem;
+    background: conic-gradient(
+      from var(--nx-angle),
+      rgba(255, 255, 255, 0.08) 0deg,
+      rgba(255, 255, 255, 0.08) 210deg,
+      #00b8ff 270deg,
+      #0052ff 315deg,
+      #5b2eff 350deg,
+      rgba(255, 255, 255, 0.08) 360deg
+    );
+    animation: nx-border-spin 8s linear infinite;
+  }
+
+  /* Modern glass pill */
+  .nx-glass-pill {
+    @apply backdrop-blur-md bg-white/80 border border-white/70;
+    box-shadow: 0 2px 10px -2px rgba(10, 15, 31, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  /* Primary Button with subtle shine sweep */
+  .nx-btn-primary,
+  .btn-primary {
+    @apply relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl bg-[#0052FF] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#0040CC] active:scale-[0.98] cursor-pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 10px 26px -8px rgba(0, 82, 255, 0.55);
+  }
+
+  .nx-btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.25) 50%,
+      transparent 80%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.65s ease;
+    pointer-events: none;
+  }
+
+  .nx-btn-primary:hover::after {
+    transform: translateX(120%);
+  }
+
+  .nx-btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#0A0F1F] px-6 py-3 text-sm font-semibold text-white transition-all durat

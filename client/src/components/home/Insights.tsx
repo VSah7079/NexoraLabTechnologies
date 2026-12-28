@@ -1,95 +1,109 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { HiArrowRight } from "react-icons/hi2";
+import { HiArrowUpRight } from "react-icons/hi2";
+import {
+  insightsNextjsReactImg,
+  insightsAiAgentsImg,
+  insightsCloudDevopsImg,
+} from "@/assets/images";
 
-const articles = [
+const posts = [
   {
-    id: "nextjs-enterprise-architecture",
-    category: "SaaS Architecture",
-    title: "Next.js 16 & React 19: Designing High-Throughput Enterprise Web Portals",
+    tag: "Frontend",
+    date: "Dec 2026",
+    readTime: "6 min read",
+    title: "Designing React 19 apps that stay fast past 100 screens",
     excerpt:
-      "How server rendering, edge caching, strict TypeScript contracts, and multi-tenant data isolation ensure sub-100ms page loads at scale.",
-    link: "/insights",
+      "Practical patterns for code-splitting, route architecture, and zero-jank UI transitions in real client SaaS products.",
+    image: insightsNextjsReactImg,
   },
   {
-    id: "cloud-microservices-resilience",
-    category: "Cloud & DevOps",
-    title: "Monolith to Microservices: Cutting AWS Cloud Bills by 64% Without Downtime",
+    tag: "Applied AI",
+    date: "Nov 2026",
+    readTime: "5 min read",
+    title: "Shipping reliable AI features without runaway API bills",
     excerpt:
-      "Practical patterns for breaking bottlenecks cleanly with Docker, Kubernetes autoscaling, Redis queues, and zero-downtime CI/CD releases.",
-    link: "/insights",
+      "Structured JSON validation, smart fallback models, and prompt caching lessons from our production hiring suite.",
+    image: insightsAiAgentsImg,
   },
   {
-    id: "agency-engagement-playbook",
-    category: "Engineering Strategy",
-    title: "Fixed-Scope MVP vs. Dedicated Team: Choosing the Right Agency Model",
+    tag: "Cloud",
+    date: "Oct 2026",
+    readTime: "7 min read",
+    title: "Simple zero-downtime deployment setups for growing teams",
     excerpt:
-      "An executive guide for founders and CTOs on budgeting, timeline planning, IP protection, and structuring software agency partnerships.",
-    link: "/insights",
+      "Why most early products don't need complex Kubernetes clusters — and when it actually makes sense to scale up.",
+    image: insightsCloudDevopsImg,
   },
 ];
 
 const Insights: React.FC = () => {
   return (
-    <section id="insights" className="relative overflow-hidden bg-transparent py-20 sm:py-28 border-t border-white/[0.06]">
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="max-w-3xl space-y-3">
-          <div className="inline-flex items-center border-l-2 border-[#38BDF8] pl-3 text-[11px] font-mono uppercase tracking-[0.14em] text-[#38BDF8]">
-            <span>Engineering Playbooks &amp; Insights</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-[1.12] tracking-[-0.03em] font-['Outfit']">
-            Guides on software,{" "}
-            <span className="bg-gradient-to-r from-[#38BDF8] to-[#2563EB] bg-clip-text text-transparent">
-              cloud &amp; product strategy
+    <section className="relative bg-white py-20 lg:py-28 border-b border-[#E2E8F0]">
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="max-w-2xl space-y-4">
+            <span className="nx-eyebrow">
+              <span className="h-2 w-2 rounded-[2px] bg-[#0052FF]" />
+              08 / Insights
             </span>
-          </h2>
-          <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-normal max-w-2xl">
-            Technical guides and architecture lessons from NexoraLab principal engineers on shipping scalable products reliably.
-          </p>
-        </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#0A0F1F] tracking-[-0.035em] leading-[1.08] font-['Space_Grotesk']">
+              Notes from our engineering desk.
+            </h2>
+          </div>
 
-        {/* 3 Articles Grid */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
-          {articles.map((art, idx) => (
-            <article
-              key={idx}
-              className="group flex flex-col justify-between h-full rounded-2xl border border-white/[0.08] bg-[#0D1017] p-6 sm:p-7 transition-all duration-200 hover:border-white/[0.18] hover:bg-[#131722] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
-            >
-              <div>
-                <span className="inline-block rounded-md bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 text-[10px] font-mono text-[#38BDF8] uppercase tracking-wider mb-4">
-                  {art.category}
-                </span>
-                <h3 className="text-lg font-semibold text-white group-hover:text-[#38BDF8] transition leading-snug font-['Outfit']">
-                  {art.title}
-                </h3>
-                <p className="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                  {art.excerpt}
-                </p>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-white/[0.06]">
-                <Link
-                  to={art.link}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#38BDF8] hover:text-white transition"
-                >
-                  <span>Read Playbook</span>
-                  <HiArrowRight />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {/* Bottom CTA */}
-        <div className="mt-10 text-center">
           <Link
             to="/insights"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/[0.12] bg-[#0D1017] px-6 py-3 text-xs sm:text-sm font-semibold text-white transition hover:border-white/[0.25] hover:bg-[#131722]"
+            className="nx-btn-secondary self-start md:self-auto"
           >
-            <span>Browse All Engineering Blogs</span>
-            <HiArrowRight />
+            <span>View All Articles</span>
+            <HiArrowUpRight className="text-sm" />
           </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
+          {posts.map((post) => (
+            <Link
+              key={post.title}
+              to="/insights"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white transition-all hover:border-[#CBD5E1] hover:shadow-[0_18px_40px_-20px_rgba(10,15,31,0.16)]"
+            >
+              <div className="relative h-48 overflow-hidden bg-[#0A0F1F]">
+                <img
+                  src={post.image}
+                  alt={post.title}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+
+              <div className="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <div className="flex items-center gap-2 text-[11px] font-mono text-[#64748B]">
+                    <span className="font-semibold text-[#0052FF] uppercase">
+                      {post.tag}
+                    </span>
+                    <span>•</span>
+                    <span>{post.date}</span>
+                    <span>•</span>
+                    <span>{post.readTime}</span>
+                  </div>
+
+                  <h3 className="mt-3 text-lg font-bold text-[#0A0F1F] leading-snug tracking-[-0.02em] font-['Space_Grotesk'] group-hover:text-[#0052FF] transition-colors">
+                    {post.title}
+                  </h3>
+
+                  <p className="mt-2 text-sm text-[#475569] leading-relaxed">
+                    {post.excerpt}
+                  </p>
+                </div>
+
+                <div className="mt-5 pt-4 border-t border-[#EEF2F6] inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A0F1F] group-hover:text-[#0052FF]">
+                  <span>Read article</span>
+                  <HiArrowUpRight className="text-xs" />
+                </div>
+              </div>
+            </Link>
+          ))}
         </div>
       </div>
     </section>

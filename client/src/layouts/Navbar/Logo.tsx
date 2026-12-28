@@ -1,56 +1,81 @@
-import { motion } from "framer-motion";
+import React from "react";
 import { Link } from "react-router-dom";
-import logo from "../../assets/logo/NexoraLabTechnologies.png";
+import icon from "../../assets/logo/NexoraIcon.png";
 
 interface LogoProps {
   className?: string;
   onClick?: () => void;
   size?: "sm" | "md" | "lg" | "xl";
+  variant?: "light" | "dark";
 }
 
-const Logo = ({ className = "", onClick, size = "md" }: LogoProps) => {
-  const heightClass =
+/**
+ * Crisp NexoraLab wordmark pairing the original folded-N pixel ribbon mark
+ * with sharp vector typography so it renders cleanly on both light and dark canvases.
+ */
+const Logo: React.FC<LogoProps> = ({
+  className = "",
+  onClick,
+  size = "md",
+  variant = "light",
+}) => {
+  const iconSize =
     size === "sm"
-      ? "h-9 sm:h-10"
+      ? "h-7 w-7"
       : size === "lg"
-      ? "h-13 sm:h-15"
+      ? "h-10 w-10"
       : size === "xl"
-      ? "h-16 sm:h-20"
-      : "h-11 sm:h-12 md:h-13";
+      ? "h-12 w-12"
+      : "h-8 w-8 sm:h-9 sm:w-9";
+
+  const titleSize =
+    size === "sm"
+      ? "text-[17px]"
+      : size === "lg"
+      ? "text-[22px]"
+      : size === "xl"
+      ? "text-[26px]"
+      : "text-[19px]";
+
+  const isDark = variant === "dark";
 
   return (
     <Link
       to="/"
       onClick={onClick}
-      className={`
-        flex
-        items-center
-        group
-        shrink-0
-        ${className}
-      `}
-      aria-label="Nexora Lab Technologies Home"
+      className={`inline-flex items-center gap-2.5 group shrink-0 ${className}`}
+      aria-label="NexoraLab Technologies Home"
     >
-      <motion.div
-        whileHover={{ scale: 1.03 }}
-        transition={{ duration: 0.2 }}
-        className="flex items-center"
-      >
-        <img
-          src={logo}
-          alt="Nexora Lab Technologies"
-          className={`
-            ${heightClass}
-            w-auto
-            max-w-[280px]
-            object-contain
-            drop-shadow-[0_0_16px_rgba(0,210,255,0.35)]
-            transition-all
-            duration-300
-            group-hover:drop-shadow-[0_0_24px_rgba(0,210,255,0.6)]
-          `}
-        />
-      </motion.div>
+      <img
+        src={icon}
+        alt="NexoraLab icon"
+        className={`${iconSize} object-contain transition-transform duration-200 group-hover:scale-105`}
+      />
+      <div className="flex flex-col leading-none">
+        <span
+          className={`${titleSize} font-bold tracking-[-0.04em] font-['Space_Grotesk'] ${
+            isDark ? "text-white" : "text-[#0A0F1F]"
+          }`}
+        >
+          Nexora
+          <span
+            className="bg-clip-text text-transparent"
+            style={{
+              backgroundImage:
+                "linear-gradient(120deg, #00A8FF 0%, #0052FF 55%, #5B2EFF 100%)",
+            }}
+          >
+            Lab
+          </span>
+        </span>
+        <span
+          className={`mt-[2px] text-[8.5px] font-semibold uppercase tracking-[0.26em] font-['JetBrains_Mono'] ${
+            isDark ? "text-slate-400" : "text-[#64748B]"
+          }`}
+        >
+          Technologies
+        </span>
+      </div>
     </Link>
   );
 };

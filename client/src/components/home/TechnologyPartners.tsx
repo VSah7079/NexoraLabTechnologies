@@ -1,38 +1,53 @@
 import React from "react";
 
-const partners = [
-  { name: "Amazon Web Services", tag: "Cloud Infrastructure" },
-  { name: "Microsoft Azure", tag: "Enterprise Cloud" },
-  { name: "Google Cloud", tag: "AI & BigQuery" },
-  { name: "Meta Tech Provider", tag: "Business APIs" },
-  { name: "Razorpay", tag: "Payment Systems" },
-  { name: "Stripe", tag: "Global Payments" },
-  { name: "PhonePe", tag: "FinTech Platform" },
+const stack = [
+  "React 19",
+  "Next.js",
+  "TypeScript",
+  "Node.js",
+  "Express",
+  "Python",
+  "Flutter",
+  "React Native",
+  "PostgreSQL",
+  "MongoDB",
+  "Redis",
+  "AWS",
+  "Docker",
+  "Kubernetes",
+  "Terraform",
+  "Tailwind CSS",
+  "Gemini AI",
+  "OpenAI",
 ];
 
 const TechnologyPartners: React.FC = () => {
-  return (
-    <section className="relative overflow-hidden border-y border-white/[0.06] bg-[#05060A] py-10">
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="lg:w-44 shrink-0">
-            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#38BDF8] leading-snug">
-              Technology <br />
-              <span className="text-white font-semibold">Partners</span>
-            </p>
-          </div>
+  const doubled = [...stack, ...stack];
 
-          <div className="flex flex-wrap items-center gap-2.5 flex-1">
-            {partners.map((p, idx) => (
-              <div
-                key={idx}
-                className="flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#0D1017] px-3.5 py-2 transition hover:border-white/[0.18]"
-              >
-                <span className="text-xs font-semibold text-white">{p.name}</span>
-                <span className="text-[11px] text-slate-500 font-mono hidden sm:inline">• {p.tag}</span>
-              </div>
-            ))}
-          </div>
+  return (
+    <section className="relative bg-[#070B18] py-8 overflow-hidden border-y border-white/[0.08]">
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 mb-4">
+        <p className="text-center text-[10.5px] font-mono uppercase tracking-[0.2em] text-slate-400">
+          Battle-tested modern stack we ship in production
+        </p>
+      </div>
+
+      <div className="relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[#070B18] to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#070B18] to-transparent z-10" />
+
+        <div className="nx-marquee flex items-center gap-8 sm:gap-12">
+          {doubled.map((item, idx) => (
+            <div
+              key={`${item}-${idx}`}
+              className="flex items-center gap-8 sm:gap-12 shrink-0"
+            >
+              <span className="text-sm sm:text-base font-semibold tracking-[-0.01em] text-slate-200 font-['Space_Grotesk'] whitespace-nowrap">
+                {item}
+              </span>
+              <span className="h-1.5 w-1.5 rounded-[1px] bg-[#00B8FF]/70 shrink-0" />
+            </div>
+          ))}
         </div>
       </div>
     </section>

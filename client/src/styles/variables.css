@@ -1,175 +1,144 @@
-/* src/styles/variables.css */
-
-/* ============================================ */
-/* LIGHT THEME (Default) */
-/* ============================================ */
+/* src/styles/variables.css — NexoraLab Logo-Derived Architectural Palette */
 
 :root {
   /* ==============================
-      Nexora Brand Logo Colors
+      Logo-Derived Brand Palette
+      (From NexoraIcon.png folded ribbon N + dissolving pixels)
   ============================== */
-  --nexora-cyan: #00D2FF;
-  --nexora-blue: #0066FF;
-  --nexora-violet: #7C3AED;
-  --nexora-purple: #9333EA;
+  --nexora-cyan: #00B8FF;
+  --nexora-blue: #0052FF;
+  --nexora-cobalt: #1447E6;
+  --nexora-violet: #5B2EFF;
+  --nexora-purple: #6D28D9;
+  --nexora-navy: #080D1C;
 
-  --primary: #0066FF;
-  --primary-dark: #004ecc;
-  --primary-light: #388bff;
-  
-  --secondary: #00D2FF;
-  --secondary-dark: #00a8e8;
-  --secondary-light: #67e8f9;
-  
-  --accent: #7C3AED;
-  --accent-dark: #6D28D9;
-  --accent-light: #A78BFA;
+  --primary: #0052FF;
+  --primary-dark: #003FD1;
+  --primary-light: #3B82F6;
 
-  --success: #10B981;
-  --warning: #F59E0B;
-  --danger: #EF4444;
-  --info: #00D2FF;
+  --secondary: #00B8FF;
+  --secondary-dark: #0095D9;
+  --secondary-light: #5CD4FF;
+
+  --accent: #5B2EFF;
+  --accent-dark: #491FD6;
+  --accent-light: #8B6CFF;
+
+  --success: #059669;
+  --warning: #D97706;
+  --danger: #DC2626;
+  --info: #0052FF;
 
   /* ==============================
-      Light Theme Colors
+      Architectural Light Canvas (Default)
   ============================== */
-  --bg: #ffffff;
-  --bg-secondary: #f8fafc;
-  --bg-tertiary: #f1f5f9;
-  
-  --surface: #f8fafc;
-  --surface-light: #ffffff;
-  --surface-dark: #e2e8f0;
-  
-  --card: #ffffff;
-  --card-hover: #f8fafc;
+  --bg: #FFFFFF;
+  --bg-secondary: #F6F8FC;
+  --bg-tertiary: #EEF2F9;
 
-  --text: #0f172a;
-  --text-primary: #0f172a;
+  --surface: #F6F8FC;
+  --surface-light: #FFFFFF;
+  --surface-dark: #E8EEF7;
+
+  --card: #FFFFFF;
+  --card-hover: #FAFCFF;
+
+  --text: #0A0F1F;
+  --text-primary: #0A0F1F;
   --text-secondary: #334155;
-  --text-light: #64748b;
-  --text-muted: #94a3b8;
-  --text-white: #ffffff;
+  --text-light: #475569;
+  --text-muted: #64748B;
+  --text-white: #FFFFFF;
 
-  --border: #e2e8f0;
-  --border-light: #f1f5f9;
-  --border-dark: #cbd5e1;
-
-  /* ==============================
-      Shadows - Light
-  ============================== */
-  --shadow-sm: 0 4px 10px rgba(0, 102, 255, .04);
-  --shadow-md: 0 15px 35px rgba(0, 102, 255, .08);
-  --shadow-lg: 0 25px 60px rgba(0, 102, 255, .12);
-  --shadow-xl: 0 35px 80px rgba(0, 102, 255, .16);
-
-  --shadow-primary: 0 4px 24px rgba(0, 102, 255, .28);
-  --shadow-cyan: 0 4px 24px rgba(0, 210, 255, .28);
-  --shadow-purple: 0 4px 24px rgba(124, 58, 237, .28);
-  --shadow-nexora: 0 8px 32px rgba(0, 210, 255, 0.2), 0 4px 20px rgba(124, 58, 237, 0.2);
+  --border: #E2E8F0;
+  --border-light: #EEF2F6;
+  --border-dark: #CBD5E1;
 
   /* ==============================
-      Glow Effects
+      Shadows (Crisp Editorial Depth)
   ============================== */
-  --glow-blue: 0 0 45px rgba(0, 102, 255, .4);
-  --glow-cyan: 0 0 45px rgba(0, 210, 255, .4);
-  --glow-purple: 0 0 45px rgba(124, 58, 237, .4);
-  --glow-nexora: 0 0 50px rgba(0, 210, 255, 0.35), 0 0 35px rgba(124, 58, 237, 0.35);
+  --shadow-sm: 0 1px 2px rgba(10, 15, 31, 0.04), 0 4px 12px rgba(10, 15, 31, 0.03);
+  --shadow-md: 0 8px 24px -8px rgba(10, 15, 31, 0.08), 0 2px 6px rgba(10, 15, 31, 0.04);
+  --shadow-lg: 0 20px 48px -16px rgba(10, 15, 31, 0.12), 0 4px 12px rgba(10, 15, 31, 0.04);
+  --shadow-xl: 0 32px 64px -20px rgba(10, 15, 31, 0.18);
+
+  --shadow-primary: 0 8px 24px -6px rgba(0, 82, 255, 0.35);
+  --shadow-cyan: 0 8px 24px -6px rgba(0, 184, 255, 0.3);
+  --shadow-purple: 0 8px 24px -6px rgba(91, 46, 255, 0.3);
+  --shadow-nexora: 0 12px 32px -10px rgba(0, 82, 255, 0.25);
 
   /* ==============================
-      Glass Effects - Light
+      Glass Effects
   ============================== */
-  --glass-bg: rgba(255, 255, 255, .7);
-  --glass-border: rgba(255, 255, 255, .4);
-  --glass-blur: blur(14px);
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(10, 15, 31, 0.08);
+  --glass-blur: blur(16px);
 
   /* ==============================
       Radius
   ============================== */
   --radius-xs: 6px;
   --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --radius-xl: 30px;
-  --radius-2xl: 40px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
   --radius-full: 9999px;
 
   /* ==============================
-      Signature Nexora Gradients
+      Brand Gradients (Matches Ribbon Logo)
   ============================== */
-  --gradient-nexora: linear-gradient(135deg, #00D2FF 0%, #0066FF 45%, #7C3AED 80%, #9333EA 100%);
-  --gradient-primary: linear-gradient(135deg, #00D2FF 0%, #0066FF 50%, #7C3AED 100%);
-  --gradient-secondary: linear-gradient(135deg, #0066FF 0%, #7C3AED 100%);
-  --gradient-accent: linear-gradient(135deg, #7C3AED 0%, #9333EA 50%, #00D2FF 100%);
-  --gradient-cyan: linear-gradient(135deg, #00D2FF 0%, #0099ff 100%);
-  --gradient-blue: linear-gradient(135deg, #0066FF 0%, #004ecc 100%);
+  --gradient-nexora: linear-gradient(125deg, #00B8FF 0%, #0052FF 48%, #5B2EFF 100%);
+  --gradient-primary: linear-gradient(125deg, #0052FF 0%, #5B2EFF 100%);
+  --gradient-secondary: linear-gradient(125deg, #00B8FF 0%, #0052FF 100%);
+  --gradient-accent: linear-gradient(125deg, #5B2EFF 0%, #0052FF 100%);
+  --gradient-cyan: linear-gradient(135deg, #00B8FF 0%, #0084FF 100%);
+  --gradient-blue: linear-gradient(135deg, #0052FF 0%, #003FD1 100%);
 
   /* ==============================
       Fonts
   ============================== */
-  --font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* ==============================
       Transitions
   ============================== */
   --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.45s cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* ==============================
-      Container
-  ============================== */
-  --container-max: 1600px;
+  --container-max: 1320px;
   --container-padding: 24px;
 }
 
-/* ============================================ */
-/* DARK THEME */
-/* ============================================ */
+/* Dark surface context (used by legacy pages, contrast sections & admin) */
+.dark,
+[data-theme="dark"],
+.nx-dark-surface {
+  --bg: #080D1C;
+  --bg-secondary: #0C1226;
+  --bg-tertiary: #111932;
 
-.dark, [data-theme="dark"] {
-  /* ==============================
-      Dark Studio Theme Colors
-  ============================== */
-  --bg: #07080D;
-  --bg-secondary: #0B0D14;
-  --bg-tertiary: #10131D;
-  
-  --surface: #0D1017;
-  --surface-light: #131722;
-  --surface-dark: #05060A;
-  
-  --card: #0D1017;
-  --card-hover: #141926;
+  --surface: #0C1226;
+  --surface-light: #121B36;
+  --surface-dark: #050814;
 
-  --text: #ffffff;
+  --card: #0C1226;
+  --card-hover: #121B36;
+
+  --text: #F8FAFC;
   --text-primary: #F8FAFC;
   --text-secondary: #CBD5E1;
   --text-light: #94A3B8;
   --text-muted: #64748B;
-  --text-white: #ffffff;
+  --text-white: #FFFFFF;
 
-  --border: rgba(255, 255, 255, .08);
-  --border-light: rgba(255, 255, 255, .04);
-  --border-dark: rgba(255, 255, 255, .14);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-light: rgba(255, 255, 255, 0.05);
+  --border-dark: rgba(255, 255, 255, 0.16);
 
-  /* ==============================
-      Shadows - Dark
-  ============================== */
-  --shadow-sm: 0 4px 10px rgba(0, 0, 0, .4);
-  --shadow-md: 0 15px 35px rgba(0, 0, 0, .55);
-  --shadow-lg: 0 25px 60px rgba(0, 0, 0, .7);
-  --shadow-xl: 0 35px 80px rgba(0, 0, 0, .85);
-
-  --shadow-primary: 0 4px 24px rgba(0, 102, 255, .35);
-  --shadow-cyan: 0 4px 24px rgba(0, 210, 255, .35);
-  --shadow-purple: 0 4px 24px rgba(124, 58, 237, .35);
-  --shadow-nexora: 0 8px 36px rgba(0, 210, 255, 0.25), 0 4px 25px rgba(124, 58, 237, 0.25);
-
-  /* ==============================
-      Glass Effects - Dark
-  ============================== */
-  --glass-bg: rgba(12, 20, 48, .75);
-  --glass-border: rgba(0, 210, 255, .12);
+  --glass-bg: rgba(12, 18, 38, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.09);
 }

@@ -629,19 +629,24 @@ const seedInitialData = async () => {
       }
     } else {
       const diskContent = readDiskData('content') || [];
+      let contentChanged = false;
       allSeeds.forEach((item, idx) => {
         const exists = diskContent.some((d) => d.title === item.title && d.type === item.type);
         if (!exists) {
+          contentChanged = true;
+          const id = 'cms_seed_' + item.type + '_' + idx + '_' + Date.now();
           diskContent.push({
-            _id: 'cms_seed_' + item.type + '_' + idx + '_' + Date.now(),
-            id: 'cms_seed_' + item.type + '_' + idx + '_' + Date.now(),
+            _id: id,
+            id,
             ...item,
             createdAt: new Date(),
             updatedAt: new Date(),
           });
         }
       });
-      writeDiskData('content', diskContent);
+      if (contentChanged) {
+        writeDiskData('content', diskContent);
+      }
 
       const diskSettings = readDiskData('settings');
       if (!diskSettings || diskSettings.length === 0) {

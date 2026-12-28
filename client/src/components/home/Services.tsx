@@ -1,940 +1,240 @@
-import React, { useState, useMemo, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  HiArrowUpRight,
-  HiDevicePhoneMobile,
-  HiCpuChip,
-  HiBuildingOffice,
-  HiCloudArrowUp,
-  HiPaintBrush,
-  HiArrowTrendingUp,
-  HiShieldCheck,
-  HiComputerDesktop,
-  HiCheckBadge,
-  HiUserGroup,
-  HiMagnifyingGlass,
-  HiSparkles,
-  HiCheckCircle,
-  HiChevronLeft,
-  HiChevronRight,
-} from "react-icons/hi2";
-import { useModal } from "@/context/ModalContext";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { HiArrowUpRight, HiPlus, HiMinus } from "react-icons/hi2";
 
-export interface SubService {
-  title: string;
-  description: string;
-  tags: string[];
-  link?: string;
-  isPopular?: boolean;
-}
-
-export interface ServiceCategory {
-  id: string;
-  name: string;
-  shortName: string;
-  icon: React.ElementType;
-  tagline: string;
-  description: string;
-  subservices: SubService[];
-}
-
-export const serviceCategories: ServiceCategory[] = [
+const capabilities = [
   {
     id: "software",
-    name: "Custom Software Development",
-    shortName: "Software",
-    icon: HiComputerDesktop,
-    tagline: "High-Performance Web, Enterprise SaaS & Backend Engineering",
-    description:
-      "Full-cycle custom software development, modern web applications, scalable multi-tenant SaaS platforms, and high-throughput microservices built for enterprise resilience.",
-    subservices: [
-      {
-        title: "Custom Software Engineering",
-        description:
-          "Bespoke business applications, automated operational workflow engines, and distributed backend systems tailored to your unique specifications.",
-        tags: ["Microservices", "REST & GraphQL", "Node.js & Go", "PostgreSQL"],
-        isPopular: true,
-      },
-      {
-        title: "Web Application Development",
-        description:
-          "High-performance client portals, dashboards, and enterprise web applications engineered on React 19, Next.js 16, and TypeScript.",
-        tags: ["Next.js 16", "React 19", "TypeScript", "SSR / SSG"],
-        isPopular: true,
-      },
-      {
-        title: "Enterprise SaaS Product Dev",
-        description:
-          "End-to-end multi-tenant SaaS architecture with automated Stripe/Razorpay billing, tenant data isolation, and granular RBAC permissions.",
-        tags: ["Multi-Tenant", "Stripe Billing", "RBAC", "Usage Metering"],
-        isPopular: true,
-      },
-      {
-        title: "CMS & Enterprise Portal Dev",
-        description:
-          "Scalable headless content management systems, internal knowledge bases, and role-based company intranets with granular permissions.",
-        tags: ["Headless CMS", "Strapi", "Custom Admin", "Role Permissions"],
-      },
-      {
-        title: "API & Microservices Architecture",
-        description:
-          "Low-latency, fault-tolerant RESTful and gRPC microservice backends with Kafka and Redis messaging queues for high concurrent loads.",
-        tags: ["gRPC", "Kafka", "Redis Queues", "FastAPI"],
-      },
-      {
-        title: "Application Modernization & Refactoring",
-        description:
-          "Seamlessly refactoring legacy monolithic architectures into modular, cloud-native microservices with zero downtime and clean code.",
-        tags: ["Monolith to Cloud", "Code Refactor", "Zero Downtime", "Clean Code"],
-      },
-      {
-        title: "App Maintenance & 24/7 SLA Support",
-        description:
-          "Round-the-clock proactive telemetry monitoring, regular security audits, database indexing, and continuous performance tuning.",
-        tags: ["24/7 SLA", "Security Patches", "Database Tuning", "99.9% Uptime"],
-      },
-      {
-        title: "ERP & Business Process Automation",
-        description:
-          "Custom enterprise resource planning systems integrating inventory management, accounting, automated approvals, and supply chain.",
-        tags: ["Custom ERP", "Workflow Automation", "Inventory", "Accounting"],
-      },
+    num: "01",
+    title: "Custom Web & SaaS Engineering",
+    summary:
+      "Production dashboards, customer portals, and multi-tenant SaaS products engineered for speed and reliability.",
+    timeline: "4–10 weeks",
+    deliverables: [
+      "React, Next.js & TypeScript frontends",
+      "Node.js, Express, Go & Python APIs",
+      "Multi-tenant RBAC, billing & audit logs",
+      "Sub-second Core Web Vitals optimization",
     ],
+    stack: ["React 19", "Next.js", "TypeScript", "Node.js", "PostgreSQL"],
+    href: "/services#software",
   },
   {
     id: "mobile",
-    name: "Mobile App Development",
-    shortName: "Mobile Apps",
-    icon: HiDevicePhoneMobile,
-    tagline: "Native iOS, Android & Cross-Platform Mobile Applications",
-    description:
-      "Full-cycle mobile app engineering across iOS (Swift), Android (Kotlin), Flutter, and React Native, delivering silky 60fps performance and intuitive interfaces.",
-    subservices: [
-      {
-        title: "iOS Native App Development",
-        description:
-          "Native iPhone and iPad applications built in Swift and SwiftUI, seamlessly integrated with Apple Pay, FaceID, and Apple ecosystem APIs.",
-        tags: ["Swift", "SwiftUI", "App Store", "CoreData / SwiftData"],
-        isPopular: true,
-      },
-      {
-        title: "Android Native App Development",
-        description:
-          "High-performance Android applications built in Kotlin with modern Jetpack Compose architecture and robust offline background sync.",
-        tags: ["Kotlin", "Jetpack Compose", "Play Store", "Coroutines"],
-        isPopular: true,
-      },
-      {
-        title: "Flutter Cross-Platform Dev",
-        description:
-          "High-velocity cross-platform mobile apps engineered from a single codebase with Google's Flutter framework, reducing time-to-market by 50%.",
-        tags: ["Flutter", "Dart", "Single Codebase", "60fps Render"],
-        isPopular: true,
-      },
-      {
-        title: "React Native App Development",
-        description:
-          "JavaScript and TypeScript-driven mobile applications delivering authentic native UI performance, shared logic, and rapid OTA updates.",
-        tags: ["React Native", "Expo", "Native Modules", "Redux Toolkit"],
-      },
-      {
-        title: "Progressive Web Apps (PWA)",
-        description:
-          "Lightweight, installable web applications with offline caching, push notifications, and fast loading across mobile and desktop browsers.",
-        tags: ["PWA", "Service Workers", "Offline Sync", "Web Push"],
-      },
-      {
-        title: "Hybrid Mobile App Development",
-        description:
-          "Cost-effective multi-platform hybrid applications built for rapid market validation, MVP testing, and cross-device consistency.",
-        tags: ["Capacitor", "Ionic", "Hybrid UX", "Fast Launch"],
-      },
-      {
-        title: "Wearable & IoT App Solutions",
-        description:
-          "Connected smartwatch companion apps (Apple Watch & Wear OS) and Bluetooth LE controller apps for smart hardware devices.",
-        tags: ["WatchOS", "Wear OS", "Bluetooth LE", "IoT Telemetry"],
-      },
-      {
-        title: "Mobile App Redesign & Modernization",
-        description:
-          "Upgrading legacy mobile apps to modern UI/UX design standards, faster boot times, reduced bundle size, and high store ratings.",
-        tags: ["UI Overhaul", "Bundle Optimization", "Store Ratings", "Modernization"],
-      },
+    num: "02",
+    title: "Mobile App Development",
+    summary:
+      "Smooth, dependable iOS and Android apps built with single-codebase velocity and native device polish.",
+    timeline: "6–12 weeks",
+    deliverables: [
+      "Flutter & React Native cross-platform builds",
+      "Offline caching, push notifications & biometrics",
+      "Real-time maps, live chat & payment gateways",
+      "App Store & Play Store submission support",
     ],
-  },
-  {
-    id: "cloud",
-    name: "Cloud & DevOps Solutions",
-    shortName: "Cloud & DevOps",
-    icon: HiCloudArrowUp,
-    tagline: "Cloud-Native Infrastructure, CI/CD Automation & 24/7 Operations",
-    description:
-      "Enterprise cloud architecture, infrastructure as code (IaC), automated deployment pipelines, container orchestration, and zero-downtime cloud migration.",
-    subservices: [
-      {
-        title: "Cloud Infrastructure & Architecture",
-        description:
-          "Multi-region, highly available cloud infrastructure design on AWS, Microsoft Azure, and Google Cloud Platform (GCP).",
-        tags: ["AWS", "Azure", "GCP", "Multi-Region VPC"],
-        isPopular: true,
-      },
-      {
-        title: "DevOps & CI/CD Pipeline Automation",
-        description:
-          "Automated continuous integration and continuous deployment pipelines using GitHub Actions, GitLab CI, Docker, and ArgoCD.",
-        tags: ["GitHub Actions", "Docker", "GitOps", "Automated Releases"],
-        isPopular: true,
-      },
-      {
-        title: "AWS Cloud Solutions & Migration",
-        description:
-          "Dedicated Amazon Web Services setups spanning EKS, Serverless Lambda, Aurora RDS, S3, CloudFront CDN, and IAM governance.",
-        tags: ["AWS EKS", "Serverless Lambda", "Aurora RDS", "CloudFront"],
-        isPopular: true,
-      },
-      {
-        title: "Microsoft Azure Cloud Services",
-        description:
-          "Enterprise Azure VM deployment, Azure Kubernetes Service (AKS), Azure SQL, and Entra ID (Active Directory) hybrid integration.",
-        tags: ["Azure AKS", "Azure DevOps", "Azure SQL", "Entra ID"],
-      },
-      {
-        title: "Google Cloud Platform (GCP)",
-        description:
-          "Google Kubernetes Engine (GKE), BigQuery scalable data lakes, Cloud Run serverless microservices, and Firebase integration.",
-        tags: ["GCP GKE", "BigQuery", "Cloud Run", "Firebase"],
-      },
-      {
-        title: "Kubernetes & Container Orchestration",
-        description:
-          "Enterprise Kubernetes cluster deployment, Helm chart management, ingress routing, auto-scaling pods, and service meshes.",
-        tags: ["Kubernetes", "Helm", "Istio", "Horizontal Pod Auto-Scale"],
-      },
-      {
-        title: "24/7 Managed Cloud Operations",
-        description:
-          "Continuous telemetry monitoring with Prometheus, Grafana dashboards, automated alerts, and a strict 99.99% uptime guarantee.",
-        tags: ["99.99% SLA", "Grafana", "Prometheus", "24/7 SRE"],
-      },
-      {
-        title: "Cloud Cost Optimization (FinOps)",
-        description:
-          "Comprehensive cloud auditing, compute right-sizing, reserved capacity planning, and cutting cloud spend by up to 50%.",
-        tags: ["FinOps", "Cost Reduction", "Rightsizing", "Reserved Instances"],
-      },
-    ],
+    stack: ["Flutter", "React Native", "Firebase", "Stripe / Razorpay"],
+    href: "/services#mobile",
   },
   {
     id: "ai",
-    name: "AI & Data Intelligence",
-    shortName: "AI & Data",
-    icon: HiCpuChip,
-    tagline: "Generative AI, Custom LLMs, Neural ATS & Predictive Analytics",
-    description:
-      "Enterprise artificial intelligence, custom retrieval-augmented generation (RAG) pipelines, proprietary ATS parsing algorithms, and predictive ML models.",
-    subservices: [
-      {
-        title: "Generative AI & Custom LLMs",
-        description:
-          "Custom conversational AI assistants, automated document reasoning, enterprise Claude/GPT-4 integrations, and fine-tuned models.",
-        tags: ["OpenAI GPT-4", "Claude 3.5", "RAG Pipelines", "Vector DB"],
-        isPopular: true,
-      },
-      {
-        title: "AI Talent Intelligence & ATS Engine",
-        description:
-          "NexoraLab's flagship ATS engine: sub-15ms resume parsing, neural skill extraction, automated score benchmarking, and voice mock interviews.",
-        tags: ["15ms Latency", "ATS Scoring", "Skill Benchmarking", "Mock Voice AI"],
-        link: "/resume-analyzer",
-        isPopular: true,
-      },
-      {
-        title: "Machine Learning & Predictive Models",
-        description:
-          "Predictive ML algorithms for customer churn forecasting, risk analysis, dynamic pricing, and intelligent recommendation systems.",
-        tags: ["PyTorch", "Scikit-Learn", "FastAPI", "Predictive Analytics"],
-        isPopular: true,
-      },
-      {
-        title: "AI Autonomous Agents & Workflows",
-        description:
-          "Autonomous multi-agent pipelines (LangChain / AutoGen) that plan, execute tool actions, and automate complex human workflows.",
-        tags: ["LangChain", "Autonomous Agents", "Tool Calling", "Automation"],
-      },
-      {
-        title: "Computer Vision & OCR Intelligence",
-        description:
-          "High-accuracy document text extraction, invoice processing, identity card OCR, facial recognition, and automated verification.",
-        tags: ["Computer Vision", "OCR Parsing", "OpenCV", "Document AI"],
-      },
-      {
-        title: "Natural Language Processing (NLP)",
-        description:
-          "Sentiment analysis, multi-lingual translation, entity resolution, semantic search, and contextual document summarization.",
-        tags: ["NLP Transformers", "HuggingFace", "Semantic Search", "Embeddings"],
-      },
-      {
-        title: "Data Science & Executive BI",
-        description:
-          "Transforming raw enterprise databases into interactive PowerBI and Tableau dashboards with deep statistical business insights.",
-        tags: ["PowerBI", "Tableau", "ETL Pipelines", "Data Analytics"],
-      },
-      {
-        title: "Big Data Lakehouses & Streaming",
-        description:
-          "Distributed data lakehouse architectures with Apache Spark, real-time Kafka event streaming, and Snowflake data warehouses.",
-        tags: ["Apache Spark", "Kafka Streams", "Snowflake", "Data Lakes"],
-      },
+    num: "03",
+    title: "Applied AI & Workflow Automation",
+    summary:
+      "Practical AI features embedded directly into your product — from document parsing and RAG search to smart assistants.",
+    timeline: "3–8 weeks",
+    deliverables: [
+      "Private RAG & semantic vector search",
+      "Automated resume, invoice & document extraction",
+      "Internal AI copilots & support agents",
+      "Evaluation harnesses & cost controls",
     ],
-  },
-  {
-    id: "salesforce",
-    name: "Salesforce & Enterprise CRM",
-    shortName: "Salesforce / CRM",
-    icon: HiBuildingOffice,
-    tagline: "Turnkey Salesforce Consulting, Lightning Migration & ERP Integrations",
-    description:
-      "Enterprise CRM architecture, custom Apex & Lightning Web Components (LWC), seamless ERP data synchronization, and automated sales funnels.",
-    subservices: [
-      {
-        title: "Salesforce Consulting & Strategy",
-        description:
-          "Strategic CRM roadmap creation, operational process auditing, and tailored pipeline architecture planning for enterprise sales teams.",
-        tags: ["CRM Roadmap", "Architecture Audit", "Advisory", "Best Practices"],
-        isPopular: true,
-      },
-      {
-        title: "Salesforce Implementation & Setup",
-        description:
-          "Turnkey Salesforce deployment, custom object configurations, role hierarchy mapping, data migration, and team onboarding.",
-        tags: ["Turnkey Setup", "Data Migration", "Custom Objects", "Role Security"],
-        isPopular: true,
-      },
-      {
-        title: "Salesforce Customization & Apex",
-        description:
-          "Custom Apex classes, automated triggers, batch execution jobs, and Visualforce components tailored to complex business rules.",
-        tags: ["Apex Triggers", "SOQL / SOSL", "Batch Jobs", "Custom Workflows"],
-      },
-      {
-        title: "Lightning Migration & LWC Dev",
-        description:
-          "Upgrading legacy Salesforce Classic setups to modern Salesforce Lightning with high-performance Lightning Web Components (LWC).",
-        tags: ["LWC", "Lightning Experience", "Modern UI", "Apex Controllers"],
-        isPopular: true,
-      },
-      {
-        title: "Salesforce & ERP API Integration",
-        description:
-          "Bi-directional real-time data sync connecting Salesforce with SAP, Oracle, HubSpot, QuickBooks, Stripe, and custom REST APIs.",
-        tags: ["REST/SOAP APIs", "ERP Sync", "HubSpot", "Middleware"],
-      },
-      {
-        title: "Sales Cloud & Revenue Operations",
-        description:
-          "Lead scoring automation, opportunity stage tracking, CPQ quote generation, and real-time executive revenue forecasting.",
-        tags: ["Sales Cloud", "CPQ", "Lead Scoring", "Revenue Forecasts"],
-      },
-      {
-        title: "Service Cloud & Customer Support",
-        description:
-          "Omnichannel customer support routing, AI self-service chatbots, knowledge base integration, and agent productivity consoles.",
-        tags: ["Service Cloud", "Omnichannel", "Case Management", "Chatbots"],
-      },
-      {
-        title: "Salesforce Managed Support & SLA",
-        description:
-          "Dedicated certified Salesforce administrators for ongoing user provisioning, sandbox deployments, reports, and security maintenance.",
-        tags: ["Dedicated Admin", "24/7 Support", "Sandbox Deploy", "Security"],
-      },
-    ],
-  },
-  {
-    id: "qa",
-    name: "Quality Assurance & Testing",
-    shortName: "QA & Testing",
-    icon: HiCheckBadge,
-    tagline: "Automated Testing, Manual QA, Load Testing & Security Audits",
-    description:
-      "Comprehensive end-to-end software testing, Playwright/Cypress test automation, cross-device mobile testing, and rigorous performance benchmarking.",
-    subservices: [
-      {
-        title: "Automated QA & Test Engineering",
-        description:
-          "Robust automated regression and end-to-end test suites using Playwright, Cypress, and Selenium integrated directly into CI/CD.",
-        tags: ["Playwright", "Cypress", "Selenium", "CI/CD Automation"],
-        isPopular: true,
-      },
-      {
-        title: "Manual & Exploratory QA Testing",
-        description:
-          "Thorough human functional testing, exploratory testing, edge case discovery, and user acceptance testing (UAT) before releases.",
-        tags: ["Functional Testing", "UAT", "Edge Cases", "Bug Tracking"],
-        isPopular: true,
-      },
-      {
-        title: "Mobile App Testing & Device Lab",
-        description:
-          "Rigorous testing across 50+ real iOS and Android physical devices, diverse OS versions, screen resolutions, and network throttling.",
-        tags: ["Device Matrix", "iOS & Android", "Network Throttling", "Battery"],
-      },
-      {
-        title: "API & Microservices Testing",
-        description:
-          "Automated Postman and Newman test collections verifying JSON schemas, response codes, latency SLAs, and payload boundary cases.",
-        tags: ["Postman", "Newman", "Schema Validation", "API Security"],
-      },
-      {
-        title: "Performance, Load & Stress Testing",
-        description:
-          "Simulating up to 100,000+ concurrent virtual users with JMeter and k6 to identify server bottlenecks and database locks.",
-        tags: ["k6", "JMeter", "100k Concurrency", "Stress Testing"],
-        isPopular: true,
-      },
-      {
-        title: "Shift-Left QA & Test Strategy",
-        description:
-          "Embedding automated test creation into early agile sprints to catch architectural bugs early and ensure zero-defect deployments.",
-        tags: ["Shift-Left", "BDD / TDD", "Zero Defects", "Agile QA"],
-      },
-      {
-        title: "Accessibility & WCAG Compliance",
-        description:
-          "Screen reader compatibility, keyboard navigation audits, color contrast verification, and WCAG 2.1 AA certification testing.",
-        tags: ["WCAG 2.1", "Screen Readers", "Keyboard Nav", "Compliance"],
-      },
-      {
-        title: "Cross-Browser & Responsive QA",
-        description:
-          "Pixel-perfect cross-browser verification across Chrome, Safari, Firefox, and Edge on all desktop and mobile viewport sizes.",
-        tags: ["Cross-Browser", "Safari & Chrome", "Responsive Layouts", "Pixel Audit"],
-      },
-    ],
-  },
-  {
-    id: "cybersecurity",
-    name: "Cybersecurity & Threat Defense",
-    shortName: "Cybersecurity",
-    icon: HiShieldCheck,
-    tagline: "Penetration Testing, DevSecOps, Cloud Hardening & ISO Compliance",
-    description:
-      "Enterprise cybersecurity solutions, penetration testing, automated vulnerability assessments (VAPT), DevSecOps pipelines, and zero-trust security.",
-    subservices: [
-      {
-        title: "Application Security & Code Audits",
-        description:
-          "Static and dynamic application security testing (SAST/DAST) and thorough source code reviews to eradicate OWASP vulnerabilities.",
-        tags: ["SAST / DAST", "OWASP Top 10", "Code Audits", "Vulnerabilities"],
-        isPopular: true,
-      },
-      {
-        title: "Penetration Testing & Red Teaming",
-        description:
-          "Simulated real-world cyber attacks on web applications, mobile APIs, and cloud networks to discover and patch critical exploit vectors.",
-        tags: ["Pen-Testing", "Ethical Hacking", "Red Teaming", "Exploit Defense"],
-        isPopular: true,
-      },
-      {
-        title: "Vulnerability Assessment (VAPT)",
-        description:
-          "Comprehensive automated and manual vulnerability scans with prioritized risk severity ratings and step-by-step remediation roadmaps.",
-        tags: ["VAPT Scans", "CVE Tracking", "Remediation", "Executive Reports"],
-      },
-      {
-        title: "DevSecOps Pipeline Hardening",
-        description:
-          "Injecting automated security scanners, container vulnerability scans, and secret leakage detection into CI/CD pipelines.",
-        tags: ["DevSecOps", "Snyk", "GitGuardian", "Container Security"],
-        isPopular: true,
-      },
-      {
-        title: "Cloud Infrastructure Security",
-        description:
-          "Hardening AWS, Azure, and GCP environments with least-privilege IAM policies, KMS encryption at rest and in transit, and WAF rules.",
-        tags: ["Cloud WAF", "KMS Encryption", "IAM Hardening", "VPC Security"],
-      },
-      {
-        title: "Zero Trust Architecture & MFA",
-        description:
-          "Implementing zero-trust access policies, micro-segmentation, multi-factor authentication (MFA), and single sign-on (SSO).",
-        tags: ["Zero Trust", "MFA / SSO", "Micro-Segmentation", "Identity"],
-      },
-      {
-        title: "ISO 27001 & SOC2 Compliance",
-        description:
-          "Security gap analysis, audit documentation, and technical hardening to achieve ISO 27001, SOC 2, HIPAA, and GDPR compliance.",
-        tags: ["ISO 27001", "SOC 2", "GDPR / HIPAA", "Compliance Audit"],
-      },
-      {
-        title: "24/7 Threat Monitoring & WAF",
-        description:
-          "Continuous cloud security log telemetry, DDoS attack mitigation, Web Application Firewall (WAF) tuning, and incident triage.",
-        tags: ["Cloudflare WAF", "DDoS Defense", "24/7 SIEM", "Incident Triage"],
-      },
-    ],
+    stack: ["Gemini", "OpenAI", "Python", "pgvector", "LangChain"],
+    href: "/services#ai",
   },
   {
     id: "design",
-    name: "UI/UX & Product Design",
-    shortName: "UI/UX Design",
-    icon: HiPaintBrush,
-    tagline: "User-Centered Product Design, Design Systems & Clickable Figma Prototypes",
-    description:
-      "Modern UI/UX design, interactive Figma prototypes, scalable design token systems, user research, and conversion-optimized web and mobile experiences.",
-    subservices: [
-      {
-        title: "UI/UX Product Design & Discovery",
-        description:
-          "In-depth user research, customer persona creation, user journey mapping, and high-conversion wireframes for web and mobile products.",
-        tags: ["User Personas", "Journey Maps", "Wireframing", "Product Strategy"],
-        isPopular: true,
-      },
-      {
-        title: "Mobile App Interface Design",
-        description:
-          "Pixel-perfect iOS and Android mobile designs crafted according to Apple Human Interface Guidelines and Google Material Design 3.",
-        tags: ["iOS HIG", "Material 3", "Micro-Animations", "Pixel Perfect"],
-        isPopular: true,
-      },
-      {
-        title: "Web Platform & Dashboard UX",
-        description:
-          "Clean, modern data visualization dashboards, analytics portals, and complex SaaS workflows engineered for effortless usability.",
-        tags: ["Data Visualizations", "SaaS Dashboards", "Admin UI", "Clean UX"],
-        isPopular: true,
-      },
-      {
-        title: "Design Systems & Figma Libraries",
-        description:
-          "Standardized design token systems and modular Figma component libraries that maintain brand consistency and speed up engineering.",
-        tags: ["Figma Tokens", "Component Library", "Storybook", "Scalable"],
-      },
-      {
-        title: "Interactive Clickable Prototypes",
-        description:
-          "High-fidelity clickable Figma prototypes allowing stakeholders and investors to experience the full app before a single line of code.",
-        tags: ["Clickable Demos", "Investor Prototypes", "Micro-Interactions"],
-        isPopular: true,
-      },
-      {
-        title: "UX Research & Usability Audits",
-        description:
-          "User testing sessions, session recordings, heatmap analysis, and heuristic evaluations to eliminate friction and maximize user retention.",
-        tags: ["Usability Audits", "Heatmap Analysis", "Friction Removal", "Retention"],
-      },
-      {
-        title: "Conversion Rate Optimization (CRO)",
-        description:
-          "Optimizing landing pages, signup funnels, and checkout flows through data-driven A/B testing and persuasive visual hierarchy.",
-        tags: ["CRO UI", "Funnel Redesign", "A/B Testing", "Visual Hierarchy"],
-      },
-      {
-        title: "Brand Identity & Digital Assets",
-        description:
-          "Comprehensive brand identity design including modern logos, vector iconography, typography palettes, and style guide documentation.",
-        tags: ["Logo Design", "Style Guide", "Vector Assets", "Typography"],
-      },
+    num: "04",
+    title: "Product Design & Design Systems",
+    summary:
+      "High-contrast interfaces, interactive Figma prototypes, and reusable component libraries teams love to ship with.",
+    timeline: "2–5 weeks",
+    deliverables: [
+      "UX discovery flows & clickable prototypes",
+      "Brand-aligned visual direction & UI kit",
+      "Figma tokens synced to Tailwind CSS",
+      "Conversion audits for existing products",
     ],
+    stack: ["Figma", "Design Tokens", "Tailwind v4", "Framer Motion"],
+    href: "/services#design",
   },
   {
-    id: "marketing",
-    name: "Digital Marketing & Growth",
-    shortName: "Digital Marketing",
-    icon: HiArrowTrendingUp,
-    tagline: "Organic SEO, Paid Media (PPC), App Store Optimization & B2B Funnels",
-    description:
-      "Data-driven digital marketing, technical search engine optimization (SEO), high-ROAS PPC advertising, App Store Optimization (ASO), and lead generation funnels.",
-    subservices: [
-      {
-        title: "Full-Funnel Digital Marketing",
-        description:
-          "Integrated multi-channel digital acquisition strategies designed to generate qualified business leads, sales pipelines, and recurring revenue.",
-        tags: ["Full-Funnel", "B2B Acquisition", "Pipeline Growth", "Multi-Channel"],
-        isPopular: true,
-      },
-      {
-        title: "Technical & Enterprise SEO",
-        description:
-          "On-page optimization, Core Web Vitals acceleration, schema markup, and authoritative backlink building for #1 Google rankings.",
-        tags: ["Technical SEO", "Schema Markup", "Core Web Vitals", "Google Rank #1"],
-        isPopular: true,
-      },
-      {
-        title: "PPC & Paid Search Advertising",
-        description:
-          "High-ROI paid campaigns across Google Search, Display, YouTube, and LinkedIn Ads with continuous bid management and audience tuning.",
-        tags: ["Google Ads", "LinkedIn Ads", "High ROAS", "Search Ads"],
-        isPopular: true,
-      },
-      {
-        title: "App Store Optimization (ASO)",
-        description:
-          "Boosting organic visibility, keyword rankings, visual asset conversion, and app download volumes on the iOS App Store and Google Play.",
-        tags: ["App Store", "Google Play", "Keyword Optimization", "Installs Boost"],
-        isPopular: true,
-      },
-      {
-        title: "Social Media Marketing & Brand",
-        description:
-          "Targeted brand positioning, content calendar execution, and executive thought leadership across LinkedIn, Twitter/X, and Instagram.",
-        tags: ["LinkedIn Growth", "B2B Brand", "Content Calendar", "Engagement"],
-      },
-      {
-        title: "B2B Lead Generation & Outbound",
-        description:
-          "Targeted account-based marketing (ABM), verified prospect database curation, and high-converting cold email sequences.",
-        tags: ["B2B Outbound", "ABM Marketing", "Cold Email", "Verified Leads"],
-      },
-      {
-        title: "Content Marketing & Whitepapers",
-        description:
-          "High-authority technical articles, engineering whitepapers, client case studies, and automated email nurturing workflows.",
-        tags: ["Thought Leadership", "Case Studies", "Whitepapers", "Email Funnels"],
-      },
-      {
-        title: "Conversion Rate Optimization (CRO)",
-        description:
-          "Data-driven landing page copywriting, A/B testing, heatmap analysis, and checkout funnel optimization to convert more traffic into revenue.",
-        tags: ["CRO", "A/B Testing", "Landing Pages", "Copywriting"],
-      },
+    id: "cloud",
+    num: "05",
+    title: "Cloud Infrastructure & DevOps",
+    summary:
+      "Predictable deployments, zero-downtime releases, automated backups, and cost-tuned cloud architecture.",
+    timeline: "2–6 weeks",
+    deliverables: [
+      "AWS, GCP & Vercel production architecture",
+      "Docker containers & GitHub Actions CI/CD",
+      "Monitoring, alerting & uptime hardening",
+      "Database tuning, Redis caching & security audits",
     ],
+    stack: ["AWS", "Docker", "Kubernetes", "Terraform", "Redis"],
+    href: "/services#cloud",
   },
   {
-    id: "hire",
-    name: "Hire Dedicated Developers",
-    shortName: "Hire Developers",
-    icon: HiUserGroup,
-    tagline: "Top 3% Senior Engineers & Dedicated Technical Pods in 48 Hours",
-    description:
-      "Scale your engineering team rapidly with pre-vetted full-stack developers, mobile app experts, cloud architects, AI engineers, and QA specialists.",
-    subservices: [
-      {
-        title: "Hire React & Next.js Developers",
-        description:
-          "Senior frontend engineers proficient in React 19, Next.js 16, TypeScript, TailwindCSS, and state management architectures.",
-        tags: ["React 19", "Next.js 16", "TypeScript", "TailwindCSS"],
-        isPopular: true,
-      },
-      {
-        title: "Hire Node.js & Backend Engineers",
-        description:
-          "Experienced backend architects building low-latency microservices with Node.js, Express, NestJS, Go, Redis, and PostgreSQL.",
-        tags: ["Node.js", "NestJS", "Go", "PostgreSQL & Redis"],
-        isPopular: true,
-      },
-      {
-        title: "Hire Python & AI/ML Specialists",
-        description:
-          "Specialized AI engineers skilled in Python, FastAPI, PyTorch, LangChain, OpenAI APIs, vector databases, and RAG pipelines.",
-        tags: ["Python", "FastAPI", "LangChain", "Vector DB"],
-        isPopular: true,
-      },
-      {
-        title: "Hire Flutter & React Native Devs",
-        description:
-          "Cross-platform mobile developers delivering silky 60fps applications for iOS and Android from unified codebases.",
-        tags: ["Flutter", "React Native", "Expo", "Single Codebase"],
-        isPopular: true,
-      },
-      {
-        title: "Hire Native iOS (Swift) & Android (Kotlin)",
-        description:
-          "Native mobile engineers skilled in Swift, SwiftUI, Kotlin, Jetpack Compose, CoreData, and Apple/Google store deployments.",
-        tags: ["Swift", "SwiftUI", "Kotlin", "Jetpack Compose"],
-      },
-      {
-        title: "Hire AWS Cloud & DevOps Engineers",
-        description:
-          "Certified cloud architects proficient in Terraform IaC, Docker, Kubernetes, CI/CD automation, and 24/7 SRE operations.",
-        tags: ["AWS Certified", "Kubernetes", "Terraform", "CI/CD"],
-      },
-      {
-        title: "Hire QA Automation Engineers",
-        description:
-          "Dedicated quality assurance engineers experienced in Playwright, Cypress, Selenium, Postman, and load testing.",
-        tags: ["Playwright", "Cypress", "Selenium", "Postman QA"],
-      },
-      {
-        title: "Hire Salesforce Certified Specialists",
-        description:
-          "Certified Salesforce developers and administrators skilled in Apex, Lightning Web Components (LWC), and ERP integrations.",
-        tags: ["Salesforce Certified", "Apex", "LWC", "ERP Sync"],
-      },
+    id: "teams",
+    num: "06",
+    title: "Dedicated Engineering Pods",
+    summary:
+      "Embed experienced full-stack engineers, designers, and QA directly into your Slack, Jira, and weekly release cadence.",
+    timeline: "Monthly retainer",
+    deliverables: [
+      "Senior engineers onboarded in under 7 days",
+      "Direct standups, PR reviews & sprint ownership",
+      "Flexible scale-up or pause between milestones",
+      "Full documentation & zero lock-in",
     ],
+    stack: ["Full-Stack Pods", "QA Automation", "Tech Lead Oversight"],
+    href: "/quote",
   },
 ];
 
 const Services: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<string>("software");
-  const [searchQuery, setSearchQuery] = useState<string>("");
-  const { openQuoteModal } = useModal();
-
-  const currentCategory =
-    serviceCategories.find((c) => c.id === activeTab) || serviceCategories[0];
-
-  // Search filter across all services
-  const filteredSubservices = useMemo(() => {
-    if (!searchQuery.trim()) {
-      return currentCategory.subservices;
-    }
-    const q = searchQuery.toLowerCase();
-    // When searching, find matches in current category first or search all
-    return currentCategory.subservices.filter(
-      (s) =>
-        s.title.toLowerCase().includes(q) ||
-        s.description.toLowerCase().includes(q) ||
-        s.tags.some((t) => t.toLowerCase().includes(q))
-    );
-  }, [searchQuery, currentCategory]);
-
-  const tabsContainerRef = useRef<HTMLDivElement>(null);
-
-  const scrollTabs = (direction: "left" | "right") => {
-    if (tabsContainerRef.current) {
-      const scrollAmount = direction === "left" ? -300 : 300;
-      tabsContainerRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
-    }
-  };
+  const [openId, setOpenId] = useState<string>("software");
 
   return (
-    <section id="services" className="relative overflow-hidden bg-[#05060A] py-20 sm:py-28 border-t border-white/[0.06]">
-      <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-2">
-          <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center border-l-2 border-[#38BDF8] pl-3 text-[11px] font-mono uppercase tracking-[0.14em] text-[#38BDF8]">
-              <span>Software Agency Services</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.12] tracking-[-0.03em] font-['Outfit']">
-              What we build for{" "}
-              <span className="bg-gradient-to-r from-[#38BDF8] to-[#2563EB] bg-clip-text text-transparent">
-                ambitious companies
-              </span>
+    <section className="relative bg-white py-20 lg:py-28 border-b border-[#E2E8F0]">
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div className="max-w-2xl space-y-4">
+            <span className="nx-eyebrow">
+              <span className="h-2 w-2 rounded-[2px] bg-[#00B8FF]" />
+              02 / Capabilities
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#0A0F1F] tracking-[-0.035em] leading-[1.08] font-['Space_Grotesk']">
+              End-to-end product engineering under one roof.
             </h2>
-            <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-normal max-w-2xl">
-              From custom web platforms and mobile apps to enterprise CRM/ERP integration, UI/UX design, QA testing, and cloud DevOps—explore our core service divisions.
-            </p>
           </div>
 
-          {/* Quick Search Input */}
-          <div className="relative w-full lg:w-80 shrink-0">
-            <HiMagnifyingGlass className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-base pointer-events-none" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={`Search in ${currentCategory.shortName}...`}
-              className="w-full rounded-xl border border-white/[0.1] bg-[#0D1017] py-2.5 pl-10 pr-14 text-xs sm:text-sm text-white placeholder-slate-500 outline-none transition focus:border-[#38BDF8]/60"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white cursor-pointer"
-              >
-                Clear
-              </button>
-            )}
-          </div>
+          <Link
+            to="/services"
+            className="nx-btn-secondary self-start md:self-auto"
+          >
+            <span>All Services</span>
+            <HiArrowUpRight className="text-sm" />
+          </Link>
         </div>
 
-        {/* Category Divisions Matrix */}
-        <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 items-stretch">
-          {serviceCategories.map((cat, idx) => {
-            const Icon = cat.icon;
-            const isActive = activeTab === cat.id;
+        {/* Clean Hairline Interactive Index */}
+        <div className="divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
+          {capabilities.map((cap) => {
+            const isOpen = openId === cap.id;
             return (
-              <button
-                key={cat.id}
-                onClick={() => {
-                  setActiveTab(cat.id);
-                  setSearchQuery("");
-                }}
-                className={`group flex items-center justify-between h-full p-3 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer border ${
-                  isActive
-                    ? "bg-white text-[#07080D] border-white"
-                    : "bg-[#0D1017] text-slate-300 hover:text-white hover:bg-[#131722] hover:border-white/[0.16] border-white/[0.08]"
-                }`}
-              >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div
-                    className={`flex h-8 w-8 items-center justify-center rounded-lg shrink-0 transition-colors ${
-                      isActive
-                        ? "bg-[#07080D] text-[#38BDF8]"
-                        : "bg-white/[0.04] border border-white/[0.08] text-[#38BDF8]"
+              <div key={cap.id} className="group">
+                <button
+                  onClick={() => setOpenId(isOpen ? "" : cap.id)}
+                  className="w-full py-6 sm:py-7 grid grid-cols-12 gap-4 items-center text-left cursor-pointer"
+                  aria-expanded={isOpen}
+                >
+                  <span
+                    className={`col-span-2 sm:col-span-1 text-xs font-mono font-semibold transition-colors ${
+                      isOpen ? "text-[#0052FF]" : "text-[#94A3B8] group-hover:text-[#0052FF]"
                     }`}
                   >
-                    <Icon className="text-sm" />
-                  </div>
-                  <div className="text-left min-w-0">
-                    <span
-                      className={`block truncate font-mono text-[10px] uppercase tracking-wider ${
-                        isActive ? "text-slate-600" : "text-slate-500"
-                      }`}
-                    >
-                      0{idx + 1}. {cat.shortName}
-                    </span>
-                    <span
-                      className={`block truncate font-semibold text-xs ${
-                        isActive ? "text-[#07080D]" : "text-white"
-                      }`}
-                    >
-                      {cat.name}
-                    </span>
-                  </div>
-                </div>
+                    {cap.num}
+                  </span>
 
-                <span
-                  className={`ml-1.5 px-1.5 py-0.5 rounded-md text-[10px] font-mono shrink-0 ${
-                    isActive
-                      ? "bg-[#07080D]/10 text-[#07080D]"
-                      : "bg-white/[0.04] text-slate-400"
-                  }`}
-                >
-                  {cat.subservices.length}
-                </span>
-              </button>
+                  <span
+                    className={`col-span-8 sm:col-span-5 text-xl sm:text-2xl font-bold tracking-[-0.025em] font-['Space_Grotesk'] transition-colors ${
+                      isOpen ? "text-[#0052FF]" : "text-[#0A0F1F] group-hover:text-[#0052FF]"
+                    }`}
+                  >
+                    {cap.title}
+                  </span>
+
+                  <span className="hidden sm:block sm:col-span-4 text-sm text-[#64748B] line-clamp-2 pr-4">
+                    {cap.summary}
+                  </span>
+
+                  <span className="hidden lg:block lg:col-span-1 text-[11px] font-mono text-[#64748B] text-right whitespace-nowrap">
+                    {cap.timeline}
+                  </span>
+
+                  <span className="col-span-2 sm:col-span-1 flex justify-end">
+                    <span
+                      className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
+                        isOpen
+                          ? "border-[#0052FF] bg-[#0052FF] text-white"
+                          : "border-[#E2E8F0] bg-white text-[#0A0F1F] group-hover:border-[#0A0F1F]"
+                      }`}
+                    >
+                      {isOpen ? <HiMinus className="text-sm" /> : <HiPlus className="text-sm" />}
+                    </span>
+                  </span>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.24, ease: "easeOut" }}
+                      className="overflow-hidden"
+                    >
+                      <div className="pb-8 pt-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+                        <div className="lg:col-start-2 lg:col-span-5 space-y-4">
+                          <p className="text-sm sm:text-[15px] text-[#475569] leading-relaxed">
+                            {cap.summary}
+                          </p>
+                          <div className="flex flex-wrap gap-2">
+                            {cap.stack.map((tech) => (
+                              <span
+                                key={tech}
+                                className="rounded-md border border-[#E2E8F0] bg-[#F6F8FC] px-2.5 py-1 text-[11px] font-mono font-medium text-[#334155]"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="lg:col-span-4 space-y-2.5">
+                          <p className="text-[10.5px] font-mono uppercase tracking-[0.12em] text-[#64748B]">
+                            Typical Deliverables
+                          </p>
+                          <ul className="space-y-2">
+                            {cap.deliverables.map((d) => (
+                              <li
+                                key={d}
+                                className="flex items-start gap-2.5 text-sm text-[#0A0F1F]"
+                              >
+                                <span className="mt-2 h-1.5 w-1.5 rounded-[1px] bg-[#0052FF] shrink-0" />
+                                <span>{d}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="lg:col-span-2 flex lg:items-end lg:justify-end">
+                          <Link
+                            to={cap.href}
+                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052FF] hover:text-[#003FD1] whitespace-nowrap"
+                          >
+                            <span>Learn more</span>
+                            <HiArrowUpRight className="text-sm" />
+                          </Link>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             );
           })}
-        </div>
-
-        {/* Active Category Description Banner */}
-        <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#0D1017] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#38BDF8]">
-                Division 0{serviceCategories.findIndex((c) => c.id === activeTab) + 1}
-              </span>
-              <span className="text-slate-600">/</span>
-              <span className="text-xs text-slate-400">{currentCategory.tagline}</span>
-            </div>
-            <h3 className="text-xl sm:text-2xl font-bold text-white mt-1 font-['Outfit']">
-              {currentCategory.name}
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-3xl font-normal leading-relaxed">
-              {currentCategory.description}
-            </p>
-          </div>
-
-          <button
-            onClick={openQuoteModal}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[#07080D] px-5 py-3 text-xs sm:text-sm font-bold hover:bg-slate-200 active:scale-[0.98] shrink-0 cursor-pointer transition"
-          >
-            <span>Estimate {currentCategory.shortName}</span>
-            <HiArrowUpRight className="text-base" />
-          </button>
-        </div>
-
-        {/* Sub-Services Grid */}
-        <div className="mt-6">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeTab + searchQuery}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.2 }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 items-stretch"
-            >
-              {filteredSubservices.length === 0 ? (
-                <div className="col-span-full py-12 text-center rounded-2xl border border-white/[0.08] bg-white/[0.02]">
-                  <p className="text-sm text-slate-400">No services matching "{searchQuery}" in this category.</p>
-                  <button
-                    onClick={() => setSearchQuery("")}
-                    className="mt-3 text-xs font-semibold text-[#00D2FF] hover:underline cursor-pointer"
-                  >
-                    View All {currentCategory.shortName} Services
-                  </button>
-                </div>
-              ) : (
-                filteredSubservices.map((svc, idx) => (
-                  <div
-                    key={idx}
-                    className="group relative flex flex-col justify-between h-full rounded-2xl border border-white/[0.08] bg-[#0D1017] p-5 sm:p-6 transition-all duration-200 hover:border-white/[0.18] hover:bg-[#131722] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs font-semibold text-slate-500">
-                            0{idx + 1}
-                          </span>
-                          {svc.isPopular && (
-                            <span className="inline-flex items-center gap-1 rounded-md bg-[#00D2FF]/10 border border-[#00D2FF]/20 px-2 py-0.5 text-[10px] font-mono text-[#00D2FF]">
-                              Featured
-                            </span>
-                          )}
-                        </div>
-                        <button
-                          onClick={openQuoteModal}
-                          aria-label={`Get quote for ${svc.title}`}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-400 group-hover:bg-white group-hover:text-[#050814] group-hover:border-transparent transition-all cursor-pointer"
-                        >
-                          <HiArrowUpRight className="text-sm" />
-                        </button>
-                      </div>
-
-                      <h4 className="text-base font-semibold text-white group-hover:text-[#00D2FF] transition-colors leading-snug font-['Outfit']">
-                        {svc.title}
-                      </h4>
-
-                      <p className="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed font-normal">
-                        {svc.description}
-                      </p>
-                    </div>
-
-                    {/* Capability Tags */}
-                    <div className="mt-5 pt-3.5 border-t border-white/[0.06]">
-                      <div className="flex flex-wrap gap-1.5">
-                        {svc.tags.map((t, i) => (
-                          <span
-                            key={i}
-                            className="rounded-md bg-white/[0.03] border border-white/[0.07] px-2 py-0.5 text-[10px] font-mono text-slate-300"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ))
-              )}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        {/* Bottom Guarantee Banner */}
-        <div className="mt-12 rounded-2xl border border-white/[0.08] bg-[#0D1017] p-7 lg:p-10 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-          <div className="space-y-3 text-center lg:text-left max-w-2xl">
-            <div className="inline-flex items-center border-l-2 border-[#38BDF8] pl-3 text-[11px] font-mono uppercase tracking-[0.12em] text-[#38BDF8]">
-              Turnkey Delivery SLA
-            </div>
-            <h4 className="text-2xl sm:text-3xl font-bold text-white font-['Outfit']">
-              Need a Custom Architecture or Dedicated Engineering Team?
-            </h4>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              We assemble dedicated senior software engineers, product designers, DevOps architects, and QA engineers around your delivery milestones.
-            </p>
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-1 text-xs text-slate-300">
-              <span className="flex items-center gap-1.5">
-                <HiCheckCircle className="text-[#38BDF8] text-sm" /> 24-Hour Technical Proposal
-              </span>
-              <span className="flex items-center gap-1.5">
-                <HiCheckCircle className="text-[#38BDF8] text-sm" /> 100% Source Code Ownership
-              </span>
-              <span className="flex items-center gap-1.5">
-                <HiCheckCircle className="text-[#38BDF8] text-sm" /> Bilateral NDA Protection
-              </span>
-            </div>
-          </div>
-
-          <div className="shrink-0 w-full sm:w-auto">
-            <button
-              onClick={openQuoteModal}
-              className="w-full sm:w-auto rounded-xl bg-white text-[#07080D] px-7 py-3.5 text-xs sm:text-sm font-bold transition hover:bg-slate-200 active:scale-[0.98] cursor-pointer"
-            >
-              Consult Our Solutions Architects →
-            </button>
-          </div>
         </div>
       </div>
     </section>
