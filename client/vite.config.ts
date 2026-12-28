@@ -32,6 +32,9 @@ export default defineConfig({
     ],
   },
   build: {
+    target: 'es2020',
+    sourcemap: false,
+    assetsInlineLimit: 4096,
     chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {

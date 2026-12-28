@@ -26,8 +26,16 @@ const adminRoutes = require('./routes/admin');
 const contentRoutes = require('./routes/content');
 const { router: analyticsRoutes } = require('./routes/analytics');
 
+const isProd = process.env.NODE_ENV === 'production';
+
+// Refuse weak/missing JWT_SECRET warning in production
+if (isProd && (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 24)) {
+  console.error('[SECURITY ERROR] Set a strong JWT_SECRET (>= 24 chars) in production environment variables.');
+}
+
 // Initialize express app
 const app = express();
+app.disable('x-powered-by');
 
 // 1. Trust proxy (Required for accurate IP rate limiting behind reverse proxies/Cloudflare/Nginx)
 app.set('trust proxy', 1);
@@ -41,20 +49,30 @@ app.use(
 );
 
 // 3. Secure CORS Configuration
-const allowedOrigins = [
-  'http://localhost:5173',
-  'http://localhost:3000',
-  'http://localhost:5174',
-  'https://nexoralabtechnologies.in',
-  'https://www.nexoralabtechnologies.in',
-  'https://nexora-lab-technologies.vercel.app',
-];
+const envOrigins = [
+  process.env.FRONTEND_URL,
+  ...(process.env.ALLOWED_ORIGINS ? process.env.ALLOWED_ORIGINS.split(',') : []),
+]
+  .map((o) => (o || '').trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
+const allowedOrigins = Array.from(
+  new Set([
+    'http://localhost:5173',
+    'http://localhost:3000',
+    'http://localhost:5174',
+    'https://nexoralabtechnologies.in',
+    'https://www.nexoralabtechnologies.in',
+    'https://nexora-lab-technologies.vercel.app',
+    ...envOrigins,
+  ])
+);
 
 app.use(
   cors({
     origin: function (origin, callback) {
       // Allow requests with no origin (like mobile apps, curl, Postman) or matched origins
-      if (!origin || allowedOrigins.includes(origin) || process.env.NODE_ENV !== 'production') {
+      if (!origin || allowedOrigins.includes(origin) || !isProd) {
         callback(null, true);
       } else {
         callback(new Error('Blocked by CORS policy: Unauthorized origin.'));
@@ -78,8 +96,18 @@ if (!fs.existsSync(UPLOADS_DIR)) {
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-// Static uploads serving
-app.use('/uploads', express.static(UPLOADS_DIR));
+// Static uploads serving (hardened: no dotfiles, 7d cache, nosniff)
+app.use(
+  '/uploads',
+  express.static(UPLOADS_DIR, {
+    dotfiles: 'ignore',
+    maxAge: '7d',
+    index: false,
+    setHeaders: (res) => {
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+    },
+  })
+);
 
 // 5. NoSQL Injection Sanitization (Strips MongoDB operators like $gt, $ne, etc.)
 app.use(mongoSanitize());
@@ -198,18 +226,48 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// 404 handler for unknown API routes
+app.use('/api', (req, res) => {
+  res.status(404).json({
+    success: false,
+    message: 'API endpoint not found.',
+  });
+});
+
 // Production-Safe Error Handling Middleware (Zero stack trace or internal path leaks)
 app.use((err, req, res, next) => {
   console.error('[API ERROR]', err.message);
-  res.status(err.status || 500).json({
+  const status = err.status || (err.message && err.message.startsWith('Blocked by CORS') ? 403 : 500);
+  res.status(status).json({
     success: false,
-    message: err.message || 'An unexpected internal security or server error occurred.',
-    error: process.env.NODE_ENV === 'development' ? err.stack : undefined,
+    message: status >= 500 && isProd ? 'An unexpected internal server error occurred.' : (err.message || 'Request failed.'),
+    error: !isProd ? err.stack : undefined,
   });
 });
 
 // Start server
 const PORT = process.env.PORT || 8000;
-app.listen(PORT, () => {
-  console.log(`NexoraLab Technologies Hardened API Server running on port ${PORT}`);
+const server = app.listen(PORT, () => {
+  console.log(`NexoraLab Technologies Hardened API Server running on port ${PORT} (${process.env.NODE_ENV || 'development'})`);
+});
+
+// Graceful shutdown
+const shutdown = (signal) => {
+  console.log(`Received ${signal}. Closing HTTP server and MongoDB connection...`);
+  server.close(async () => {
+    try {
+      if (mongoose.connection.readyState === 1) {
+        await mongoose.connection.close();
+      }
+    } finally {
+      process.exit(0);
+    }
+  });
+  setTimeout(() => process.exit(1), 10000).unref();
+};
+
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('unhandledRejection', (reason) => {
+  console.error('[UNHANDLED REJECTION]', reason);
 });

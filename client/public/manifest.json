@@ -1,7 +1,13 @@
 {
   "short_name": "NexoraLab",
   "name": "NexoraLab Technologies",
+  "description": "Custom Software, AI Automation & Digital Marketing Agency in Siwan, Bihar, India.",
   "icons": [
+    {
+      "src": "/favicon-nexora.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
     {
       "src": "/Circlelogo.png",
       "type": "image/png",
@@ -9,7 +15,9 @@
     }
   ],
   "start_url": "/",
-  "background_color": "#030712",
-  "theme_color": "#00D2FF",
-  "display": "standalone"
+  "scope": "/",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0052FF",
+  "display": "standalone",
+  "orientation": "portrait-primary"
 }

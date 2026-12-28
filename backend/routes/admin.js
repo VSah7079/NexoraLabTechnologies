@@ -28,7 +28,11 @@ const verifyAdminToken = (req, res, next) => {
     req.admin = decoded;
     next();
   } catch (err) {
-    return res.status(401).json({ success: false, message: 'Invalid or expired admin session token.', error: err.message });
+    return res.status(401).json({
+      success: false,
+      message: 'Invalid or expired admin session token.',
+      error: process.env.NODE_ENV === 'production' ? undefined : err.message,
+    });
   }
 };
 
@@ -747,29 +751,40 @@ router.get('/export', verifyAdminToken, async (req, res) => {
       }
     }
 
-    // Convert to CSV
+    // Convert to CSV with formula-injection protection
+    const csvCell = (val) => {
+      let str = String(val ?? '').replace(/\r?\n/g, ' ');
+      if (/^[=+\-@\t\r]/.test(str)) {
+        str = `'${str}`;
+      }
+      return `"${str.replace(/"/g, '""')}"`;
+    };
     const headers = ['Type', 'Name', 'Email', 'Phone', 'Company', 'Service/Role', 'Budget/Date', 'Status', 'Date Submitted', 'Message/Agenda'];
     const rows = items.map((i) => [
-      i.type || '',
-      `"${(i.name || '').replace(/"/g, '""')}"`,
-      i.email || '',
-      `'${i.countryCode || '+91'} ${i.phone || ''}'`,
-      `"${(i.company || '').replace(/"/g, '""')}"`,
-      `"${(i.service || i.roleApplied || i.meetingTopic || '').replace(/"/g, '""')}"`,
-      `"${(i.budget || i.meetingDate || '').replace(/"/g, '""')}"`,
-      i.status || 'new',
-      new Date(i.createdAt).toISOString(),
-      `"${(i.message || i.meetingAgenda || '').replace(/"/g, '""').replace(/\n/g, ' ')}"`,
+      csvCell(i.type || ''),
+      csvCell(i.name || ''),
+      csvCell(i.email || ''),
+      csvCell(`${i.countryCode || '+91'} ${i.phone || ''}`),
+      csvCell(i.company || ''),
+      csvCell(i.service || i.roleApplied || i.meetingTopic || ''),
+      csvCell(i.budget || i.meetingDate || ''),
+      csvCell(i.status || 'new'),
+      csvCell(new Date(i.createdAt).toISOString()),
+      csvCell(i.message || i.meetingAgenda || ''),
     ]);
 
     const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
 
-    res.setHeader('Content-Type', 'text/csv');
-    res.setHeader('Content-Disposition', `attachment; filename=NexoraLab_Leads_${type || 'all'}_${Date.now()}.csv`);
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename=NexoraLab_Leads_${String(type || 'all').replace(/[^a-zA-Z0-9_-]/g, '')}_${Date.now()}.csv`);
     res.status(200).send(csvContent);
   } catch (error) {
     console.error('Error exporting submissions:', error);
-    res.status(500).json({ success: false, message: 'Failed to export CSV.', error: error.message });
+    res.status(500).json({
+      success: false,
+      message: 'Failed to export CSV.',
+      error: process.env.NODE_ENV === 'production' ? undefined : error.message,
+    });
   }
 });
 
@@ -903,20 +918,44 @@ router.post('/upload-image', verifyAdminToken, async (req, res) => {
       return res.status(400).json({ success: false, message: 'Image base64 data required.' });
     }
 
-    // Determine extension & clean base64 string
-    let extension = 'png';
-    let base64Image = rawData;
+    // Allowlist safe raster image formats (prevents stored XSS via SVG/HTML uploads)
+    const ALLOWED_EXTENSIONS = new Map([
+      ['png', 'png'],
+      ['jpg', 'jpg'],
+      ['jpeg', 'jpg'],
+      ['webp', 'webp'],
+      ['gif', 'gif'],
+      ['avif', 'avif'],
+    ]);
 
-    if (rawData.startsWith('data:')) {
-      const match = rawData.match(/^data:image\/([a-zA-Z0-9+]+);base64,/);
-      if (match) {
-        extension = match[1] === 'jpeg' ? 'jpg' : match[1];
-        base64Image = rawData.replace(/^data:image\/[a-zA-Z0-9+]+;base64,/, '');
+    let extension = 'png';
+    let base64Image = String(rawData);
+
+    if (base64Image.startsWith('data:')) {
+      const match = base64Image.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,/);
+      if (!match || !ALLOWED_EXTENSIONS.has(match[1].toLowerCase())) {
+        return res.status(400).json({
+          success: false,
+          message: 'Unsupported image format. Allowed: PNG, JPG, WebP, GIF, AVIF.',
+        });
       }
+      extension = ALLOWED_EXTENSIONS.get(match[1].toLowerCase());
+      base64Image = base64Image.replace(/^data:image\/[a-zA-Z0-9+.-]+;base64,/, '');
     }
 
     const buffer = Buffer.from(base64Image, 'base64');
-    const safeName = (filename ? filename.replace(/[^a-zA-Z0-9_-]/g, '_') : 'img') + '_' + Date.now() + '.' + extension;
+    if (buffer.length === 0 || buffer.length > 8 * 1024 * 1024) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid image size (must be between 1 byte and 8MB).',
+      });
+    }
+
+    const baseName = String(filename || 'img')
+      .replace(/\.[^.]+$/, '')
+      .replace(/[^a-zA-Z0-9_-]/g, '_')
+      .slice(0, 50) || 'img';
+    const safeName = `${baseName}_${Date.now()}.${extension}`;
     const path = require('path');
     const fs = require('fs');
     const uploadsDir = path.join(__dirname, '../uploads');
@@ -938,7 +977,11 @@ router.post('/upload-image', verifyAdminToken, async (req, res) => {
     });
   } catch (error) {
     console.error('Image upload error:', error);
-    res.status(500).json({ success: false, message: 'Failed to upload image.', error: error.message });
+    res.status(500).json({
+      success: false,
+      message: 'Failed to upload image.',
+      error: process.env.NODE_ENV === 'production' ? undefined : error.message,
+    });
   }
 });
 

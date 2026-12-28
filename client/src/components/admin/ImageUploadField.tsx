@@ -8,6 +8,9 @@ import {
 } from "react-icons/hi2";
 import { adminService, getAdminToken } from "@/services/admin.service";
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api";
+const API_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, "");
+
 interface ImageUploadFieldProps {
   label?: string;
   value: string;
@@ -47,7 +50,7 @@ const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
 
         try {
           const token = getAdminToken();
-          const res = await fetch("http://localhost:8000/api/admin/upload-image", {
+          const res = await fetch(`${API_BASE_URL}/admin/upload-image`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -63,7 +66,7 @@ const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
           if (data.success && data.url) {
             const finalUrl = data.url.startsWith("http")
               ? data.url
-              : `http://localhost:8000${data.url}`;
+              : `${API_ORIGIN}${data.url}`;
             onChange(finalUrl);
           } else {
             // Fallback direct base64
