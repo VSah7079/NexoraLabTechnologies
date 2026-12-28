@@ -9,30 +9,29 @@ import AppRoutes from "@/routes/AppRoutes";
 import Footer from "@/layouts/Footer/Footer";
 import NetworkBackground from "@/components/common/NetworkBackground";
 import FloatingWhatsApp from "@/components/common/FloatingWhatsApp";
+import AIToolSwitcher from "@/components/common/AIToolSwitcher";
 import { ModalProvider } from "@/context/ModalContext";
 import { SEOProvider } from "@/context/SEOContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Core routes redesigned with the new Architectural Light-First Studio system
-const LIGHT_ROUTES = new Set([
-  "/",
-  "/home",
-  "/about",
-  "/services",
-  "/divisions",
-  "/portfolio",
-  "/projects",
-  "/contact",
-  "/quote",
-  "/request-quote",
+// AI Career Suite routes (rendered inside dedicated studio workspace band + unified top switcher)
+const AI_TOOL_ROUTES = new Set([
+  "/resume-analyzer",
+  "/ats-score",
+  "/resume-builder",
+  "/portfolio-builder",
+  "/skill-gap",
+  "/career-coach",
+  "/salary-prediction",
+  "/interview",
 ]);
 
 function App() {
   const location = useLocation();
   const pathname = location.pathname.replace(/\/+$/, "") || "/";
   const isAdminRoute = pathname.startsWith("/admin");
-  const isLightRoute = LIGHT_ROUTES.has(pathname);
+  const isAiToolRoute = AI_TOOL_ROUTES.has(pathname);
 
   // Smooth Lenis inertial scroll synced with GSAP ScrollTrigger (public pages only)
   useEffect(() => {
@@ -81,13 +80,14 @@ function App() {
   return (
     <SEOProvider>
       <ModalProvider>
-        {isLightRoute ? <NetworkBackground /> : null}
+        {!isAiToolRoute && <NetworkBackground />}
         <Navbar />
+        {isAiToolRoute && <AIToolSwitcher />}
         <main
           className={
-            isLightRoute
-              ? "min-h-screen bg-transparent text-[#0A0F1F]"
-              : "min-h-screen bg-[#070B18] text-slate-100 nx-dark-surface dark"
+            isAiToolRoute
+              ? "min-h-screen bg-[#070B18] text-slate-100 nx-dark-surface dark -mt-16"
+              : "min-h-screen bg-transparent text-[#0A0F1F]"
           }
         >
           <AppRoutes />

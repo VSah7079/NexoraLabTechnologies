@@ -127,8 +127,8 @@ const serviceMenuItems = [
   },
   {
     icon: HiChartBar,
-    title: "Growth & Technical SEO",
-    desc: "Core Web Vitals, search architecture & analytics.",
+    title: "Performance Ads & Marketing",
+    desc: "Google Ads, Meta (IG/FB) Ads, SEO & lead-gen funnels.",
     path: "/services#marketing",
   },
 ];

@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { HiPlus } from "react-icons/hi2";
 import { Reveal } from "@/components/common/MotionPrimitives";
+import { contentService } from "@/services/content.service";
 
-const faqs = [
+const defaultFaqs = [
   {
     q: "How quickly can you start a new project?",
     a: "For most engagements we kick off discovery within 3–5 business days after signing the NDA and scope outline. Your first clickable designs or staging build typically arrive by week two.",
@@ -26,8 +27,35 @@ const faqs = [
   },
 ];
 
+interface CmsFaqItem {
+  title?: string;
+  question?: string;
+  description?: string;
+  answer?: string;
+  isActive?: boolean;
+}
+
 const FAQ: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number>(0);
+  const [faqs, setFaqs] = useState(defaultFaqs);
+
+  useEffect(() => {
+    let active = true;
+    contentService.getContent("faqs").then((items: CmsFaqItem[]) => {
+      if (!active || !items.length) return;
+      const mapped = items
+        .filter((item) => item.isActive !== false && (item.title || item.question) && (item.description || item.answer))
+        .slice(0, 6)
+        .map((item) => ({
+          q: item.question || item.title || "",
+          a: item.answer || item.description || "",
+        }));
+      if (mapped.length >= 3) setFaqs(mapped);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <section className="relative bg-[#F6F8FC] py-20 lg:py-28 border-b border-[#E2E8F0]">

@@ -23,13 +23,15 @@ const phoneRules: Record<string, { min: number; max: number; label: string; plac
 };
 
 const serviceOptions = [
+  "Digital Marketing, Google & Meta Ads",
+  "SEO, Local Maps & Social Media Growth",
+  "Branding, Logo & UI/UX Design",
   "Website / Web App Redesign",
   "Custom Web or SaaS Engineering",
   "Mobile App Development (Flutter / React Native)",
-  "Applied AI & Workflow Automation",
-  "Cloud Infrastructure & DevOps",
-  "Product Design & Design Systems",
-  "Dedicated Engineering Pod",
+  "Applied AI & WhatsApp Automation",
+  "Cloud Infrastructure, DevOps & AMC",
+  "Dedicated Engineering & Growth Pod",
   "Other Custom Project",
 ];
 

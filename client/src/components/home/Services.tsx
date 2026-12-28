@@ -10,13 +10,13 @@ const capabilities = [
     num: "01",
     title: "Custom Web & SaaS Engineering",
     summary:
-      "Production dashboards, customer portals, and multi-tenant SaaS products engineered for speed and reliability.",
+      "Production dashboards, business websites, customer portals, and multi-tenant SaaS products built for speed and scale.",
     timeline: "4–10 weeks",
     deliverables: [
-      "React, Next.js & TypeScript frontends",
+      "React, Next.js & TypeScript web apps",
       "Node.js, Express, Go & Python APIs",
-      "Multi-tenant RBAC, billing & audit logs",
-      "Sub-second Core Web Vitals optimization",
+      "Multi-tenant RBAC, billing & admin CMS",
+      "Sub-second Core Web Vitals speed",
     ],
     stack: ["React 19", "Next.js", "TypeScript", "Node.js", "PostgreSQL"],
     href: "/services#software",
@@ -31,80 +31,112 @@ const capabilities = [
     deliverables: [
       "Flutter & React Native cross-platform builds",
       "Offline caching, push notifications & biometrics",
-      "Real-time maps, live chat & payment gateways",
-      "App Store & Play Store submission support",
+      "Real-time maps, live chat & UPI/card payments",
+      "App Store & Play Store launch support",
     ],
-    stack: ["Flutter", "React Native", "Firebase", "Stripe / Razorpay"],
+    stack: ["Flutter", "React Native", "Firebase", "Razorpay / Stripe"],
     href: "/services#mobile",
   },
   {
     id: "ai",
     num: "03",
-    title: "Applied AI & Workflow Automation",
+    title: "Applied AI & Automation",
     summary:
-      "Practical AI features embedded directly into your product — from document parsing and RAG search to smart assistants.",
+      "Practical AI systems wired into your business — WhatsApp/chat bots, document parsing, RAG search, and workflow automation.",
     timeline: "3–8 weeks",
     deliverables: [
       "Private RAG & semantic vector search",
-      "Automated resume, invoice & document extraction",
-      "Internal AI copilots & support agents",
-      "Evaluation harnesses & cost controls",
+      "Automated resume, invoice & PDF parsing",
+      "Smart WhatsApp / web lead & support agents",
+      "Evaluation guardrails & cost controls",
     ],
-    stack: ["Gemini", "OpenAI", "Python", "pgvector", "LangChain"],
+    stack: ["Gemini", "OpenAI", "Python", "pgvector", "n8n / APIs"],
     href: "/services#ai",
   },
   {
-    id: "design",
+    id: "marketing",
     num: "04",
-    title: "Product Design & Design Systems",
+    title: "Performance Ads & Digital Marketing",
     summary:
-      "High-contrast interfaces, interactive Figma prototypes, and reusable component libraries teams love to ship with.",
+      "ROI-focused Google Ads, Meta (Instagram & Facebook) Ads, YouTube campaigns, and lead-generation funnels built to bring real customers.",
+    timeline: "Monthly / Campaign",
+    deliverables: [
+      "Google Search, Display & YouTube Ads setup",
+      "Meta (Instagram & Facebook) lead & sales ads",
+      "Landing page design & conversion tracking (Pixel/GA4)",
+      "Weekly ROAS, CPL & campaign optimization reports",
+    ],
+    stack: ["Google Ads", "Meta Ads", "GA4", "Tag Manager", "Looker"],
+    href: "/services#marketing",
+  },
+  {
+    id: "seo",
+    num: "05",
+    title: "SEO, Content & Social Media Growth",
+    summary:
+      "Rank higher on Google Search & Maps, grow consistent brand trust on Instagram/LinkedIn/YouTube, and convert organic traffic.",
+    timeline: "Monthly retainer",
+    deliverables: [
+      "Local SEO (Google Business Profile) & Technical SEO",
+      "On-page keyword architecture & content calendars",
+      "Instagram, Facebook, LinkedIn & YouTube management",
+      "Reels scripts, carousels & ad creative direction",
+    ],
+    stack: ["Search Console", "Local SEO", "Reels", "Meta Suite"],
+    href: "/services#seo",
+  },
+  {
+    id: "design",
+    num: "06",
+    title: "UI/UX Design & Brand Identity",
+    summary:
+      "Sharp websites, logos, pitch decks, social ad creatives, and reusable design systems that make your brand look credible on day one.",
     timeline: "2–5 weeks",
     deliverables: [
-      "UX discovery flows & clickable prototypes",
-      "Brand-aligned visual direction & UI kit",
-      "Figma tokens synced to Tailwind CSS",
-      "Conversion audits for existing products",
+      "Logo, color palette & complete brand guidelines",
+      "Figma UI/UX wireframes & clickable prototypes",
+      "High-converting ad banners & campaign creatives",
+      "Design tokens synced cleanly to Tailwind CSS",
     ],
-    stack: ["Figma", "Design Tokens", "Tailwind v4", "Framer Motion"],
+    stack: ["Figma", "Illustrator", "Design Systems", "Motion UI"],
     href: "/services#design",
   },
   {
     id: "cloud",
-    num: "05",
+    num: "07",
     title: "Cloud Infrastructure & DevOps",
     summary:
-      "Predictable deployments, zero-downtime releases, automated backups, and cost-tuned cloud architecture.",
+      "Predictable deployments, zero-downtime releases, automated backups, domain/SSL setup, and hardened API security.",
     timeline: "2–6 weeks",
     deliverables: [
-      "AWS, GCP & Vercel production architecture",
+      "AWS, GCP, Vercel & VPS production setups",
       "Docker containers & GitHub Actions CI/CD",
-      "Monitoring, alerting & uptime hardening",
-      "Database tuning, Redis caching & security audits",
+      "Security hardening, SSL, rate limiting & WAF",
+      "Monitoring, backups & cloud bill optimization",
     ],
-    stack: ["AWS", "Docker", "Kubernetes", "Terraform", "Redis"],
+    stack: ["AWS", "Docker", "Kubernetes", "Nginx", "Redis"],
     href: "/services#cloud",
   },
   {
-    id: "teams",
-    num: "06",
-    title: "Dedicated Engineering Pods",
+    id: "support",
+    num: "08",
+    title: "Dedicated Pods & AMC Support",
     summary:
-      "Embed experienced full-stack engineers, designers, and QA directly into your Slack, Jira, and weekly release cadence.",
+      "Ongoing developers, designers, and marketers embedded with your team for continuous updates, bug fixes, and monthly growth.",
     timeline: "Monthly retainer",
     deliverables: [
-      "Senior engineers onboarded in under 7 days",
-      "Direct standups, PR reviews & sprint ownership",
-      "Flexible scale-up or pause between milestones",
-      "Full documentation & zero lock-in",
+      "Priority bug fixes, uptime & security patches",
+      "New feature sprints & A/B landing page tests",
+      "Direct Slack / WhatsApp support channel",
+      "Monthly performance & growth review calls",
     ],
-    stack: ["Full-Stack Pods", "QA Automation", "Tech Lead Oversight"],
+    stack: ["SLA Support", "Full-Stack Pods", "QA Testing"],
     href: "/quote",
   },
 ];
 
 const Services: React.FC = () => {
-  const [openId, setOpenId] = useState<string>("software");
+  const [openId, setOpenId] = useState<string>("marketing");
 
   return (
     <section className="relative bg-white py-20 lg:py-28 border-b border-[#E2E8F0]">
@@ -117,7 +149,8 @@ const Services: React.FC = () => {
                 02 / Capabilities
               </span>
               <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#0A0F1F] tracking-[-0.035em] leading-[1.08] font-['Space_Grotesk']">
-                End-to-end product engineering under one roof.
+                Build your product, then{" "}
+                <span className="gradient-text">grow it fast.</span>
               </h2>
             </div>
 
@@ -131,12 +164,11 @@ const Services: React.FC = () => {
           </div>
         </Reveal>
 
-        {/* Clean Hairline Interactive Index with Framer Motion layoutId accent */}
         <div className="divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
           {capabilities.map((cap, idx) => {
             const isOpen = openId === cap.id;
             return (
-              <Reveal key={cap.id} delay={idx * 0.04} y={14}>
+              <Reveal key={cap.id} delay={idx * 0.03} y={12}>
                 <div className="relative group">
                   {isOpen && (
                     <motion.span
@@ -152,7 +184,7 @@ const Services: React.FC = () => {
 
                   <button
                     onClick={() => setOpenId(isOpen ? "" : cap.id)}
-                    className={`w-full py-6 sm:py-7 grid grid-cols-12 gap-4 items-center text-left cursor-pointer transition-all ${
+                    className={`w-full py-5 sm:py-6 grid grid-cols-12 gap-4 items-center text-left cursor-pointer transition-all ${
                       isOpen ? "pl-5" : "pl-0 hover:pl-3"
                     }`}
                     aria-expanded={isOpen}
@@ -168,7 +200,7 @@ const Services: React.FC = () => {
                     </span>
 
                     <span
-                      className={`col-span-8 sm:col-span-5 text-xl sm:text-2xl font-bold tracking-[-0.025em] font-['Space_Grotesk'] transition-colors ${
+                      className={`col-span-8 sm:col-span-5 text-lg sm:text-2xl font-bold tracking-[-0.025em] font-['Space_Grotesk'] transition-colors ${
                         isOpen
                           ? "text-[#0052FF]"
                           : "text-[#0A0F1F] group-hover:text-[#0052FF]"
@@ -206,10 +238,10 @@ const Services: React.FC = () => {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
                       >
-                        <div className="pb-8 pt-1 pl-5 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+                        <div className="pb-7 pt-1 pl-5 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
                           <div className="lg:col-start-2 lg:col-span-5 space-y-4">
                             <p className="text-sm sm:text-[15px] text-[#475569] leading-relaxed">
                               {cap.summary}

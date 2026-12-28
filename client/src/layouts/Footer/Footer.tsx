@@ -65,7 +65,7 @@ const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="relative overflow-hidden bg-[#070B18] text-slate-300">
+    <footer className="relative overflow-hidden bg-[#F2F6FC] text-[#334155] border-t border-[#DCE5F5]">
       {/* Brand-logo gradient hairline */}
       <div
         className="h-[3px] w-full"
@@ -77,7 +77,7 @@ const Footer: React.FC = () => {
 
       {/* Subtle architectural pixel accent top-right (echoing logo mark) */}
       <div
-        className="pointer-events-none absolute top-10 right-8 hidden lg:grid grid-cols-5 gap-2 opacity-25"
+        className="pointer-events-none absolute top-10 right-8 hidden lg:grid grid-cols-5 gap-2 opacity-30"
         aria-hidden="true"
       >
         {[
@@ -99,12 +99,12 @@ const Footer: React.FC = () => {
 
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 pt-16 pb-10">
         {/* Top brand statement strip */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-white/[0.08]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-[#DCE5F5]">
           <div className="max-w-xl">
-            <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#38C9FF] mb-3">
+            <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-[#0052FF] mb-3">
               Ready to ship?
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-[-0.03em] leading-[1.1] font-['Space_Grotesk']">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#0A0F1F] tracking-[-0.03em] leading-[1.1] font-['Space_Grotesk']">
               Let&apos;s build something durable, fast, and unmistakably yours.
             </h2>
           </div>
@@ -112,26 +112,26 @@ const Footer: React.FC = () => {
           <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={openQuoteModal}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#0052FF] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#1966FF] cursor-pointer"
+              className="nx-btn-primary px-6 py-3"
             >
               <span>Start a Project</span>
               <HiArrowUpRight className="text-sm" />
             </button>
             <button
               onClick={openBrochureModal}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/[0.15] bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-white/[0.09] cursor-pointer"
+              className="nx-btn-secondary px-5 py-3"
             >
-              <HiDocumentArrowDown className="text-base text-[#38C9FF]" />
+              <HiDocumentArrowDown className="text-base text-[#0052FF]" />
               <span>Agency Deck</span>
             </button>
           </div>
         </div>
 
         {/* Link Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 py-12 border-b border-white/[0.08]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 py-12 border-b border-[#DCE5F5]">
           <div className="lg:col-span-4 space-y-5">
-            <Logo variant="dark" size="lg" />
-            <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
+            <Logo variant="light" size="lg" />
+            <p className="text-sm text-[#475569] leading-relaxed max-w-sm">
               Independent software engineering &amp; AI product studio helping
               founders and enterprises design, build, and scale modern digital
               products.
@@ -140,20 +140,20 @@ const Footer: React.FC = () => {
             <div className="space-y-2.5 text-sm">
               <a
                 href="mailto:nexoralabtechnologies@gmail.com"
-                className="flex items-center gap-2.5 text-slate-300 hover:text-white transition-colors"
+                className="flex items-center gap-2.5 text-[#0A0F1F] font-medium hover:text-[#0052FF] transition-colors"
               >
-                <HiEnvelope className="text-[#38C9FF] shrink-0" />
+                <HiEnvelope className="text-[#0052FF] shrink-0" />
                 <span>nexoralabtechnologies@gmail.com</span>
               </a>
               <a
                 href="tel:+917079884369"
-                className="flex items-center gap-2.5 text-slate-300 hover:text-white transition-colors"
+                className="flex items-center gap-2.5 text-[#0A0F1F] font-medium hover:text-[#0052FF] transition-colors"
               >
-                <HiPhone className="text-[#38C9FF] shrink-0" />
+                <HiPhone className="text-[#0052FF] shrink-0" />
                 <span>+91 70798 84369</span>
               </a>
-              <div className="flex items-center gap-2.5 text-slate-400">
-                <HiMapPin className="text-[#38C9FF] shrink-0" />
+              <div className="flex items-center gap-2.5 text-[#475569]">
+                <HiMapPin className="text-[#0052FF] shrink-0" />
                 <span>Siwan, Bihar 841226, India • Serving Globally</span>
               </div>
             </div>
@@ -166,7 +166,7 @@ const Footer: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.1] bg-white/[0.03] text-slate-400 transition-colors hover:border-[#00B8FF]/50 hover:text-white text-xs"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#CBD5E1] bg-white text-[#334155] transition-colors hover:border-[#0052FF] hover:text-[#0052FF] text-xs"
                 >
                   {s.icon}
                 </a>
@@ -175,7 +175,7 @@ const Footer: React.FC = () => {
           </div>
 
           <div className="lg:col-span-3">
-            <h4 className="text-[11px] font-mono uppercase tracking-[0.14em] text-slate-400 mb-4">
+            <h4 className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#0A0F1F] mb-4">
               Capabilities
             </h4>
             <ul className="space-y-2.5 text-sm">
@@ -183,7 +183,7 @@ const Footer: React.FC = () => {
                 <li key={item.name}>
                   <Link
                     to={item.path}
-                    className="text-slate-300 hover:text-white transition-colors"
+                    className="text-[#475569] hover:text-[#0052FF] font-medium transition-colors"
                   >
                     {item.name}
                   </Link>
@@ -193,7 +193,7 @@ const Footer: React.FC = () => {
           </div>
 
           <div className="lg:col-span-2">
-            <h4 className="text-[11px] font-mono uppercase tracking-[0.14em] text-slate-400 mb-4">
+            <h4 className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#0A0F1F] mb-4">
               Studio
             </h4>
             <ul className="space-y-2.5 text-sm">
@@ -201,7 +201,7 @@ const Footer: React.FC = () => {
                 <li key={item.name}>
                   <Link
                     to={item.path}
-                    className="text-slate-300 hover:text-white transition-colors"
+                    className="text-[#475569] hover:text-[#0052FF] font-medium transition-colors"
                   >
                     {item.name}
                   </Link>
@@ -211,7 +211,7 @@ const Footer: React.FC = () => {
           </div>
 
           <div className="lg:col-span-3">
-            <h4 className="text-[11px] font-mono uppercase tracking-[0.14em] text-slate-400 mb-4">
+            <h4 className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#0A0F1F] mb-4">
               Connect &amp; Tools
             </h4>
             <ul className="space-y-2.5 text-sm">
@@ -219,7 +219,7 @@ const Footer: React.FC = () => {
                 <li key={item.name}>
                   <Link
                     to={item.path}
-                    className="text-slate-300 hover:text-white transition-colors"
+                    className="text-[#475569] hover:text-[#0052FF] font-medium transition-colors"
                   >
                     {item.name}
                   </Link>
@@ -230,31 +230,31 @@ const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#64748B]">
           <p>
             © {new Date().getFullYear()}{" "}
-            <span className="text-slate-300 font-medium">
+            <span className="text-[#0A0F1F] font-semibold">
               NexoraLab Technologies
             </span>
             . Engineered with precision.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-5">
-            <Link to="/privacy-policy" className="hover:text-white transition-colors">
+            <Link to="/privacy-policy" className="hover:text-[#0052FF] font-medium transition-colors">
               Privacy
             </Link>
-            <Link to="/terms-of-service" className="hover:text-white transition-colors">
+            <Link to="/terms-of-service" className="hover:text-[#0052FF] font-medium transition-colors">
               Terms
             </Link>
-            <Link to="/refund-policy" className="hover:text-white transition-colors">
+            <Link to="/refund-policy" className="hover:text-[#0052FF] font-medium transition-colors">
               Refunds
             </Link>
-            <Link to="/admin" className="hover:text-[#38C9FF] transition-colors">
+            <Link to="/admin" className="hover:text-[#0052FF] font-medium transition-colors">
               Admin
             </Link>
             <button
               onClick={scrollToTop}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.12] bg-white/[0.04] text-slate-300 hover:border-white/30 hover:text-white transition-colors cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#CBD5E1] bg-white text-[#0A0F1F] hover:border-[#0052FF] hover:text-[#0052FF] transition-colors cursor-pointer"
               aria-label="Scroll to top"
             >
               <HiArrowUp size={14} />

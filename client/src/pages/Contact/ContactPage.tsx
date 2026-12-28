@@ -12,11 +12,14 @@ import SEO from "@/components/common/SEO";
 import { formsService } from "@/services/forms.service";
 
 const serviceOptions = [
+  "Digital Marketing, Google & Meta Ads",
+  "SEO, Local Maps & Social Media Growth",
+  "Branding, Logo & Ad Creatives",
   "Website / Web App Redesign",
   "Custom Web or SaaS Platform",
   "Mobile App (Flutter / React Native)",
-  "Applied AI & Automation",
-  "Cloud, DevOps & APIs",
+  "Applied AI & WhatsApp Automation",
+  "Cloud, DevOps & AMC Support",
   "Dedicated Engineering Pod",
 ];
 

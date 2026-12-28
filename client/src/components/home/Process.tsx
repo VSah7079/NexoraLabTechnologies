@@ -12,6 +12,7 @@ const steps = [
     title: "Discover & Scope",
     desc: "We align on business goals, core user journeys, technical risks, and a crisp milestone plan with realistic cost and timeline.",
     output: "PRD, Architecture Spec & Fixed Estimate",
+    accent: "#00B8FF",
   },
   {
     phase: "02",
@@ -19,6 +20,7 @@ const steps = [
     title: "Design & Prototype",
     desc: "Interactive Figma flows, component systems, and visual polish tested early — so you validate the exact experience before coding begins.",
     output: "Clickable Prototype & UI System",
+    accent: "#0052FF",
   },
   {
     phase: "03",
@@ -26,6 +28,7 @@ const steps = [
     title: "Build & Ship Weekly",
     desc: "Clean, reviewed sprints delivered to a live staging link every Friday. Zero black boxes, zero last-minute surprises.",
     output: "Live Staging Builds & Clean Git Repo",
+    accent: "#3B47FF",
   },
   {
     phase: "04",
@@ -33,6 +36,7 @@ const steps = [
     title: "Harden & Scale",
     desc: "Performance tuning, monitoring, security checks, and full handover — or stay on with a dedicated pod for continuous iteration.",
     output: "Production Deploy, Docs & SLA Support",
+    accent: "#5B2EFF",
   },
 ];
 
@@ -41,7 +45,6 @@ const Process: React.FC = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Scrubbed brand-ribbon progress track drawing left -> right
       gsap.fromTo(
         ".process-progress-line",
         { scaleX: 0 },
@@ -57,11 +60,10 @@ const Process: React.FC = () => {
         }
       );
 
-      // Staggered phase card rise
       gsap.from(".process-card", {
-        y: 34,
+        y: 30,
         opacity: 0,
-        duration: 0.7,
+        duration: 0.65,
         stagger: 0.1,
         ease: "power3.out",
         scrollTrigger: {
@@ -78,14 +80,14 @@ const Process: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#070B18] py-20 lg:py-28 text-white"
+      className="relative overflow-hidden bg-[#EEF4FF] py-20 lg:py-28 border-y border-[#D8E4FA] text-[#0A0F1F]"
     >
-      <div className="absolute inset-0 nx-grid-dark opacity-45 pointer-events-none" />
+      <div className="absolute inset-0 nx-grid-light opacity-65 pointer-events-none" />
       <div
-        className="nx-aurora-orb -top-24 left-1/3 h-[340px] w-[520px] opacity-[0.16]"
+        className="nx-aurora-orb -top-28 right-1/4 h-[340px] w-[500px] opacity-[0.16]"
         style={{
           background:
-            "radial-gradient(circle, #0052FF 0%, #5B2EFF 50%, transparent 75%)",
+            "radial-gradient(circle, #00B8FF 0%, #0052FF 48%, #5B2EFF 80%, transparent 100%)",
         }}
       />
 
@@ -93,16 +95,17 @@ const Process: React.FC = () => {
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
             <div className="max-w-2xl space-y-4">
-              <span className="nx-eyebrow-dark">
-                <span className="h-2 w-2 rounded-[2px] bg-[#00B8FF]" />
+              <span className="nx-eyebrow">
+                <span className="h-2 w-2 rounded-[2px] bg-[#0052FF]" />
                 03 / Delivery Model
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-[-0.035em] leading-[1.08] font-['Space_Grotesk']">
-                Predictable execution from sketch to production.
+              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#0A0F1F] tracking-[-0.035em] leading-[1.08] font-['Space_Grotesk']">
+                Predictable execution from sketch to{" "}
+                <span className="gradient-text">production.</span>
               </h2>
             </div>
 
-            <p className="text-sm sm:text-[15px] text-slate-400 max-w-md leading-relaxed">
+            <p className="text-sm sm:text-[15px] text-[#334155] max-w-md leading-relaxed">
               Every engagement runs in transparent weekly cycles with direct
               access to engineers, clear deliverables, and live demos you can
               click through.
@@ -110,8 +113,8 @@ const Process: React.FC = () => {
           </div>
         </Reveal>
 
-        {/* Scroll-Scrubbed Ribbon Gradient Track */}
-        <div className="hidden lg:block h-[3px] w-full rounded-full bg-white/[0.08] overflow-hidden mb-10">
+        {/* Scroll-Scrubbed Brand Ribbon Progress Track */}
+        <div className="hidden lg:block h-[4px] w-full rounded-full bg-[#D8E4FA] overflow-hidden mb-10">
           <div
             className="process-progress-line h-full w-full origin-left rounded-full"
             style={{
@@ -125,33 +128,35 @@ const Process: React.FC = () => {
           {steps.map((s) => (
             <SpotlightCard
               key={s.phase}
-              dark
-              className="process-card flex flex-col justify-between rounded-2xl border border-white/[0.1] bg-white/[0.035] p-6 backdrop-blur-sm transition-colors hover:border-[#00B8FF]/45"
+              className="process-card flex flex-col justify-between rounded-2xl border border-[#D8E4FA] bg-white p-6 shadow-[0_12px_32px_-20px_rgba(0,82,255,0.18)] transition-all duration-300 hover:border-[#0052FF]/45 hover:-translate-y-1"
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <span className="text-xs font-mono font-semibold text-[#38C9FF]">
+                  <span
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-xs font-mono font-bold text-white shadow-sm"
+                    style={{ backgroundColor: s.accent }}
+                  >
                     {s.phase}
                   </span>
-                  <span className="rounded-md border border-white/[0.12] bg-white/[0.04] px-2.5 py-1 text-[10.5px] font-mono text-slate-300">
+                  <span className="rounded-md border border-[#E2E8F0] bg-[#F6F8FC] px-2.5 py-1 text-[10.5px] font-mono font-semibold text-[#334155]">
                     {s.duration}
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold text-white tracking-[-0.02em] font-['Space_Grotesk']">
+                <h3 className="text-xl font-bold text-[#0A0F1F] tracking-[-0.02em] font-['Space_Grotesk']">
                   {s.title}
                 </h3>
 
-                <p className="mt-3 text-sm text-slate-400 leading-relaxed">
+                <p className="mt-3 text-sm text-[#475569] leading-relaxed">
                   {s.desc}
                 </p>
               </div>
 
-              <div className="mt-7 pt-4 border-t border-white/[0.08]">
-                <span className="block text-[10px] font-mono uppercase tracking-[0.12em] text-slate-500">
+              <div className="mt-7 pt-4 border-t border-[#EEF2F6]">
+                <span className="block text-[10px] font-mono font-semibold uppercase tracking-[0.12em] text-[#0052FF]">
                   Deliverable
                 </span>
-                <span className="mt-1 block text-xs font-semibold text-slate-200">
+                <span className="mt-1 block text-xs font-semibold text-[#0A0F1F]">
                   {s.output}
                 </span>
               </div>

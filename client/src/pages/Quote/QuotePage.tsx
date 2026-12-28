@@ -1,15 +1,34 @@
-import React, { useState } from "react";
-import { HiArrowRight, HiCheckCircle, HiShieldCheck } from "react-icons/hi2";
+import React, { useMemo, useState } from "react";
+import { HiArrowRight, HiCheckCircle, HiShieldCheck, HiCalculator } from "react-icons/hi2";
 import SEO from "@/components/common/SEO";
 import { formsService } from "@/services/forms.service";
 
+const projectTypes = [
+  { id: "redesign", label: "Website / UI Redesign", minL: 0.6, maxL: 1.5, weeks: "2–4 weeks" },
+  { id: "saas", label: "Custom Web / SaaS App", minL: 2.0, maxL: 6.0, weeks: "5–10 weeks" },
+  { id: "mobile", label: "Mobile App (iOS & Android)", minL: 2.5, maxL: 7.0, weeks: "6–12 weeks" },
+  { id: "ai", label: "AI Feature / Automation", minL: 1.5, maxL: 4.5, weeks: "3–8 weeks" },
+  { id: "ads", label: "Digital Marketing & Ads", minL: 0.25, maxL: 1.0, weeks: "Monthly retainer" },
+];
+
+const addOns = [
+  { id: "design", label: "Branding / Figma System", addL: 0.5 },
+  { id: "admin", label: "Admin CMS Dashboard", addL: 0.7 },
+  { id: "seo", label: "SEO & Social Media Setup", addL: 0.35 },
+  { id: "payments", label: "Payments / Subscriptions", addL: 0.4 },
+  { id: "cloud", label: "Cloud CI/CD & Hardening", addL: 0.4 },
+];
+
 const serviceOptions = [
+  "Digital Marketing, Google & Meta Ads",
+  "SEO, Local Maps & Social Media Growth",
+  "Branding, Logo & Ad Creatives",
   "Website / Web App Redesign",
   "Custom Web or SaaS Platform",
   "Mobile App (iOS & Android)",
-  "Applied AI & Automation",
-  "Cloud, DevOps & APIs",
-  "Dedicated Engineering Pod",
+  "Applied AI & WhatsApp Automation",
+  "Cloud, DevOps & AMC Support",
+  "Dedicated Engineering & Growth Pod",
 ];
 
 const budgetOptions = [
@@ -29,6 +48,27 @@ const timelineOptions = [
 ];
 
 const QuotePage: React.FC = () => {
+  const [selectedType, setSelectedType] = useState("redesign");
+  const [selectedAddOns, setSelectedAddOns] = useState<string[]>(["design"]);
+
+  const estimate = useMemo(() => {
+    const base = projectTypes.find((p) => p.id === selectedType) || projectTypes[0];
+    const extra = selectedAddOns.reduce((sum, id) => {
+      const found = addOns.find((a) => a.id === id);
+      return sum + (found ? found.addL : 0);
+    }, 0);
+    return {
+      range: `₹${(base.minL + extra).toFixed(1)}L – ₹${(base.maxL + extra).toFixed(1)}L`,
+      weeks: base.weeks,
+    };
+  }, [selectedType, selectedAddOns]);
+
+  const toggleAddOn = (id: string) => {
+    setSelectedAddOns((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -75,6 +115,8 @@ const QuotePage: React.FC = () => {
         name: formData.name.trim(),
         email: formData.email.trim(),
         phone: formData.phone.trim(),
+        budget: formData.budget || estimate.range,
+        message: `${formData.message}\n\n[Estimator: ${selectedType}, Add-ons: ${selectedAddOns.join(", ") || "none"}, Est: ${estimate.range}]`.trim(),
       });
       setIsSuccess(true);
     } finally {
@@ -88,25 +130,106 @@ const QuotePage: React.FC = () => {
   return (
     <div className="pt-28 sm:pt-32 pb-20">
       <SEO
-        title="Request a Project Quote — NexoraLab Technologies"
-        description="Get a tailored scope outline, architecture recommendation, timeline, and transparent cost estimate within 24 hours."
+        title="Project Cost Estimator & Quote — NexoraLab Technologies"
+        description="Estimate timeline and cost range interactively, then request a tailored proposal within 24 hours."
       />
 
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 space-y-14">
+        {/* Interactive Cost & Timeline Estimator */}
+        <div className="rounded-3xl border border-[#E2E8F0] bg-[#070B18] p-7 sm:p-10 text-white relative overflow-hidden">
+          <div className="pointer-events-none absolute inset-0 nx-grid-dark opacity-35" />
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8 space-y-6">
+              <div>
+                <span className="nx-eyebrow-dark">
+                  <HiCalculator className="text-sm" />
+                  Quick Cost &amp; Timeline Estimator
+                </span>
+                <h1 className="mt-2 text-3xl sm:text-4xl font-bold tracking-[-0.03em] font-['Space_Grotesk']">
+                  Get a rough ballpark before you submit.
+                </h1>
+              </div>
+
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-[0.12em] text-slate-400 mb-2.5">
+                  1. Project Type
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {projectTypes.map((p) => (
+                    <button
+                      type="button"
+                      key={p.id}
+                      onClick={() => setSelectedType(p.id)}
+                      className={`rounded-xl px-4 py-2.5 text-xs font-semibold border transition cursor-pointer ${
+                        selectedType === p.id
+                          ? "border-[#00B8FF] bg-[#0052FF] text-white"
+                          : "border-white/15 bg-white/[0.04] text-slate-300 hover:border-white/35"
+                      }`}
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-[0.12em] text-slate-400 mb-2.5">
+                  2. Optional Modules
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {addOns.map((a) => {
+                    const active = selectedAddOns.includes(a.id);
+                    return (
+                      <button
+                        type="button"
+                        key={a.id}
+                        onClick={() => toggleAddOn(a.id)}
+                        className={`rounded-lg px-3.5 py-2 text-xs font-medium border transition cursor-pointer ${
+                          active
+                            ? "border-[#38C9FF]/70 bg-[#00B8FF]/15 text-[#7DE0FF]"
+                            : "border-white/12 bg-white/[0.03] text-slate-400 hover:text-white"
+                        }`}
+                      >
+                        {active ? "✓ " : "+ "}
+                        {a.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-4 rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur-md p-6 space-y-3">
+              <span className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#38C9FF]">
+                Indicative Range
+              </span>
+              <div className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white font-['Space_Grotesk']">
+                {estimate.range}
+              </div>
+              <p className="text-xs text-slate-300">
+                Estimated timeline: <strong className="text-white">{estimate.weeks}</strong>
+              </p>
+              <p className="text-[11px] text-slate-400 pt-2 border-t border-white/10">
+                Final fixed quote depends on exact scope &amp; integrations — submit
+                below for a 24-hour breakdown.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Proposal Form */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5 space-y-6">
             <span className="nx-eyebrow">
               <span className="h-2 w-2 rounded-[2px] bg-[#00B8FF]" />
               Free Proposal
             </span>
-            <h1 className="text-4xl sm:text-5xl font-bold text-[#0A0F1F] tracking-[-0.04em] leading-[1.06] font-['Space_Grotesk']">
-              Get a clear estimate in{" "}
-              <span className="gradient-text">24 hours.</span>
-            </h1>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#0A0F1F] tracking-[-0.035em] leading-[1.08] font-['Space_Grotesk']">
+              Lock in your exact milestone plan.
+            </h2>
             <p className="text-base text-[#475569] leading-relaxed">
               No vague ballpark numbers. Tell us what you need and we&apos;ll
-              reply with milestone phases, suggested stack, and realistic
-              pricing.
+              reply with milestone phases, suggested stack, and realistic pricing.
             </p>
 
             <div className="rounded-2xl border border-[#E2E8F0] bg-[#F6F8FC] p-6 space-y-3 text-sm">
@@ -170,9 +293,7 @@ const QuotePage: React.FC = () => {
                         placeholder="Your name"
                         className={inputClass}
                       />
-                      {errors.name && (
-                        <p className="mt-1 text-xs text-red-600">{errors.name}</p>
-                      )}
+                      {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name}</p>}
                     </div>
                     <div>
                       <label className="block text-xs font-semibold text-[#0A0F1F] mb-1.5">
@@ -186,9 +307,7 @@ const QuotePage: React.FC = () => {
                         placeholder="you@company.com"
                         className={inputClass}
                       />
-                      {errors.email && (
-                        <p className="mt-1 text-xs text-red-600">{errors.email}</p>
-                      )}
+                      {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
                     </div>
                   </div>
 
@@ -204,9 +323,7 @@ const QuotePage: React.FC = () => {
                         placeholder="+91 98765 43210"
                         className={inputClass}
                       />
-                      {errors.phone && (
-                        <p className="mt-1 text-xs text-red-600">{errors.phone}</p>
-                      )}
+                      {errors.phone && <p className="mt-1 text-xs text-red-600">{errors.phone}</p>}
                     </div>
                     <div>
                       <label className="block text-xs font-semibold text-[#0A0F1F] mb-1.5">
@@ -223,7 +340,7 @@ const QuotePage: React.FC = () => {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div className="sm:col-span-1">
+                    <div>
                       <label className="block text-xs font-semibold text-[#0A0F1F] mb-1.5">
                         Service *
                       </label>
@@ -240,11 +357,7 @@ const QuotePage: React.FC = () => {
                           </option>
                         ))}
                       </select>
-                      {errors.service && (
-                        <p className="mt-1 text-xs text-red-600">
-                          {errors.service}
-                        </p>
-                      )}
+                      {errors.service && <p className="mt-1 text-xs text-red-600">{errors.service}</p>}
                     </div>
 
                     <div>
@@ -257,7 +370,7 @@ const QuotePage: React.FC = () => {
                         onChange={handleChange}
                         className={inputClass}
                       >
-                        <option value="">Select</option>
+                        <option value="">Use {estimate.range}</option>
                         {budgetOptions.map((b) => (
                           <option key={b} value={b}>
                             {b}
@@ -304,9 +417,7 @@ const QuotePage: React.FC = () => {
                     disabled={isSubmitting}
                     className="nx-btn-primary w-full py-3.5 text-[14.5px] disabled:opacity-60"
                   >
-                    <span>
-                      {isSubmitting ? "Submitting..." : "Get Free Project Estimate"}
-                    </span>
+                    <span>{isSubmitting ? "Submitting..." : "Get Free Project Estimate"}</span>
                     <HiArrowRight className="text-base" />
                   </button>
                 </form>

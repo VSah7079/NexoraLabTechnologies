@@ -134,9 +134,9 @@ const Hero: React.FC = () => {
             </h1>
 
             <p className="hero-sub text-base sm:text-[17.5px] text-[#475569] leading-[1.65] max-w-xl">
-              NexoraLab Technologies partners with ambitious startups and
-              growing businesses to design, engineer, and launch custom web
-              platforms, mobile apps, cloud backends, and practical AI systems.
+              NexoraLab Technologies builds custom web platforms, mobile apps,
+              and AI automation — and drives real revenue with Google &amp; Meta
+              Ads, SEO, branding, and social media growth.
             </p>
 
             <div className="hero-cta flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
