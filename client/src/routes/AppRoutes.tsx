@@ -66,6 +66,7 @@ const AdminCareersCMS = lazy(() => import("../pages/Admin/AdminCareersCMS"));
 const AdminResourcesCMS = lazy(() => import("../pages/Admin/AdminResourcesCMS"));
 const AdminSeoCMS = lazy(() => import("../pages/Admin/AdminSeoCMS"));
 const AdminSettings = lazy(() => import("../pages/Admin/AdminSettings"));
+const AdminVisitors = lazy(() => import("../pages/Admin/AdminVisitors"));
 
 const RouteLoader = () => (
   <div className="flex min-h-[60vh] items-center justify-center bg-transparent pt-24">
@@ -236,6 +237,7 @@ const AppRoutes: React.FC = () => {
         <Route path="/admin/testimonials" element={<AdminTestimonialsCMS />} />
         <Route path="/admin/faqs" element={<AdminFaqCMS />} />
         <Route path="/admin/seo" element={<AdminSeoCMS />} />
+        <Route path="/admin/visitors" element={<AdminVisitors />} />
         <Route path="/admin/settings" element={<AdminSettings />} />
 
         {/* 404 */}

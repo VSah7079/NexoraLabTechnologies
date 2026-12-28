@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:8000/api';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api';
 
 const ADMIN_TOKEN_KEY = 'nexoralab_admin_token';
 const ADMIN_USER_KEY = 'nexoralab_admin_user';
@@ -173,6 +173,14 @@ export const adminService = {
     adminFetch('/admin/seo/generate-ai', {
       method: 'POST',
       body: JSON.stringify(payload),
+    }),
+
+  // Visitor Analytics
+  getVisitorAnalytics: () => adminFetch('/admin/analytics/visitors'),
+
+  clearVisitorAnalytics: () =>
+    adminFetch('/admin/analytics/visitors', {
+      method: 'DELETE',
     }),
 
   // Export CSV download URL

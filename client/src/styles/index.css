@@ -353,3 +353,141 @@
     animation: none !important;
   }
 }
+
+/* =====================================================================
+   Light Studio Theme Harmonizer for Inner Admin CMS Pages
+   Transforms legacy dark Tailwind classes inside AdminLayout into the
+   exact crisp white / #F6F8FC / #E2E8F0 / #0052FF website design system.
+   ===================================================================== */
+.nx-admin-light {
+  color: #0a0f1f;
+}
+
+/* Dark cards & containers -> crisp white / porcelain */
+.nx-admin-light [class*="bg-[#060c1c]"],
+.nx-admin-light [class*="bg-[#040814]"],
+.nx-admin-light [class*="bg-[#050a18]"],
+.nx-admin-light [class*="bg-[#060b18]"],
+.nx-admin-light [class*="bg-[#02050e]"],
+.nx-admin-light [class*="bg-[#111]"],
+.nx-admin-light [class*="bg-[#181d28]"],
+.nx-admin-light [class*="bg-[#1e2330]"],
+.nx-admin-light [class*="bg-[#202124]"] {
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(10, 15, 31, 0.03), 0 8px 24px -16px rgba(10, 15, 31, 0.08);
+}
+
+.nx-admin-light [class*="bg-white/[0.02]"],
+.nx-admin-light [class*="bg-white/[0.03]"],
+.nx-admin-light [class*="bg-white/[0.04]"],
+.nx-admin-light [class*="bg-white/5"],
+.nx-admin-light [class*="bg-black/40"],
+.nx-admin-light [class*="bg-black/50"],
+.nx-admin-light [class*="bg-black/60"] {
+  background-color: #f6f8fc !important;
+}
+
+.nx-admin-light [class*="bg-white/10"],
+.nx-admin-light [class*="bg-white/15"],
+.nx-admin-light [class*="bg-white/20"] {
+  background-color: #eef2f9 !important;
+}
+
+/* Borders -> crisp architectural hairlines */
+.nx-admin-light [class*="border-white/"] {
+  border-color: #e2e8f0 !important;
+}
+
+/* Form controls */
+.nx-admin-light input,
+.nx-admin-light textarea,
+.nx-admin-light select {
+  background-color: #ffffff !important;
+  color: #0a0f1f !important;
+  border-color: #cbd5e1 !important;
+}
+
+.nx-admin-light input::placeholder,
+.nx-admin-light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.nx-admin-light option {
+  background-color: #ffffff !important;
+  color: #0a0f1f !important;
+}
+
+/* Typography contrast */
+.nx-admin-light .text-white,
+.nx-admin-light .text-slate-100,
+.nx-admin-light .text-slate-200 {
+  color: #0a0f1f !important;
+}
+
+.nx-admin-light .text-slate-300,
+.nx-admin-light .text-slate-400 {
+  color: #475569 !important;
+}
+
+.nx-admin-light .text-slate-500 {
+  color: #64748b !important;
+}
+
+/* Accent text readability on white surfaces */
+.nx-admin-light .text-cyan-300,
+.nx-admin-light .text-cyan-400,
+.nx-admin-light .text-cyan-200 {
+  color: #0052ff !important;
+}
+
+.nx-admin-light .text-emerald-300,
+.nx-admin-light .text-emerald-400 {
+  color: #047857 !important;
+}
+
+.nx-admin-light .text-amber-300,
+.nx-admin-light .text-amber-400 {
+  color: #b45309 !important;
+}
+
+.nx-admin-light .text-red-300,
+.nx-admin-light .text-red-400,
+.nx-admin-light .text-rose-300,
+.nx-admin-light .text-rose-400 {
+  color: #b91c1c !important;
+}
+
+.nx-admin-light .text-violet-300,
+.nx-admin-light .text-violet-400 {
+  color: #5b2eff !important;
+}
+
+/* Preserve white text inside intentional solid-color buttons & badges */
+.nx-admin-light [class*="from-cyan-500"],
+.nx-admin-light [class*="bg-cyan-500"]:not([class*="bg-cyan-500/"]),
+.nx-admin-light [class*="bg-blue-500"]:not([class*="bg-blue-500/"]),
+.nx-admin-light [class*="bg-blue-600"]:not([class*="bg-blue-600/"]),
+.nx-admin-light [class*="bg-emerald-500"]:not([class*="bg-emerald-500/"]),
+.nx-admin-light [class*="bg-emerald-600"]:not([class*="bg-emerald-600/"]),
+.nx-admin-light [class*="bg-red-500"]:not([class*="bg-red-500/"]),
+.nx-admin-light [class*="bg-red-600"]:not([class*="bg-red-600/"]),
+.nx-admin-light [class*="bg-[#0052FF]"]:not([class*="bg-[#0052FF]/"]),
+.nx-admin-light [class*="bg-[#0066FF]"]:not([class*="bg-[#0066FF]/"]),
+.nx-admin-light [class*="bg-[#7C3AED]"]:not([class*="bg-[#7C3AED]/"]),
+.nx-admin-light [class*="bg-gradient-to-r"].text-white {
+  color: #ffffff !important;
+}
+
+.nx-admin-light [class*="from-cyan-500"] *,
+.nx-admin-light [class*="bg-blue-600"]:not([class*="bg-blue-600/"]) *,
+.nx-admin-light [class*="bg-emerald-600"]:not([class*="bg-emerald-600/"]) *,
+.nx-admin-light [class*="bg-red-600"]:not([class*="bg-red-600/"]) *,
+.nx-admin-light [class*="bg-[#0052FF]"]:not([class*="bg-[#0052FF]/"]) * {
+  color: #ffffff !important;
+}
+
+/* Modal overlay backdrop stays properly dim */
+.nx-admin-light .fixed[class*="bg-black/"] {
+  background-color: rgba(10, 15, 31, 0.5) !important;
+  backdrop-filter: blur(6px);
+}

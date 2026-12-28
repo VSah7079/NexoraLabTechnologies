@@ -942,4 +942,38 @@ router.post('/upload-image', verifyAdminToken, async (req, res) => {
   }
 });
 
+const Visitor = require('../models/Visitor');
+const { buildAnalyticsReport } = require('./analytics');
+
+// Visitor Analytics (Country, State, City, Device, Browser, OS, Pages, Live)
+router.get('/analytics/visitors', verifyAdminToken, async (req, res) => {
+  try {
+    let visitors = [];
+    if (isMongoConnected()) {
+      visitors = await Visitor.find().sort({ lastSeenAt: -1 }).limit(2000).lean();
+    } else {
+      visitors = readDiskData('visitors') || [];
+    }
+    const report = buildAnalyticsReport(visitors);
+    res.json({ success: true, ...report });
+  } catch (error) {
+    console.error('Visitor analytics error:', error);
+    res.status(500).json({ success: false, message: 'Failed to load visitor analytics.' });
+  }
+});
+
+router.delete('/analytics/visitors', verifyAdminToken, async (req, res) => {
+  try {
+    if (isMongoConnected()) {
+      await Visitor.deleteMany({});
+    } else {
+      writeDiskData('visitors', []);
+    }
+    res.json({ success: true, message: 'Visitor logs cleared.' });
+  } catch (error) {
+    console.error('Clear visitor analytics error:', error);
+    res.status(500).json({ success: false, message: 'Failed to clear visitor logs.' });
+  }
+});
+
 module.exports = router;

@@ -4,35 +4,66 @@ import {
   HiChatBubbleLeftRight,
   HiEnvelope,
   HiCalendarDays,
-  HiDocumentArrowDown,
-  HiBriefcase,
   HiCommandLine,
   HiDevicePhoneMobile,
   HiPaintBrush,
   HiDocumentText,
   HiChatBubbleBottomCenterText,
   HiQuestionMarkCircle,
-  HiArrowTrendingUp,
   HiArrowPath,
   HiArrowTopRightOnSquare,
   HiSparkles,
-  HiClock,
-  HiPlus,
-  HiShieldCheck,
   HiPhone,
   HiGlobeAlt,
+  HiExclamationTriangle,
 } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa6";
 import AdminLayout from "./AdminLayout";
 import { adminService } from "@/services/admin.service";
 
+interface DashboardStats {
+  totalSubmissions: number;
+  newLeads: number;
+  quotesCount: number;
+  contactsCount: number;
+  meetingsCount: number;
+  brochureCount: number;
+  careersCount: number;
+  cms?: {
+    services?: number;
+    products?: number;
+    portfolio?: number;
+    insights?: number;
+    testimonials?: number;
+    faqs?: number;
+    totalCmsItems?: number;
+  };
+}
+
+interface RecentLead {
+  _id?: string;
+  id?: string;
+  type: string;
+  name: string;
+  email: string;
+  phone?: string;
+  countryCode?: string;
+  service?: string;
+  meetingTopic?: string;
+  roleApplied?: string;
+  status?: string;
+  createdAt: string;
+}
+
 const AdminDashboard: React.FC = () => {
-  const [stats, setStats] = useState<any>(null);
-  const [recentActivity, setRecentActivity] = useState<any[]>([]);
+  const [stats, setStats] = useState<DashboardStats | null>(null);
+  const [recentActivity, setRecentActivity] = useState<RecentLead[]>([]);
   const [loading, setLoading] = useState(true);
+  const [offlineWarning, setOfflineWarning] = useState(false);
 
   const loadData = async () => {
     setLoading(true);
+    setOfflineWarning(false);
     try {
       const res = await adminService.getDashboardStats();
       if (res.success) {
@@ -40,56 +71,18 @@ const AdminDashboard: React.FC = () => {
         setRecentActivity(res.recentActivity || []);
       }
     } catch {
-      // Sample fallback if server connection is buffering
+      setOfflineWarning(true);
       setStats({
-        totalSubmissions: 12,
-        newLeads: 5,
-        quotesCount: 6,
-        contactsCount: 3,
-        meetingsCount: 2,
-        brochureCount: 1,
+        totalSubmissions: 0,
+        newLeads: 0,
+        quotesCount: 0,
+        contactsCount: 0,
+        meetingsCount: 0,
+        brochureCount: 0,
         careersCount: 0,
-        contactedCount: 4,
-        convertedCount: 3,
-        highValueQuotes: 2,
-        cms: {
-          services: 6,
-          products: 3,
-          portfolio: 3,
-          insights: 3,
-          testimonials: 3,
-          faqs: 4,
-          sections: 2,
-          totalCmsItems: 24,
-        },
+        cms: {},
       });
-      setRecentActivity([
-        {
-          _id: "sub_1",
-          type: "quote",
-          name: "Amitabh Verma",
-          email: "amitabh.verma@fintechscale.io",
-          phone: "9876543210",
-          countryCode: "+91",
-          service: "Custom SaaS & AI Talent Suite",
-          budget: "$15,000 – $35,000",
-          status: "new",
-          createdAt: new Date().toISOString(),
-        },
-        {
-          _id: "sub_2",
-          type: "meeting",
-          name: "Priya Sharma",
-          email: "priya@medhealth.co",
-          phone: "9812345678",
-          countryCode: "+91",
-          meetingTopic: "Telehealth Platform Discovery Call",
-          meetingDate: "2026-09-20",
-          meetingTimeSlot: "11:00 AM IST",
-          status: "contacted",
-          createdAt: new Date(Date.now() - 3600000 * 4).toISOString(),
-        },
-      ]);
+      setRecentActivity([]);
     } finally {
       setLoading(false);
     }
@@ -103,448 +96,292 @@ const AdminDashboard: React.FC = () => {
     switch (status) {
       case "new":
         return (
-          <span className="rounded-full bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 px-2.5 py-0.5 text-[10px] font-bold">
+          <span className="rounded-full bg-[#EEF4FF] border border-[#D8E4FA] text-[#0052FF] px-2.5 py-0.5 text-[10px] font-semibold">
             New Lead
           </span>
         );
       case "contacted":
         return (
-          <span className="rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 px-2.5 py-0.5 text-[10px] font-bold">
+          <span className="rounded-full bg-amber-50 border border-amber-200 text-amber-700 px-2.5 py-0.5 text-[10px] font-semibold">
             Contacted
           </span>
         );
       case "converted":
         return (
-          <span className="rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 px-2.5 py-0.5 text-[10px] font-bold">
+          <span className="rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 px-2.5 py-0.5 text-[10px] font-semibold">
             Converted
-          </span>
-        );
-      case "in_review":
-        return (
-          <span className="rounded-full bg-blue-500/15 border border-blue-500/40 text-blue-300 px-2.5 py-0.5 text-[10px] font-bold">
-            In Review
           </span>
         );
       default:
         return (
-          <span className="rounded-full bg-slate-500/15 border border-slate-500/40 text-slate-300 px-2.5 py-0.5 text-[10px] font-bold">
+          <span className="rounded-full bg-[#F1F5F9] border border-[#E2E8F0] text-[#475569] px-2.5 py-0.5 text-[10px] font-semibold">
             {status}
           </span>
         );
     }
   };
 
+  const quickActions = [
+    { label: "Visitors & Geo", path: "/admin/visitors", icon: HiGlobeAlt, color: "text-[#0052FF]" },
+    { label: "Services & Ads", path: "/admin/services", icon: HiCommandLine, color: "text-[#00A8FF]" },
+    { label: "Portfolio", path: "/admin/portfolio", icon: HiPaintBrush, color: "text-[#5B2EFF]" },
+    { label: "Insights", path: "/admin/insights", icon: HiDocumentText, color: "text-amber-600" },
+    { label: "SEO Studio", path: "/admin/seo", icon: HiSparkles, color: "text-[#0052FF]" },
+    { label: "All Leads", path: "/admin/submissions", icon: HiChatBubbleLeftRight, color: "text-emerald-600" },
+  ];
+
+  const cmsLinks = [
+    { label: "SEO & Meta Studio", sub: "Titles, descriptions & sitemap", path: "/admin/seo", icon: HiGlobeAlt, count: "Live" },
+    { label: "Services & Ads", sub: "Agency divisions & offerings", path: "/admin/services", icon: HiCommandLine, count: stats?.cms?.services ?? 0 },
+    { label: "Turnkey Products", sub: "Ready-to-deploy software", path: "/admin/products", icon: HiDevicePhoneMobile, count: stats?.cms?.products ?? 0 },
+    { label: "Portfolio Cases", sub: "Client work & ad results", path: "/admin/portfolio", icon: HiPaintBrush, count: stats?.cms?.portfolio ?? 0 },
+    { label: "Insights & Blogs", sub: "Engineering & growth posts", path: "/admin/insights", icon: HiDocumentText, count: stats?.cms?.insights ?? 0 },
+    { label: "Testimonials", sub: "Synced to Home page", path: "/admin/testimonials", icon: HiChatBubbleBottomCenterText, count: stats?.cms?.testimonials ?? 0 },
+    { label: "Website FAQs", sub: "Synced to Home page", path: "/admin/faqs", icon: HiQuestionMarkCircle, count: stats?.cms?.faqs ?? 0 },
+  ];
+
   return (
     <AdminLayout
+      nativeLight
       title="Dashboard Overview"
-      subtitle="Real-time pulse of inbound business inquiries, engineering calls, and dynamic CMS content."
+      subtitle="Inbound leads, scheduled calls, and live CMS status."
       badge="Live Operations"
       actionButton={
         <button
           onClick={loadData}
           disabled={loading}
-          className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-3.5 py-2 text-xs font-bold text-slate-200 transition active:scale-95 disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-white hover:border-[#0052FF] hover:text-[#0052FF] px-4 py-2 text-xs font-semibold text-[#0A0F1F] shadow-sm transition cursor-pointer disabled:opacity-50"
         >
-          <HiArrowPath className={`text-cyan-400 ${loading ? "animate-spin" : ""}`} />
-          <span>Refresh Data</span>
+          <HiArrowPath className={`text-[#0052FF] ${loading ? "animate-spin" : ""}`} />
+          <span>Refresh</span>
         </button>
       }
     >
-      <div className="space-y-8">
-        {/* Top 4 KPI Metric Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {/* Card 1: Total Leads */}
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#060c1c]/90 p-5 backdrop-blur-xl shadow-lg group hover:border-cyan-500/40 transition">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Total Leads</span>
-              <div className="rounded-2xl bg-cyan-500/10 border border-cyan-500/20 p-2.5 text-cyan-400">
-                <HiChatBubbleLeftRight size={20} />
-              </div>
-            </div>
-            <div className="mt-3 flex items-baseline gap-2">
-              <span className="text-3xl sm:text-4xl font-black text-white font-['Outfit']">
-                {stats?.totalSubmissions || 0}
-              </span>
-              <span className="text-xs text-emerald-400 font-bold flex items-center">
-                <HiArrowTrendingUp className="mr-0.5" /> Active Inbound
-              </span>
-            </div>
-            <p className="mt-2 text-[11px] text-slate-400">Across all website inquiry touchpoints</p>
-          </div>
+      {offlineWarning && (
+        <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800 flex items-center gap-2.5">
+          <HiExclamationTriangle className="text-base shrink-0 text-amber-600" />
+          <span>
+            Backend API could not be reached. Make sure the backend server is
+            running on port 8000 (`npm run dev` in `backend/`) and click Refresh.
+          </span>
+        </div>
+      )}
 
-          {/* Card 2: New Unread Leads */}
-          <div className="relative overflow-hidden rounded-3xl border border-cyan-500/30 bg-gradient-to-br from-cyan-950/30 to-[#060c1c]/90 p-5 backdrop-blur-xl shadow-lg group hover:border-cyan-500/60 transition">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-cyan-300">Action Required</span>
-              <div className="rounded-2xl bg-cyan-400/20 border border-cyan-400/30 p-2.5 text-cyan-300">
-                <HiSparkles size={20} />
-              </div>
-            </div>
-            <div className="mt-3 flex items-baseline gap-2">
-              <span className="text-3xl sm:text-4xl font-black text-cyan-300 font-['Outfit']">
-                {stats?.newLeads || 0}
-              </span>
-              <span className="text-xs text-cyan-200 font-medium">Pending Response</span>
-            </div>
-            <div className="mt-2 flex items-center gap-1.5">
-              <Link
-                to="/admin/submissions?status=new"
-                className="text-[11px] font-bold text-cyan-400 hover:text-cyan-300 underline"
-              >
-                Review New Inquiries →
-              </Link>
-            </div>
+      {/* KPI Row */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="nx-card p-5">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
+            <span>Total Leads</span>
+            <HiChatBubbleLeftRight className="text-[#0052FF] text-lg" />
           </div>
-
-          {/* Card 3: Discovery Calls */}
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#060c1c]/90 p-5 backdrop-blur-xl shadow-lg group hover:border-blue-500/40 transition">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Discovery Calls</span>
-              <div className="rounded-2xl bg-blue-500/10 border border-blue-500/20 p-2.5 text-blue-400">
-                <HiCalendarDays size={20} />
-              </div>
-            </div>
-            <div className="mt-3 flex items-baseline gap-2">
-              <span className="text-3xl sm:text-4xl font-black text-white font-['Outfit']">
-                {stats?.meetingsCount || 0}
-              </span>
-              <span className="text-xs text-blue-400 font-bold">Scheduled Calls</span>
-            </div>
-            <p className="mt-2 text-[11px] text-slate-400">Direct architecture & scope sessions</p>
+          <div className="mt-3 text-3xl font-bold text-[#0A0F1F] font-['Space_Grotesk'] tabular-nums">
+            {loading ? "—" : stats?.totalSubmissions ?? 0}
           </div>
-
-          {/* Card 4: High Value Quotes */}
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#060c1c]/90 p-5 backdrop-blur-xl shadow-lg group hover:border-violet-500/40 transition">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Quotes & Proposals</span>
-              <div className="rounded-2xl bg-violet-500/10 border border-violet-500/20 p-2.5 text-violet-400">
-                <HiEnvelope size={20} />
-              </div>
-            </div>
-            <div className="mt-3 flex items-baseline gap-2">
-              <span className="text-3xl sm:text-4xl font-black text-white font-['Outfit']">
-                {stats?.quotesCount || 0}
-              </span>
-              <span className="text-xs text-violet-300 font-medium">Inquiry Pipeline</span>
-            </div>
-            <p className="mt-2 text-[11px] text-slate-400">Custom web, mobile & AI solutions</p>
-          </div>
+          <p className="mt-1 text-[11px] text-[#64748B]">All inbound inquiries</p>
         </div>
 
-        {/* Quick Action Dock */}
-        <div className="rounded-3xl border border-white/10 bg-[#050a18]/80 p-5 sm:p-6 backdrop-blur-xl space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm sm:text-base font-black text-white flex items-center gap-2">
-              <HiSparkles className="text-cyan-400" />
-              <span>Quick Management Actions</span>
-            </h2>
-            <span className="text-[11px] text-slate-400">1-Click Content & Lead Tools</span>
+        <div className="rounded-2xl border border-[#0052FF]/25 bg-[#0052FF] p-5 text-white shadow-[0_14px_30px_-14px_rgba(0,82,255,0.55)]">
+          <div className="flex items-center justify-between text-xs font-semibold text-white/85">
+            <span>New / Unread</span>
+            <HiSparkles className="text-white text-lg" />
           </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            <Link
-              to="/admin/services"
-              className="rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-cyan-500/10 hover:border-cyan-500/40 p-3.5 flex flex-col items-center justify-center text-center gap-2 transition group"
-            >
-              <div className="rounded-xl bg-cyan-500/10 p-2 text-cyan-400 group-hover:scale-110 transition">
-                <HiCommandLine size={20} />
-              </div>
-              <span className="text-xs font-bold text-slate-200 group-hover:text-cyan-300">Add Service</span>
-            </Link>
-
-            <Link
-              to="/admin/products"
-              className="rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-blue-500/10 hover:border-blue-500/40 p-3.5 flex flex-col items-center justify-center text-center gap-2 transition group"
-            >
-              <div className="rounded-xl bg-blue-500/10 p-2 text-blue-400 group-hover:scale-110 transition">
-                <HiDevicePhoneMobile size={20} />
-              </div>
-              <span className="text-xs font-bold text-slate-200 group-hover:text-blue-300">Add Product</span>
-            </Link>
-
-            <Link
-              to="/admin/portfolio"
-              className="rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-violet-500/10 hover:border-violet-500/40 p-3.5 flex flex-col items-center justify-center text-center gap-2 transition group"
-            >
-              <div className="rounded-xl bg-violet-500/10 p-2 text-violet-400 group-hover:scale-110 transition">
-                <HiPaintBrush size={20} />
-              </div>
-              <span className="text-xs font-bold text-slate-200 group-hover:text-violet-300">Add Project</span>
-            </Link>
-
-            <Link
-              to="/admin/insights"
-              className="rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-amber-500/10 hover:border-amber-500/40 p-3.5 flex flex-col items-center justify-center text-center gap-2 transition group"
-            >
-              <div className="rounded-xl bg-amber-500/10 p-2 text-amber-400 group-hover:scale-110 transition">
-                <HiDocumentText size={20} />
-              </div>
-              <span className="text-xs font-bold text-slate-200 group-hover:text-amber-300">Write Blog</span>
-            </Link>
-
-            <Link
-              to="/admin/testimonials"
-              className="rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-pink-500/10 hover:border-pink-500/40 p-3.5 flex flex-col items-center justify-center text-center gap-2 transition group"
-            >
-              <div className="rounded-xl bg-pink-500/10 p-2 text-pink-400 group-hover:scale-110 transition">
-                <HiChatBubbleBottomCenterText size={20} />
-              </div>
-              <span className="text-xs font-bold text-slate-200 group-hover:text-pink-300">Testimonials</span>
-            </Link>
-
-            <Link
-              to="/admin/seo"
-              className="rounded-2xl border border-cyan-500/30 bg-cyan-500/[0.05] hover:bg-cyan-500/15 hover:border-cyan-500/50 p-3.5 flex flex-col items-center justify-center text-center gap-2 transition group shadow-[0_0_15px_rgba(0,210,255,0.1)]"
-            >
-              <div className="rounded-xl bg-cyan-500/20 p-2 text-cyan-300 group-hover:scale-110 transition">
-                <HiGlobeAlt size={20} />
-              </div>
-              <span className="text-xs font-bold text-cyan-200 group-hover:text-white">SEO & Meta Studio</span>
-            </Link>
-
-            <Link
-              to="/admin/submissions"
-              className="rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-emerald-500/10 hover:border-emerald-500/40 p-3.5 flex flex-col items-center justify-center text-center gap-2 transition group"
-            >
-              <div className="rounded-xl bg-emerald-500/10 p-2 text-emerald-400 group-hover:scale-110 transition">
-                <HiChatBubbleLeftRight size={20} />
-              </div>
-              <span className="text-xs font-bold text-slate-200 group-hover:text-emerald-300">View All Leads</span>
-            </Link>
+          <div className="mt-3 text-3xl font-bold text-white font-['Space_Grotesk'] tabular-nums">
+            {loading ? "—" : stats?.newLeads ?? 0}
           </div>
+          <Link
+            to="/admin/submissions?status=new"
+            className="mt-1 inline-block text-[11px] font-semibold text-white/95 underline underline-offset-2 hover:text-white"
+          >
+            Review pending →
+          </Link>
         </div>
 
-        {/* Two-Column Grid: CMS Content Health & Recent Leads */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Column 1: CMS Content Distribution Hub */}
-          <div className="rounded-3xl border border-white/10 bg-[#060c1c]/90 p-6 backdrop-blur-xl space-y-4">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
-              <div>
-                <h3 className="text-base font-black text-white font-['Outfit']">Website Content CMS</h3>
-                <p className="text-xs text-slate-400">Live entities published on website</p>
-              </div>
-              <span className="rounded-full bg-cyan-500/15 border border-cyan-500/30 px-2.5 py-0.5 text-xs font-bold text-cyan-300">
-                {stats?.cms?.totalCmsItems || 0} Total
-              </span>
-            </div>
+        <div className="nx-card p-5">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
+            <span>Discovery Calls</span>
+            <HiCalendarDays className="text-[#00A8FF] text-lg" />
+          </div>
+          <div className="mt-3 text-3xl font-bold text-[#0A0F1F] font-['Space_Grotesk'] tabular-nums">
+            {loading ? "—" : stats?.meetingsCount ?? 0}
+          </div>
+          <p className="mt-1 text-[11px] text-[#64748B]">Scheduled consultations</p>
+        </div>
 
-            <div className="space-y-2.5">
+        <div className="nx-card p-5">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
+            <span>Quote Requests</span>
+            <HiEnvelope className="text-[#5B2EFF] text-lg" />
+          </div>
+          <div className="mt-3 text-3xl font-bold text-[#0A0F1F] font-['Space_Grotesk'] tabular-nums">
+            {loading ? "—" : stats?.quotesCount ?? 0}
+          </div>
+          <p className="mt-1 text-[11px] text-[#64748B]">Proposals pipeline</p>
+        </div>
+      </div>
+
+      {/* Quick Actions */}
+      <div className="nx-card p-5">
+        <h2 className="text-sm font-bold text-[#0A0F1F] mb-4 font-['Space_Grotesk']">
+          Quick Actions
+        </h2>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          {quickActions.map((qa) => {
+            const Icon = qa.icon;
+            return (
               <Link
-                to="/admin/seo"
-                className="flex items-center justify-between p-3 rounded-2xl bg-cyan-500/[0.08] hover:bg-cyan-500/[0.15] border border-cyan-500/30 transition shadow-[0_0_15px_rgba(0,210,255,0.1)]"
+                key={qa.path}
+                to={qa.path}
+                className="rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] hover:bg-[#EEF4FF] hover:border-[#0052FF]/35 p-3.5 flex flex-col items-center gap-2 text-center transition"
               >
-                <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-cyan-500/20 p-2 text-cyan-400">
-                    <HiGlobeAlt size={18} />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-white">SEO & Meta Studio</p>
-                    <p className="text-[10px] text-cyan-300">24+ Pages Indexed &amp; Verified</p>
-                  </div>
-                </div>
-                <span className="text-[10px] font-black uppercase text-black bg-cyan-400 px-2 py-0.5 rounded-full">
-                  Active
+                <Icon className={`text-xl ${qa.color}`} />
+                <span className="text-xs font-semibold text-[#0A0F1F]">
+                  {qa.label}
                 </span>
               </Link>
-              <Link
-                to="/admin/services"
-                className="flex items-center justify-between p-3 rounded-2xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/5 transition"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-cyan-500/10 p-2 text-cyan-400">
-                    <HiCommandLine size={18} />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-white">Services & Divisions</p>
-                    <p className="text-[10px] text-slate-400">Core engineering solutions</p>
-                  </div>
-                </div>
-                <span className="text-xs font-bold text-cyan-300">{stats?.cms?.services || 0} items</span>
-              </Link>
+            );
+          })}
+        </div>
+      </div>
 
-              <Link
-                to="/admin/products"
-                className="flex items-center justify-between p-3 rounded-2xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/5 transition"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-blue-500/10 p-2 text-blue-400">
-                    <HiDevicePhoneMobile size={18} />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-white">Turnkey SaaS Products</p>
-                    <p className="text-[10px] text-slate-400">AI ATS & Cloud Tools</p>
-                  </div>
-                </div>
-                <span className="text-xs font-bold text-blue-300">{stats?.cms?.products || 0} items</span>
-              </Link>
-
-              <Link
-                to="/admin/portfolio"
-                className="flex items-center justify-between p-3 rounded-2xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/5 transition"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-violet-500/10 p-2 text-violet-400">
-                    <HiPaintBrush size={18} />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-white">Portfolio & Case Studies</p>
-                    <p className="text-[10px] text-slate-400">Client project delivery</p>
-                  </div>
-                </div>
-                <span className="text-xs font-bold text-violet-300">{stats?.cms?.portfolio || 0} items</span>
-              </Link>
-
-              <Link
-                to="/admin/insights"
-                className="flex items-center justify-between p-3 rounded-2xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/5 transition"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-amber-500/10 p-2 text-amber-400">
-                    <HiDocumentText size={18} />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-white">Engineering Insights</p>
-                    <p className="text-[10px] text-slate-400">Technical articles & guides</p>
-                  </div>
-                </div>
-                <span className="text-xs font-bold text-amber-300">{stats?.cms?.insights || 0} items</span>
-              </Link>
-
-              <Link
-                to="/admin/testimonials"
-                className="flex items-center justify-between p-3 rounded-2xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/5 transition"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-pink-500/10 p-2 text-pink-400">
-                    <HiChatBubbleBottomCenterText size={18} />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-white">Client Testimonials</p>
-                    <p className="text-[10px] text-slate-400">Verified client reviews</p>
-                  </div>
-                </div>
-                <span className="text-xs font-bold text-pink-300">{stats?.cms?.testimonials || 0} items</span>
-              </Link>
-
-              <Link
-                to="/admin/faqs"
-                className="flex items-center justify-between p-3 rounded-2xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/5 transition"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-emerald-500/10 p-2 text-emerald-400">
-                    <HiQuestionMarkCircle size={18} />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-white">Website FAQs</p>
-                    <p className="text-[10px] text-slate-400">Questions & Answers</p>
-                  </div>
-                </div>
-                <span className="text-xs font-bold text-emerald-300">{stats?.cms?.faqs || 0} items</span>
-              </Link>
-            </div>
+      {/* CMS Health + Recent Inbound Leads */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="nx-card p-5 space-y-3">
+          <div className="flex items-center justify-between pb-3 border-b border-[#EEF2F6]">
+            <h3 className="text-sm font-bold text-[#0A0F1F] font-['Space_Grotesk']">
+              Website CMS
+            </h3>
+            <span className="text-[11px] font-mono font-semibold text-[#0052FF]">
+              {stats?.cms?.totalCmsItems ?? 0} items
+            </span>
           </div>
 
-          {/* Column 2 & 3: Recent Inbound Inquiries Feed */}
-          <div className="lg:col-span-2 rounded-3xl border border-white/10 bg-[#060c1c]/90 p-6 backdrop-blur-xl space-y-4">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
-              <div>
-                <h3 className="text-base font-black text-white font-['Outfit']">Recent Inbound Inquiries</h3>
-                <p className="text-xs text-slate-400">Latest leads submitted through public forms</p>
-              </div>
-              <Link
-                to="/admin/submissions"
-                className="text-xs font-bold text-cyan-400 hover:text-cyan-300 transition flex items-center gap-1"
-              >
-                <span>View All Leads</span>
-                <HiArrowTopRightOnSquare />
-              </Link>
+          <div className="space-y-1.5">
+            {cmsLinks.map((c) => {
+              const Icon = c.icon;
+              return (
+                <Link
+                  key={c.path}
+                  to={c.path}
+                  className="flex items-center justify-between p-2.5 rounded-xl hover:bg-[#F6F8FC] transition"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EEF4FF] text-[#0052FF]">
+                      <Icon size={16} />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-[#0A0F1F] truncate">
+                        {c.label}
+                      </p>
+                      <p className="text-[10.5px] text-[#64748B] truncate">
+                        {c.sub}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-[11px] font-mono font-semibold text-[#475569] shrink-0 ml-2">
+                    {c.count}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="lg:col-span-2 nx-card p-5 space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#EEF2F6]">
+            <div>
+              <h3 className="text-sm font-bold text-[#0A0F1F] font-['Space_Grotesk']">
+                Recent Inbound Inquiries
+              </h3>
+              <p className="text-[11px] text-[#64748B]">
+                Latest leads from quote, contact, meeting &amp; brochure forms
+              </p>
             </div>
+            <Link
+              to="/admin/submissions"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#0052FF] hover:text-[#003FD1]"
+            >
+              <span>View All</span>
+              <HiArrowTopRightOnSquare className="text-xs" />
+            </Link>
+          </div>
 
-            {recentActivity.length === 0 ? (
-              <div className="text-center py-12 space-y-2 text-slate-400">
-                <p className="text-sm font-semibold">No recent submissions found.</p>
-                <p className="text-xs text-slate-500">Inbound inquiries will populate here in real time.</p>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {recentActivity.map((sub) => (
-                  <div
-                    key={sub._id || sub.id}
-                    className="p-4 rounded-2xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] transition space-y-3"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-black text-white">{sub.name}</span>
-                        <span className="text-[10px] text-slate-400 uppercase tracking-wide bg-white/5 px-2 py-0.5 rounded-md border border-white/10">
-                          {sub.type}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        {getStatusBadge(sub.status || "new")}
-                        <span className="text-[11px] text-slate-500">
-                          {new Date(sub.createdAt).toLocaleDateString()}
-                        </span>
-                      </div>
+          {recentActivity.length === 0 ? (
+            <div className="py-12 text-center space-y-1">
+              <p className="text-sm font-semibold text-[#0A0F1F]">
+                {loading ? "Loading inquiries..." : "No inquiries yet"}
+              </p>
+              <p className="text-xs text-[#64748B]">
+                New quote, contact, and meeting submissions will appear here.
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {recentActivity.map((sub) => (
+                <div
+                  key={sub._id || sub.id}
+                  className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white p-4 space-y-2.5 transition"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-bold text-[#0A0F1F]">
+                        {sub.name}
+                      </span>
+                      <span className="rounded-md border border-[#E2E8F0] bg-white px-2 py-0.5 text-[10px] font-mono uppercase text-[#475569]">
+                        {sub.type}
+                      </span>
                     </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-300">
-                      <div>
-                        <span className="text-slate-500 text-[11px]">Contact: </span>
-                        <a href={`mailto:${sub.email}`} className="text-cyan-400 hover:underline">
-                          {sub.email}
-                        </a>
-                      </div>
-                      {sub.phone && (
-                        <div>
-                          <span className="text-slate-500 text-[11px]">Phone: </span>
-                          <span>{sub.countryCode || "+91"} {sub.phone}</span>
-                        </div>
-                      )}
-                      {(sub.service || sub.meetingTopic || sub.roleApplied) && (
-                        <div className="sm:col-span-2">
-                          <span className="text-slate-500 text-[11px]">Subject: </span>
-                          <span className="font-semibold text-slate-200">
-                            {sub.service || sub.meetingTopic || sub.roleApplied}
-                          </span>
-                        </div>
-                      )}
+                    <div className="flex items-center gap-2">
+                      {getStatusBadge(sub.status || "new")}
+                      <span className="text-[11px] text-[#64748B]">
+                        {new Date(sub.createdAt).toLocaleDateString()}
+                      </span>
                     </div>
+                  </div>
 
-                    {/* Quick Reachout Buttons */}
-                    <div className="pt-2 border-t border-white/5 flex flex-wrap items-center gap-2">
-                      {sub.phone && (
-                        <a
-                          href={`https://wa.me/${(sub.countryCode || "+91").replace(/\+/g, "")}${sub.phone.replace(/[^0-9]/g, "")}?text=Hi%20${encodeURIComponent(sub.name)},%20thank%20you%20for%20contacting%20NexoraLab%20Technologies.`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 px-3 py-1.5 text-xs font-bold text-emerald-300 transition"
-                        >
-                          <FaWhatsapp />
-                          <span>WhatsApp</span>
-                        </a>
-                      )}
+                  <div className="text-xs space-y-0.5">
+                    <a href={`mailto:${sub.email}`} className="text-[#0052FF] font-medium hover:underline">
+                      {sub.email}
+                    </a>
+                    {(sub.service || sub.meetingTopic || sub.roleApplied) && (
+                      <p className="text-[#334155] font-medium">
+                        {sub.service || sub.meetingTopic || sub.roleApplied}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E2E8F0]">
+                    {sub.phone && (
                       <a
-                        href={`mailto:${sub.email}?subject=Regarding%20your%20inquiry%20with%20NexoraLab%20Technologies`}
-                        className="flex items-center gap-1.5 rounded-xl border border-cyan-500/30 bg-cyan-500/10 hover:bg-cyan-500/20 px-3 py-1.5 text-xs font-bold text-cyan-300 transition"
+                        href={`https://wa.me/${(sub.countryCode || "+91").replace(/\+/g, "")}${sub.phone.replace(/[^0-9]/g, "")}?text=Hi%20${encodeURIComponent(sub.name)},%20thank%20you%20for%20contacting%20NexoraLab%20Technologies.`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700 transition"
                       >
-                        <HiEnvelope />
-                        <span>Email</span>
+                        <FaWhatsapp />
+                        <span>WhatsApp</span>
                       </a>
-                      {sub.phone && (
-                        <a
-                          href={`tel:${sub.phone}`}
-                          className="flex items-center gap-1.5 rounded-xl border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/20 px-3 py-1.5 text-xs font-bold text-blue-300 transition"
-                        >
-                          <HiPhone />
-                          <span>Call</span>
-                        </a>
-                      )}
-                    </div>
+                    )}
+                    <a
+                      href={`mailto:${sub.email}?subject=Regarding%20your%20inquiry%20with%20NexoraLab%20Technologies`}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8E4FA] bg-[#EEF4FF] hover:bg-[#DCE9FF] px-2.5 py-1 text-xs font-semibold text-[#0052FF] transition"
+                    >
+                      <HiEnvelope />
+                      <span>Email</span>
+                    </a>
+                    {sub.phone && (
+                      <a
+                        href={`tel:${sub.phone}`}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F1F5F9] px-2.5 py-1 text-xs font-semibold text-[#334155] transition"
+                      >
+                        <HiPhone />
+                        <span>Call</span>
+                      </a>
+                    )}
                   </div>
-                ))}
-              </div>
-            )}
-          </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </AdminLayout>

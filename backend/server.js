@@ -24,6 +24,7 @@ const aiRoutes = require('./routes/ai');
 const formsRoutes = require('./routes/forms');
 const adminRoutes = require('./routes/admin');
 const contentRoutes = require('./routes/content');
+const { router: analyticsRoutes } = require('./routes/analytics');
 
 // Initialize express app
 const app = express();
@@ -115,6 +116,7 @@ app.use('/api/admin', authLimiter, adminRoutes);
 app.use('/api/auth', authLimiter, authRoutes);
 app.use('/api/ai', aiLimiter, aiRoutes);
 app.use('/api/content', contentRoutes);
+app.use('/api/analytics', analyticsRoutes);
 app.use('/api/user', userRoutes);
 
 // Dynamic Sitemap.xml Generator

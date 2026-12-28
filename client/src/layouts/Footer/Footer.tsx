@@ -18,6 +18,7 @@ import {
 } from "react-icons/hi2";
 import Logo from "../Navbar/Logo";
 import { useModal } from "@/context/ModalContext";
+import { openCookieSettings } from "@/utils/cookies";
 
 const capabilityLinks = [
   { name: "Web & SaaS Engineering", path: "/services#software" },
@@ -250,6 +251,12 @@ const Footer: React.FC = () => {
             <Link to="/refund-policy" className="hover:text-[#0052FF] font-medium transition-colors">
               Refunds
             </Link>
+            <button
+              onClick={openCookieSettings}
+              className="hover:text-[#0052FF] font-medium transition-colors cursor-pointer"
+            >
+              Cookies
+            </button>
             <Link to="/admin" className="hover:text-[#0052FF] font-medium transition-colors">
               Admin
             </Link>

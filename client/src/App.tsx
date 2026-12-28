@@ -10,6 +10,8 @@ import Footer from "@/layouts/Footer/Footer";
 import NetworkBackground from "@/components/common/NetworkBackground";
 import FloatingWhatsApp from "@/components/common/FloatingWhatsApp";
 import AIToolSwitcher from "@/components/common/AIToolSwitcher";
+import VisitorTracker from "@/components/common/VisitorTracker";
+import CookieBanner from "@/components/common/CookieBanner";
 import { ModalProvider } from "@/context/ModalContext";
 import { SEOProvider } from "@/context/SEOContext";
 
@@ -64,12 +66,12 @@ function App() {
     return () => clearTimeout(id);
   }, [pathname]);
 
-  // Isolated Admin Console (zero public chrome)
+  // Isolated Admin Console (Light Studio theme matching website)
   if (isAdminRoute) {
     return (
       <SEOProvider>
         <ModalProvider>
-          <main className="min-h-screen bg-[#070B18] text-slate-100 nx-dark-surface dark">
+          <main className="min-h-screen bg-[#F6F8FC] text-[#0A0F1F]">
             <AppRoutes />
           </main>
         </ModalProvider>
@@ -81,6 +83,7 @@ function App() {
     <SEOProvider>
       <ModalProvider>
         {!isAiToolRoute && <NetworkBackground />}
+        <VisitorTracker />
         <Navbar />
         {isAiToolRoute && <AIToolSwitcher />}
         <main
@@ -93,6 +96,7 @@ function App() {
           <AppRoutes />
         </main>
         <Footer />
+        <CookieBanner />
         <FloatingWhatsApp />
       </ModalProvider>
     </SEOProvider>
