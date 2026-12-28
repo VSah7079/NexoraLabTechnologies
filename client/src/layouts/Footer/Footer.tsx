@@ -22,20 +22,21 @@ import { useModal } from "@/context/ModalContext";
 const capabilityLinks = [
   { name: "Web & SaaS Engineering", path: "/services#software" },
   { name: "Mobile App Development", path: "/services#mobile" },
+  { name: "Performance Ads & Marketing", path: "/services#marketing" },
+  { name: "SEO & Social Media Growth", path: "/services#seo" },
   { name: "AI & Automation Systems", path: "/services#ai" },
-  { name: "Cloud, DevOps & APIs", path: "/services#cloud" },
-  { name: "Product Design & UX", path: "/services#design" },
-  { name: "Turnkey Products", path: "/products" },
+  { name: "Branding & UI/UX Design", path: "/services#design" },
+  { name: "Cloud, DevOps & AMC", path: "/services#cloud" },
 ];
 
 const studioLinks = [
   { name: "About the Studio", path: "/about" },
-  { name: "Selected Work", path: "/portfolio" },
+  { name: "Selected Work & Ads Results", path: "/portfolio" },
+  { name: "Pricing & Retainers", path: "/pricing" },
   { name: "Solutions", path: "/solutions" },
   { name: "Client Reviews", path: "/testimonials" },
   { name: "Engineering Insights", path: "/insights" },
-  { name: "Careers", path: "/careers" },
-  { name: "Internships", path: "/internships" },
+  { name: "Careers & Internships", path: "/careers" },
 ];
 
 const resourceLinks = [

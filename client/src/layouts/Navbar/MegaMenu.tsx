@@ -28,8 +28,8 @@ export interface NavMenuType {
 export const navItems: NavMenuType[] = [
   { title: "Services", hasMega: true, megaType: "services", path: "/services" },
   { title: "Work", hasMega: false, path: "/portfolio" },
+  { title: "Pricing", hasMega: false, path: "/pricing" },
   { title: "Products", hasMega: true, megaType: "products", path: "/products" },
-  { title: "Solutions", hasMega: false, path: "/solutions" },
   { title: "About", hasMega: false, path: "/about" },
   { title: "Contact", hasMega: false, path: "/contact" },
 ];

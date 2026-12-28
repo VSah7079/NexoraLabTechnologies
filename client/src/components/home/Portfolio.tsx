@@ -8,11 +8,12 @@ import {
   telehealthImg,
   logisticsDeliveryImg,
   aiSolutionsImg,
+  enterpriseErpImg,
 } from "@/assets/images";
 
 interface CaseStudy {
   id: string;
-  category: "SaaS" | "Mobile" | "AI" | "Commerce";
+  category: "SaaS" | "Mobile" | "AI" | "Commerce" | "Ads";
   title: string;
   client: string;
   year: string;
@@ -36,6 +37,19 @@ const projects: CaseStudy[] = [
     metricLabel: "Faster checkout load time",
     image: ecommerceMarketplaceImg,
     tags: ["Next.js", "Node.js", "PostgreSQL", "Razorpay"],
+  },
+  {
+    id: "apex-ads",
+    category: "Ads",
+    title: "Google & Meta Ads Lead-Gen Funnel",
+    client: "Apex Coaching & Academy",
+    year: "2026",
+    summary:
+      "Built high-converting admission landing pages, Meta Lead Ads, Google Search campaigns, and WhatsApp follow-up tracking to lower cost per lead.",
+    metric: "4.2× ROAS",
+    metricLabel: "380+ qualified leads / mo",
+    image: enterpriseErpImg,
+    tags: ["Google Ads", "Meta Ads", "Pixel / GA4", "Local SEO"],
   },
   {
     id: "nexora-ats",
@@ -78,7 +92,7 @@ const projects: CaseStudy[] = [
   },
 ];
 
-const filters = ["All", "Commerce", "AI", "Mobile", "SaaS"] as const;
+const filters = ["All", "Ads", "Commerce", "AI", "Mobile", "SaaS"] as const;
 
 const Portfolio: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]>("All");

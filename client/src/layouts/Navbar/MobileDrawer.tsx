@@ -13,8 +13,9 @@ interface MobileDrawerProps {
 
 const primaryLinks = [
   { label: "Home", path: "/" },
-  { label: "Services", path: "/services" },
+  { label: "Services & Ads", path: "/services" },
   { label: "Selected Work", path: "/portfolio" },
+  { label: "Pricing & Plans", path: "/pricing" },
   { label: "Products", path: "/products" },
   { label: "Solutions", path: "/solutions" },
   { label: "About Studio", path: "/about" },

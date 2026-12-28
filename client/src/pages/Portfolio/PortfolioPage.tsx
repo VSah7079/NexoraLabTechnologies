@@ -12,11 +12,12 @@ import {
   aiSolutionsImg,
   edtechLmsImg,
   mobileFintechImg,
+  enterpriseErpImg,
 } from "@/assets/images";
 
 interface ProjectItem {
   id: string;
-  category: "SaaS" | "AI" | "Mobile" | "Commerce";
+  category: "SaaS" | "AI" | "Mobile" | "Commerce" | "Ads";
   client: string;
   year: string;
   title: string;
@@ -30,6 +31,27 @@ interface ProjectItem {
 }
 
 const items: ProjectItem[] = [
+  {
+    id: "apex-ads",
+    category: "Ads",
+    client: "Apex Coaching & Academy",
+    year: "2026",
+    title: "Google & Meta Ads Admission Funnel",
+    summary:
+      "Full-funnel performance marketing setup with custom landing pages, Meta Lead Ads, Google Search ads, and automated WhatsApp follow-ups.",
+    challenge:
+      "Ad spend was going to generic boosted posts with weak targeting and zero conversion tracking, resulting in high cost per inquiry.",
+    solution:
+      "Launched intent-targeted Google Search + Instagram Reels lead campaigns paired with Meta Pixel/CAPI, a fast mobile landing page, and weekly creative testing.",
+    results: [
+      "4.2× return on ad spend (ROAS)",
+      "380+ qualified monthly leads",
+      "52% lower cost per lead (CPL)",
+    ],
+    impact: "4.2× ROAS",
+    stack: ["Google Ads", "Meta Ads", "GA4", "Local SEO"],
+    image: enterpriseErpImg,
+  },
   {
     id: "marketloop",
     category: "Commerce",
@@ -158,7 +180,7 @@ const items: ProjectItem[] = [
   },
 ];
 
-const categories = ["All", "SaaS", "AI", "Mobile", "Commerce"] as const;
+const categories = ["All", "Ads", "SaaS", "AI", "Mobile", "Commerce"] as const;
 
 const PortfolioPage: React.FC = () => {
   const [filter, setFilter] = useState<(typeof categories)[number]>("All");

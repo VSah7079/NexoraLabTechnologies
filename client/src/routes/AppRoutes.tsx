@@ -10,6 +10,7 @@ import {
   Process,
   Portfolio,
   Industries,
+  Pricing,
   WhyChooseUs,
   TechnologyPartners,
   Testimonials,
@@ -25,6 +26,7 @@ const ServicesPage = lazy(() => import("../pages/Services/ServicesPage"));
 const PortfolioPage = lazy(() => import("../pages/Portfolio/PortfolioPage"));
 const SolutionsPage = lazy(() => import("../pages/Solutions/SolutionsPage"));
 const ProductsPage = lazy(() => import("../pages/Products/ProductsPage"));
+const PricingPage = lazy(() => import("../pages/Pricing/PricingPage"));
 const ResourcesPage = lazy(() => import("../pages/Resources/ResourcesPage"));
 const InsightsPage = lazy(() => import("../pages/Insights/InsightsPage"));
 const TestimonialsPage = lazy(() => import("../pages/Testimonials/TestimonialsPage"));
@@ -83,6 +85,7 @@ const HomePage = () => (
     <Process />
     <Portfolio />
     <Industries />
+    <Pricing compact />
     <WhyChooseUs />
     <TechnologyPartners />
     <Testimonials />
@@ -180,6 +183,7 @@ const AppRoutes: React.FC = () => {
         <Route path="/divisions" element={<ServicesPage />} />
         <Route path="/solutions" element={<SolutionsPage />} />
         <Route path="/products" element={<ProductsPage />} />
+        <Route path="/pricing" element={<PricingPage />} />
         <Route path="/resources" element={<ResourcesPage />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
         <Route path="/projects" element={<PortfolioPage />} />
