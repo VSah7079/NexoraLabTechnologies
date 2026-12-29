@@ -418,7 +418,27 @@ const AdminVisitors: React.FC = () => {
           {filteredStates.length === 0 ? (
             <p className="py-8 text-center text-xs text-[#64748B]">No state data recorded yet.</p>
           ) : (
-            <div className="overflow-x-auto">
+            <>
+            <div className="sm:hidden space-y-2">
+              {filteredStates.map((st) => (
+                <div
+                  key={`ms-${st.state}-${st.country}`}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-xs"
+                >
+                  <div className="min-w-0">
+                    <div className="font-semibold text-[#0A0F1F] truncate">{st.state}</div>
+                    <div className="text-[11px] text-[#64748B] truncate">
+                      {countryFlag(st.countryCode)} {st.country}
+                    </div>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <div className="font-mono font-bold text-[#0052FF]">{st.visitors} vis</div>
+                    <div className="font-mono text-[10.5px] text-[#64748B]">{st.pageViews} views</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="hidden sm:block overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] text-[10.5px] font-mono uppercase text-[#64748B]">
@@ -444,6 +464,7 @@ const AdminVisitors: React.FC = () => {
                 </tbody>
               </table>
             </div>
+            </>
           )}
         </div>
       </div>
@@ -544,7 +565,48 @@ const AdminVisitors: React.FC = () => {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile & Tablet Card View */}
+        <div className="lg:hidden space-y-2.5">
+          {filteredRecent.length === 0 ? (
+            <p className="py-10 text-center text-xs text-[#64748B]">
+              {loading ? "Loading visitor analytics..." : "No matching visitors yet. Open your website in a tab to test live tracking!"}
+            </p>
+          ) : (
+            filteredRecent.map((v) => (
+              <div
+                key={`mv-${v.id}`}
+                className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 space-y-2 text-xs"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="font-semibold text-[#0A0F1F] flex items-center gap-1.5">
+                      <span className="text-base leading-none">{countryFlag(v.countryCode)}</span>
+                      <span className="truncate">{v.country}</span>
+                    </div>
+                    <div className="text-[11px] text-[#64748B] pl-5 truncate">
+                      {v.region} • {v.city}
+                    </div>
+                  </div>
+                  <span className="shrink-0 text-[10.5px] text-[#64748B]">
+                    {formatRelative(v.lastSeenAt)}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#E2E8F0]">
+                  <span className="font-mono text-[11px] font-semibold text-[#0052FF] truncate max-w-[180px]">
+                    {v.path}
+                  </span>
+                  <div className="flex items-center gap-2 text-[11px] text-[#475569]">
+                    <span>{v.device} • {v.browser}</span>
+                    <span className="font-mono font-bold text-[#0A0F1F]">{v.pageViews}v</span>
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Desktop Table View */}
+        <div className="hidden lg:block overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="border-b border-[#E2E8F0] text-[10.5px] font-mono uppercase text-[#64748B]">

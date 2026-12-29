@@ -490,37 +490,39 @@ export const OfferLetterDocument: React.FC<{ data: InternshipDocData }> = ({ dat
           </p>
         </div>
 
-        {/* Executive Signature, Seal & Acceptance Row */}
+        {/* Executive Signature + Seal (Unified) & Acceptance Row */}
         <div className="mt-auto pt-5 border-t border-[#E2E8F0] flex items-end justify-between gap-6">
-          <div className="flex items-end gap-3">
-            <div>
-              <div className="text-[10.5px] text-[#475569] mb-1">
-                For <strong className="text-[#0A1B4D]">NexoraLab Technologies</strong>,
-              </div>
+          {/* Combined Seal & Authorized Signature Block */}
+          <div className="relative w-64">
+            <div className="text-[10.5px] text-[#475569] mb-2 relative z-10">
+              For <strong className="text-[#0A1B4D]">NexoraLab Technologies</strong>,
+            </div>
+
+            <div className="relative h-[86px] flex items-end">
+              {data.showSeal && (
+                <div className="pointer-events-none absolute -top-3 right-1 z-0 opacity-90">
+                  <OfficialCompanySeal customSealUrl={data.customSealUrl} size={108} />
+                </div>
+              )}
               {data.showSignature && (
-                <div className="-mb-1">
+                <div className="relative z-10 -mb-1.5 pl-1">
                   <OfficialSignature
                     customSignatureUrl={data.customSignatureUrl}
                     signatoryName={data.signatoryName}
                   />
                 </div>
               )}
-              <div className="border-t-[1.5px] border-[#0A1B4D] pt-1.5 w-48">
-                <div className="text-[12.5px] font-bold text-[#0A1B4D]">
-                  {data.signatoryName || "Vikram Sah"}
-                </div>
-                <div className="text-[10px] font-semibold text-[#0052FF]">
-                  {data.signatoryTitle || "Founder & Director"}
-                </div>
-                <div className="text-[9px] text-[#64748B]">NexoraLab Technologies</div>
-              </div>
             </div>
 
-            {data.showSeal && (
-              <div className="-ml-4 -mb-1">
-                <OfficialCompanySeal customSealUrl={data.customSealUrl} size={108} />
+            <div className="relative z-10 border-t-[1.5px] border-[#0A1B4D] pt-1.5 w-52">
+              <div className="text-[12.5px] font-bold text-[#0A1B4D]">
+                {data.signatoryName || "Vikram Sah"}
               </div>
-            )}
+              <div className="text-[10px] font-semibold text-[#0052FF]">
+                {data.signatoryTitle || "Founder & Director"}
+              </div>
+              <div className="text-[9px] text-[#64748B]">NexoraLab Technologies</div>
+            </div>
           </div>
 
           {/* Candidate Acceptance Card */}
@@ -794,11 +796,11 @@ export const CertificateDocument: React.FC<{ data: InternshipDocData }> = ({ dat
               </p>
             </div>
 
-            {/* ROW 3: Perfectly Balanced 3-Column Footer (Date / Seal+Laurel / Signature) */}
-            <div className="relative z-10 grid grid-cols-3 items-end gap-6 pt-3 border-t border-[#E2E8F0]">
+            {/* ROW 3: Balanced 2-Column Footer (Date/QR Left • Unified Seal + Signature Right) */}
+            <div className="relative z-10 flex items-end justify-between gap-8 pt-4 border-t border-[#E2E8F0]">
               {/* Left: Verification QR + Date */}
-              <div className="flex items-center gap-3 text-left pb-1">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[#CBD5E1] bg-white p-1">
+              <div className="flex items-center gap-3.5 text-left pb-1.5">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-[#CBD5E1] bg-white p-1.5">
                   <svg viewBox="0 0 36 36" className="h-full w-full" aria-hidden="true">
                     <rect x="2" y="2" width="10" height="10" fill="#0A1B4D" />
                     <rect x="4" y="4" width="6" height="6" fill="#FFFFFF" />
@@ -821,7 +823,7 @@ export const CertificateDocument: React.FC<{ data: InternshipDocData }> = ({ dat
                   </svg>
                 </div>
                 <div>
-                  <div className="text-[12.5px] font-bold text-[#0A1B4D]">
+                  <div className="text-[13px] font-bold text-[#0A1B4D]">
                     {formatDisplayDate(data.issueDate)}
                   </div>
                   <div className="text-[9.5px] font-mono font-semibold uppercase tracking-[0.14em] text-[#64748B]">
@@ -833,38 +835,38 @@ export const CertificateDocument: React.FC<{ data: InternshipDocData }> = ({ dat
                 </div>
               </div>
 
-              {/* Center: Laurel Wreath + Official Company Seal */}
-              <div className="relative flex items-center justify-center h-[112px] -mt-3">
-                {data.showSeal && (
-                  <>
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <LaurelSealBackdrop />
+              {/* Right: Unified Official Seal + Laurel + Authorized Signature */}
+              <div className="relative flex flex-col items-center text-center w-[264px] pb-1">
+                <div className="relative h-[112px] w-full flex items-end justify-center">
+                  {data.showSeal && (
+                    <>
+                      <div className="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 opacity-75">
+                        <LaurelSealBackdrop />
+                      </div>
+                      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 opacity-90 z-0">
+                        <OfficialCompanySeal customSealUrl={data.customSealUrl} size={102} />
+                      </div>
+                    </>
+                  )}
+                  {data.showSignature && (
+                    <div className="relative z-10 -mb-1.5">
+                      <OfficialSignature
+                        customSignatureUrl={data.customSignatureUrl}
+                        signatoryName={data.signatoryName}
+                      />
                     </div>
-                    <div className="relative z-10">
-                      <OfficialCompanySeal customSealUrl={data.customSealUrl} size={102} />
-                    </div>
-                  </>
-                )}
-              </div>
-
-              {/* Right: Signature Block */}
-              <div className="flex flex-col items-end text-right pb-1">
-                {data.showSignature && (
-                  <div className="-mb-1">
-                    <OfficialSignature
-                      customSignatureUrl={data.customSignatureUrl}
-                      signatoryName={data.signatoryName}
-                    />
-                  </div>
-                )}
-                <div className="border-t-[1.5px] border-[#0A1B4D] pt-1.5 w-52">
+                  )}
+                </div>
+                <div className="relative z-10 border-t-[1.5px] border-[#0A1B4D] pt-1.5 w-56">
                   <div className="text-[13px] font-bold text-[#0A1B4D]">
                     {data.signatoryName || "Vikram Sah"}
                   </div>
                   <div className="text-[10px] font-semibold text-[#0052FF]">
                     {data.signatoryTitle || "Founder & Director"}
                   </div>
-                  <div className="text-[9px] text-[#64748B]">NexoraLab Technologies</div>
+                  <div className="text-[9px] text-[#64748B]">
+                    Authorized Signatory • NexoraLab Technologies
+                  </div>
                 </div>
               </div>
             </div>

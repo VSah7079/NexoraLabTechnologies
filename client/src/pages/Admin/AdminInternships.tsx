@@ -57,6 +57,8 @@ interface SubmissionItem {
       deliverables?: string;
       deadline?: string;
       refUrl?: string;
+      pdfUrl?: string;
+      pdfName?: string;
       submissionStatus?: "pending" | "submitted";
       githubUrl?: string;
       liveUrl?: string;
@@ -150,7 +152,10 @@ const AdminInternships: React.FC = () => {
     deliverables: "",
     deadline: "",
     refUrl: "",
+    pdfUrl: "",
+    pdfName: "",
   });
+  const [uploadingPdf, setUploadingPdf] = useState(false);
   const [assigningProject, setAssigningProject] = useState(false);
 
   // Document Studio Modal
@@ -450,7 +455,44 @@ const AdminInternships: React.FC = () => {
       deliverables: existing?.deliverables || "1. Source Code / Files link (GitHub or Drive)\n2. Working Demo or Screenshots\n3. Short README summary",
       deadline: existing?.deadline || defaultDeadline,
       refUrl: existing?.refUrl || "",
+      pdfUrl: existing?.pdfUrl || "",
+      pdfName: existing?.pdfName || "",
     });
+  };
+
+  const handleProjectPdfUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+      showToast("Only PDF files are allowed.");
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      showToast("PDF size must be 10MB or smaller.");
+      return;
+    }
+    setUploadingPdf(true);
+    try {
+      const fileData = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(new Error("Could not read PDF file."));
+        reader.readAsDataURL(file);
+      });
+      const res = await adminService.uploadProjectPdf(fileData, file.name);
+      if (res?.success && res.url) {
+        const apiOrigin = (
+          import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api"
+        ).replace(/\/api\/?$/, "");
+        const fullUrl = res.url.startsWith("http") ? res.url : `${apiOrigin}${res.url}`;
+        setProjectForm((p) => ({ ...p, pdfUrl: fullUrl, pdfName: file.name }));
+        showToast("Project PDF attached!");
+      }
+    } catch (err: unknown) {
+      showToast(err instanceof Error ? err.message : "Failed to upload PDF.");
+    } finally {
+      setUploadingPdf(false);
+    }
   };
 
   const handleAssignProject = async (e: React.FormEvent) => {
@@ -649,302 +691,322 @@ const AdminInternships: React.FC = () => {
         </div>
       </div>
 
-      {/* Applicants Table */}
-      <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
-        {loading ? (
-          <div className="p-12 text-center text-sm text-[#64748B]">Loading applications...</div>
-        ) : filtered.length === 0 ? (
-          <div className="p-12 text-center space-y-3">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF4FF] text-[#0052FF]">
-              <HiAcademicCap className="text-2xl" />
-            </div>
-            <div className="text-sm font-bold text-[#0A0F1F]">No internship applications yet</div>
-            <p className="text-xs text-[#64748B] max-w-md mx-auto">
-              Applications submitted from <strong>/internships/apply</strong> appear here
-              automatically. You can also generate an Offer Letter or Certificate manually anytime.
-            </p>
-            <div className="flex justify-center gap-2 pt-2">
-              <button
-                onClick={() => openDocument("offer")}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#EEF4FF] px-4 py-2 text-xs font-semibold text-[#0052FF] hover:bg-[#0052FF] hover:text-white transition cursor-pointer"
-              >
-                <HiDocumentCheck />
-                <span>Generate Offer Letter</span>
-              </button>
-              <button
-                onClick={() => openDocument("certificate")}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0052FF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#003FD1] transition cursor-pointer"
-              >
-                <HiCheckBadge />
-                <span>Generate Certificate</span>
-              </button>
-            </div>
+      {/* Applicants Card Grid (All Screen Sizes) */}
+      {loading ? (
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-12 text-center text-sm text-[#64748B]">
+          Loading applications...
+        </div>
+      ) : filtered.length === 0 ? (
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-12 text-center space-y-3">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF4FF] text-[#0052FF]">
+            <HiAcademicCap className="text-2xl" />
           </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[10.5px] font-mono uppercase tracking-[0.08em] text-[#64748B]">
-                <tr>
-                  <th className="px-4 py-3">Intern</th>
-                  <th className="px-4 py-3">Role &amp; Duration</th>
-                  <th className="px-4 py-3">College / City</th>
-                  <th className="px-4 py-3">Links</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3 text-right">Generate Docs &amp; Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#F1F5F9]">
-                {filtered.map((item) => {
-                  const id = item._id || item.id || "";
-                  const st = item.status || "new";
-                  const meta = STATUS_META[st] || STATUS_META.new;
-                  const cleanPhone = (item.phone || "").replace(/\D/g, "");
-                  const im = item.internshipMeta;
-                  const offerDone =
-                    Boolean(im?.offerId) ||
-                    st === "contacted" ||
-                    st === "converted" ||
-                    ["accepted", "project_assigned", "project_submitted", "certified"].includes(
-                      im?.stage || ""
-                    );
-                  const projectDone = Boolean(im?.project?.title);
-                  const projectSubmitted =
-                    im?.project?.submissionStatus === "submitted" ||
-                    im?.stage === "project_submitted";
-                  const certDone =
-                    Boolean(im?.certificate?.certId) ||
-                    st === "converted" ||
-                    im?.stage === "certified";
-                  const stepTicks = [
-                    { label: "Applied", done: true },
-                    { label: "Offer", done: offerDone },
-                    { label: "Project", done: projectDone },
-                    { label: "Submit", done: projectSubmitted || certDone },
-                    { label: "Cert", done: certDone },
-                  ];
-                  return (
-                    <tr key={item.idKey} className="hover:bg-[#F8FAFC]/80 transition-colors">
-                      <td className="px-4 py-3.5 align-top">
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-bold text-[#0A0F1F]">{item.name}</span>
-                          {certDone && (
-                            <HiCheckCircle
-                              className="text-emerald-600 text-sm shrink-0"
-                              title="All steps completed & certified"
-                            />
-                          )}
-                        </div>
-                        <div className="text-[11px] text-[#64748B]">{item.email}</div>
-                        {item.phone && (
-                          <div className="text-[11px] font-mono text-[#475569]">
-                            {item.countryCode || "+91"} {item.phone}
-                          </div>
-                        )}
-                      </td>
-                      <td className="px-4 py-3.5 align-top">
-                        <div className="font-semibold text-[#0052FF] max-w-[230px]">
-                          {item.roleApplied || "Intern"}
-                        </div>
-                        <div className="text-[11px] text-[#64748B] mt-0.5">
-                          {item.duration} • Remote • Unpaid
-                        </div>
-                        {/* Step Tick-Mark Progress Strip */}
-                        <div className="mt-2 flex flex-wrap gap-1">
-                          {stepTicks.map((t) => (
-                            <span
-                              key={t.label}
-                              className={`inline-flex items-center gap-0.5 rounded-full border px-1.5 py-0.5 text-[9.5px] font-semibold ${
-                                t.done
-                                  ? "bg-emerald-50 border-emerald-200 text-emerald-700"
-                                  : "bg-[#F8FAFC] border-[#E2E8F0] text-[#94A3B8]"
-                              }`}
-                            >
-                              {t.done ? (
-                                <HiCheckCircle className="text-[10.5px] text-emerald-600" />
-                              ) : (
-                                <span className="h-1.5 w-1.5 rounded-full bg-[#CBD5E1]" />
-                              )}
-                              <span>{t.label}</span>
-                            </span>
-                          ))}
-                        </div>
-                      </td>
-                      <td className="px-4 py-3.5 align-top">
-                        <div className="text-[#0A0F1F] font-medium max-w-[180px] truncate">
-                          {item.college || "—"}
-                        </div>
-                        <div className="text-[11px] text-[#64748B]">
-                          {[item.degree, item.cityState].filter(Boolean).join(" • ") || "—"}
-                        </div>
-                      </td>
-                      <td className="px-4 py-3.5 align-top">
-                        <div className="flex flex-col gap-1">
-                          {item.portfolioUrl && (
-                            <a
-                              href={item.portfolioUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0052FF] hover:underline"
-                            >
-                              <HiLink /> Portfolio
-                            </a>
-                          )}
-                          {item.resumeUrl && item.resumeUrl.startsWith("http") && (
-                            <a
-                              href={item.resumeUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5B2EFF] hover:underline"
-                            >
-                              <HiDocumentText /> Resume
-                            </a>
-                          )}
-                          {item.internshipMeta?.project?.githubUrl && (
-                            <a
-                              href={item.internshipMeta.project.githubUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-[11px] font-bold text-purple-700 hover:underline"
-                              title={item.internshipMeta.project.submissionNotes || "Submitted project"}
-                            >
-                              <HiClipboardDocumentList /> Submitted Work
-                            </a>
-                          )}
-                          {item.internshipMeta?.project?.liveUrl && (
-                            <a
-                              href={item.internshipMeta.project.liveUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 hover:underline"
-                            >
-                              <HiSparkles /> Live Demo
-                            </a>
-                          )}
-                          {!item.portfolioUrl &&
-                            !(item.resumeUrl && item.resumeUrl.startsWith("http")) &&
-                            !item.internshipMeta?.project?.githubUrl && (
-                              <span className="text-[11px] text-[#94A3B8]">—</span>
-                            )}
-                        </div>
-                      </td>
-                      <td className="px-4 py-3.5 align-top">
-                        <select
-                          value={st}
-                          onChange={(e) => id && handleStatusChange(id, e.target.value)}
-                          className={`rounded-full border px-2.5 py-1 text-[10.5px] font-semibold outline-none cursor-pointer ${meta.cls}`}
-                        >
-                          {Object.entries(STATUS_META).map(([k, v]) => (
-                            <option key={k} value={k}>
-                              {v.label}
-                            </option>
-                          ))}
-                        </select>
-                        {item.internshipMeta?.stage && (
-                          <div className="mt-1">
-                            <span
-                              className={`inline-block rounded border px-1.5 py-0.5 text-[9.5px] font-mono font-semibold ${
-                                (STAGE_BADGE[item.internshipMeta.stage] || STAGE_BADGE.new).cls
-                              }`}
-                            >
-                              {(STAGE_BADGE[item.internshipMeta.stage] || STAGE_BADGE.new).label}
-                            </span>
-                          </div>
-                        )}
-                        <div className="mt-1 text-[10px] text-[#94A3B8]">
-                          {new Date(item.createdAt).toLocaleDateString("en-IN", {
-                            day: "2-digit",
-                            month: "short",
-                            year: "numeric",
-                          })}
-                        </div>
-                      </td>
-                      <td className="px-4 py-3.5 align-top text-right">
-                        <div className="flex flex-wrap items-center justify-end gap-1.5">
-                          <button
-                            onClick={() => openDocument("offer", item)}
-                            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition cursor-pointer ${
-                              offerDone
-                                ? "bg-emerald-50 border-emerald-300 text-emerald-700 hover:bg-emerald-600 hover:text-white"
-                                : "bg-[#EEF4FF] border-[#D8E4FA] text-[#0052FF] hover:bg-[#0052FF] hover:text-white"
-                            }`}
-                            title={offerDone ? "Offer Letter sent — click to view/re-send" : "Accept, Generate Offer Letter & Email"}
-                          >
-                            {offerDone ? <HiCheckCircle /> : <HiDocumentCheck />}
-                            <span>{offerDone ? "Offer Sent" : "Accept / Offer"}</span>
-                          </button>
-                          <button
-                            onClick={() => openProjectModal(item)}
-                            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition cursor-pointer ${
-                              projectSubmitted
-                                ? "bg-purple-50 border-purple-300 text-purple-700 hover:bg-purple-600 hover:text-white"
-                                : projectDone
-                                ? "bg-emerald-50 border-emerald-300 text-emerald-700 hover:bg-emerald-600 hover:text-white"
-                                : "bg-sky-50 border-sky-200 text-sky-700 hover:bg-sky-600 hover:text-white"
-                            }`}
-                            title={
-                              projectSubmitted
-                                ? "Student submitted project — click to view/edit"
-                                : projectDone
-                                ? "Project assigned — click to update"
-                                : "Assign Project & Email"
-                            }
-                          >
-                            {projectDone || projectSubmitted ? <HiCheckCircle /> : <HiClipboardDocumentList />}
-                            <span>
-                              {projectSubmitted ? "Submitted" : projectDone ? "Assigned" : "Project"}
-                            </span>
-                          </button>
-                          <button
-                            onClick={() => openDocument("certificate", item)}
-                            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition cursor-pointer ${
-                              certDone
-                                ? "bg-emerald-600 border-emerald-600 text-white hover:bg-emerald-700"
-                                : "bg-indigo-50 border-indigo-200 text-[#5B2EFF] hover:bg-[#5B2EFF] hover:text-white"
-                            }`}
-                            title={certDone ? "Certificate issued — click to view/print" : "Issue Certificate & Unlock Student Download"}
-                          >
-                            {certDone ? <HiCheckCircle /> : <HiCheckBadge />}
-                            <span>{certDone ? "Certified" : "Cert"}</span>
-                          </button>
-                          {item.portalToken && (
-                            <button
-                              onClick={() => handleCopyPortalLink(item.portalToken)}
-                              className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:bg-[#0A0F1F] hover:text-white transition cursor-pointer"
-                              title="Copy Student Portal Link"
-                            >
-                              <HiLink />
-                            </button>
-                          )}
-                          {cleanPhone && (
-                            <a
-                              href={`https://wa.me/${cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-600 hover:bg-emerald-600 hover:text-white transition"
-                              title="WhatsApp"
-                            >
-                              <FaWhatsapp />
-                            </a>
-                          )}
-                          {id && (
-                            <button
-                              onClick={() => handleDelete(id)}
-                              className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-red-50 border border-red-200 text-red-600 hover:bg-red-600 hover:text-white transition cursor-pointer"
-                              title="Delete"
-                            >
-                              <HiTrash />
-                            </button>
-                          )}
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+          <div className="text-sm font-bold text-[#0A0F1F]">No internship applications yet</div>
+          <p className="text-xs text-[#64748B] max-w-md mx-auto">
+            Applications submitted from <strong>/internships/apply</strong> appear here
+            automatically. You can also generate an Offer Letter or Certificate manually anytime.
+          </p>
+          <div className="flex flex-wrap justify-center gap-2 pt-2">
+            <button
+              onClick={() => openDocument("offer")}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#EEF4FF] px-4 py-2 text-xs font-semibold text-[#0052FF] hover:bg-[#0052FF] hover:text-white transition cursor-pointer"
+            >
+              <HiDocumentCheck />
+              <span>Generate Offer Letter</span>
+            </button>
+            <button
+              onClick={() => openDocument("certificate")}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0052FF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#003FD1] transition cursor-pointer"
+            >
+              <HiCheckBadge />
+              <span>Generate Certificate</span>
+            </button>
           </div>
-        )}
-      </div>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+          {filtered.map((item) => {
+            const id = item._id || item.id || "";
+            const st = item.status || "new";
+            const meta = STATUS_META[st] || STATUS_META.new;
+            const cleanPhone = (item.phone || "").replace(/\D/g, "");
+            const im = item.internshipMeta;
+            const offerDone =
+              Boolean(im?.offerId) ||
+              st === "contacted" ||
+              st === "converted" ||
+              ["accepted", "project_assigned", "project_submitted", "certified"].includes(
+                im?.stage || ""
+              );
+            const projectDone = Boolean(im?.project?.title);
+            const projectSubmitted =
+              im?.project?.submissionStatus === "submitted" ||
+              im?.stage === "project_submitted";
+            const certDone =
+              Boolean(im?.certificate?.certId) ||
+              st === "converted" ||
+              im?.stage === "certified";
+            const stepTicks = [
+              { label: "Applied", done: true },
+              { label: "Offer", done: offerDone },
+              { label: "Project", done: projectDone },
+              { label: "Submit", done: projectSubmitted || certDone },
+              { label: "Cert", done: certDone },
+            ];
+            const initial = (item.name || "I").trim().charAt(0).toUpperCase();
+            const hasLinks = Boolean(
+              item.portfolioUrl ||
+                (item.resumeUrl && item.resumeUrl.startsWith("http")) ||
+                im?.project?.pdfUrl ||
+                im?.project?.githubUrl ||
+                im?.project?.liveUrl
+            );
+
+            return (
+              <div
+                key={item.idKey}
+                className="group rounded-2xl border border-[#DCE5F5] bg-white p-5 shadow-[0_6px_24px_-16px_rgba(10,15,31,0.12)] hover:border-[#0052FF]/45 hover:shadow-[0_12px_32px_-16px_rgba(0,82,255,0.18)] transition-all flex flex-col justify-between gap-4"
+              >
+                {/* Header: Avatar + Name + Role + Single Status Select */}
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex items-start gap-3 min-w-0 flex-1">
+                    <div
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-bold text-white shadow-sm"
+                      style={{
+                        background: certDone
+                          ? "linear-gradient(135deg, #059669 0%, #10B981 100%)"
+                          : "linear-gradient(135deg, #0A1B4D 0%, #0052FF 100%)",
+                      }}
+                    >
+                      {initial}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <h3 className="text-[15px] font-bold text-[#0A0F1F] truncate font-['Space_Grotesk']">
+                          {item.name}
+                        </h3>
+                        {certDone && (
+                          <HiCheckCircle
+                            className="text-emerald-600 text-base shrink-0"
+                            title="Completed & Certified"
+                          />
+                        )}
+                      </div>
+                      <div className="text-xs font-semibold text-[#0052FF] truncate">
+                        {item.roleApplied || "Intern"}
+                      </div>
+                      <div className="text-[11px] text-[#64748B] mt-0.5">
+                        {item.duration} • Remote • Unpaid
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col items-end gap-1 shrink-0">
+                    <select
+                      value={st}
+                      onChange={(e) => id && handleStatusChange(id, e.target.value)}
+                      className={`rounded-full border px-3 py-1 text-[10.5px] font-semibold outline-none cursor-pointer ${meta.cls}`}
+                    >
+                      {Object.entries(STATUS_META).map(([k, v]) => (
+                        <option key={k} value={k}>
+                          {v.label}
+                        </option>
+                      ))}
+                    </select>
+                    <span className="text-[10px] font-mono text-[#94A3B8]">
+                      {new Date(item.createdAt).toLocaleDateString("en-IN", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Details Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-xl border border-[#EEF2F6] bg-[#F8FAFC] p-3.5 text-xs">
+                  <div className="min-w-0">
+                    <div className="text-[9.5px] font-mono uppercase tracking-[0.1em] text-[#94A3B8]">
+                      Contact
+                    </div>
+                    <div className="text-[#0A0F1F] font-medium truncate">{item.email}</div>
+                    {item.phone && (
+                      <div className="text-[11px] font-mono text-[#475569]">
+                        {item.countryCode || "+91"} {item.phone}
+                      </div>
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[9.5px] font-mono uppercase tracking-[0.1em] text-[#94A3B8]">
+                      College &amp; City
+                    </div>
+                    <div className="text-[#0A0F1F] font-medium truncate">
+                      {item.college || "—"}
+                    </div>
+                    <div className="text-[11px] text-[#475569] truncate">
+                      {[item.degree, item.cityState].filter(Boolean).join(" • ") || "—"}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Clean Single-Row 5-Step Progress Tracker */}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {stepTicks.map((t) => (
+                    <span
+                      key={t.label}
+                      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10.5px] font-semibold ${
+                        t.done
+                          ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+                          : "bg-[#F8FAFC] border-[#E2E8F0] text-[#94A3B8]"
+                      }`}
+                    >
+                      {t.done ? (
+                        <HiCheckCircle className="text-xs text-emerald-600" />
+                      ) : (
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#CBD5E1]" />
+                      )}
+                      <span>{t.label}</span>
+                    </span>
+                  ))}
+                </div>
+
+                {/* Links Strip */}
+                {hasLinks && (
+                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                    {item.portfolioUrl && (
+                      <a
+                        href={item.portfolioUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg bg-[#EEF4FF] border border-[#D8E4FA] px-2.5 py-1 font-semibold text-[#0052FF] hover:bg-[#0052FF] hover:text-white transition"
+                      >
+                        <HiLink /> Portfolio
+                      </a>
+                    )}
+                    {item.resumeUrl && item.resumeUrl.startsWith("http") && (
+                      <a
+                        href={item.resumeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 border border-indigo-200 px-2.5 py-1 font-semibold text-[#5B2EFF] hover:bg-[#5B2EFF] hover:text-white transition"
+                      >
+                        <HiDocumentText /> Resume
+                      </a>
+                    )}
+                    {im?.project?.pdfUrl && (
+                      <a
+                        href={im.project.pdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg bg-sky-50 border border-sky-200 px-2.5 py-1 font-semibold text-sky-700 hover:bg-sky-600 hover:text-white transition"
+                      >
+                        <HiDocumentText /> Brief PDF
+                      </a>
+                    )}
+                    {im?.project?.githubUrl && (
+                      <a
+                        href={im.project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg bg-purple-50 border border-purple-200 px-2.5 py-1 font-bold text-purple-700 hover:bg-purple-600 hover:text-white transition"
+                        title={im.project.submissionNotes || "Submitted project"}
+                      >
+                        <HiClipboardDocumentList /> Submitted Work
+                      </a>
+                    )}
+                    {im?.project?.liveUrl && (
+                      <a
+                        href={im.project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 font-semibold text-emerald-700 hover:bg-emerald-600 hover:text-white transition"
+                      >
+                        <HiSparkles /> Live Demo
+                      </a>
+                    )}
+                  </div>
+                )}
+
+                {/* Bottom Action Footer */}
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#EEF2F6]">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      onClick={() => openDocument("offer", item)}
+                      className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-[11.5px] font-semibold transition cursor-pointer ${
+                        offerDone
+                          ? "bg-emerald-50 border-emerald-300 text-emerald-700 hover:bg-emerald-600 hover:text-white"
+                          : "bg-[#EEF4FF] border-[#D8E4FA] text-[#0052FF] hover:bg-[#0052FF] hover:text-white"
+                      }`}
+                      title={offerDone ? "Offer Letter sent — click to view/re-send" : "Accept, Generate Offer Letter & Email"}
+                    >
+                      {offerDone ? <HiCheckCircle /> : <HiDocumentCheck />}
+                      <span>{offerDone ? "Offer Sent" : "Accept / Offer"}</span>
+                    </button>
+
+                    <button
+                      onClick={() => openProjectModal(item)}
+                      className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-[11.5px] font-semibold transition cursor-pointer ${
+                        projectSubmitted
+                          ? "bg-purple-50 border-purple-300 text-purple-700 hover:bg-purple-600 hover:text-white"
+                          : projectDone
+                          ? "bg-emerald-50 border-emerald-300 text-emerald-700 hover:bg-emerald-600 hover:text-white"
+                          : "bg-sky-50 border-sky-200 text-sky-700 hover:bg-sky-600 hover:text-white"
+                      }`}
+                    >
+                      {projectDone || projectSubmitted ? <HiCheckCircle /> : <HiClipboardDocumentList />}
+                      <span>{projectSubmitted ? "Submitted" : projectDone ? "Assigned" : "Project"}</span>
+                    </button>
+
+                    <button
+                      onClick={() => openDocument("certificate", item)}
+                      className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-[11.5px] font-semibold transition cursor-pointer ${
+                        certDone
+                          ? "bg-emerald-600 border-emerald-600 text-white hover:bg-emerald-700"
+                          : "bg-indigo-50 border-indigo-200 text-[#5B2EFF] hover:bg-[#5B2EFF] hover:text-white"
+                      }`}
+                    >
+                      {certDone ? <HiCheckCircle /> : <HiCheckBadge />}
+                      <span>{certDone ? "Certified" : "Cert"}</span>
+                    </button>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {item.portalToken && (
+                      <button
+                        onClick={() => handleCopyPortalLink(item.portalToken)}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:bg-[#0A0F1F] hover:text-white transition cursor-pointer"
+                        title="Copy Student Portal Link"
+                      >
+                        <HiLink />
+                      </button>
+                    )}
+                    {cleanPhone && (
+                      <a
+                        href={`https://wa.me/${cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 hover:bg-emerald-600 hover:text-white transition"
+                        title="WhatsApp"
+                      >
+                        <FaWhatsapp />
+                      </a>
+                    )}
+                    {id && (
+                      <button
+                        onClick={() => handleDelete(id)}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-red-50 border border-red-200 text-red-600 hover:bg-red-600 hover:text-white transition cursor-pointer"
+                        title="Delete"
+                      >
+                        <HiTrash />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
 
       {/* Assign Project Modal */}
       {projectTarget && (
@@ -1026,6 +1088,48 @@ const AdminInternships: React.FC = () => {
                     className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 outline-none focus:border-[#0052FF]"
                   />
                 </div>
+              </div>
+
+              {/* Project Brief PDF Upload */}
+              <div>
+                <label className="block font-semibold text-[#0A0F1F] mb-1">
+                  Upload Project Brief PDF (Optional • Max 10MB)
+                </label>
+                {projectForm.pdfUrl ? (
+                  <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5">
+                    <a
+                      href={projectForm.pdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 min-w-0 font-semibold text-emerald-700 hover:underline"
+                    >
+                      <HiDocumentText className="text-base shrink-0" />
+                      <span className="truncate">{projectForm.pdfName || "Project Brief.pdf"}</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setProjectForm((p) => ({ ...p, pdfUrl: "", pdfName: "" }))}
+                      className="rounded-lg bg-white p-1 text-red-600 border border-red-200 hover:bg-red-50 cursor-pointer shrink-0"
+                      title="Remove PDF"
+                    >
+                      <HiXMark />
+                    </button>
+                  </div>
+                ) : (
+                  <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#CBD5E1] bg-[#F8FAFC] px-4 py-4 font-semibold text-[#475569] hover:border-[#0052FF] hover:bg-[#EEF4FF]/50 hover:text-[#0052FF] transition">
+                    <HiArrowUpTray className="text-lg text-[#0052FF]" />
+                    <span>
+                      {uploadingPdf ? "Uploading PDF..." : "Click to upload Project Brief PDF"}
+                    </span>
+                    <input
+                      type="file"
+                      accept=".pdf,application/pdf"
+                      disabled={uploadingPdf}
+                      onChange={handleProjectPdfUpload}
+                      className="hidden"
+                    />
+                  </label>
+                )}
               </div>
             </div>
 

@@ -33,11 +33,14 @@ function App() {
   const location = useLocation();
   const pathname = location.pathname.replace(/\/+$/, "") || "/";
   const isAdminRoute = pathname.startsWith("/admin");
+  const isPortalRoute =
+    pathname === "/internship-portal" || pathname.startsWith("/internship-portal/");
+  const isIsolatedRoute = isAdminRoute || isPortalRoute;
   const isAiToolRoute = AI_TOOL_ROUTES.has(pathname);
 
   // Smooth Lenis inertial scroll synced with GSAP ScrollTrigger (public pages only)
   useEffect(() => {
-    if (isAdminRoute) return;
+    if (isIsolatedRoute) return;
 
     const lenis = new Lenis({
       duration: 1.05,
@@ -57,7 +60,7 @@ function App() {
       gsap.ticker.remove(rafCallback);
       lenis.destroy();
     };
-  }, [isAdminRoute]);
+  }, [isIsolatedRoute]);
 
   // Reset scroll & refresh ScrollTrigger measurements on route change
   useEffect(() => {
@@ -66,12 +69,18 @@ function App() {
     return () => clearTimeout(id);
   }, [pathname]);
 
-  // Isolated Admin Console (Light Studio theme matching website)
-  if (isAdminRoute) {
+  // Isolated Admin Console & Student Internship Dashboard (no Navbar / Footer)
+  if (isIsolatedRoute) {
     return (
       <SEOProvider>
         <ModalProvider>
-          <main className="min-h-screen bg-[#F6F8FC] text-[#0A0F1F]">
+          <main
+            className={
+              isPortalRoute
+                ? "min-h-screen bg-[#F4F7FC] text-[#0A0F1F]"
+                : "min-h-screen bg-[#F6F8FC] text-[#0A0F1F]"
+            }
+          >
             <AppRoutes />
           </main>
         </ModalProvider>

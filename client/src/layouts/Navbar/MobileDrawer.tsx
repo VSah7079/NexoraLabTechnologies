@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "react-router-dom";
-import { HiXMark, HiArrowRight, HiPhone, HiEnvelope } from "react-icons/hi2";
+import { Link, useNavigate } from "react-router-dom";
+import { HiXMark, HiArrowRight, HiPhone, HiEnvelope, HiAcademicCap, HiArrowRightOnRectangle } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa6";
 import Logo from "./Logo";
 import { useModal } from "@/context/ModalContext";
+import { internAuthService, INTERN_AUTH_EVENT, type InternStudent } from "@/services/internAuth.service";
 
 interface MobileDrawerProps {
   isOpen: boolean;
@@ -34,10 +35,32 @@ const secondaryLinks = [
 
 const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
   const { openQuoteModal } = useModal();
+  const navigate = useNavigate();
+  const [student, setStudent] = useState<InternStudent | null>(() =>
+    internAuthService.isLoggedIn() ? internAuthService.getStudent() : null
+  );
+
+  useEffect(() => {
+    const sync = () =>
+      setStudent(internAuthService.isLoggedIn() ? internAuthService.getStudent() : null);
+    window.addEventListener(INTERN_AUTH_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(INTERN_AUTH_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
 
   const handleStartProject = () => {
     onClose();
     openQuoteModal();
+  };
+
+  const handleStudentLogout = () => {
+    internAuthService.logout();
+    setStudent(null);
+    onClose();
+    navigate("/", { replace: true });
   };
 
   return (
@@ -71,6 +94,55 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
             </div>
 
             <div className="flex-1 overflow-y-auto px-6 py-6">
+              {/* Student Portal Quick Card */}
+              <div className="mb-5 rounded-2xl border border-[#DCE5F5] bg-[#F4F7FF] p-3.5 space-y-2.5">
+                {student ? (
+                  <>
+                    <Link
+                      to="/internship-portal"
+                      onClick={onClose}
+                      className="flex items-center gap-2.5 rounded-xl p-1 -m-1 hover:bg-white/70 transition"
+                      title="Open My Dashboard"
+                    >
+                      <span className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-[#0052FF] text-white text-xs font-bold shrink-0">
+                        {student.name.charAt(0).toUpperCase()}
+                        <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-[#F4F7FF]" />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-[#0A0F1F] truncate">{student.name}</div>
+                        <div className="text-[10.5px] text-[#64748B] truncate">{student.email}</div>
+                      </div>
+                    </Link>
+                    <div className="grid grid-cols-2 gap-2">
+                      <Link
+                        to="/internship-portal"
+                        onClick={onClose}
+                        className="inline-flex items-center justify-center gap-1 rounded-lg bg-[#0052FF] py-2 text-[11px] font-bold text-white"
+                      >
+                        <HiAcademicCap /> My Portal
+                      </Link>
+                      <button
+                        onClick={handleStudentLogout}
+                        className="inline-flex items-center justify-center gap-1 rounded-lg border border-red-200 bg-white py-2 text-[11px] font-bold text-red-600 cursor-pointer"
+                      >
+                        <HiArrowRightOnRectangle /> Logout
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <Link
+                    to="/internship-portal"
+                    onClick={onClose}
+                    className="flex items-center justify-between text-xs font-bold text-[#0052FF]"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <HiAcademicCap className="text-base" /> Student Portal / Login
+                    </span>
+                    <HiArrowRight />
+                  </Link>
+                )}
+              </div>
+
               <div className="space-y-1">
                 {primaryLinks.map((link) => (
                   <Link

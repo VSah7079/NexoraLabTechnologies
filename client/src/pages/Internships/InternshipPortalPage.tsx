@@ -1,10 +1,13 @@
 import React, { useEffect, useState, useMemo, useCallback } from "react";
-import { useParams, Link, useLocation } from "react-router-dom";
+import { useParams, Link, useLocation, useNavigate } from "react-router-dom";
 import {
-  HiCheckCircle,
+  HiSquares2X2,
+  HiUser,
   HiDocumentCheck,
-  HiCheckBadge,
   HiClipboardDocumentList,
+  HiCheckBadge,
+  HiQuestionMarkCircle,
+  HiCheckCircle,
   HiPrinter,
   HiXMark,
   HiArrowTopRightOnSquare,
@@ -13,12 +16,15 @@ import {
   HiEnvelope,
   HiPlus,
   HiArrowRightOnRectangle,
-  HiUser,
   HiLink,
   HiDocumentText,
+  HiGlobeAlt,
+  HiArrowRight,
+  HiLockClosed,
 } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa6";
 import SEO from "@/components/common/SEO";
+import Logo from "@/layouts/Navbar/Logo";
 import {
   internAuthService,
   type InternStudent,
@@ -31,6 +37,14 @@ import {
 } from "@/pages/Admin/InternshipDocumentTemplates";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api";
+
+type DashboardTab =
+  | "overview"
+  | "application"
+  | "offer"
+  | "project"
+  | "certificate"
+  | "support";
 
 interface PortalData {
   id?: string;
@@ -63,6 +77,8 @@ interface PortalData {
     deliverables?: string;
     deadline?: string;
     refUrl?: string;
+    pdfUrl?: string;
+    pdfName?: string;
     assignedAt?: string;
     submittedAt?: string;
     githubUrl?: string;
@@ -88,12 +104,21 @@ interface PortalData {
   signatoryTitle?: string;
 }
 
-const STAGE_ORDER = ["new", "accepted", "project_assigned", "project_submitted", "certified"] as const;
+const STAGE_ORDER = [
+  "new",
+  "accepted",
+  "project_assigned",
+  "project_submitted",
+  "certified",
+] as const;
 
 const InternshipPortalPage: React.FC = () => {
   const { token } = useParams();
   const location = useLocation();
-  const justApplied = Boolean((location.state as { justApplied?: boolean } | null)?.justApplied);
+  const navigate = useNavigate();
+  const justApplied = Boolean(
+    (location.state as { justApplied?: boolean } | null)?.justApplied
+  );
 
   const isTokenMode = Boolean(token);
   const [student, setStudent] = useState<InternStudent | null>(() =>
@@ -101,10 +126,11 @@ const InternshipPortalPage: React.FC = () => {
   );
   const [applications, setApplications] = useState<PortalData[]>([]);
   const [activeIdx, setActiveIdx] = useState(0);
+  const [activeTab, setActiveTab] = useState<DashboardTab>("overview");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Project submission form state
+  // Project submission state
   const [githubUrl, setGithubUrl] = useState("");
   const [liveUrl, setLiveUrl] = useState("");
   const [submissionNotes, setSubmissionNotes] = useState("");
@@ -112,7 +138,7 @@ const InternshipPortalPage: React.FC = () => {
   const [submitMsg, setSubmitMsg] = useState("");
   const [submitErr, setSubmitErr] = useState("");
 
-  // Document viewer modal
+  // Document PDF viewer modal
   const [docModal, setDocModal] = useState<"offer" | "certificate" | null>(null);
   const [viewportWidth, setViewportWidth] = useState(() =>
     typeof window !== "undefined" ? window.innerWidth : 1280
@@ -124,11 +150,21 @@ const InternshipPortalPage: React.FC = () => {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
+  const handleLogout = () => {
+    internAuthService.logout();
+    setStudent(null);
+    setApplications([]);
+    setActiveTab("overview");
+    navigate("/", { replace: true });
+  };
+
   const loadByToken = useCallback(async (tok: string) => {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch(`${API_BASE_URL}/internships/portal/${encodeURIComponent(tok)}`);
+      const res = await fetch(
+        `${API_BASE_URL}/internships/portal/${encodeURIComponent(tok)}`
+      );
       const json = await res.json();
       if (!res.ok || !json.success) {
         setError(json.message || "Invalid or expired portal link.");
@@ -186,9 +222,19 @@ const InternshipPortalPage: React.FC = () => {
     setSubmissionNotes(data?.project?.submissionNotes || "");
     setSubmitMsg("");
     setSubmitErr("");
-  }, [data?.id, data?.portalToken, data?.project?.githubUrl, data?.project?.liveUrl, data?.project?.submissionNotes]);
+  }, [
+    data?.id,
+    data?.portalToken,
+    data?.project?.githubUrl,
+    data?.project?.liveUrl,
+    data?.project?.submissionNotes,
+  ]);
 
   const stageIndex = data ? STAGE_ORDER.indexOf(data.stage) : 0;
+  const offerReady = stageIndex >= 1;
+  const projectAssigned = Boolean(data?.project?.title);
+  const projectSubmitted = data?.project?.submissionStatus === "submitted";
+  const certReady = Boolean(data?.certificate);
 
   const docData: InternshipDocData | null = useMemo(() => {
     if (!data || !docModal) return null;
@@ -276,7 +322,9 @@ const InternshipPortalPage: React.FC = () => {
     setSubmitting(true);
     try {
       const res = await fetch(
-        `${API_BASE_URL}/internships/portal/${encodeURIComponent(targetToken)}/submit-project`,
+        `${API_BASE_URL}/internships/portal/${encodeURIComponent(
+          targetToken
+        )}/submit-project`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -297,8 +345,8 @@ const InternshipPortalPage: React.FC = () => {
         );
         setSubmitMsg(
           json.emailResult?.sent
-            ? "Project submitted! A confirmation email has been sent to your inbox."
-            : "Project submitted successfully! Our team has received your work for review."
+            ? "Project submitted! Confirmation email sent to your inbox."
+            : "Project submitted successfully! Our team has received your work."
         );
       }
     } catch {
@@ -308,197 +356,569 @@ const InternshipPortalPage: React.FC = () => {
     }
   };
 
-  const steps = [
-    { label: "Applied", done: stageIndex >= 0 },
-    { label: "Offer Letter", done: stageIndex >= 1 },
-    { label: "Project Assigned", done: stageIndex >= 2 },
-    { label: "Project Submitted", done: stageIndex >= 3 },
-    { label: "Certificate Ready", done: stageIndex >= 4 },
+  const navItems: {
+    id: DashboardTab;
+    label: string;
+    icon: React.ElementType;
+    done?: boolean;
+    badge?: string;
+  }[] = [
+    { id: "overview", label: "Overview", icon: HiSquares2X2 },
+    { id: "application", label: "My Details", icon: HiUser, done: Boolean(data) },
+    {
+      id: "offer",
+      label: "Offer Letter",
+      icon: HiDocumentCheck,
+      done: offerReady,
+      badge: offerReady ? "Ready" : undefined,
+    },
+    {
+      id: "project",
+      label: "Project Task",
+      icon: HiClipboardDocumentList,
+      done: projectSubmitted,
+      badge: projectSubmitted ? "Done" : projectAssigned ? "New" : undefined,
+    },
+    {
+      id: "certificate",
+      label: "Certificate",
+      icon: HiCheckBadge,
+      done: certReady,
+      badge: certReady ? "Ready" : undefined,
+    },
+    { id: "support", label: "Help & Support", icon: HiQuestionMarkCircle },
   ];
 
+  const steps = [
+    { label: "Applied", done: true },
+    { label: "Offer Letter", done: offerReady },
+    { label: "Project Assigned", done: projectAssigned },
+    { label: "Project Submitted", done: projectSubmitted || certReady },
+    { label: "Certificate", done: certReady },
+  ];
+
+  // Unauthenticated / Loading / Error Views (Standalone — No Website Navbar/Footer)
+  if (loading || (!isTokenMode && !student) || error || !data) {
+    return (
+      <div className="min-h-screen bg-[#F4F7FC] flex flex-col">
+        <SEO
+          title="Student Dashboard — NexoraLab Technologies"
+          description="Log in to your NexoraLab Student Internship Dashboard to view details, download your Offer Letter, submit projects, and download your Certificate."
+          robots="noindex, nofollow"
+        />
+        <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-[#DCE5F5] bg-white px-4 sm:px-8 h-16">
+          <Logo size="sm" variant="light" />
+          <div className="flex items-center gap-2">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE5F5] bg-[#F4F7FF] px-3.5 py-2 text-xs font-semibold text-[#0052FF] hover:bg-[#0052FF] hover:text-white transition"
+            >
+              <HiGlobeAlt className="text-sm" />
+              <span>Return to Website</span>
+            </Link>
+            {student && (
+              <button
+                onClick={handleLogout}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-bold text-red-600 hover:bg-red-600 hover:text-white transition cursor-pointer"
+              >
+                <HiArrowRightOnRectangle className="text-sm" />
+                <span className="hidden sm:inline">Logout</span>
+              </button>
+            )}
+          </div>
+        </header>
+
+        <div className="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8 py-10">
+          <div className="w-full max-w-5xl">
+          {loading ? (
+            <div className="rounded-3xl border border-[#E2E8F0] bg-white p-14 text-center text-sm text-[#64748B]">
+              Loading your student dashboard...
+            </div>
+          ) : !isTokenMode && !student ? (
+            <InternshipAuthGate
+              defaultMode="login"
+              heading="Student Dashboard Login"
+              subheading="Log in with your verified email and password to access your complete internship dashboard, Offer Letter, project tasks, and Certificate."
+              onSuccess={() => loadLoggedInPortal()}
+            />
+          ) : error ? (
+            <div className="rounded-3xl border border-red-200 bg-white p-12 text-center space-y-4">
+              <h1 className="text-2xl font-bold text-[#0A0F1F] font-['Space_Grotesk']">
+                Portal Link Not Found
+              </h1>
+              <p className="text-sm text-[#64748B] max-w-md mx-auto">{error}</p>
+              <div className="flex flex-wrap justify-center gap-3">
+                <Link to="/internships" className="nx-btn-primary inline-flex">
+                  Explore Internships
+                </Link>
+                <Link
+                  to="/"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-5 py-3 text-xs font-semibold text-[#334155] hover:border-[#0052FF] hover:text-[#0052FF]"
+                >
+                  <HiGlobeAlt /> Return to Website
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <div className="rounded-3xl border border-[#DCE5F5] bg-white p-12 text-center space-y-4">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF4FF] text-[#0052FF]">
+                <HiAcademicCap className="text-3xl" />
+              </div>
+              <h1 className="text-2xl font-bold text-[#0A0F1F] font-['Space_Grotesk']">
+                Welcome, {student?.name}!
+              </h1>
+              <p className="text-sm text-[#64748B] max-w-md mx-auto">
+                Your verified account is active. Apply for your preferred unpaid remote internship role to unlock your dashboard.
+              </p>
+              <div className="flex flex-wrap justify-center gap-3 pt-2">
+                <Link to="/internships/apply" className="nx-btn-primary px-6 py-3 text-sm">
+                  <HiPlus /> Apply for an Internship
+                </Link>
+                <Link
+                  to="/"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE5F5] bg-[#F4F7FF] px-5 py-3 text-xs font-semibold text-[#0052FF] hover:bg-[#0052FF] hover:text-white transition"
+                >
+                  <HiGlobeAlt /> Return to Website
+                </Link>
+                <button
+                  onClick={handleLogout}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-5 py-3 text-xs font-bold text-red-600 hover:bg-red-600 hover:text-white transition cursor-pointer"
+                >
+                  <HiArrowRightOnRectangle /> Logout
+                </button>
+              </div>
+            </div>
+          )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-[#F6F8FC] pt-28 pb-20">
+    <div className="min-h-screen bg-[#F4F7FC] flex flex-col lg:flex-row">
       <SEO
-        title="Internship Portal — NexoraLab Technologies"
-        description="Track your NexoraLab internship status, view all your submitted details, download your signed Offer Letter, submit your project, and download your verified Completion Certificate."
+        title="Student Dashboard — NexoraLab Technologies"
+        description="Track your NexoraLab internship progress, view submitted details, download Offer Letter PDF, submit project, and claim your verified Completion Certificate."
         robots="noindex, nofollow"
       />
 
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
-        {loading ? (
-          <div className="rounded-3xl border border-[#E2E8F0] bg-white p-14 text-center text-sm text-[#64748B]">
-            Loading your internship portal...
+      {/* Desktop Left Sidebar */}
+      <aside className="hidden lg:flex lg:w-[270px] shrink-0 flex-col border-r border-[#DCE5F5] bg-white sticky top-0 h-screen overflow-y-auto">
+        {/* Brand + Profile Card */}
+        <div className="p-5 border-b border-[#EEF2F6] space-y-4">
+          <div className="flex items-center justify-between">
+            <Logo size="sm" variant="light" />
           </div>
-        ) : !isTokenMode && !student ? (
-          <InternshipAuthGate
-            defaultMode="login"
-            heading="Student Portal Login"
-            subheading="Log in with your registered email and password to view your submitted application details, Offer Letter, project tasks, and Completion Certificate."
-            onSuccess={() => {
-              loadLoggedInPortal();
-            }}
-          />
-        ) : error ? (
-          <div className="rounded-3xl border border-red-200 bg-white p-12 text-center space-y-4">
-            <h1 className="text-2xl font-bold text-[#0A0F1F] font-['Space_Grotesk']">
-              Portal Link Not Found
-            </h1>
-            <p className="text-sm text-[#64748B] max-w-md mx-auto">{error}</p>
-            <Link to="/internships" className="nx-btn-primary inline-flex">
-              Explore Internships
-            </Link>
-          </div>
-        ) : !data ? (
-          <div className="rounded-3xl border border-[#DCE5F5] bg-white p-12 text-center space-y-4">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF4FF] text-[#0052FF]">
-              <HiAcademicCap className="text-3xl" />
-            </div>
-            <h1 className="text-2xl font-bold text-[#0A0F1F] font-['Space_Grotesk']">
-              Welcome, {student?.name}!
-            </h1>
-            <p className="text-sm text-[#64748B] max-w-md mx-auto">
-              Your account is active, and you haven&apos;t submitted an internship application yet.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3 pt-2">
-              <Link to="/internships/apply" className="nx-btn-primary px-6 py-3 text-sm">
-                <HiPlus /> Apply for an Internship
-              </Link>
-              <button
-                onClick={() => {
-                  internAuthService.logout();
-                  setStudent(null);
-                }}
-                className="rounded-xl border border-[#CBD5E1] px-5 py-3 text-xs font-semibold text-[#475569] cursor-pointer"
-              >
-                Logout
-              </button>
-            </div>
-          </div>
-        ) : (
-          <>
-            {justApplied && (
-              <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3.5 text-sm font-semibold text-emerald-800 flex items-center gap-2.5">
-                <HiCheckCircle className="text-xl shrink-0 text-emerald-600" />
-                <span>
-                  Application submitted successfully! All your details are saved below — we will review and email your Offer Letter within 24–48 hours.
-                </span>
-              </div>
-            )}
-
-            {/* Account Toolbar (when logged in) */}
-            {!isTokenMode && student && (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DCE5F5] bg-white px-5 py-3 text-xs">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EEF4FF] text-[#0052FF]">
-                    <HiUser />
-                  </span>
-                  <div>
-                    <div className="font-bold text-[#0A0F1F]">{student.name}</div>
-                    <div className="text-[11px] text-[#64748B]">{student.email}</div>
-                  </div>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <Link
-                    to="/internships/apply"
-                    className="inline-flex items-center gap-1 rounded-lg bg-[#EEF4FF] px-3 py-1.5 font-semibold text-[#0052FF] hover:bg-[#0052FF] hover:text-white transition"
-                  >
-                    <HiPlus /> Apply Another Role
-                  </Link>
-                  <button
-                    onClick={() => {
-                      internAuthService.logout();
-                      setStudent(null);
-                      setApplications([]);
-                    }}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[#CBD5E1] px-3 py-1.5 font-semibold text-[#475569] hover:text-red-600 hover:border-red-200 cursor-pointer"
-                  >
-                    <HiArrowRightOnRectangle /> Logout
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* Multiple Applications Tabs */}
-            {applications.length > 1 && (
-              <div className="flex flex-wrap gap-2">
-                {applications.map((app, idx) => (
-                  <button
-                    key={app.id || idx}
-                    onClick={() => setActiveIdx(idx)}
-                    className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                      idx === activeIdx
-                        ? "border-[#0052FF] bg-[#0052FF] text-white"
-                        : "border-[#CBD5E1] bg-white text-[#334155] hover:border-[#0052FF]"
-                    }`}
-                  >
-                    {app.role}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {/* Welcome Header */}
+          <div className="flex items-center gap-3 rounded-2xl border border-[#E6ECF5] bg-[#F8FAFC] p-3">
             <div
-              className="rounded-3xl p-6 sm:p-8 text-white shadow-lg"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold text-white shadow-sm"
               style={{
-                background: "linear-gradient(125deg, #0A1B4D 0%, #0052FF 55%, #5B2EFF 100%)",
+                background: certReady
+                  ? "linear-gradient(135deg, #059669 0%, #10B981 100%)"
+                  : "linear-gradient(135deg, #0A1B4D 0%, #0052FF 100%)",
               }}
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="space-y-1.5">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[10.5px] font-mono font-semibold uppercase tracking-[0.14em] text-[#FDE68A]">
-                    <HiAcademicCap className="text-sm" />
-                    <span>NexoraLab Intern Portal</span>
-                  </div>
-                  <h1 className="text-2xl sm:text-3xl font-bold font-['Space_Grotesk']">
-                    Welcome, {data.name}!
-                  </h1>
-                  <p className="text-sm text-white/85">
-                    {data.role} • {data.duration} • 100% Remote (Unpaid)
-                  </p>
-                </div>
-
-                <div className="rounded-2xl bg-white/12 border border-white/20 px-4 py-2.5 text-left sm:text-right shrink-0">
-                  <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-white/75">
-                    {data.offerId ? "Offer Ref ID" : "Application Status"}
-                  </div>
-                  <div className="text-sm font-mono font-bold text-[#FDE68A]">
-                    {data.offerId || "Under Review"}
-                  </div>
-                </div>
+              {(student?.name || data.name || "S").charAt(0).toUpperCase()}
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center gap-1">
+                <span className="text-[13px] font-bold text-[#0A0F1F] truncate font-['Space_Grotesk']">
+                  {student?.name || data.name}
+                </span>
+                <HiCheckCircle className="text-emerald-600 text-sm shrink-0" />
               </div>
-
-              {/* Progress Stepper */}
-              <div className="mt-7 grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-                {steps.map((s, idx) => (
-                  <div
-                    key={s.label}
-                    className={`rounded-xl px-3 py-2.5 text-[11px] font-semibold flex items-center gap-2 ${
-                      s.done
-                        ? "bg-white text-[#0A1B4D]"
-                        : "bg-white/10 text-white/70 border border-white/15"
-                    }`}
-                  >
-                    <HiCheckCircle
-                      className={`text-base shrink-0 ${s.done ? "text-emerald-600" : "text-white/40"}`}
-                    />
-                    <span className="truncate">
-                      {idx + 1}. {s.label}
-                    </span>
-                  </div>
-                ))}
+              <div className="text-[10.5px] text-[#64748B] truncate">
+                {student?.email || data.email}
               </div>
             </div>
+          </div>
+        </div>
 
-            {/* Proper Full Submitted Application Details Card */}
-            <div className="rounded-3xl border border-[#DCE5F5] bg-white p-6 sm:p-8 space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EEF2F6] pb-3.5">
+        {/* Navigation Links */}
+        <nav className="flex-1 p-3.5 space-y-1">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => setActiveTab(item.id)}
+                className={`w-full flex items-center justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold transition cursor-pointer ${
+                  active
+                    ? "bg-[#0052FF] text-white shadow-[0_8px_20px_-10px_rgba(0,82,255,0.65)]"
+                    : "text-[#334155] hover:bg-[#F4F7FF] hover:text-[#0052FF]"
+                }`}
+              >
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <Icon className="text-base shrink-0" />
+                  <span className="truncate">{item.label}</span>
+                </span>
+                {item.badge ? (
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[9.5px] font-mono font-bold ${
+                      active
+                        ? "bg-white/20 text-white"
+                        : item.done
+                        ? "bg-emerald-50 text-emerald-700"
+                        : "bg-sky-50 text-sky-700"
+                    }`}
+                  >
+                    {item.badge}
+                  </span>
+                ) : item.done ? (
+                  <HiCheckCircle
+                    className={`text-sm shrink-0 ${active ? "text-white" : "text-emerald-500"}`}
+                  />
+                ) : null}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Bottom Actions + Logout */}
+        <div className="p-4 border-t border-[#EEF2F6] space-y-2 bg-[#F8FAFC]">
+          <Link
+            to="/internships/apply"
+            className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#EEF4FF] border border-[#D8E4FA] py-2.5 text-xs font-semibold text-[#0052FF] hover:bg-[#0052FF] hover:text-white transition"
+          >
+            <HiPlus /> Apply New Role
+          </Link>
+          <Link
+            to="/"
+            className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white py-2.5 text-xs font-semibold text-[#334155] hover:border-[#0052FF] hover:text-[#0052FF] transition"
+          >
+            <HiGlobeAlt className="text-sm" /> Return to Website
+          </Link>
+          {student ? (
+            <button
+              onClick={handleLogout}
+              className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-red-200 bg-red-50 py-2.5 text-xs font-bold text-red-600 hover:bg-red-600 hover:text-white transition cursor-pointer"
+            >
+              <HiArrowRightOnRectangle className="text-sm" /> Logout
+            </button>
+          ) : (
+            <Link
+              to="/internship-portal"
+              className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0A1B4D] py-2.5 text-xs font-bold text-white"
+            >
+              Student Login
+            </Link>
+          )}
+        </div>
+      </aside>
+
+      {/* Main Dashboard Workspace */}
+      <main className="flex-1 min-w-0 flex flex-col">
+        {/* Desktop Clean Top Bar (No Website Navbar) */}
+        <header className="hidden lg:flex sticky top-0 z-20 h-16 items-center justify-between gap-4 border-b border-[#DCE5F5] bg-white/95 backdrop-blur-md px-8">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[#0052FF] bg-[#EEF4FF] border border-[#D8E4FA] px-2.5 py-1 rounded-full shrink-0">
+              Student Dashboard
+            </span>
+            <span className="text-sm font-bold text-[#0A0F1F] truncate font-['Space_Grotesk']">
+              {navItems.find((i) => i.id === activeTab)?.label || "Overview"}
+            </span>
+          </div>
+          <div className="flex items-center gap-2.5 shrink-0">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-semibold text-[#334155] hover:border-[#0052FF] hover:text-[#0052FF] transition"
+            >
+              <HiGlobeAlt className="text-sm" />
+              <span>Return to Website</span>
+            </Link>
+            {student && (
+              <button
+                onClick={handleLogout}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-bold text-red-600 hover:bg-red-600 hover:text-white transition cursor-pointer"
+              >
+                <HiArrowRightOnRectangle className="text-sm" />
+                <span>Logout</span>
+              </button>
+            )}
+          </div>
+        </header>
+
+        {/* Mobile/Tablet Header + Scrollable Tab Bar */}
+        <div className="lg:hidden sticky top-0 z-20 bg-white border-b border-[#DCE5F5] px-4 pt-3 pb-2 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0052FF] text-sm font-bold text-white">
+                {(student?.name || data.name || "S").charAt(0).toUpperCase()}
+              </div>
+              <div className="min-w-0">
+                <div className="text-sm font-bold text-[#0A0F1F] truncate">
+                  {student?.name || data.name}
+                </div>
+                <div className="text-[11px] text-[#64748B] truncate">{data.role}</div>
+              </div>
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <Link
+                to="/"
+                className="inline-flex items-center gap-1 rounded-xl border border-[#DCE5F5] bg-[#F4F7FF] px-2.5 py-2 text-[11px] font-semibold text-[#0052FF]"
+                title="Return to Website"
+              >
+                <HiGlobeAlt className="text-sm" />
+                <span className="sm:hidden">Website</span>
+                <span className="hidden sm:inline">Return to Website</span>
+              </Link>
+              {student ? (
+                <button
+                  onClick={handleLogout}
+                  className="inline-flex items-center gap-1 rounded-xl border border-red-200 bg-red-50 px-2.5 py-2 text-[11px] font-bold text-red-600 cursor-pointer"
+                  title="Logout"
+                >
+                  <HiArrowRightOnRectangle className="text-sm" />
+                  <span className="hidden sm:inline">Logout</span>
+                </button>
+              ) : (
+                <Link
+                  to="/internship-portal"
+                  className="rounded-xl bg-[#0A1B4D] px-3 py-2 text-[11px] font-bold text-white"
+                >
+                  Login
+                </Link>
+              )}
+            </div>
+          </div>
+
+          <div className="flex gap-1.5 overflow-x-auto pb-1">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => setActiveTab(item.id)}
+                  className={`shrink-0 inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold cursor-pointer ${
+                    active
+                      ? "bg-[#0052FF] text-white"
+                      : "bg-[#F4F7FF] text-[#334155]"
+                  }`}
+                >
+                  <Icon className="text-sm" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Workspace Content */}
+        <div className="mx-auto max-w-5xl p-4 sm:p-6 lg:p-8 space-y-6">
+          {justApplied && (
+            <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3.5 text-sm font-semibold text-emerald-800 flex items-center gap-2.5">
+              <HiCheckCircle className="text-xl shrink-0 text-emerald-600" />
+              <span>
+                Application submitted successfully! Your details are saved below — we will review and email your Offer Letter within 24–48 hours.
+              </span>
+            </div>
+          )}
+
+          {/* Multiple Applications Switcher */}
+          {applications.length > 1 && (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-mono uppercase tracking-[0.1em] text-[#64748B] mr-1">
+                Applications:
+              </span>
+              {applications.map((app, idx) => (
+                <button
+                  key={app.id || idx}
+                  onClick={() => setActiveIdx(idx)}
+                  className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                    idx === activeIdx
+                      ? "border-[#0052FF] bg-[#0052FF] text-white"
+                      : "border-[#CBD5E1] bg-white text-[#334155] hover:border-[#0052FF]"
+                  }`}
+                >
+                  {app.role}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* ===== TAB: OVERVIEW ===== */}
+          {activeTab === "overview" && (
+            <div className="space-y-6">
+              {/* Executive Welcome Banner */}
+              <div
+                className="rounded-3xl p-6 sm:p-8 text-white shadow-lg"
+                style={{
+                  background: "linear-gradient(125deg, #0A1B4D 0%, #0052FF 55%, #5B2EFF 100%)",
+                }}
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="space-y-1.5">
+                    <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[10.5px] font-mono font-semibold uppercase tracking-[0.14em] text-[#FDE68A]">
+                      <HiAcademicCap className="text-sm" />
+                      <span>2026 Remote Internship Cohort</span>
+                    </div>
+                    <h1 className="text-2xl sm:text-3xl font-bold font-['Space_Grotesk']">
+                      Welcome back, {data.name}!
+                    </h1>
+                    <p className="text-sm text-white/85">
+                      {data.role} • {data.duration} • 100% Remote (Unpaid)
+                    </p>
+                  </div>
+                  <div className="rounded-2xl bg-white/12 border border-white/20 px-4 py-2.5 text-left sm:text-right shrink-0">
+                    <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-white/75">
+                      {data.offerId ? "Offer Ref ID" : "Status"}
+                    </div>
+                    <div className="text-sm font-mono font-bold text-[#FDE68A]">
+                      {data.offerId || "Under Review"}
+                    </div>
+                  </div>
+                </div>
+
+                {/* 5-Step Progress Strip */}
+                <div className="mt-7 grid grid-cols-2 sm:grid-cols-5 gap-2">
+                  {steps.map((s, idx) => (
+                    <div
+                      key={s.label}
+                      className={`rounded-xl px-3 py-2.5 text-[11px] font-semibold flex items-center gap-2 ${
+                        s.done
+                          ? "bg-white text-[#0A1B4D]"
+                          : "bg-white/10 text-white/75 border border-white/15"
+                      }`}
+                    >
+                      <HiCheckCircle
+                        className={`text-base shrink-0 ${
+                          s.done ? "text-emerald-600" : "text-white/40"
+                        }`}
+                      />
+                      <span className="truncate">
+                        {idx + 1}. {s.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 4 KPI Summary Cards */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                {[
+                  {
+                    label: "Application",
+                    val: "Submitted",
+                    done: true,
+                    sub: new Date(data.submittedAt).toLocaleDateString("en-IN"),
+                    tab: "application" as DashboardTab,
+                  },
+                  {
+                    label: "Offer Letter",
+                    val: offerReady ? "Ready" : "Pending",
+                    done: offerReady,
+                    sub: data.offerId || "Under review",
+                    tab: "offer" as DashboardTab,
+                  },
+                  {
+                    label: "Project Task",
+                    val: projectSubmitted
+                      ? "Submitted"
+                      : projectAssigned
+                      ? "Assigned"
+                      : "Pending",
+                    done: projectAssigned,
+                    sub: data.project?.deadline
+                      ? `Due ${new Date(data.project.deadline).toLocaleDateString("en-IN")}`
+                      : "Awaiting mentor",
+                    tab: "project" as DashboardTab,
+                  },
+                  {
+                    label: "Certificate",
+                    val: certReady ? "Unlocked" : "Locked",
+                    done: certReady,
+                    sub: data.certificate?.certId || "After project",
+                    tab: "certificate" as DashboardTab,
+                  },
+                ].map((kpi) => (
+                  <button
+                    key={kpi.label}
+                    onClick={() => setActiveTab(kpi.tab)}
+                    className={`text-left rounded-2xl border p-4 transition hover:-translate-y-0.5 hover:shadow-md cursor-pointer ${
+                      kpi.done
+                        ? "border-emerald-200 bg-emerald-50/70"
+                        : "border-[#DCE5F5] bg-white"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.1em] text-[#64748B]">
+                      <span>{kpi.label}</span>
+                      {kpi.done ? (
+                        <HiCheckCircle className="text-base text-emerald-600" />
+                      ) : (
+                        <HiClock className="text-sm text-[#94A3B8]" />
+                      )}
+                    </div>
+                    <div
+                      className={`mt-1.5 text-lg font-bold font-['Space_Grotesk'] ${
+                        kpi.done ? "text-emerald-700" : "text-[#0A0F1F]"
+                      }`}
+                    >
+                      {kpi.val}
+                    </div>
+                    <div className="mt-0.5 text-[10.5px] font-mono text-[#64748B] truncate">
+                      {kpi.sub}
+                    </div>
+                  </button>
+                ))}
+              </div>
+
+              {/* Quick Actions Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <button
+                  onClick={() => (offerReady ? setDocModal("offer") : setActiveTab("offer"))}
+                  className="text-left rounded-2xl border border-[#DCE5F5] bg-white p-5 hover:border-[#0052FF] transition cursor-pointer space-y-2"
+                >
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF4FF] text-[#0052FF]">
+                    <HiDocumentCheck className="text-xl" />
+                  </span>
+                  <div className="text-sm font-bold text-[#0A0F1F]">Offer Letter PDF</div>
+                  <div className="text-xs text-[#64748B] inline-flex items-center gap-1">
+                    {offerReady ? "Download signed copy" : "Check status"} <HiArrowRight />
+                  </div>
+                </button>
+
+                <button
+                  onClick={() => setActiveTab("project")}
+                  className="text-left rounded-2xl border border-[#DCE5F5] bg-white p-5 hover:border-[#0052FF] transition cursor-pointer space-y-2"
+                >
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-700">
+                    <HiClipboardDocumentList className="text-xl" />
+                  </span>
+                  <div className="text-sm font-bold text-[#0A0F1F]">Project Workspace</div>
+                  <div className="text-xs text-[#64748B] inline-flex items-center gap-1">
+                    {projectAssigned ? "View brief & submit" : "Awaiting assignment"} <HiArrowRight />
+                  </div>
+                </button>
+
+                <button
+                  onClick={() => (certReady ? setDocModal("certificate") : setActiveTab("certificate"))}
+                  className="text-left rounded-2xl border border-[#DCE5F5] bg-white p-5 hover:border-[#5B2EFF] transition cursor-pointer space-y-2"
+                >
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-[#5B2EFF]">
+                    <HiCheckBadge className="text-xl" />
+                  </span>
+                  <div className="text-sm font-bold text-[#0A0F1F]">Certificate PDF</div>
+                  <div className="text-xs text-[#64748B] inline-flex items-center gap-1">
+                    {certReady ? "Download verified cert" : "Unlocks after review"} <HiArrowRight />
+                  </div>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* ===== TAB: MY DETAILS ===== */}
+          {activeTab === "application" && (
+            <div className="rounded-3xl border border-[#DCE5F5] bg-white p-6 sm:p-8 space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EEF2F6] pb-4">
                 <div>
-                  <h2 className="text-lg font-bold text-[#0A0F1F] font-['Space_Grotesk']">
-                    Your Submitted Internship Details
+                  <h2 className="text-xl font-bold text-[#0A0F1F] font-['Space_Grotesk']">
+                    My Submitted Application Details
                   </h2>
                   <p className="text-xs text-[#64748B]">
-                    Applied on{" "}
+                    Submitted on{" "}
                     {new Date(data.submittedAt).toLocaleDateString("en-IN", {
                       day: "2-digit",
                       month: "long",
@@ -538,14 +958,14 @@ const InternshipPortalPage: React.FC = () => {
               </div>
 
               {(data.portfolioUrl || data.linkedinUrl || data.resumeUrl || data.motivation) && (
-                <div className="pt-2 space-y-3">
+                <div className="space-y-3 pt-1">
                   <div className="flex flex-wrap gap-2.5 text-xs">
                     {data.portfolioUrl && (
                       <a
                         href={data.portfolioUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE5F5] bg-[#EEF4FF] px-3.5 py-2 font-semibold text-[#0052FF] hover:bg-[#0052FF] hover:text-white transition"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE5F5] bg-[#EEF4FF] px-3.5 py-2 font-semibold text-[#0052FF]"
                       >
                         <HiLink /> GitHub / Portfolio
                       </a>
@@ -555,7 +975,7 @@ const InternshipPortalPage: React.FC = () => {
                         href={data.linkedinUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE5F5] bg-[#F8FAFC] px-3.5 py-2 font-semibold text-[#0A1B4D] hover:border-[#0052FF] transition"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE5F5] bg-[#F8FAFC] px-3.5 py-2 font-semibold text-[#0A1B4D]"
                       >
                         <HiArrowTopRightOnSquare /> LinkedIn
                       </a>
@@ -565,16 +985,16 @@ const InternshipPortalPage: React.FC = () => {
                         href={data.resumeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 font-semibold text-[#5B2EFF] hover:bg-[#5B2EFF] hover:text-white transition"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 font-semibold text-[#5B2EFF]"
                       >
-                        <HiDocumentText /> View Uploaded Resume
+                        <HiDocumentText /> View Resume
                       </a>
                     )}
                   </div>
                   {data.motivation && (
                     <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-xs text-[#334155]">
                       <div className="text-[10px] font-mono uppercase tracking-[0.1em] text-[#64748B] mb-1">
-                        Your Note / Statement
+                        Statement / Note
                       </div>
                       <p className="leading-relaxed">{data.motivation}</p>
                     </div>
@@ -582,113 +1002,110 @@ const InternshipPortalPage: React.FC = () => {
                 </div>
               )}
             </div>
+          )}
 
-            {/* Documents Row: Offer Letter + Certificate */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div className="rounded-3xl border border-[#DCE5F5] bg-white p-6 flex flex-col justify-between gap-5">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EEF4FF] text-[#0052FF]">
-                      <HiDocumentCheck className="text-2xl" />
-                    </span>
-                    <span
-                      className={`rounded-full px-3 py-1 text-[10.5px] font-semibold ${
-                        stageIndex >= 1
-                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                          : "bg-amber-50 text-amber-700 border border-amber-200"
-                      }`}
-                    >
-                      {stageIndex >= 1 ? "Ready to Download" : "Under Review"}
-                    </span>
-                  </div>
-                  <h2 className="text-lg font-bold text-[#0A0F1F] font-['Space_Grotesk']">
-                    Official Offer Letter
-                  </h2>
-                  <p className="text-xs text-[#64748B] leading-relaxed">
-                    {stageIndex >= 1
-                      ? `Signed Offer Letter with official company seal & signature (${data.offerId}).`
-                      : "Your application is being reviewed. Once accepted, your signed Offer Letter unlocks here."}
-                  </p>
-                </div>
-
-                <button
-                  disabled={stageIndex < 1}
-                  onClick={() => setDocModal("offer")}
-                  className="nx-btn-primary w-full py-3 text-xs disabled:opacity-45 disabled:cursor-not-allowed"
-                >
-                  <HiPrinter className="text-sm" />
-                  <span>
-                    {stageIndex >= 1 ? "View & Download Offer Letter (PDF)" : "Pending Selection"}
+          {/* ===== TAB: OFFER LETTER ===== */}
+          {activeTab === "offer" && (
+            <div className="rounded-3xl border border-[#DCE5F5] bg-white p-6 sm:p-8 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF4FF] text-[#0052FF]">
+                    <HiDocumentCheck className="text-2xl" />
                   </span>
-                </button>
+                  <div>
+                    <h2 className="text-xl font-bold text-[#0A0F1F] font-['Space_Grotesk']">
+                      Official Internship Offer Letter
+                    </h2>
+                    <p className="text-xs text-[#64748B]">
+                      {offerReady
+                        ? `Ref ID: ${data.offerId} • Signed with official seal & signature`
+                        : "Pending selection review (typically within 24–48 hours)"}
+                    </p>
+                  </div>
+                </div>
+                <span
+                  className={`rounded-full px-3 py-1 text-xs font-semibold border ${
+                    offerReady
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                      : "bg-amber-50 text-amber-700 border-amber-200"
+                  }`}
+                >
+                  {offerReady ? "✓ Issued & Ready" : "Under Review"}
+                </span>
               </div>
 
-              <div className="rounded-3xl border border-[#DCE5F5] bg-white p-6 flex flex-col justify-between gap-5">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-[#5B2EFF]">
-                      <HiCheckBadge className="text-2xl" />
-                    </span>
-                    <span
-                      className={`rounded-full px-3 py-1 text-[10.5px] font-semibold ${
-                        data.certificate
-                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                          : "bg-slate-100 text-slate-600 border border-slate-200"
-                      }`}
-                    >
-                      {data.certificate ? "Unlocked" : "Locked"}
-                    </span>
+              {offerReady ? (
+                <div className="rounded-2xl border border-[#DCE5F5] bg-[#F4F7FF] p-6 space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <div>
+                      <div className="text-[10px] font-mono uppercase text-[#64748B]">Role</div>
+                      <div className="font-bold text-[#0A1B4D]">{data.role}</div>
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-mono uppercase text-[#64748B]">Duration</div>
+                      <div className="font-bold text-[#0A1B4D]">{data.duration}</div>
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-mono uppercase text-[#64748B]">Mode</div>
+                      <div className="font-bold text-[#0A1B4D]">100% Remote (Unpaid)</div>
+                    </div>
                   </div>
-                  <h2 className="text-lg font-bold text-[#0A0F1F] font-['Space_Grotesk']">
-                    Completion Certificate
-                  </h2>
-                  <p className="text-xs text-[#64748B] leading-relaxed">
-                    {data.certificate
-                      ? `Congratulations! Verified Certificate ID: ${data.certificate.certId}.`
-                      : "Submit your assigned project and once reviewed by our team, your verified certificate unlocks here."}
+                  <button
+                    onClick={() => setDocModal("offer")}
+                    className="nx-btn-primary px-6 py-3.5 text-sm"
+                  >
+                    <HiPrinter /> View &amp; Download Offer Letter (PDF)
+                  </button>
+                </div>
+              ) : (
+                <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-8 text-center space-y-2">
+                  <HiClock className="mx-auto text-3xl text-amber-500" />
+                  <div className="text-sm font-bold text-[#0A0F1F]">
+                    Your application is being reviewed
+                  </div>
+                  <p className="text-xs text-[#64748B] max-w-md mx-auto">
+                    As soon as our team approves your profile, you&apos;ll receive a Congratulations email and your signed Offer Letter will unlock right here.
                   </p>
                 </div>
-
-                <button
-                  disabled={!data.certificate}
-                  onClick={() => setDocModal("certificate")}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0A1B4D] py-3 text-xs font-semibold text-white hover:bg-[#5B2EFF] transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-                >
-                  <HiCheckBadge className="text-sm" />
-                  <span>
-                    {data.certificate ? "View & Download Certificate (PDF)" : "Complete Project First"}
-                  </span>
-                </button>
-              </div>
+              )}
             </div>
+          )}
 
-            {/* Assigned Project & Submission Section */}
+          {/* ===== TAB: PROJECT ===== */}
+          {activeTab === "project" && (
             <div className="rounded-3xl border border-[#DCE5F5] bg-white p-6 sm:p-8 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EEF2F6] pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFFDF5] border border-[#FDE68A] text-[#B45309]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFFDF5] border border-[#FDE68A] text-[#B45309]">
                     <HiClipboardDocumentList className="text-xl" />
                   </span>
                   <div>
-                    <h2 className="text-lg font-bold text-[#0A0F1F] font-['Space_Grotesk']">
-                      Assigned Internship Project
+                    <h2 className="text-xl font-bold text-[#0A0F1F] font-['Space_Grotesk']">
+                      Assigned Project &amp; Submission
                     </h2>
                     <p className="text-xs text-[#64748B]">
-                      Complete and submit your work below to receive your Certificate.
+                      Download the brief PDF, complete your task, and submit your links here.
                     </p>
                   </div>
                 </div>
                 {data.project?.deadline && (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-xs font-semibold text-amber-800">
-                    <HiClock /> Deadline: {new Date(data.project.deadline).toLocaleDateString("en-IN")}
+                    <HiClock /> Due:{" "}
+                    {new Date(data.project.deadline).toLocaleDateString("en-IN")}
                   </span>
                 )}
               </div>
 
               {!data.project ? (
-                <p className="text-sm text-[#64748B] py-4">
-                  No project has been assigned yet. You will receive an email notification as soon as your mentor assigns your project.
-                </p>
+                <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-8 text-center space-y-2">
+                  <HiClipboardDocumentList className="mx-auto text-3xl text-[#94A3B8]" />
+                  <div className="text-sm font-bold text-[#0A0F1F]">
+                    No project assigned yet
+                  </div>
+                  <p className="text-xs text-[#64748B] max-w-md mx-auto">
+                    You will get an email notification as soon as our mentor assigns your project task and brief PDF.
+                  </p>
+                </div>
               ) : (
                 <div className="space-y-5">
                   <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 space-y-3">
@@ -703,33 +1120,46 @@ const InternshipPortalPage: React.FC = () => {
                     {data.project.deliverables && (
                       <div className="pt-2 border-t border-[#E2E8F0]">
                         <div className="text-[11px] font-mono font-bold uppercase tracking-[0.1em] text-[#0052FF] mb-1">
-                          Deliverables
+                          Expected Deliverables
                         </div>
                         <p className="text-xs text-[#334155] whitespace-pre-line">
                           {data.project.deliverables}
                         </p>
                       </div>
                     )}
-                    {data.project.refUrl && (
-                      <a
-                        href={data.project.refUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052FF] hover:underline pt-1"
-                      >
-                        <HiArrowTopRightOnSquare /> Open Reference / Assets
-                      </a>
-                    )}
+                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                      {data.project.pdfUrl && (
+                        <a
+                          href={data.project.pdfUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#0052FF] px-4 py-2 text-xs font-bold text-white hover:bg-[#003FD1] transition"
+                        >
+                          <HiDocumentText className="text-sm" />
+                          <span>Download Project Brief ({data.project.pdfName || "PDF"})</span>
+                        </a>
+                      )}
+                      {data.project.refUrl && (
+                        <a
+                          href={data.project.refUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-semibold text-[#0052FF] hover:border-[#0052FF] transition"
+                        >
+                          <HiArrowTopRightOnSquare /> Open Reference / Assets
+                        </a>
+                      )}
+                    </div>
                   </div>
 
                   <form onSubmit={handleProjectSubmit} className="space-y-4">
                     <div className="flex items-center justify-between">
                       <h4 className="text-sm font-bold text-[#0A0F1F]">
-                        {data.project.submissionStatus === "submitted"
-                          ? "Update Your Project Submission"
+                        {projectSubmitted
+                          ? "Update Your Submission"
                           : "Submit Your Completed Project"}
                       </h4>
-                      {data.project.submissionStatus === "submitted" && (
+                      {projectSubmitted && (
                         <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-0.5 text-[11px] font-semibold text-emerald-700">
                           <HiCheckCircle /> Submitted
                         </span>
@@ -763,18 +1193,20 @@ const InternshipPortalPage: React.FC = () => {
 
                     <div>
                       <label className="block text-xs font-semibold text-[#0A0F1F] mb-1.5">
-                        Notes / What You Built
+                        Notes / Summary of Work
                       </label>
                       <textarea
                         rows={3}
                         value={submissionNotes}
                         onChange={(e) => setSubmissionNotes(e.target.value)}
-                        placeholder="Share summary, tech stack used, or screenshots link..."
+                        placeholder="Describe what you built, tools used, or screenshots link..."
                         className="w-full rounded-xl border border-[#CBD5E1] px-4 py-2.5 text-sm outline-none focus:border-[#0052FF]"
                       />
                     </div>
 
-                    {submitErr && <p className="text-xs font-semibold text-red-600">{submitErr}</p>}
+                    {submitErr && (
+                      <p className="text-xs font-semibold text-red-600">{submitErr}</p>
+                    )}
                     {submitMsg && (
                       <p className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-xs font-semibold text-emerald-700">
                         {submitMsg}
@@ -788,7 +1220,7 @@ const InternshipPortalPage: React.FC = () => {
                     >
                       {submitting
                         ? "Submitting..."
-                        : data.project.submissionStatus === "submitted"
+                        : projectSubmitted
                         ? "Resubmit Project"
                         : "Submit Completed Project"}
                     </button>
@@ -796,38 +1228,117 @@ const InternshipPortalPage: React.FC = () => {
                 </div>
               )}
             </div>
+          )}
 
-            {/* Support Strip */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E2E8F0] bg-white px-5 py-4 text-xs text-[#475569]">
-              <span>Need help with your internship, offer letter, or project?</span>
-              <div className="flex flex-wrap items-center gap-4">
+          {/* ===== TAB: CERTIFICATE ===== */}
+          {activeTab === "certificate" && (
+            <div className="rounded-3xl border border-[#DCE5F5] bg-white p-6 sm:p-8 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-[#5B2EFF]">
+                    <HiCheckBadge className="text-2xl" />
+                  </span>
+                  <div>
+                    <h2 className="text-xl font-bold text-[#0A0F1F] font-['Space_Grotesk']">
+                      Verified Completion Certificate
+                    </h2>
+                    <p className="text-xs text-[#64748B]">
+                      {certReady
+                        ? `Credential ID: ${data.certificate?.certId}`
+                        : "Unlocks once your submitted project is approved"}
+                    </p>
+                  </div>
+                </div>
+                <span
+                  className={`rounded-full px-3 py-1 text-xs font-semibold border ${
+                    certReady
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                      : "bg-slate-100 text-slate-600 border-slate-200"
+                  }`}
+                >
+                  {certReady ? "✓ Unlocked" : "Locked"}
+                </span>
+              </div>
+
+              {certReady ? (
+                <div className="rounded-2xl border border-[#D4AF37]/60 bg-[#FFFDF5] p-6 space-y-4">
+                  <p className="text-sm text-[#1E293B]">
+                    Congratulations, <strong>{data.name}</strong>! Your verified{" "}
+                    <strong>Certificate of Internship Completion</strong> with official seal, gold laurel wreath, and signature is ready to download.
+                  </p>
+                  <button
+                    onClick={() => setDocModal("certificate")}
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#0A1B4D] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#5B2EFF] transition cursor-pointer"
+                  >
+                    <HiCheckBadge /> View &amp; Download Certificate (PDF)
+                  </button>
+                </div>
+              ) : (
+                <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-8 text-center space-y-2">
+                  <HiLockClosed className="mx-auto text-3xl text-[#94A3B8]" />
+                  <div className="text-sm font-bold text-[#0A0F1F]">
+                    Certificate is locked for now
+                  </div>
+                  <p className="text-xs text-[#64748B] max-w-md mx-auto">
+                    Complete and submit your assigned internship project in the{" "}
+                    <button
+                      onClick={() => setActiveTab("project")}
+                      className="font-bold text-[#0052FF] hover:underline cursor-pointer"
+                    >
+                      Project Task
+                    </button>{" "}
+                    tab. After mentor review, your verified PDF certificate will unlock here and be emailed to you.
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* ===== TAB: HELP & SUPPORT ===== */}
+          {activeTab === "support" && (
+            <div className="rounded-3xl border border-[#DCE5F5] bg-white p-6 sm:p-8 space-y-5">
+              <h2 className="text-xl font-bold text-[#0A0F1F] font-['Space_Grotesk']">
+                Help &amp; Mentor Support
+              </h2>
+              <p className="text-sm text-[#475569]">
+                Questions about your Offer Letter, project brief, deadlines, or Certificate? Reach our team directly.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <a
                   href="mailto:nexoralabtechnologies@gmail.com"
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#0052FF] hover:underline"
+                  className="rounded-2xl border border-[#DCE5F5] bg-[#F4F7FF] p-5 hover:border-[#0052FF] transition space-y-1.5"
                 >
-                  <HiEnvelope /> nexoralabtechnologies@gmail.com
+                  <HiEnvelope className="text-2xl text-[#0052FF]" />
+                  <div className="text-sm font-bold text-[#0A0F1F]">Email Support</div>
+                  <div className="text-xs text-[#0052FF] break-all">
+                    nexoralabtechnologies@gmail.com
+                  </div>
                 </a>
                 <a
                   href="https://wa.me/916361702571"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-semibold text-emerald-600 hover:underline"
+                  className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 hover:border-emerald-500 transition space-y-1.5"
                 >
-                  <FaWhatsapp /> +91 63617 02571
+                  <FaWhatsapp className="text-2xl text-emerald-600" />
+                  <div className="text-sm font-bold text-[#0A0F1F]">WhatsApp Helpdesk</div>
+                  <div className="text-xs font-semibold text-emerald-700">+91 63617 02571</div>
                 </a>
               </div>
             </div>
-          </>
-        )}
-      </div>
+          )}
+        </div>
+      </main>
 
       {/* Document Viewer / PDF Export Modal */}
       {docModal && docData && (
         <div className="fixed inset-0 z-[10060] flex flex-col bg-[#0F172A]/90 backdrop-blur-sm">
           <div className="nx-no-print flex flex-wrap items-center justify-between gap-3 bg-[#0A0F1F] px-5 py-3 text-white border-b border-white/10">
             <div className="text-sm font-bold font-['Space_Grotesk']">
-              {docModal === "offer" ? "Official Offer Letter" : "Verified Completion Certificate"} —{" "}
-              <span className="font-mono text-xs text-[#FDE68A]">{docData.docId}</span>
+              {docModal === "offer"
+                ? "Official Offer Letter"
+                : "Verified Completion Certificate"}{" "}
+              — <span className="font-mono text-xs text-[#FDE68A]">{docData.docId}</span>
             </div>
             <div className="flex items-center gap-2">
               <button
@@ -847,7 +1358,10 @@ const InternshipPortalPage: React.FC = () => {
           </div>
 
           <div className="nx-print-stage flex-1 overflow-auto p-4 sm:p-8 flex justify-center items-start lg:items-center">
-            <div className="origin-top lg:origin-center shrink-0" style={{ transform: `scale(${previewScale})` }}>
+            <div
+              className="origin-top lg:origin-center shrink-0"
+              style={{ transform: `scale(${previewScale})` }}
+            >
               {docModal === "offer" ? (
                 <OfferLetterDocument data={docData} />
               ) : (

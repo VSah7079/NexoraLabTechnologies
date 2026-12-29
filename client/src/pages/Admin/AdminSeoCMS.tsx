@@ -570,9 +570,63 @@ const AdminSeoCMS: React.FC = () => {
               </div>
             </div>
 
-            {/* Pages Table / Grid */}
+            {/* Pages Table / Card Grid */}
             <div className="rounded-3xl border border-white/10 bg-[#060c1c]/90 backdrop-blur-xl overflow-hidden shadow-xl">
-              <div className="overflow-x-auto">
+              {/* Mobile & Tablet Card View */}
+              <div className="lg:hidden divide-y divide-white/10">
+                {filteredPages.map((page, index) => {
+                  const tLen = page.title?.length || 0;
+                  const dLen = page.description?.length || 0;
+                  const isTitleGood = tLen >= 45 && tLen <= 65;
+                  const isDescGood = dLen >= 120 && dLen <= 170;
+                  return (
+                    <div key={`m-seo-${index}`} className="p-4 space-y-2.5 text-xs">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0 space-y-1">
+                          <span className="font-bold text-white text-sm block truncate">{page.pageName}</span>
+                          <span className="inline-block font-mono text-[11px] text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded-md border border-cyan-500/20">
+                            {page.route}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            onClick={() => handleOpenEdit(index)}
+                            className="p-2 rounded-xl bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 cursor-pointer"
+                            title="Edit Page SEO"
+                          >
+                            <HiPencil size={15} />
+                          </button>
+                          {index >= 24 && (
+                            <button
+                              onClick={() => handleDeletePage(index)}
+                              className="p-2 rounded-xl bg-red-500/10 text-red-400 border border-red-500/30 cursor-pointer"
+                              title="Delete Custom Page SEO"
+                            >
+                              <HiTrash size={15} />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                      <p className="font-medium text-slate-200 line-clamp-2">{page.title}</p>
+                      <p className="text-slate-400 text-[11px] line-clamp-2">{page.description}</p>
+                      <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold">
+                        <span className={isTitleGood ? "text-emerald-400" : "text-amber-400"}>
+                          Title: {tLen}c
+                        </span>
+                        <span className={isDescGood ? "text-emerald-400" : "text-amber-400"}>
+                          Desc: {dLen}c
+                        </span>
+                        <span className="ml-auto px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-300">
+                          {page.robots || "index, follow"}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop Table View */}
+              <div className="hidden lg:block overflow-x-auto">
                 <table className="w-full text-left text-xs text-slate-300">
                   <thead className="border-b border-white/10 bg-white/[0.02] text-[10px] font-black uppercase tracking-wider text-slate-400">
                     <tr>

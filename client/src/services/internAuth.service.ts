@@ -25,16 +25,26 @@ export const getStoredIntern = (): InternStudent | null => {
   }
 };
 
+export const INTERN_AUTH_EVENT = "nx-intern-auth-change";
+
+const dispatchInternAuthChange = () => {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event(INTERN_AUTH_EVENT));
+  }
+};
+
 const saveSession = (token: string, student: InternStudent) => {
   if (typeof window === "undefined") return;
   localStorage.setItem(INTERN_TOKEN_KEY, token);
   localStorage.setItem(INTERN_USER_KEY, JSON.stringify(student));
+  dispatchInternAuthChange();
 };
 
 export const clearInternSession = () => {
   if (typeof window === "undefined") return;
   localStorage.removeItem(INTERN_TOKEN_KEY);
   localStorage.removeItem(INTERN_USER_KEY);
+  dispatchInternAuthChange();
 };
 
 const authHeaders = () => {

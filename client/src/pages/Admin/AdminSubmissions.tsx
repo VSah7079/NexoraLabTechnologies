@@ -326,7 +326,74 @@ const AdminSubmissions: React.FC = () => {
               <p className="text-xs text-slate-400">Try adjusting your search query or filter tags.</p>
             </div>
           ) : (
-            <div className="overflow-x-auto">
+            <>
+            {/* Mobile & Tablet Card View */}
+            <div className="lg:hidden divide-y divide-white/10">
+              {submissions.map((sub) => (
+                <div
+                  key={`m-${sub._id || sub.id}`}
+                  onClick={() => setSelectedSub(sub)}
+                  className="p-4 space-y-3 cursor-pointer hover:bg-white/[0.03] transition"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-bold text-white text-sm truncate">{sub.name}</p>
+                      <p className="text-slate-400 text-[11px] truncate">{sub.email}</p>
+                      {sub.phone && (
+                        <p className="text-slate-500 text-[10px]">
+                          {sub.countryCode || "+91"} {sub.phone}
+                        </p>
+                      )}
+                    </div>
+                    <span className="shrink-0 inline-block px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                      {sub.type === "career" ? "internship" : sub.type}
+                    </span>
+                  </div>
+
+                  <p className="text-slate-200 text-xs font-semibold line-clamp-2">
+                    {sub.service || sub.meetingTopic || sub.roleApplied || sub.message || "General Inquiry"}
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    {getStatusBadge(sub.status || "new")}
+                    {getPriorityBadge(sub.priority || "medium")}
+                    {sub.budget && <span className="text-[11px] font-bold text-emerald-300">{sub.budget}</span>}
+                    <span className="text-[10px] text-slate-500 ml-auto">
+                      {new Date(sub.createdAt).toLocaleDateString("en-IN")}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-end gap-2 pt-1" onClick={(e) => e.stopPropagation()}>
+                    {sub.phone && (
+                      <a
+                        href={`https://wa.me/${(sub.countryCode || "+91").replace(/\+/g, "")}${sub.phone.replace(/[^0-9]/g, "")}?text=Hi%20${encodeURIComponent(sub.name)},%20thank%20you%20for%20contacting%20NexoraLab%20Technologies.`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-[11px] font-semibold"
+                      >
+                        <FaWhatsapp size={13} /> WhatsApp
+                      </a>
+                    )}
+                    <a
+                      href={`mailto:${sub.email}?subject=Regarding%20your%20inquiry%20with%20NexoraLab%20Technologies`}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-[11px] font-semibold"
+                    >
+                      <HiEnvelope size={13} /> Email
+                    </a>
+                    <button
+                      onClick={() => handleDelete(sub._id || sub.id)}
+                      className="p-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 cursor-pointer"
+                      title="Delete Lead"
+                    >
+                      <HiTrash size={14} />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table View */}
+            <div className="hidden lg:block overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="border-b border-white/10 bg-white/[0.02] text-[11px] font-bold uppercase tracking-wider text-slate-400">
@@ -437,6 +504,7 @@ const AdminSubmissions: React.FC = () => {
                 </tbody>
               </table>
             </div>
+            </>
           )}
         </div>
 
