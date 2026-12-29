@@ -55,22 +55,168 @@ const InternshipsPage: React.FC = () => {
     });
   }, [selectedCategory, search]);
 
+  const internshipSchemas = useMemo(
+    () => [
+      {
+        "@context": "https://schema.org",
+        "@type": "EducationalOccupationalProgram",
+        name: "NexoraLab Technologies 2026 Free Remote Internship Program",
+        description:
+          "Apply for 24+ free remote (work from home) unpaid internship roles in Software Development, Full-Stack, React, Python, AI/ML, Data Science, UI/UX Design, Digital Marketing, SEO, Cloud, DevOps, QA, Cybersecurity, HR & Business Development with official Offer Letter and verified Completion Certificate.",
+        url: "https://nexoralabtechnologies.com/internships",
+        programType: "Internship",
+        educationalProgramMode: "online",
+        timeToComplete: "P2M",
+        applicationDeadline: "2026-12-31",
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "INR",
+          category: "Free Unpaid Internship",
+          availability: "https://schema.org/InStock",
+          url: "https://nexoralabtechnologies.com/internships/apply",
+        },
+        educationalCredentialAwarded: [
+          "Official Internship Offer Letter",
+          "Verified Certificate of Internship Completion",
+          "Letter of Recommendation (Top Performers)",
+        ],
+        provider: {
+          "@type": "Organization",
+          name: "NexoraLab Technologies",
+          url: "https://nexoralabtechnologies.com",
+          logo: "https://nexoralabtechnologies.com/Circlelogo.png",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Siwan",
+            addressRegion: "Bihar",
+            postalCode: "841226",
+            addressCountry: "IN",
+          },
+        },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "Open Remote Internship Roles (2026) — NexoraLab Technologies",
+        numberOfItems: INTERNSHIP_ROLES.length,
+        itemListElement: INTERNSHIP_ROLES.map((role, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          name: role.title,
+          description: role.summary,
+          url: `https://nexoralabtechnologies.com/internships/apply?role=${encodeURIComponent(
+            role.title
+          )}`,
+        })),
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: INTERNSHIP_FAQS.map((faq) => ({
+          "@type": "Question",
+          name: faq.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.a,
+          },
+        })),
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://nexoralabtechnologies.com/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Internships",
+            item: "https://nexoralabtechnologies.com/internships",
+          },
+        ],
+      },
+    ],
+    []
+  );
+
   return (
     <div className="pt-28 sm:pt-32">
       <SEO
-        title="Internships (Unpaid + Offer Letter & Certificate) — NexoraLab Technologies"
-        description="Apply for 24+ remote internship roles in Software Development, AI/ML, UI/UX, Digital Marketing, Ads, SEO, QA, DevOps, HR & Sales at NexoraLab Technologies. Unpaid learning program with official Offer Letter & Completion Certificate."
+        title="Free Remote Internship with Certificate & Offer Letter (2026) | NexoraLab Technologies"
+        description="Apply online for 24+ free remote (WFH) internships in Web Development, React, MERN, Python, AI/ML, Data Science, UI/UX, Digital Marketing, SEO, DevOps, QA, HR & Sales. Zero fee unpaid program with Official Offer Letter & Verified Completion Certificate for students across Bihar & India."
         keywords={[
-          "internship in Bihar",
-          "software internship India",
+          "internship",
+          "online internship",
+          "remote internship",
+          "work from home internship",
+          "virtual internship India",
+          "free internship with certificate",
           "unpaid internship with certificate",
           "internship with offer letter",
+          "verified internship certificate",
+          "summer internship 2026",
+          "winter internship 2026",
+          "internship for college students",
+          "internship for freshers",
+          "free online internship India",
+          "best internship website India",
+          "IT internship for students",
+          "software internship India",
+          "BTech internship",
+          "BCA internship",
+          "MCA internship",
+          "BSc IT internship",
+          "polytechnic diploma internship",
+          "BBA MBA internship",
+          "final year internship project",
           "web development internship",
-          "digital marketing internship",
+          "frontend developer internship",
+          "React JS internship",
+          "MERN stack internship",
+          "full stack developer internship",
+          "backend developer internship",
+          "Node JS internship",
+          "Python internship",
+          "Java internship",
+          "Android app development internship",
+          "Flutter internship",
           "AI ML internship for students",
+          "data science internship",
+          "data analyst internship",
+          "UI UX design internship",
+          "graphic design internship",
+          "video editing internship",
+          "digital marketing internship",
+          "SEO internship",
+          "social media marketing internship",
+          "Google Ads Meta Ads internship",
+          "content writing internship",
+          "cybersecurity internship",
+          "cloud DevOps internship",
+          "QA software testing internship",
+          "HR internship",
+          "business development internship",
+          "sales internship",
+          "internship in Bihar",
+          "software internship in Bihar",
+          "IT internship in Siwan",
+          "internship in Patna",
+          "internship in Muzaffarpur",
+          "internship in Gaya",
+          "internship in Chapra",
+          "internship in Gopalganj",
+          "internship in Darbhanga",
+          "internship in Bhagalpur",
           "remote internship Siwan",
           "NexoraLab Technologies internship",
+          "NexoraLab internship",
         ]}
+        schema={internshipSchemas}
       />
 
       {/* Hero Section */}

@@ -33,6 +33,16 @@ const defaultKeywords = [
   "software company in Gopalganj",
   "AI solutions Bihar",
   "custom software development India",
+  "online internship",
+  "remote internship",
+  "free internship with certificate",
+  "internship with offer letter",
+  "work from home internship India",
+  "software internship in Bihar",
+  "web development internship",
+  "AI ML internship for students",
+  "digital marketing internship",
+  "NexoraLab Technologies internship",
 ];
 
 const SEO: React.FC<SEOProps> = ({
@@ -152,8 +162,8 @@ const SEO: React.FC<SEOProps> = ({
       <meta property="og:image" content={ogImageUrl} />
       <meta property="og:type" content={finalType} />
       <meta property="og:site_name" content={SITE.name} />
-      <meta property="og:locale" content="en_US" />
-      <meta property="og:locale:alternate" content="en_IN" />
+      <meta property="og:locale" content="en_IN" />
+      <meta property="og:locale:alternate" content="en_US" />
 
       {/* Twitter Cards */}
       <meta name="twitter:card" content={twitterCard} />

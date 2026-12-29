@@ -224,8 +224,57 @@ const InternshipApplyPage: React.FC = () => {
   return (
     <div className="pt-28 sm:pt-32 pb-20 bg-[#F6F8FC] min-h-screen">
       <SEO
-        title="Apply for Internship (Unpaid + Certificate & Offer Letter) | NexoraLab Technologies"
-        description="Apply online for NexoraLab Technologies internships across 24+ roles in Web Dev, App Dev, AI/ML, UI/UX, Digital Marketing, Ads, SEO, QA, DevOps, HR & Business. Official Offer Letter & Completion Certificate included."
+        title="Apply for Free Online Internship (Offer Letter + Certificate) | NexoraLab Technologies"
+        description="Register and apply online for NexoraLab Technologies free remote (WFH) internships across 24+ roles in Web Dev, React, Python, AI/ML, UI/UX, Digital Marketing, Ads, SEO, QA, DevOps, HR & Business. Instant OTP verification, Offer Letter & verified Completion Certificate."
+        keywords={[
+          "apply for internship online",
+          "internship registration form",
+          "free internship apply online",
+          "remote internship application 2026",
+          "internship with offer letter apply",
+          "online internship certificate apply",
+          "unpaid remote internship India",
+          "web development internship apply",
+          "software internship apply Bihar",
+          "IT internship Siwan Patna apply",
+          "BTech BCA MCA internship apply",
+          "NexoraLab Technologies internship form",
+          "student internship portal NexoraLab",
+        ]}
+        schema={[
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "Apply for Free Remote Internship — NexoraLab Technologies",
+            url: "https://nexoralabtechnologies.com/internships/apply",
+            description:
+              "Online registration and application form for NexoraLab Technologies 2026 unpaid remote internship cohort with Offer Letter and verified Completion Certificate.",
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: "https://nexoralabtechnologies.com/",
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Internships",
+                item: "https://nexoralabtechnologies.com/internships",
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: "Apply",
+                item: "https://nexoralabtechnologies.com/internships/apply",
+              },
+            ],
+          },
+        ]}
       />
 
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
