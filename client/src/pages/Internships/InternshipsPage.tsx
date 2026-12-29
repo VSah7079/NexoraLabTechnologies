@@ -59,7 +59,7 @@ const InternshipsPage: React.FC = () => {
     <div className="pt-28 sm:pt-32">
       <SEO
         title="Internships (Unpaid + Offer Letter & Certificate) — NexoraLab Technologies"
-        description="Apply for 24+ remote & hybrid internship roles in Software Development, AI/ML, UI/UX, Digital Marketing, Ads, SEO, QA, DevOps, HR & Sales at NexoraLab Technologies. Unpaid learning program with official Offer Letter & Completion Certificate."
+        description="Apply for 24+ remote internship roles in Software Development, AI/ML, UI/UX, Digital Marketing, Ads, SEO, QA, DevOps, HR & Sales at NexoraLab Technologies. Unpaid learning program with official Offer Letter & Completion Certificate."
         keywords={[
           "internship in Bihar",
           "software internship India",
@@ -168,7 +168,7 @@ const InternshipsPage: React.FC = () => {
           {[
             { icon: HiUserGroup, label: "Open Roles", val: `${INTERNSHIP_ROLES.length}+ Domains` },
             { icon: HiClock, label: "Flexible Duration", val: "1 to 6 Months" },
-            { icon: HiMapPin, label: "Work Mode", val: "Remote & Siwan HQ" },
+            { icon: HiMapPin, label: "Work Mode", val: "100% Remote (WFH)" },
             { icon: HiSparkles, label: "Stipend Policy", val: "Unpaid + Cert & Offer" },
           ].map((stat) => {
             const Icon = stat.icon;

@@ -45,8 +45,8 @@ const defaultSettings = {
   companyName: 'NexoraLab Technologies',
   tagline: 'Innovate • Build • Elevate',
   contactEmail: 'nexoralabtechnologies@gmail.com',
-  contactPhone: '+91 70798 84369',
-  whatsappNumber: '+917079884369',
+  contactPhone: '+91 63617 02571',
+  whatsappNumber: '+916361702571',
   hqAddress: 'Siwan, Bihar 841226, India',
   socialLinks: {
     linkedin: 'https://www.linkedin.com/company/135297535/',

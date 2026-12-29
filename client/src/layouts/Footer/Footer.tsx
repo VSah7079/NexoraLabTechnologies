@@ -148,11 +148,11 @@ const Footer: React.FC = () => {
                 <span>nexoralabtechnologies@gmail.com</span>
               </a>
               <a
-                href="tel:+917079884369"
+                href="tel:+916361702571"
                 className="flex items-center gap-2.5 text-[#0A0F1F] font-medium hover:text-[#0052FF] transition-colors"
               >
                 <HiPhone className="text-[#0052FF] shrink-0" />
-                <span>+91 70798 84369</span>
+                <span>+91 63617 02571</span>
               </a>
               <div className="flex items-center gap-2.5 text-[#475569]">
                 <HiMapPin className="text-[#0052FF] shrink-0" />

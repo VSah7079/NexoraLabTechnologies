@@ -25,8 +25,8 @@ const AdminSettings: React.FC = () => {
     companyName: "NexoraLab Technologies",
     tagline: "Innovate • Build • Elevate",
     contactEmail: "nexoralabtechnologies@gmail.com",
-    contactPhone: "+91 70798 84369",
-    whatsappNumber: "+917079884369",
+    contactPhone: "+91 63617 02571",
+    whatsappNumber: "+916361702571",
     hqAddress: "Siwan, Bihar 841226, India",
     socialLinks: {
       linkedin: "https://www.linkedin.com/company/135297535/",
@@ -267,7 +267,7 @@ const AdminSettings: React.FC = () => {
                     type="text"
                     value={settings.whatsappNumber}
                     onChange={(e) => setSettings({ ...settings, whatsappNumber: e.target.value })}
-                    placeholder="+917079884369"
+                    placeholder="+916361702571"
                     className="w-full rounded-2xl border border-white/10 bg-white/5 pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
                   />
                 </div>

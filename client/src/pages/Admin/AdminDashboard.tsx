@@ -16,6 +16,7 @@ import {
   HiPhone,
   HiGlobeAlt,
   HiExclamationTriangle,
+  HiAcademicCap,
 } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa6";
 import AdminLayout from "./AdminLayout";
@@ -123,9 +124,9 @@ const AdminDashboard: React.FC = () => {
 
   const quickActions = [
     { label: "Visitors & Geo", path: "/admin/visitors", icon: HiGlobeAlt, color: "text-[#0052FF]" },
+    { label: "Internships & Certs", path: "/admin/internships", icon: HiAcademicCap, color: "text-[#5B2EFF]" },
     { label: "Services & Ads", path: "/admin/services", icon: HiCommandLine, color: "text-[#00A8FF]" },
     { label: "Portfolio", path: "/admin/portfolio", icon: HiPaintBrush, color: "text-[#5B2EFF]" },
-    { label: "Insights", path: "/admin/insights", icon: HiDocumentText, color: "text-amber-600" },
     { label: "SEO Studio", path: "/admin/seo", icon: HiSparkles, color: "text-[#0052FF]" },
     { label: "All Leads", path: "/admin/submissions", icon: HiChatBubbleLeftRight, color: "text-emerald-600" },
   ];

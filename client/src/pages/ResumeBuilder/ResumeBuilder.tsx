@@ -40,7 +40,7 @@ const ResumeBuilder = () => {
     name: "Alexander Mitchell",
     title: "Senior Full-Stack & Cloud Architect",
     email: "alex.mitchell@nexoralab.com",
-    phone: "+91 70798 84369",
+    phone: "+91 63617 02571",
     location: "Siwan, Bihar / Remote",
     linkedin: "linkedin.com/in/alexmitchell",
     github: "github.com/alexmitchell",

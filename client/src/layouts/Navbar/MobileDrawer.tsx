@@ -113,7 +113,7 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
               </button>
 
               <a
-                href="https://wa.me/917079884369?text=Hi%20NexoraLab%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20software%20project."
+                href="https://wa.me/916361702571?text=Hi%20NexoraLab%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20software%20project."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-[#CBD5E1] bg-white py-2.5 text-xs font-semibold text-[#0A0F1F] hover:border-[#16A34A] hover:text-[#16A34A] transition-colors"
@@ -123,9 +123,9 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
               </a>
 
               <div className="flex flex-col gap-1.5 pt-2 text-[11.5px] text-[#64748B]">
-                <a href="tel:+917079884369" className="inline-flex items-center gap-2 hover:text-[#0A0F1F]">
+                <a href="tel:+916361702571" className="inline-flex items-center gap-2 hover:text-[#0A0F1F]">
                   <HiPhone className="text-[#0052FF]" />
-                  <span>+91 70798 84369</span>
+                  <span>+91 63617 02571</span>
                 </a>
                 <a href="mailto:nexoralabtechnologies@gmail.com" className="inline-flex items-center gap-2 hover:text-[#0A0F1F]">
                   <HiEnvelope className="text-[#0052FF]" />

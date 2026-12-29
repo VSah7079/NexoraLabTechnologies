@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 const FloatingWhatsApp: React.FC = () => {
   const whatsappUrl =
-    "https://wa.me/917079884369?text=Hi%20NexoraLab%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20software%20project%20with%20your%20team.";
+    "https://wa.me/916361702571?text=Hi%20NexoraLab%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20software%20project%20with%20your%20team.";
 
   return (
     <div className="fixed bottom-5 right-5 z-[999] flex items-center group">

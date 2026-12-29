@@ -276,7 +276,7 @@ const InternshipApplyPage: React.FC = () => {
                 Browse More Roles
               </Link>
               <a
-                href={`https://wa.me/917079884369?text=${encodeURIComponent(
+                href={`https://wa.me/916361702571?text=${encodeURIComponent(
                   `Hi NexoraLab Technologies, I just applied for the ${formData.roleApplied} (Ref: ${referenceId}). Name: ${formData.name}`
                 )}`}
                 target="_blank"
@@ -382,13 +382,13 @@ const InternshipApplyPage: React.FC = () => {
                     <span className="truncate">nexoralabtechnologies@gmail.com</span>
                   </a>
                   <a
-                    href="https://wa.me/917079884369"
+                    href="https://wa.me/916361702571"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 hover:text-[#15803D]"
                   >
                     <FaWhatsapp className="text-[#16A34A]" />
-                    <span>+91 70798 84369</span>
+                    <span>+91 63617 02571</span>
                   </a>
                 </div>
               </div>
@@ -576,19 +576,10 @@ const InternshipApplyPage: React.FC = () => {
 
                     <div>
                       <label className={labelClass}>Work Mode</label>
-                      <select
-                        value={formData.workMode}
-                        onChange={(e) =>
-                          setFormData({ ...formData, workMode: e.target.value })
-                        }
-                        className={inputClass}
-                      >
-                        {INTERNSHIP_MODES.map((m) => (
-                          <option key={m} value={m}>
-                            {m}
-                          </option>
-                        ))}
-                      </select>
+                      <div className="flex w-full items-center gap-2 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-3 text-sm font-semibold text-[#0A0F1F]">
+                        <HiMapPin className="text-[#0052FF] shrink-0" />
+                        <span>Remote (Work From Home)</span>
+                      </div>
                     </div>
 
                     <div>

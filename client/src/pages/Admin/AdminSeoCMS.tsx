@@ -1016,7 +1016,7 @@ const AdminSeoCMS: React.FC = () => {
                       latitude: "26.2196",
                       longitude: "84.3567",
                     },
-                    telephone: "+91 7079884369",
+                    telephone: "+91 6361702571",
                   },
                   null,
                   2

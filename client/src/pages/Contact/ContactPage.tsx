@@ -137,13 +137,13 @@ const ContactPage: React.FC = () => {
               </a>
 
               <a
-                href="tel:+917079884369"
+                href="tel:+916361702571"
                 className="flex items-center gap-3.5 text-sm font-medium text-[#0A0F1F] hover:text-[#0052FF]"
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] text-[#0052FF]">
                   <HiPhone className="text-lg" />
                 </span>
-                <span>+91 70798 84369</span>
+                <span>+91 63617 02571</span>
               </a>
 
               <div className="flex items-center gap-3.5 text-sm text-[#475569]">
@@ -162,7 +162,7 @@ const ContactPage: React.FC = () => {
             </div>
 
             <a
-              href="https://wa.me/917079884369?text=Hi%20NexoraLab%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20project."
+              href="https://wa.me/916361702571?text=Hi%20NexoraLab%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20project."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 rounded-xl bg-[#16A34A] px-5 py-3 text-sm font-semibold text-white hover:bg-[#15803D] transition-colors"

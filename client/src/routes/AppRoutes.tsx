@@ -67,6 +67,7 @@ const AdminResourcesCMS = lazy(() => import("../pages/Admin/AdminResourcesCMS"))
 const AdminSeoCMS = lazy(() => import("../pages/Admin/AdminSeoCMS"));
 const AdminSettings = lazy(() => import("../pages/Admin/AdminSettings"));
 const AdminVisitors = lazy(() => import("../pages/Admin/AdminVisitors"));
+const AdminInternships = lazy(() => import("../pages/Admin/AdminInternships"));
 
 const RouteLoader = () => (
   <div className="flex min-h-[60vh] items-center justify-center bg-transparent pt-24">
@@ -117,7 +118,7 @@ const HomePageWithSEO = () => {
     },
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: "+91 7079884369",
+      telephone: "+91 6361702571",
       contactType: "customer service",
       email: "nexoralabtechnologies@gmail.com",
       areaServed: "IN",
@@ -139,7 +140,7 @@ const HomePageWithSEO = () => {
     name: "NexoraLab Technologies",
     image: "https://nexoralabtechnologies.com/Circlelogo.png",
     url: "https://nexoralabtechnologies.com",
-    telephone: "+91 7079884369",
+    telephone: "+91 6361702571",
     email: "nexoralabtechnologies@gmail.com",
     priceRange: "₹₹",
     address: {
@@ -354,6 +355,7 @@ const AppRoutes: React.FC = () => {
         <Route path="/admin/faqs" element={<AdminFaqCMS />} />
         <Route path="/admin/seo" element={<AdminSeoCMS />} />
         <Route path="/admin/visitors" element={<AdminVisitors />} />
+        <Route path="/admin/internships" element={<AdminInternships />} />
         <Route path="/admin/settings" element={<AdminSettings />} />
 
         {/* 404 */}

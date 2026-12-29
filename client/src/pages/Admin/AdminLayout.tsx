@@ -23,6 +23,7 @@ import {
   HiArrowTopRightOnSquare,
   HiSparkles,
   HiBookOpen,
+  HiAcademicCap,
 } from "react-icons/hi2";
 import { adminService, isAdminAuthenticated } from "@/services/admin.service";
 import SEO from "@/components/common/SEO";
@@ -48,6 +49,7 @@ interface NavItem {
 const navItems: NavItem[] = [
   { label: "Dashboard Overview", path: "/admin", icon: HiSquares2X2 },
   { label: "Visitors & Geo", path: "/admin/visitors", icon: HiGlobeAlt, badge: "Live" },
+  { label: "Internships & Certs", path: "/admin/internships", icon: HiAcademicCap, badge: "Docs" },
 
   { header: "INBOUND LEADS" },
   { label: "All Submissions", path: "/admin/submissions", icon: HiChatBubbleLeftRight, badge: "Hub" },
@@ -55,7 +57,7 @@ const navItems: NavItem[] = [
   { label: "Contact Inquiries", path: "/admin/submissions?type=contact", icon: HiEnvelope },
   { label: "Meeting Bookings", path: "/admin/submissions?type=meeting", icon: HiCalendarDays },
   { label: "Brochure Leads", path: "/admin/submissions?type=brochure", icon: HiDocumentArrowDown },
-  { label: "Career Applications", path: "/admin/submissions?type=career", icon: HiBriefcase },
+  { label: "Internship Leads", path: "/admin/internships", icon: HiAcademicCap },
 
   { header: "WEBSITE CMS" },
   { label: "Hero & Banners", path: "/admin/sections", icon: HiRectangleGroup },

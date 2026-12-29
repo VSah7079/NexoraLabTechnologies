@@ -16,11 +16,11 @@ const settingSchema = new mongoose.Schema(
     },
     contactPhone: {
       type: String,
-      default: '+91 70798 84369',
+      default: '+91 63617 02571',
     },
     whatsappNumber: {
       type: String,
-      default: '+917079884369',
+      default: '+916361702571',
     },
     hqAddress: {
       type: String,

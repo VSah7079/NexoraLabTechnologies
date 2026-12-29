@@ -5,7 +5,7 @@ export const SITE = {
 
   email: "nexoralabtechnologies@gmail.com",
 
-  phone: "+91 7079884369",
+  phone: "+91 6361702571",
 
   website: "https://nexoralabtechnologies.com",
 };
