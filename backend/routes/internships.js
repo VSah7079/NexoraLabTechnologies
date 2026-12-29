@@ -496,6 +496,10 @@ router.post(
     body('name').trim().isLength({ min: 2, max: 100 }).withMessage('Full name is required.'),
     body('email').trim().isEmail().withMessage('Valid email is required.').normalizeEmail(),
     body('roleApplied').trim().notEmpty().withMessage('Role is required.').isLength({ max: 150 }),
+    body('resumeUrl')
+      .trim()
+      .notEmpty()
+      .withMessage('Resume upload is mandatory. Please upload your CV (PDF, DOC, or DOCX).'),
   ],
   async (req, res) => {
     const errors = validationResult(req);

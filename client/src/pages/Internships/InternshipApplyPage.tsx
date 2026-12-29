@@ -115,8 +115,14 @@ const InternshipApplyPage: React.FC = () => {
   const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (!/\.(pdf|doc|docx)$/i.test(file.name)) {
+      setErrors((prev) => ({ ...prev, resume: "Only PDF, DOC, or DOCX files are allowed." }));
+      e.target.value = "";
+      return;
+    }
     if (file.size > 5 * 1024 * 1024) {
       setErrors((prev) => ({ ...prev, resume: "File must be 5MB or smaller (PDF/DOC/DOCX)." }));
+      e.target.value = "";
       return;
     }
     setErrors((prev) => {
@@ -130,6 +136,8 @@ const InternshipApplyPage: React.FC = () => {
       setResumeName(file.name);
       setFormData((prev) => ({ ...prev, resumeUrl: res.url }));
     } catch (err: unknown) {
+      setResumeName("");
+      setFormData((prev) => ({ ...prev, resumeUrl: "" }));
       setErrors((prev) => ({
         ...prev,
         resume: err instanceof Error ? err.message : "Could not upload resume.",
@@ -151,6 +159,8 @@ const InternshipApplyPage: React.FC = () => {
       errs.cityState = "Please enter your city and state.";
     if (formData.college.trim().length < 2)
       errs.college = "Please enter your college, university, or institute name.";
+    if (!formData.resumeUrl || !formData.resumeUrl.trim())
+      errs.resume = "Resume upload is required. Please upload your CV (PDF, DOC, or DOCX) to submit.";
     if (!formData.agreedUnpaid)
       errs.agreedUnpaid =
         "Please confirm that you understand this is an unpaid internship with Offer Letter & Certificate.";
@@ -779,24 +789,44 @@ const InternshipApplyPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className={labelClass}>Upload Resume / CV (PDF, DOC, DOCX — Max 5MB)</label>
-                    <label className="flex cursor-pointer flex-col sm:flex-row items-center justify-center gap-2.5 rounded-2xl border-2 border-dashed border-[#CBD5E1] bg-[#F8FAFC] px-5 py-6 text-xs font-medium text-[#475569] hover:border-[#0052FF] hover:bg-[#EEF4FF]/50 hover:text-[#0052FF] transition">
-                      <HiDocumentArrowUp className="text-2xl text-[#0052FF]" />
+                    <label className={labelClass}>
+                      Upload Resume / CV <span className="text-red-500">*</span>{" "}
+                      <span className="font-normal text-[#64748B]">
+                        (Required — PDF, DOC, DOCX • Max 5MB)
+                      </span>
+                    </label>
+                    <label
+                      className={`flex cursor-pointer flex-col sm:flex-row items-center justify-center gap-2.5 rounded-2xl border-2 border-dashed px-5 py-6 text-xs font-medium transition ${
+                        formData.resumeUrl
+                          ? "border-emerald-400 bg-emerald-50/70 text-emerald-700"
+                          : errors.resume
+                          ? "border-red-400 bg-red-50/50 text-red-700"
+                          : "border-[#CBD5E1] bg-[#F8FAFC] text-[#475569] hover:border-[#0052FF] hover:bg-[#EEF4FF]/50 hover:text-[#0052FF]"
+                      }`}
+                    >
+                      {formData.resumeUrl ? (
+                        <HiCheckCircle className="text-2xl text-emerald-600 shrink-0" />
+                      ) : (
+                        <HiDocumentArrowUp className="text-2xl text-[#0052FF] shrink-0" />
+                      )}
                       <span>
                         {uploading
                           ? "Uploading resume..."
-                          : resumeName
-                          ? `Attached: ${resumeName}`
-                          : "Click to upload your resume (optional for beginners)"}
+                          : resumeName && formData.resumeUrl
+                          ? `Uploaded: ${resumeName} (Click to replace)`
+                          : "Click to upload your resume (Required)"}
                       </span>
                       <input
                         type="file"
                         accept=".pdf,.doc,.docx"
+                        required
                         onChange={handleFile}
                         className="hidden"
                       />
                     </label>
-                    {errors.resume && <p className="mt-1 text-xs text-red-600">{errors.resume}</p>}
+                    {errors.resume && (
+                      <p className="mt-1.5 text-xs font-semibold text-red-600">{errors.resume}</p>
+                    )}
                   </div>
 
                   <div>
@@ -845,18 +875,27 @@ const InternshipApplyPage: React.FC = () => {
                   </p>
                 )}
 
-                <button
-                  type="submit"
-                  disabled={submitting || uploading}
-                  className="nx-btn-primary w-full py-4 text-sm font-bold disabled:opacity-60"
-                >
-                  <span>
-                    {submitting
-                      ? "Submitting Application..."
-                      : "Submit Internship Application"}
-                  </span>
-                  <HiArrowRight className="text-sm" />
-                </button>
+                <div className="space-y-2">
+                  <button
+                    type="submit"
+                    disabled={submitting || uploading || !formData.resumeUrl}
+                    className="nx-btn-primary w-full py-4 text-sm font-bold disabled:opacity-55 disabled:cursor-not-allowed"
+                  >
+                    <span>
+                      {submitting
+                        ? "Submitting Application..."
+                        : uploading
+                        ? "Uploading Resume..."
+                        : "Submit Internship Application"}
+                    </span>
+                    <HiArrowRight className="text-sm" />
+                  </button>
+                  {!formData.resumeUrl && !uploading && (
+                    <p className="text-center text-[11.5px] font-medium text-amber-700">
+                      Please upload your resume (PDF, DOC, or DOCX) above to enable form submission.
+                    </p>
+                  )}
+                </div>
               </form>
             </div>
           </div>
