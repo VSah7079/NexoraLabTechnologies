@@ -1,5 +1,7 @@
 import React from "react";
-import nexoraLogo from "@/assets/logo/NexoraIcon.png";
+import nexoraIcon from "@/assets/logo/NexoraIcon.png";
+
+const NEXORA_CIRCLE_LOGO = "/Circlelogo.png";
 
 export interface InternshipDocData {
   docType: "offer" | "certificate";
@@ -137,7 +139,16 @@ export const OfficialCompanySeal: React.FC<{
         ★
       </text>
 
-      {/* Center verified stamp */}
+      {/* Center brand mark + verified stamp */}
+      <image
+        href={nexoraIcon}
+        x="88"
+        y="50"
+        width="44"
+        height="34"
+        opacity="0.22"
+        preserveAspectRatio="xMidYMid meet"
+      />
       <text
         x="110"
         y="94"
@@ -234,210 +245,295 @@ export const OfferLetterDocument: React.FC<{ data: InternshipDocData }> = ({ dat
   return (
     <div
       id="nx-printable-doc"
-      className="relative mx-auto flex flex-col justify-between bg-white text-[#0A0F1F] shadow-xl overflow-hidden"
+      className="relative mx-auto box-border flex flex-col justify-between bg-white text-[#0A0F1F] shadow-2xl overflow-hidden"
       style={{
         width: "210mm",
-        minHeight: "297mm",
+        height: "297mm",
         fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
       }}
     >
-      {/* Top brand bar */}
-      <div
-        className="h-3 w-full shrink-0"
-        style={{
-          background: "linear-gradient(90deg, #00B8FF 0%, #0052FF 48%, #5B2EFF 100%)",
-        }}
-      />
+      {/* Top Angled Executive Header Band */}
+      <div className="relative shrink-0 overflow-hidden bg-white">
+        <div
+          className="h-[10px] w-full"
+          style={{
+            background: "linear-gradient(90deg, #0A1B4D 0%, #0052FF 52%, #5B2EFF 100%)",
+          }}
+        />
+        <div className="h-[2.5px] w-full bg-[#D4AF37]" />
 
-      {/* Subtle watermark */}
-      <img
-        src={nexoraLogo}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] opacity-[0.035] select-none"
-      />
+        {/* Subtle geometric corner accent top-right */}
+        <svg
+          className="pointer-events-none absolute top-0 right-0 w-[180px] h-[112px] z-0"
+          viewBox="0 0 180 112"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <polygon points="48,0 180,0 180,112" fill="#F4F7FF" />
+          <polygon points="108,0 180,0 180,72" fill="#0052FF" fillOpacity="0.08" />
+          <line x1="48" y1="0" x2="180" y2="112" stroke="#D4AF37" strokeWidth="1.2" opacity="0.6" />
+        </svg>
 
-      {/* Content */}
-      <div className="relative z-10 flex-1 px-12 pt-9 pb-8 flex flex-col">
-        {/* Letterhead Header */}
-        <div className="flex items-start justify-between gap-6 border-b-2 border-[#0A0F1F] pb-5">
-          <div className="flex items-center gap-3.5">
-            <img src={nexoraLogo} alt="NexoraLab Logo" className="h-12 w-12 object-contain" />
+        {/* Letterhead Row */}
+        <div className="relative z-10 flex items-center justify-between gap-6 px-11 pt-6 pb-5 border-b border-[#E2E8F0]">
+          <div className="flex items-center gap-4">
+            <img
+              src={NEXORA_CIRCLE_LOGO}
+              alt="NexoraLab Technologies Official Logo"
+              className="h-[68px] w-[68px] object-contain shrink-0"
+            />
             <div>
               <div
-                className="text-[22px] font-extrabold tracking-tight text-[#0A0F1F] leading-none"
+                className="text-[24px] font-extrabold tracking-[-0.03em] text-[#0A1B4D] leading-none"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                NEXORALAB <span className="text-[#0052FF]">TECHNOLOGIES</span>
+                Nexora<span className="text-[#0052FF]">Lab</span>{" "}
+                <span className="text-[16px] font-bold tracking-[0.1em] uppercase text-[#0A1B4D]">
+                  Technologies
+                </span>
               </div>
-              <div className="mt-1 text-[10px] font-mono uppercase tracking-[0.16em] text-[#64748B]">
+              <div className="mt-1.5 text-[9.5px] font-mono font-semibold uppercase tracking-[0.2em] text-[#5B2EFF]">
+                Innovate • Build • Elevate
+              </div>
+              <div className="mt-1 text-[10px] text-[#64748B]">
                 Software Engineering • AI Automation • Digital Growth
               </div>
             </div>
           </div>
 
-          <div className="text-right text-[10.5px] leading-relaxed text-[#475569]">
-            <div className="font-bold text-[#0A0F1F]">Siwan, Bihar 841226, India</div>
+          <div className="text-right text-[10px] leading-[1.6] text-[#475569]">
+            <span className="mb-1.5 inline-block rounded-full bg-[#0A1B4D] px-3.5 py-1 text-[9.5px] font-mono font-bold uppercase tracking-[0.16em] text-[#FDE68A]">
+              Offer Letter
+            </span>
+            <div className="font-bold text-[#0A1B4D]">Siwan, Bihar 841226, India</div>
             <div>nexoralabtechnologies.com</div>
             <div>nexoralabtechnologies@gmail.com</div>
-            <div>+91 63617 02571</div>
+            <div className="font-semibold text-[#0A0F1F]">+91 63617 02571</div>
           </div>
         </div>
+      </div>
 
-        {/* Title Pill & Ref/Date */}
-        <div className="mt-6 flex items-center justify-between gap-4">
-          <div className="text-[11.5px] leading-relaxed text-[#334155]">
-            <div>
-              <span className="font-bold text-[#0A0F1F]">Ref No:</span>{" "}
-              <span className="font-mono font-semibold text-[#0052FF]">{data.docId}</span>
+      {/* Subtle official circular logo watermark */}
+      <img
+        src={NEXORA_CIRCLE_LOGO}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 w-[330px] opacity-[0.05] select-none"
+      />
+
+      {/* Main Content */}
+      <div className="relative z-10 flex-1 px-11 pt-5 pb-5 flex flex-col">
+        {/* 4-Column Executive Reference Strip */}
+        <div className="grid grid-cols-4 gap-3 rounded-xl border border-[#DCE5F5] bg-[#F4F7FF] px-4 py-2.5 text-[10px]">
+          <div>
+            <div className="font-mono uppercase tracking-[0.12em] text-[#64748B] text-[8.5px]">
+              Ref Number
             </div>
-            <div>
-              <span className="font-bold text-[#0A0F1F]">Date:</span>{" "}
+            <div className="font-mono font-bold text-[#0052FF] text-[10.5px] mt-0.5 truncate">
+              {data.docId}
+            </div>
+          </div>
+          <div className="border-l border-[#DCE5F5] pl-3">
+            <div className="font-mono uppercase tracking-[0.12em] text-[#64748B] text-[8.5px]">
+              Issue Date
+            </div>
+            <div className="font-bold text-[#0A1B4D] mt-0.5">
               {formatDisplayDate(data.issueDate)}
             </div>
           </div>
+          <div className="border-l border-[#DCE5F5] pl-3">
+            <div className="font-mono uppercase tracking-[0.12em] text-[#64748B] text-[8.5px]">
+              Work Mode
+            </div>
+            <div className="font-bold text-[#0A1B4D] mt-0.5">100% Remote (WFH)</div>
+          </div>
+          <div className="border-l border-[#DCE5F5] pl-3">
+            <div className="font-mono uppercase tracking-[0.12em] text-[#64748B] text-[8.5px]">
+              Program Type
+            </div>
+            <div className="font-bold text-[#92400E] mt-0.5">Unpaid + Cert</div>
+          </div>
+        </div>
 
-          <span
-            className="rounded-full px-4 py-1.5 text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-white"
-            style={{ background: "linear-gradient(90deg, #0052FF 0%, #5B2EFF 100%)" }}
+        {/* Recipient Card */}
+        <div className="mt-4 rounded-xl border border-[#DCE5F5] border-l-4 border-l-[#0052FF] bg-[#FFFFFF] px-5 py-3 shadow-[0_4px_16px_rgba(10,27,77,0.04)]">
+          <div className="text-[9px] font-mono font-bold uppercase tracking-[0.14em] text-[#64748B]">
+            Addressed To
+          </div>
+          <div
+            className="text-[16px] font-bold text-[#0A1B4D] mt-0.5 leading-snug"
+            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
           >
-            Internship Offer Letter
+            {data.internName || "Intern Full Name"}
+          </div>
+          <div className="text-[11.5px] font-medium text-[#334155]">
+            {data.college || "College / Institute"}
+            {data.degree ? <span className="text-[#64748B]"> • {data.degree}</span> : null}
+          </div>
+          <div className="text-[10.5px] text-[#64748B] mt-0.5">
+            {[data.cityState, data.email, data.phone].filter(Boolean).join("  |  ")}
+          </div>
+        </div>
+
+        {/* Subject Banner */}
+        <div className="mt-4 flex items-center gap-2.5 rounded-lg border border-[#D4AF37]/55 bg-[#FFFDF5] px-4 py-2 text-[12px]">
+          <span className="h-2.5 w-2.5 rotate-45 bg-[#D4AF37] shrink-0" />
+          <span className="font-mono font-bold uppercase tracking-[0.08em] text-[#92400E] text-[10px]">
+            Subject:
+          </span>
+          <span className="font-bold text-[#0A1B4D]">
+            Offer of Unpaid Remote Internship — {data.role}
           </span>
         </div>
 
-        {/* Recipient Block */}
-        <div className="mt-6 rounded-xl border border-[#DCE5F5] bg-[#F8FAFC] px-5 py-3.5 text-[12px] leading-relaxed">
-          <div className="text-[10px] font-mono font-semibold uppercase tracking-[0.12em] text-[#64748B]">
-            To,
-          </div>
-          <div className="text-[15px] font-bold text-[#0A0F1F]">{data.internName || "Intern Name"}</div>
-          <div className="text-[#334155]">
-            {data.college || "College / Institute"}
-            {data.degree ? ` • ${data.degree}` : ""}
-          </div>
-          <div className="text-[#475569]">
-            {[data.cityState, data.email, data.phone].filter(Boolean).join(" | ")}
-          </div>
-        </div>
-
-        {/* Subject */}
-        <div className="mt-6 text-[13px] font-bold text-[#0A0F1F] underline underline-offset-4 decoration-[#0052FF]/50">
-          Subject: Offer of Unpaid Remote Internship — {data.role}
-        </div>
-
-        {/* Body */}
-        <div className="mt-5 space-y-3.5 text-[12.5px] leading-[1.7] text-[#1E293B]">
+        {/* Letter Body */}
+        <div className="mt-4 space-y-2.5 text-[11.7px] leading-[1.62] text-[#1E293B]">
           <p>
-            Dear <strong>{data.internName || "Candidate"}</strong>,
+            Dear <strong className="text-[#0A1B4D]">{data.internName || "Candidate"}</strong>,
           </p>
 
           <p>
-            Congratulations! We are pleased to offer you an{" "}
-            <strong>Unpaid Remote Internship</strong> position as{" "}
-            <strong className="text-[#0052FF]">{data.role}</strong> with{" "}
-            <strong>NexoraLab Technologies</strong>. We were impressed by your enthusiasm to
-            learn and believe you will gain valuable hands-on industry exposure with our team.
+            Congratulations! We are pleased to extend an offer for the{" "}
+            <strong>Unpaid Remote Internship</strong> position of{" "}
+            <strong className="text-[#0052FF]">{data.role}</strong> at{" "}
+            <strong>NexoraLab Technologies</strong>. We were impressed by your passion to learn
+            and are excited to welcome you to our 2026 virtual cohort for hands-on industry exposure.
           </p>
 
-          {/* Terms Table */}
-          <div className="my-4 overflow-hidden rounded-xl border border-[#CBD5E1]">
-            <table className="w-full text-[12px]">
+          {/* Compact Structured Terms Table */}
+          <div className="my-3 overflow-hidden rounded-xl border border-[#CBD5E1]">
+            <div className="bg-[#0A1B4D] px-4 py-1.5 text-[9.5px] font-mono font-bold uppercase tracking-[0.16em] text-[#FDE68A]">
+              Internship Engagement Summary
+            </div>
+            <table className="w-full text-[11.2px]">
               <tbody className="divide-y divide-[#E2E8F0]">
                 <tr>
-                  <td className="w-44 bg-[#F1F5F9] px-4 py-2 font-semibold text-[#0A0F1F]">Position / Role</td>
-                  <td className="px-4 py-2 font-semibold text-[#0052FF]">{data.role}</td>
+                  <td className="w-40 bg-[#F8FAFC] px-4 py-1.5 font-semibold text-[#0A1B4D]">
+                    Position / Role
+                  </td>
+                  <td className="px-4 py-1.5 font-bold text-[#0052FF]">{data.role}</td>
                 </tr>
                 <tr>
-                  <td className="bg-[#F1F5F9] px-4 py-2 font-semibold text-[#0A0F1F]">Work Mode</td>
-                  <td className="px-4 py-2">100% Remote (Work From Home)</td>
+                  <td className="bg-[#F8FAFC] px-4 py-1.5 font-semibold text-[#0A1B4D]">
+                    Work Mode
+                  </td>
+                  <td className="px-4 py-1.5">100% Remote (Work From Home • Flexible Hours)</td>
                 </tr>
                 <tr>
-                  <td className="bg-[#F1F5F9] px-4 py-2 font-semibold text-[#0A0F1F]">Internship Duration</td>
-                  <td className="px-4 py-2">
+                  <td className="bg-[#F8FAFC] px-4 py-1.5 font-semibold text-[#0A1B4D]">
+                    Duration &amp; Tenure
+                  </td>
+                  <td className="px-4 py-1.5">
                     <strong>{data.duration}</strong> ({formatDisplayDate(data.startDate)} to{" "}
                     {formatDisplayDate(data.endDate)})
                   </td>
                 </tr>
                 <tr>
-                  <td className="bg-[#F1F5F9] px-4 py-2 font-semibold text-[#0A0F1F]">Stipend / Fee</td>
-                  <td className="px-4 py-2">
+                  <td className="bg-[#F8FAFC] px-4 py-1.5 font-semibold text-[#0A1B4D]">
+                    Stipend / Fee Policy
+                  </td>
+                  <td className="px-4 py-1.5">
                     <strong>Unpaid</strong> (Learning-focused program • Zero registration fee)
                   </td>
                 </tr>
                 <tr>
-                  <td className="bg-[#F1F5F9] px-4 py-2 font-semibold text-[#0A0F1F]">Recognition</td>
-                  <td className="px-4 py-2">
-                    Verified Completion Certificate &amp; Letter of Recommendation (for top performers)
+                  <td className="bg-[#F8FAFC] px-4 py-1.5 font-semibold text-[#0A1B4D]">
+                    Certification
+                  </td>
+                  <td className="px-4 py-1.5">
+                    Verified Completion Certificate + LoR (for top performers)
                   </td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <p>
-            During this internship, you will work on guided practical assignments, collaborate
-            remotely with mentors, and adhere to project timelines, confidentiality standards,
-            and professional communication guidelines of NexoraLab Technologies.
-          </p>
+          {/* Crisp Key Terms Bullets */}
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]/80 px-4 py-2.5 space-y-1 text-[11px] leading-[1.55]">
+            <div className="text-[9.5px] font-mono font-bold uppercase tracking-[0.14em] text-[#0A1B4D] mb-1">
+              Key Terms &amp; Guidelines
+            </div>
+            <div className="flex gap-2">
+              <span className="font-bold text-[#0052FF]">01.</span>
+              <span>
+                <strong>Deliverables:</strong> Complete assigned tasks, reviews, and weekly updates
+                honestly and within agreed timelines.
+              </span>
+            </div>
+            <div className="flex gap-2">
+              <span className="font-bold text-[#0052FF]">02.</span>
+              <span>
+                <strong>Confidentiality:</strong> Internal code, client data, and studio assets
+                shared during the cohort must remain strictly confidential.
+              </span>
+            </div>
+            <div className="flex gap-2">
+              <span className="font-bold text-[#0052FF]">03.</span>
+              <span>
+                <strong>Completion Credential:</strong> The verified Certificate of Completion with
+                unique ID is issued after fulfilling tenure &amp; assigned project milestones.
+              </span>
+            </div>
+          </div>
 
           {data.customNote && (
-            <p className="rounded-lg border-l-4 border-[#0052FF] bg-[#EEF4FF]/60 px-4 py-2.5 text-[12px] text-[#1E293B]">
+            <p className="rounded-lg border-l-4 border-[#5B2EFF] bg-[#EEF4FF]/70 px-3.5 py-2 text-[11px] text-[#1E293B]">
               {data.customNote}
             </p>
           )}
 
-          <p>
-            Upon successful completion of your assigned project(s) and tenure, you will be
-            awarded a verified <strong>Internship Completion Certificate</strong> carrying your
-            unique credential ID. Please acknowledge this offer by replying to our official email
-            or WhatsApp onboarding message.
-          </p>
-
-          <p className="pt-1">
-            We warmly welcome you to <strong>NexoraLab Technologies</strong> and wish you a
-            productive learning journey ahead!
+          <p className="pt-0.5">
+            Please confirm your acceptance by replying to our official email or WhatsApp onboarding
+            message. We warmly welcome you to <strong>NexoraLab Technologies</strong> and look
+            forward to a rewarding journey together!
           </p>
         </div>
 
-        {/* Signature & Official Seal Row */}
-        <div className="mt-auto pt-10 flex items-end justify-between gap-6">
-          <div className="relative space-y-1">
-            <div className="text-[11px] font-medium text-[#475569] mb-2">
-              For <strong className="text-[#0A0F1F]">NexoraLab Technologies</strong>,
-            </div>
-
-            <div className="relative flex items-end gap-4">
-              <div>
-                {data.showSignature && (
+        {/* Executive Signature, Seal & Acceptance Row */}
+        <div className="mt-auto pt-5 border-t border-[#E2E8F0] flex items-end justify-between gap-6">
+          <div className="flex items-end gap-3">
+            <div>
+              <div className="text-[10.5px] text-[#475569] mb-1">
+                For <strong className="text-[#0A1B4D]">NexoraLab Technologies</strong>,
+              </div>
+              {data.showSignature && (
+                <div className="-mb-1">
                   <OfficialSignature
                     customSignatureUrl={data.customSignatureUrl}
                     signatoryName={data.signatoryName}
                   />
-                )}
-                <div className="mt-1 border-t border-[#0A0F1F] pt-1.5 w-48">
-                  <div className="text-[13px] font-bold text-[#0A0F1F]">
-                    {data.signatoryName || "Vikram Sah"}
-                  </div>
-                  <div className="text-[10.5px] font-medium text-[#475569]">
-                    {data.signatoryTitle || "Founder & Director"}
-                  </div>
-                </div>
-              </div>
-
-              {data.showSeal && (
-                <div className="-ml-6 -mb-3">
-                  <OfficialCompanySeal customSealUrl={data.customSealUrl} size={118} />
                 </div>
               )}
+              <div className="border-t-[1.5px] border-[#0A1B4D] pt-1.5 w-48">
+                <div className="text-[12.5px] font-bold text-[#0A1B4D]">
+                  {data.signatoryName || "Vikram Sah"}
+                </div>
+                <div className="text-[10px] font-semibold text-[#0052FF]">
+                  {data.signatoryTitle || "Founder & Director"}
+                </div>
+                <div className="text-[9px] text-[#64748B]">NexoraLab Technologies</div>
+              </div>
             </div>
+
+            {data.showSeal && (
+              <div className="-ml-4 -mb-1">
+                <OfficialCompanySeal customSealUrl={data.customSealUrl} size={108} />
+              </div>
+            )}
           </div>
 
-          {/* Intern Acceptance Box */}
-          <div className="w-52 rounded-xl border border-dashed border-[#94A3B8] p-3.5 text-[10.5px] text-[#475569] space-y-6">
-            <div className="font-mono font-semibold uppercase tracking-[0.1em] text-[#0A0F1F]">
-              Candidate Acceptance
+          {/* Candidate Acceptance Card */}
+          <div className="w-56 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] p-3 text-[9.5px] text-[#475569] space-y-5">
+            <div>
+              <div className="font-mono font-bold uppercase tracking-[0.12em] text-[#0A1B4D]">
+                Candidate Acceptance
+              </div>
+              <div className="text-[8.5px] text-[#64748B] mt-0.5 leading-snug">
+                I accept the above unpaid remote internship terms &amp; conditions.
+              </div>
             </div>
-            <div className="border-t border-[#CBD5E1] pt-1.5 flex justify-between">
+            <div className="border-t border-[#94A3B8] pt-1 flex justify-between font-medium text-[#334155]">
               <span>Signature</span>
               <span>Date</span>
             </div>
@@ -445,10 +541,13 @@ export const OfferLetterDocument: React.FC<{ data: InternshipDocData }> = ({ dat
         </div>
       </div>
 
-      {/* Footer Strip */}
-      <div className="relative z-10 border-t border-[#DCE5F5] bg-[#F2F6FC] px-12 py-3 flex items-center justify-between text-[9.5px] font-mono text-[#64748B]">
-        <span>DOC ID: {data.docId} • COMPUTER-GENERATED OFFICIAL OFFER LETTER</span>
-        <span>NEXORALABTECHNOLOGIES.COM</span>
+      {/* Bottom Executive Footer Bar */}
+      <div className="shrink-0">
+        <div className="h-[2px] w-full bg-[#D4AF37]" />
+        <div className="bg-[#0A1B4D] px-11 py-2.5 flex items-center justify-between text-[9px] font-mono text-[#E2E8F0]">
+          <span>REF: {data.docId} • VERIFIED DIGITAL OFFER LETTER</span>
+          <span className="text-[#FDE68A]">NEXORALABTECHNOLOGIES.COM • +91 63617 02571</span>
+        </div>
       </div>
     </div>
   );
@@ -582,32 +681,36 @@ export const CertificateDocument: React.FC<{ data: InternshipDocData }> = ({ dat
             <span className="pointer-events-none absolute bottom-[5px] left-[5px] h-3.5 w-3.5 border-b-2 border-l-2 border-[#0052FF]" />
             <span className="pointer-events-none absolute bottom-[5px] right-[5px] h-3.5 w-3.5 border-b-2 border-r-2 border-[#0052FF]" />
 
-            {/* Subtle background watermark */}
+            {/* Subtle official circular logo watermark */}
             <img
-              src={nexoraLogo}
+              src={NEXORA_CIRCLE_LOGO}
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] opacity-[0.04] select-none"
+              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[310px] opacity-[0.055] select-none"
             />
 
-            {/* ROW 1: Header (Logo + Brand left, Verified Credential ID right) */}
+            {/* ROW 1: Header (Official NexoraLab Circle Logo + Brand left, Verified Credential ID right) */}
             <div className="relative z-10 flex items-center justify-between gap-4 border-b border-[#E2E8F0] pb-4">
-              <div className="flex items-center gap-3.5">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#DCE5F5] bg-white p-1.5 shadow-sm">
-                  <img
-                    src={nexoraLogo}
-                    alt="NexoraLab Logo"
-                    className="h-full w-full object-contain"
-                  />
-                </div>
+              <div className="flex items-center gap-4">
+                <img
+                  src={NEXORA_CIRCLE_LOGO}
+                  alt="NexoraLab Technologies Official Logo"
+                  className="h-16 w-16 shrink-0 object-contain"
+                />
                 <div>
                   <div
-                    className="text-[20px] font-extrabold tracking-tight text-[#0A1B4D] leading-none"
+                    className="text-[23px] font-extrabold tracking-[-0.03em] text-[#0A1B4D] leading-none"
                     style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                   >
-                    NEXORALAB <span className="text-[#0052FF]">TECHNOLOGIES</span>
+                    Nexora<span className="text-[#0052FF]">Lab</span>{" "}
+                    <span className="text-[16px] font-bold tracking-[0.08em] uppercase text-[#0A1B4D]">
+                      Technologies
+                    </span>
                   </div>
-                  <div className="mt-1 text-[9.5px] font-mono font-semibold uppercase tracking-[0.16em] text-[#64748B]">
+                  <div className="mt-1 text-[9.5px] font-mono font-semibold uppercase tracking-[0.18em] text-[#5B2EFF]">
+                    Innovate • Build • Elevate
+                  </div>
+                  <div className="mt-0.5 text-[8.5px] font-mono uppercase tracking-[0.14em] text-[#64748B]">
                     Siwan, Bihar, India • nexoralabtechnologies.com
                   </div>
                 </div>
