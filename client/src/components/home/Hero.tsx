@@ -121,7 +121,7 @@ const Hero: React.FC = () => {
               </span>
             </div>
 
-            <h1 className="text-[42px] sm:text-[54px] lg:text-[62px] font-bold text-[#0A0F1F] tracking-[-0.04em] leading-[1.03] font-['Space_Grotesk']">
+            <h1 className="text-[32px] sm:text-[50px] lg:text-[62px] font-bold text-[#0A0F1F] tracking-[-0.04em] leading-[1.06] sm:leading-[1.03] font-['Space_Grotesk']">
               <span className="hero-line block overflow-hidden">
                 Software built to
               </span>

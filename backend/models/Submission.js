@@ -76,6 +76,21 @@ const submissionSchema = new mongoose.Schema(
     resumeUrl: {
       type: String,
     },
+    // Internship lifecycle portal token & structured metadata
+    internAccountId: {
+      type: String,
+      index: true,
+      sparse: true,
+    },
+    portalToken: {
+      type: String,
+      index: true,
+      sparse: true,
+    },
+    internshipMeta: {
+      type: mongoose.Schema.Types.Mixed,
+      default: {},
+    },
     // Brochure specific
     brochureVersion: {
       type: String,

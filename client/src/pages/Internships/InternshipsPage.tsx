@@ -95,7 +95,7 @@ const InternshipsPage: React.FC = () => {
                 </span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold text-[#0A0F1F] tracking-[-0.04em] leading-[1.06] font-['Space_Grotesk']">
+              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-bold text-[#0A0F1F] tracking-[-0.04em] leading-[1.08] sm:leading-[1.06] font-['Space_Grotesk']">
                 Launch your career with{" "}
                 <span className="nx-shimmer-text">real agency internships.</span>
               </h1>
@@ -111,14 +111,20 @@ const InternshipsPage: React.FC = () => {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link to="/internships/apply" className="nx-btn-primary px-6 py-3.5 text-sm">
                   <HiAcademicCap className="text-lg" />
-                  <span>Apply for Internship</span>
+                  <span>Register &amp; Apply</span>
                   <HiArrowRight className="text-sm" />
+                </Link>
+                <Link
+                  to="/internship-portal"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#0052FF]/30 bg-[#EEF4FF] px-5 py-3.5 text-sm font-semibold text-[#0052FF] hover:bg-[#0052FF] hover:text-white transition-colors"
+                >
+                  <span>Student Login / Portal</span>
                 </Link>
                 <a
                   href="#all-roles"
                   className="inline-flex items-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-5 py-3.5 text-sm font-semibold text-[#0A0F1F] hover:border-[#0052FF] hover:text-[#0052FF] transition-colors"
                 >
-                  <span>Browse All {INTERNSHIP_ROLES.length} Roles</span>
+                  <span>All {INTERNSHIP_ROLES.length} Roles</span>
                 </a>
               </div>
             </div>

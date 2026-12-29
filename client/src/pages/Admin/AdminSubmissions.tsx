@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, Link } from "react-router-dom";
 import {
   HiMagnifyingGlass,
   HiChatBubbleLeftRight,
@@ -27,7 +27,7 @@ const typeTabs = [
   { key: "contact", label: "Contact", icon: HiEnvelope },
   { key: "meeting", label: "Meetings", icon: HiCalendarDays },
   { key: "brochure", label: "Brochures", icon: HiDocumentArrowDown },
-  { key: "career", label: "Careers", icon: HiBriefcase },
+  { key: "career", label: "Internships", icon: HiBriefcase },
 ];
 
 const statusOptions = [
@@ -297,6 +297,21 @@ const AdminSubmissions: React.FC = () => {
             </div>
           </div>
         </div>
+
+        {/* Direct shortcut when viewing Internships tab */}
+        {currentType === "career" && (
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#0052FF]/25 bg-[#EEF4FF] px-5 py-3.5 text-xs text-[#0A1B4D]">
+            <span>
+              Managing internship applications? Accept applicants, send Offer Letter emails, assign projects, and issue Certificates in the dedicated studio.
+            </span>
+            <Link
+              to="/admin/internships"
+              className="rounded-xl bg-[#0052FF] px-4 py-2 font-bold text-white hover:bg-[#003FD1] transition whitespace-nowrap"
+            >
+              Open Internships &amp; Certs Studio →
+            </Link>
+          </div>
+        )}
 
         {/* Submissions List / Table */}
         <div className="rounded-3xl border border-white/10 bg-[#060c1c]/90 overflow-hidden backdrop-blur-xl shadow-xl">

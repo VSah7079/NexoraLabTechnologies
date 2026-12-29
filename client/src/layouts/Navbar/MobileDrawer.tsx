@@ -26,6 +26,7 @@ const primaryLinks = [
 const secondaryLinks = [
   { label: "Book a Discovery Call", path: "/meeting" },
   { label: "Engineering Insights", path: "/insights" },
+  { label: "Student Portal / Login", path: "/internship-portal" },
   { label: "Apply Internship", path: "/internships/apply" },
   { label: "Client Reviews", path: "/testimonials" },
   { label: "AI Resume Analyzer", path: "/resume-analyzer" },

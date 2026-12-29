@@ -183,6 +183,31 @@ export const adminService = {
       method: 'DELETE',
     }),
 
+  // Internship Lifecycle Actions (Accept + Offer Letter, Assign Project, Issue Certificate)
+  acceptInternship: (id: string, payload: Record<string, any>) =>
+    adminFetch(`/admin/internships/${id}/accept`, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  assignInternshipProject: (id: string, payload: Record<string, any>) =>
+    adminFetch(`/admin/internships/${id}/assign-project`, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  uploadProjectPdf: (fileData: string, filename: string) =>
+    adminFetch('/admin/internships/upload-project-pdf', {
+      method: 'POST',
+      body: JSON.stringify({ fileData, filename }),
+    }),
+
+  issueInternshipCertificate: (id: string, payload: Record<string, any>) =>
+    adminFetch(`/admin/internships/${id}/issue-certificate`, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
   // Export CSV download URL
   getExportUrl: (type?: string) => {
     const token = getAdminToken();

@@ -328,7 +328,7 @@ const AdminDashboard: React.FC = () => {
                         {sub.name}
                       </span>
                       <span className="rounded-md border border-[#E2E8F0] bg-white px-2 py-0.5 text-[10px] font-mono uppercase text-[#475569]">
-                        {sub.type}
+                        {sub.type === "career" ? "internship" : sub.type}
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
@@ -351,6 +351,15 @@ const AdminDashboard: React.FC = () => {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E2E8F0]">
+                    {sub.type === "career" && (
+                      <Link
+                        to="/admin/internships"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 text-xs font-semibold text-[#5B2EFF] transition"
+                      >
+                        <HiAcademicCap />
+                        <span>Manage Internship</span>
+                      </Link>
+                    )}
                     {sub.phone && (
                       <a
                         href={`https://wa.me/${(sub.countryCode || "+91").replace(/\+/g, "")}${sub.phone.replace(/[^0-9]/g, "")}?text=Hi%20${encodeURIComponent(sub.name)},%20thank%20you%20for%20contacting%20NexoraLab%20Technologies.`}

@@ -3,7 +3,9 @@ const router = express.Router();
 const { body, validationResult } = require('express-validator');
 const Submission = require('../models/Submission');
 const { isMongoConnected, readDiskData, writeDiskData } = require('../utils/storage');
+const crypto = require('crypto');
 const { verifyHoneypot, sanitizeInput } = require('../middleware/security');
+const { sendApplicationReceivedEmail } = require('../utils/internshipEmails');
 
 // Helper to handle validation errors uniformly
 const validateRequest = (req, res, next) => {
@@ -428,6 +430,7 @@ router.post(
     try {
       const { name, email, phone, countryCode, roleApplied, experience, portfolioUrl, resumeUrl, message } = req.body;
 
+      const portalToken = crypto.randomBytes(12).toString('hex');
       const saved = await saveSubmission(
         {
           type: 'career',
@@ -440,14 +443,25 @@ router.post(
           portfolioUrl: portfolioUrl || '',
           resumeUrl: resumeUrl || '',
           message: message || '',
+          portalToken,
+          internshipMeta: {
+            stage: 'new',
+            role: roleApplied,
+          },
         },
         req
       );
 
+      const baseUrl = (process.env.FRONTEND_URL || 'https://nexoralabtechnologies.com').replace(/\/+$/, '');
+      const portalUrl = `${baseUrl}/internship-portal/${portalToken}`;
+
+      // Non-blocking acknowledgement email
+      sendApplicationReceivedEmail({ name, email, role: roleApplied, portalUrl }).catch(() => {});
+
       res.status(201).json({
         success: true,
         message: 'Your internship application has been securely submitted to NexoraLab Technologies!',
-        data: { id: saved._id || saved.id, name: saved.name, roleApplied: saved.roleApplied },
+        data: { id: saved._id || saved.id, name: saved.name, roleApplied: saved.roleApplied, portalToken, portalUrl },
       });
     } catch (error) {
       console.error('Error submitting career application:', error);

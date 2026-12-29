@@ -35,6 +35,7 @@ const QuotePage = lazy(() => import("../pages/Quote/QuotePage"));
 const Meeting = lazy(() => import("../pages/Meeting/Meeting"));
 const InternshipsPage = lazy(() => import("../pages/Internships/InternshipsPage"));
 const InternshipApplyPage = lazy(() => import("../pages/Internships/InternshipApplyPage"));
+const InternshipPortalPage = lazy(() => import("../pages/Internships/InternshipPortalPage"));
 
 // Legal pages
 const PrivacyPolicy = lazy(() => import("../pages/Legal/PrivacyPolicy"));
@@ -309,6 +310,9 @@ const AppRoutes: React.FC = () => {
         <Route path="/careers" element={<Navigate to="/internships" replace />} />
         <Route path="/internships" element={<InternshipsPage />} />
         <Route path="/internships/apply" element={<InternshipApplyPage />} />
+        <Route path="/internships/login" element={<InternshipPortalPage />} />
+        <Route path="/internship-portal" element={<InternshipPortalPage />} />
+        <Route path="/internship-portal/:token" element={<InternshipPortalPage />} />
         <Route path="/apply-internship" element={<Navigate to="/internships/apply" replace />} />
         <Route path="/insights" element={<InsightsPage />} />
         <Route path="/testimonials" element={<TestimonialsPage />} />

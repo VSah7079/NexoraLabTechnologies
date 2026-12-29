@@ -213,7 +213,7 @@ const MegaMenu: React.FC = () => {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 6, scale: 0.98 }}
                   transition={{ duration: 0.16, ease: "easeOut" }}
-                  className="absolute left-1/2 -translate-x-1/2 top-full pt-3 z-50 w-[640px]"
+                  className="absolute left-1/2 -translate-x-1/2 top-full pt-3 z-50 w-[640px] max-w-[calc(100vw-2rem)]"
                 >
                   <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-[0_24px_60px_-20px_rgba(10,15,31,0.18)]">
                     {item.megaType === "services" && (

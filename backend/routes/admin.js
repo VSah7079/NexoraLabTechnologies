@@ -278,6 +278,7 @@ router.get('/submissions', verifyAdminToken, async (req, res) => {
           { phone: { $regex: search, $options: 'i' } },
           { company: { $regex: search, $options: 'i' } },
           { service: { $regex: search, $options: 'i' } },
+          { roleApplied: { $regex: search, $options: 'i' } },
         ];
       }
       items = await Submission.find(query).sort({ createdAt: -1 });
@@ -1016,6 +1017,361 @@ router.delete('/analytics/visitors', verifyAdminToken, async (req, res) => {
   } catch (error) {
     console.error('Clear visitor analytics error:', error);
     res.status(500).json({ success: false, message: 'Failed to clear visitor logs.' });
+  }
+});
+
+// ========== INTERNSHIP LIFECYCLE ENDPOINTS ==========
+const crypto = require('crypto');
+const {
+  sendInternshipAcceptedEmail,
+  sendProjectAssignedEmail,
+  sendCertificateReadyEmail,
+} = require('../utils/internshipEmails');
+const { parseField } = require('./internships');
+
+const findInternshipById = async (id) => {
+  if (isMongoConnected()) {
+    try {
+      const doc = await Submission.findById(id);
+      if (doc) return { source: 'mongo', doc };
+    } catch {
+      // Fallback to disk search if id is not a Mongo ObjectId
+    }
+  }
+  const list = readDiskData('submissions') || [];
+  const idx = list.findIndex((i) => (i._id && i._id.toString() === id) || i.id === id);
+  if (idx !== -1) return { source: 'disk', list, idx, doc: list[idx] };
+  return null;
+};
+
+const saveInternshipRecord = async (found, updates, noteText) => {
+  const { doc } = found;
+  const meta = { ...(doc.internshipMeta || {}), ...(updates.internshipMeta || {}) };
+  const portalToken = updates.portalToken || doc.portalToken || crypto.randomBytes(12).toString('hex');
+
+  if (found.source === 'mongo') {
+    doc.portalToken = portalToken;
+    doc.internshipMeta = meta;
+    doc.markModified('internshipMeta');
+    if (updates.status) doc.status = updates.status;
+    doc.updatedAt = new Date();
+    if (noteText) {
+      doc.notes.push({ text: noteText, author: 'Admin', createdAt: new Date() });
+    }
+    await doc.save();
+    return doc;
+  }
+
+  const target = found.list[found.idx];
+  target.portalToken = portalToken;
+  target.internshipMeta = meta;
+  if (updates.status) target.status = updates.status;
+  target.updatedAt = new Date().toISOString();
+  if (noteText) {
+    target.notes = [
+      ...(target.notes || []),
+      { text: noteText, author: 'Admin', createdAt: new Date().toISOString() },
+    ];
+  }
+  found.list[found.idx] = target;
+  writeDiskData('submissions', found.list);
+  return target;
+};
+
+// POST /api/admin/internships/:id/accept
+router.post('/internships/:id/accept', verifyAdminToken, async (req, res) => {
+  try {
+    const found = await findInternshipById(req.params.id);
+    if (!found) return res.status(404).json({ success: false, message: 'Internship application not found.' });
+
+    const { doc } = found;
+    const body = req.body || {};
+    const portalToken = doc.portalToken || crypto.randomBytes(12).toString('hex');
+    const year = new Date().getFullYear();
+    const offerId = body.offerId || doc.internshipMeta?.offerId || `NXL/OFF/${year}/${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+    const role = body.role || doc.roleApplied || 'Intern';
+    const duration = body.duration || parseField(doc.message, 'Duration') || '2 Months (8 Weeks)';
+    const startDate = body.startDate || new Date().toISOString().split('T')[0];
+    const endDate = body.endDate || startDate;
+    const college = body.college || parseField(doc.message, 'College/Institute');
+    const degree = body.degree || parseField(doc.message, 'Degree & Year');
+    const cityState = body.cityState || parseField(doc.message, 'City/State');
+    const customNote = body.customNote || '';
+    const signatoryName = body.signatoryName || 'Vikram Sah';
+    const signatoryTitle = body.signatoryTitle || 'Founder & Director';
+    const baseUrl = (body.portalBaseUrl || process.env.FRONTEND_URL || 'https://nexoralabtechnologies.com').replace(/\/+$/, '');
+    const portalUrl = `${baseUrl}/internship-portal/${portalToken}`;
+
+    const updated = await saveInternshipRecord(
+      found,
+      {
+        status: doc.status === 'converted' ? 'converted' : 'contacted',
+        portalToken,
+        internshipMeta: {
+          stage: doc.internshipMeta?.stage === 'certified' ? 'certified' : doc.internshipMeta?.stage === 'project_submitted' ? 'project_submitted' : doc.internshipMeta?.stage === 'project_assigned' ? 'project_assigned' : 'accepted',
+          offerId,
+          role,
+          duration,
+          startDate,
+          endDate,
+          college,
+          degree,
+          cityState,
+          customNote,
+          signatoryName,
+          signatoryTitle,
+          acceptedAt: new Date().toISOString(),
+        },
+      },
+      `Accepted & Offer Letter issued (Ref: ${offerId}, Role: ${role})`
+    );
+
+    const emailResult = await sendInternshipAcceptedEmail({
+      name: doc.name,
+      email: doc.email,
+      phone: doc.phone ? `${doc.countryCode || '+91'} ${doc.phone}` : '',
+      college,
+      degree,
+      cityState,
+      role,
+      duration,
+      startDate,
+      endDate,
+      offerId,
+      portalUrl,
+      customNote,
+    });
+
+    return res.json({
+      success: true,
+      message: emailResult.sent
+        ? 'Applicant accepted & Congratulations Offer Letter email sent!'
+        : 'Applicant accepted & Offer Letter ready! (SMTP email pending — configure EMAIL_USER/PASS in backend/.env)',
+      data: updated,
+      portalUrl,
+      emailResult,
+    });
+  } catch (err) {
+    console.error('Accept internship error:', err);
+    return res.status(500).json({ success: false, message: 'Failed to accept internship application.' });
+  }
+});
+
+// POST /api/admin/internships/upload-project-pdf (JWT protected, strict PDF-only, max 10MB)
+router.post('/internships/upload-project-pdf', verifyAdminToken, async (req, res) => {
+  try {
+    const { fileData, filename } = req.body || {};
+    if (!fileData || typeof fileData !== 'string') {
+      return res.status(400).json({ success: false, message: 'PDF file data is required.' });
+    }
+
+    const path = require('path');
+    const fs = require('fs');
+
+    let base64Content = fileData;
+    if (fileData.startsWith('data:')) {
+      const match = fileData.match(/^data:([^;]+);base64,(.+)$/);
+      if (!match || match[1].toLowerCase() !== 'application/pdf') {
+        return res.status(400).json({ success: false, message: 'Only PDF files are allowed.' });
+      }
+      base64Content = match[2];
+    }
+
+    const ext = filename ? path.extname(filename).toLowerCase() : '.pdf';
+    if (ext && ext !== '.pdf') {
+      return res.status(400).json({ success: false, message: 'Only .pdf files are allowed.' });
+    }
+
+    const buffer = Buffer.from(base64Content, 'base64');
+    if (buffer.length === 0 || buffer.length > 10 * 1024 * 1024) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid PDF size (must be between 1 byte and 10MB).',
+      });
+    }
+
+    // Verify PDF magic header (%PDF-)
+    if (buffer.slice(0, 5).toString('ascii') !== '%PDF-') {
+      return res.status(400).json({ success: false, message: 'Uploaded file is not a valid PDF.' });
+    }
+
+    const baseName = String(filename || 'project_brief')
+      .replace(/\.[^.]+$/, '')
+      .replace(/[^a-zA-Z0-9_-]/g, '_')
+      .slice(0, 50) || 'project_brief';
+    const safeName = `${baseName}_${Date.now()}.pdf`;
+
+    const projectsDir = path.join(__dirname, '../uploads/projects');
+    if (!fs.existsSync(projectsDir)) {
+      fs.mkdirSync(projectsDir, { recursive: true });
+    }
+
+    fs.writeFileSync(path.join(projectsDir, safeName), buffer);
+
+    return res.status(201).json({
+      success: true,
+      message: 'Project PDF uploaded successfully!',
+      url: `/uploads/projects/${safeName}`,
+      filename: safeName,
+    });
+  } catch (err) {
+    console.error('Project PDF upload error:', err.message);
+    return res.status(500).json({ success: false, message: 'Failed to upload PDF.' });
+  }
+});
+
+// POST /api/admin/internships/:id/assign-project
+router.post('/internships/:id/assign-project', verifyAdminToken, async (req, res) => {
+  try {
+    const found = await findInternshipById(req.params.id);
+    if (!found) return res.status(404).json({ success: false, message: 'Internship application not found.' });
+
+    const { doc } = found;
+    const { projectTitle, projectDescription, deliverables, deadline, refUrl, pdfUrl, pdfName, portalBaseUrl } = req.body || {};
+    if (!projectTitle || !String(projectTitle).trim()) {
+      return res.status(400).json({ success: false, message: 'Project title is required.' });
+    }
+
+    const portalToken = doc.portalToken || crypto.randomBytes(12).toString('hex');
+    const role = doc.internshipMeta?.role || doc.roleApplied || 'Intern';
+    const baseUrl = (portalBaseUrl || process.env.FRONTEND_URL || 'https://nexoralabtechnologies.com').replace(/\/+$/, '');
+    const portalUrl = `${baseUrl}/internship-portal/${portalToken}`;
+
+    const project = {
+      title: String(projectTitle).trim().slice(0, 180),
+      description: String(projectDescription || '').trim().slice(0, 3000),
+      deliverables: String(deliverables || '').trim().slice(0, 1500),
+      deadline: String(deadline || '').trim(),
+      refUrl: String(refUrl || '').trim().slice(0, 500),
+      pdfUrl: String(pdfUrl || '').trim().slice(0, 500),
+      pdfName: String(pdfName || '').trim().slice(0, 160),
+      assignedAt: new Date().toISOString(),
+      submissionStatus: 'pending',
+    };
+
+    const updated = await saveInternshipRecord(
+      found,
+      {
+        status: doc.status === 'converted' ? 'converted' : 'contacted',
+        portalToken,
+        internshipMeta: {
+          stage: doc.internshipMeta?.stage === 'certified' ? 'certified' : 'project_assigned',
+          role,
+          project,
+        },
+      },
+      `Project assigned: ${project.title} (Deadline: ${project.deadline || 'Flexible'})`
+    );
+
+    const emailResult = await sendProjectAssignedEmail({
+      name: doc.name,
+      email: doc.email,
+      role,
+      projectTitle: project.title,
+      projectDescription: project.description,
+      deliverables: project.deliverables,
+      deadline: project.deadline,
+      refUrl: project.refUrl,
+      pdfUrl: project.pdfUrl,
+      pdfName: project.pdfName,
+      portalUrl,
+    });
+
+    return res.json({
+      success: true,
+      message: emailResult.sent
+        ? 'Project assigned & email sent to intern!'
+        : 'Project assigned & live on portal! (SMTP email pending — configure EMAIL_USER/PASS in backend/.env)',
+      data: updated,
+      portalUrl,
+      emailResult,
+    });
+  } catch (err) {
+    console.error('Assign project error:', err);
+    return res.status(500).json({ success: false, message: 'Failed to assign project.' });
+  }
+});
+
+// POST /api/admin/internships/:id/issue-certificate
+router.post('/internships/:id/issue-certificate', verifyAdminToken, async (req, res) => {
+  try {
+    const found = await findInternshipById(req.params.id);
+    if (!found) return res.status(404).json({ success: false, message: 'Internship application not found.' });
+
+    const { doc } = found;
+    const body = req.body || {};
+    const portalToken = doc.portalToken || crypto.randomBytes(12).toString('hex');
+    const year = new Date().getFullYear();
+    const certId = body.certificateId || doc.internshipMeta?.certificate?.certId || `NXL/CERT/${year}/${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+    const role = body.role || doc.internshipMeta?.role || doc.roleApplied || 'Intern';
+    const duration = body.duration || doc.internshipMeta?.duration || parseField(doc.message, 'Duration') || '2 Months (8 Weeks)';
+    const startDate = body.startDate || doc.internshipMeta?.startDate || new Date().toISOString().split('T')[0];
+    const endDate = body.endDate || doc.internshipMeta?.endDate || startDate;
+    const issueDate = body.issueDate || new Date().toISOString().split('T')[0];
+    const signatoryName = body.signatoryName || doc.internshipMeta?.signatoryName || 'Vikram Sah';
+    const signatoryTitle = body.signatoryTitle || doc.internshipMeta?.signatoryTitle || 'Founder & Director';
+    const customNote = body.customNote || '';
+    const baseUrl = (body.portalBaseUrl || process.env.FRONTEND_URL || 'https://nexoralabtechnologies.com').replace(/\/+$/, '');
+    const portalUrl = `${baseUrl}/internship-portal/${portalToken}`;
+
+    const certificate = {
+      certId,
+      role,
+      duration,
+      startDate,
+      endDate,
+      issueDate,
+      college: body.college || doc.internshipMeta?.college || parseField(doc.message, 'College/Institute'),
+      degree: body.degree || doc.internshipMeta?.degree || parseField(doc.message, 'Degree & Year'),
+      signatoryName,
+      signatoryTitle,
+      customNote,
+      issuedAt: new Date().toISOString(),
+    };
+
+    const updated = await saveInternshipRecord(
+      found,
+      {
+        status: 'converted',
+        portalToken,
+        internshipMeta: {
+          stage: 'certified',
+          role,
+          duration,
+          startDate,
+          endDate,
+          signatoryName,
+          signatoryTitle,
+          certificate,
+        },
+      },
+      `Completion Certificate issued & unlocked (ID: ${certId})`
+    );
+
+    const emailResult = await sendCertificateReadyEmail({
+      name: doc.name,
+      email: doc.email,
+      role,
+      duration,
+      startDate,
+      endDate,
+      certId,
+      issueDate,
+      portalUrl,
+    });
+
+    return res.json({
+      success: true,
+      message: emailResult.sent
+        ? 'Certificate issued & download link emailed to intern!'
+        : 'Certificate issued & unlocked in portal! (SMTP email pending — share link via WhatsApp)',
+      data: updated,
+      portalUrl,
+      emailResult,
+    });
+  } catch (err) {
+    console.error('Issue certificate error:', err);
+    return res.status(500).json({ success: false, message: 'Failed to issue certificate.' });
   }
 });
 

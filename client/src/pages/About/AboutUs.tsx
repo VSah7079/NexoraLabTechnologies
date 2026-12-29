@@ -54,7 +54,7 @@ const AboutUs: React.FC = () => {
                 <span className="h-2 w-2 rounded-[2px] bg-[#0052FF]" />
                 About NexoraLab
               </span>
-              <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-bold text-[#0A0F1F] tracking-[-0.04em] leading-[1.05] font-['Space_Grotesk']">
+              <h1 className="text-3xl sm:text-5xl lg:text-[58px] font-bold text-[#0A0F1F] tracking-[-0.04em] leading-[1.08] sm:leading-[1.05] font-['Space_Grotesk']">
                 Independent engineers crafting software that{" "}
                 <span className="gradient-text">actually performs.</span>
               </h1>

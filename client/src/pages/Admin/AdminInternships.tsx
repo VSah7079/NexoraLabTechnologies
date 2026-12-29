@@ -16,6 +16,8 @@ import {
   HiLink,
   HiSparkles,
   HiArrowUpTray,
+  HiClipboardDocumentList,
+  HiPaperAirplane,
 } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa6";
 import AdminLayout from "./AdminLayout";
@@ -40,9 +42,43 @@ interface SubmissionItem {
   resumeUrl?: string;
   message?: string;
   status?: string;
+  portalToken?: string;
+  internshipMeta?: {
+    stage?: "new" | "accepted" | "project_assigned" | "project_submitted" | "certified";
+    offerId?: string;
+    role?: string;
+    duration?: string;
+    startDate?: string;
+    endDate?: string;
+    customNote?: string;
+    project?: {
+      title?: string;
+      description?: string;
+      deliverables?: string;
+      deadline?: string;
+      refUrl?: string;
+      submissionStatus?: "pending" | "submitted";
+      githubUrl?: string;
+      liveUrl?: string;
+      submissionNotes?: string;
+      submittedAt?: string;
+    };
+    certificate?: {
+      certId?: string;
+      issuedAt?: string;
+    };
+  };
   notes?: { text: string; createdAt?: string }[];
   createdAt: string;
 }
+
+const STAGE_BADGE: Record<string, { label: string; cls: string }> = {
+  new: { label: "New", cls: "bg-[#EEF4FF] text-[#0052FF] border-[#D8E4FA]" },
+  accepted: { label: "Offer Sent", cls: "bg-amber-50 text-amber-700 border-amber-200" },
+  project_assigned: { label: "Project Assigned", cls: "bg-sky-50 text-sky-700 border-sky-200" },
+  project_submitted: { label: "Project Submitted", cls: "bg-purple-50 text-purple-700 border-purple-200" },
+  certified: { label: "Certified", cls: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+};
 
 const STATUS_META: Record<string, { label: string; cls: string }> = {
   new: { label: "New Applicant", cls: "bg-[#EEF4FF] border-[#D8E4FA] text-[#0052FF]" },
@@ -106,37 +142,72 @@ const AdminInternships: React.FC = () => {
   });
   const [assetsModalOpen, setAssetsModalOpen] = useState(false);
 
+  // Project Assignment Modal
+  const [projectTarget, setProjectTarget] = useState<SubmissionItem | null>(null);
+  const [projectForm, setProjectForm] = useState({
+    projectTitle: "",
+    projectDescription: "",
+    deliverables: "",
+    deadline: "",
+    refUrl: "",
+  });
+  const [assigningProject, setAssigningProject] = useState(false);
+
   // Document Studio Modal
   const [activeDoc, setActiveDoc] = useState<InternshipDocData | null>(null);
   const [activeApplicantId, setActiveApplicantId] = useState<string | null>(null);
   const [savingDoc, setSavingDoc] = useState(false);
+  const [mobileDocTab, setMobileDocTab] = useState<"edit" | "preview">("preview");
+  const [viewportWidth, setViewportWidth] = useState<number>(() =>
+    typeof window !== "undefined" ? window.innerWidth : 1280
+  );
   const [toast, setToast] = useState<string | null>(null);
+
+  useEffect(() => {
+    const onResize = () => setViewportWidth(window.innerWidth);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  const previewScale = useMemo(() => {
+    if (!activeDoc) return 0.65;
+    // Exact A4 pixel widths at 96 DPI: landscape 1122px, portrait 794px
+    const docPxW = activeDoc.docType === "certificate" ? 1122 : 794;
+    const isDesktop = viewportWidth >= 1024;
+    const availW = Math.max(260, (isDesktop ? viewportWidth - 360 : viewportWidth) - 48);
+    const maxScale = activeDoc.docType === "certificate" ? 0.72 : 0.78;
+    return Math.min(maxScale, Math.max(0.28, Number((availW / docPxW).toFixed(2))));
+  }, [activeDoc, viewportWidth]);
 
   const showToast = (msg: string) => {
     setToast(msg);
     setTimeout(() => setToast(null), 3200);
   };
 
-  const fetchInternships = useCallback(async () => {
-    setLoading(true);
+  const fetchInternships = useCallback(async (silent = false) => {
+    if (!silent) setLoading(true);
     setOfflineWarning(false);
     try {
       const res = await adminService.getSubmissions({ type: "career", limit: 200 });
       if (res?.success) {
-        setItems(res.data || res.submissions || []);
+        setItems(res.submissions || res.data || []);
       } else {
         setItems([]);
       }
     } catch {
-      setOfflineWarning(true);
-      setItems([]);
+      if (!silent) {
+        setOfflineWarning(true);
+        setItems([]);
+      }
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }, []);
 
   useEffect(() => {
     fetchInternships();
+    const timer = setInterval(() => fetchInternships(true), 30000);
+    return () => clearInterval(timer);
   }, [fetchInternships]);
 
   const parsedItems = useMemo(() => {
@@ -184,6 +255,7 @@ const AdminInternships: React.FC = () => {
     const start = todayIso();
     const duration = applicant?.duration || INTERNSHIP_DURATIONS[1];
     setActiveApplicantId(applicant ? (applicant._id || applicant.id || null) : null);
+    setMobileDocTab("preview");
     setActiveDoc({
       docType,
       docId: makeDocId(docType),
@@ -300,28 +372,128 @@ const AdminInternships: React.FC = () => {
 
   const handleMarkIssued = async () => {
     if (!activeDoc || !activeApplicantId) {
-      showToast("Open from an applicant row to save status.");
+      showToast("Open from an applicant row to accept & email student.");
       return;
     }
     setSavingDoc(true);
     try {
-      const nextStatus = activeDoc.docType === "offer" ? "contacted" : "converted";
-      const label = activeDoc.docType === "offer" ? "Offer Letter" : "Completion Certificate";
-      await adminService.updateSubmissionStatus(activeApplicantId, nextStatus);
-      await adminService.addSubmissionNote(
-        activeApplicantId,
-        `${label} generated (Ref: ${activeDoc.docId}, Role: ${activeDoc.role}, ${activeDoc.startDate} to ${activeDoc.endDate})`
-      );
-      setItems((prev) =>
-        prev.map((it) =>
-          (it._id || it.id) === activeApplicantId ? { ...it, status: nextStatus } : it
-        )
-      );
-      showToast(`${label} logged & status updated!`);
+      const base = window.location.origin;
+      if (activeDoc.docType === "offer") {
+        const res = await adminService.acceptInternship(activeApplicantId, {
+          offerId: activeDoc.docId,
+          role: activeDoc.role,
+          duration: activeDoc.duration,
+          startDate: activeDoc.startDate,
+          endDate: activeDoc.endDate,
+          college: activeDoc.college,
+          degree: activeDoc.degree,
+          cityState: activeDoc.cityState,
+          customNote: activeDoc.customNote,
+          signatoryName: activeDoc.signatoryName,
+          signatoryTitle: activeDoc.signatoryTitle,
+          portalBaseUrl: base,
+        });
+        if (res?.data) {
+          setItems((prev) =>
+            prev.map((it) => ((it._id || it.id) === activeApplicantId ? res.data : it))
+          );
+        }
+        showToast(
+          res?.emailResult?.sent
+            ? "Congratulations & Offer Letter email sent!"
+            : "Accepted & Portal Ready! Configure SMTP in backend/.env to auto-email."
+        );
+      } else {
+        const res = await adminService.issueInternshipCertificate(activeApplicantId, {
+          certificateId: activeDoc.docId,
+          role: activeDoc.role,
+          duration: activeDoc.duration,
+          startDate: activeDoc.startDate,
+          endDate: activeDoc.endDate,
+          issueDate: activeDoc.issueDate,
+          college: activeDoc.college,
+          degree: activeDoc.degree,
+          signatoryName: activeDoc.signatoryName,
+          signatoryTitle: activeDoc.signatoryTitle,
+          customNote: activeDoc.customNote,
+          portalBaseUrl: base,
+        });
+        if (res?.data) {
+          setItems((prev) =>
+            prev.map((it) => ((it._id || it.id) === activeApplicantId ? res.data : it))
+          );
+        }
+        showToast(
+          res?.emailResult?.sent
+            ? "Certificate issued & download link emailed to intern!"
+            : "Certificate unlocked in portal! Share portal link via WhatsApp."
+        );
+      }
     } catch {
       showToast("Could not update applicant record (backend offline?)");
     } finally {
       setSavingDoc(false);
+    }
+  };
+
+  const openProjectModal = (item: SubmissionItem) => {
+    setProjectTarget(item);
+    const existing = item.internshipMeta?.project;
+    const defaultDeadline = (() => {
+      const d = new Date();
+      d.setDate(d.getDate() + 14);
+      return d.toISOString().split("T")[0];
+    })();
+    setProjectForm({
+      projectTitle: existing?.title || "",
+      projectDescription: existing?.description || "",
+      deliverables: existing?.deliverables || "1. Source Code / Files link (GitHub or Drive)\n2. Working Demo or Screenshots\n3. Short README summary",
+      deadline: existing?.deadline || defaultDeadline,
+      refUrl: existing?.refUrl || "",
+    });
+  };
+
+  const handleAssignProject = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!projectTarget) return;
+    const id = projectTarget._id || projectTarget.id;
+    if (!id || !projectForm.projectTitle.trim()) {
+      showToast("Please enter a project title.");
+      return;
+    }
+    setAssigningProject(true);
+    try {
+      const res = await adminService.assignInternshipProject(id, {
+        ...projectForm,
+        portalBaseUrl: window.location.origin,
+      });
+      if (res?.data) {
+        setItems((prev) => prev.map((it) => ((it._id || it.id) === id ? res.data : it)));
+      }
+      showToast(
+        res?.emailResult?.sent
+          ? "Project assigned & emailed to intern!"
+          : "Project assigned & live in portal! (Configure SMTP to auto-email)"
+      );
+      setProjectTarget(null);
+    } catch {
+      showToast("Failed to assign project.");
+    } finally {
+      setAssigningProject(false);
+    }
+  };
+
+  const handleCopyPortalLink = async (token?: string) => {
+    if (!token) {
+      showToast("Accept applicant first to generate their portal link.");
+      return;
+    }
+    const url = `${window.location.origin}/internship-portal/${token}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast("Intern Portal link copied!");
+    } catch {
+      showToast(url);
     }
   };
 
@@ -395,17 +567,17 @@ const AdminInternships: React.FC = () => {
       )}
 
       {/* KPI Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-6">
         {[
-          { label: "Total Applicants", value: stats.total, color: "text-[#0A0F1F]", bg: "bg-white" },
-          { label: "New", value: stats.newCount, color: "text-[#0052FF]", bg: "bg-[#EEF4FF]" },
-          { label: "Shortlisted", value: stats.shortlisted, color: "text-indigo-700", bg: "bg-indigo-50" },
-          { label: "Offer Sent", value: stats.offerSent, color: "text-amber-700", bg: "bg-amber-50" },
-          { label: "Certified", value: stats.certified, color: "text-emerald-700", bg: "bg-emerald-50" },
+          { label: "Total Applicants", value: stats.total, color: "text-[#0A0F1F]", bg: "bg-white", span: "col-span-2 sm:col-span-1" },
+          { label: "New", value: stats.newCount, color: "text-[#0052FF]", bg: "bg-[#EEF4FF]", span: "" },
+          { label: "Shortlisted", value: stats.shortlisted, color: "text-indigo-700", bg: "bg-indigo-50", span: "" },
+          { label: "Offer Sent", value: stats.offerSent, color: "text-amber-700", bg: "bg-amber-50", span: "" },
+          { label: "Certified", value: stats.certified, color: "text-emerald-700", bg: "bg-emerald-50", span: "" },
         ].map((kpi) => (
           <div
             key={kpi.label}
-            className={`rounded-2xl border border-[#E2E8F0] p-4 ${kpi.bg}`}
+            className={`rounded-2xl border border-[#E2E8F0] p-4 ${kpi.bg} ${kpi.span}`}
           >
             <div className="text-[11px] font-mono uppercase tracking-[0.1em] text-[#64748B]">
               {kpi.label}
@@ -459,7 +631,7 @@ const AdminInternships: React.FC = () => {
 
         <div className="flex items-center gap-2">
           <button
-            onClick={fetchInternships}
+            onClick={() => fetchInternships(false)}
             className="inline-flex items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-xs font-semibold text-[#334155] hover:border-[#0052FF] hover:text-[#0052FF] cursor-pointer"
           >
             <HiArrowPath className={loading ? "animate-spin" : ""} />
@@ -527,10 +699,41 @@ const AdminInternships: React.FC = () => {
                   const st = item.status || "new";
                   const meta = STATUS_META[st] || STATUS_META.new;
                   const cleanPhone = (item.phone || "").replace(/\D/g, "");
+                  const im = item.internshipMeta;
+                  const offerDone =
+                    Boolean(im?.offerId) ||
+                    st === "contacted" ||
+                    st === "converted" ||
+                    ["accepted", "project_assigned", "project_submitted", "certified"].includes(
+                      im?.stage || ""
+                    );
+                  const projectDone = Boolean(im?.project?.title);
+                  const projectSubmitted =
+                    im?.project?.submissionStatus === "submitted" ||
+                    im?.stage === "project_submitted";
+                  const certDone =
+                    Boolean(im?.certificate?.certId) ||
+                    st === "converted" ||
+                    im?.stage === "certified";
+                  const stepTicks = [
+                    { label: "Applied", done: true },
+                    { label: "Offer", done: offerDone },
+                    { label: "Project", done: projectDone },
+                    { label: "Submit", done: projectSubmitted || certDone },
+                    { label: "Cert", done: certDone },
+                  ];
                   return (
                     <tr key={item.idKey} className="hover:bg-[#F8FAFC]/80 transition-colors">
                       <td className="px-4 py-3.5 align-top">
-                        <div className="font-bold text-[#0A0F1F]">{item.name}</div>
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-bold text-[#0A0F1F]">{item.name}</span>
+                          {certDone && (
+                            <HiCheckCircle
+                              className="text-emerald-600 text-sm shrink-0"
+                              title="All steps completed & certified"
+                            />
+                          )}
+                        </div>
                         <div className="text-[11px] text-[#64748B]">{item.email}</div>
                         {item.phone && (
                           <div className="text-[11px] font-mono text-[#475569]">
@@ -539,17 +742,32 @@ const AdminInternships: React.FC = () => {
                         )}
                       </td>
                       <td className="px-4 py-3.5 align-top">
-                        <div className="font-semibold text-[#0052FF] max-w-[200px]">
+                        <div className="font-semibold text-[#0052FF] max-w-[230px]">
                           {item.roleApplied || "Intern"}
                         </div>
                         <div className="text-[11px] text-[#64748B] mt-0.5">
                           {item.duration} • Remote • Unpaid
                         </div>
-                        {item.unpaidAck && (
-                          <span className="mt-1 inline-flex items-center gap-1 rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">
-                            <HiCheckCircle className="text-[11px]" /> Policy Accepted
-                          </span>
-                        )}
+                        {/* Step Tick-Mark Progress Strip */}
+                        <div className="mt-2 flex flex-wrap gap-1">
+                          {stepTicks.map((t) => (
+                            <span
+                              key={t.label}
+                              className={`inline-flex items-center gap-0.5 rounded-full border px-1.5 py-0.5 text-[9.5px] font-semibold ${
+                                t.done
+                                  ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+                                  : "bg-[#F8FAFC] border-[#E2E8F0] text-[#94A3B8]"
+                              }`}
+                            >
+                              {t.done ? (
+                                <HiCheckCircle className="text-[10.5px] text-emerald-600" />
+                              ) : (
+                                <span className="h-1.5 w-1.5 rounded-full bg-[#CBD5E1]" />
+                              )}
+                              <span>{t.label}</span>
+                            </span>
+                          ))}
+                        </div>
                       </td>
                       <td className="px-4 py-3.5 align-top">
                         <div className="text-[#0A0F1F] font-medium max-w-[180px] truncate">
@@ -581,9 +799,32 @@ const AdminInternships: React.FC = () => {
                               <HiDocumentText /> Resume
                             </a>
                           )}
-                          {!item.portfolioUrl && !(item.resumeUrl && item.resumeUrl.startsWith("http")) && (
-                            <span className="text-[11px] text-[#94A3B8]">—</span>
+                          {item.internshipMeta?.project?.githubUrl && (
+                            <a
+                              href={item.internshipMeta.project.githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-[11px] font-bold text-purple-700 hover:underline"
+                              title={item.internshipMeta.project.submissionNotes || "Submitted project"}
+                            >
+                              <HiClipboardDocumentList /> Submitted Work
+                            </a>
                           )}
+                          {item.internshipMeta?.project?.liveUrl && (
+                            <a
+                              href={item.internshipMeta.project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 hover:underline"
+                            >
+                              <HiSparkles /> Live Demo
+                            </a>
+                          )}
+                          {!item.portfolioUrl &&
+                            !(item.resumeUrl && item.resumeUrl.startsWith("http")) &&
+                            !item.internshipMeta?.project?.githubUrl && (
+                              <span className="text-[11px] text-[#94A3B8]">—</span>
+                            )}
                         </div>
                       </td>
                       <td className="px-4 py-3.5 align-top">
@@ -598,6 +839,17 @@ const AdminInternships: React.FC = () => {
                             </option>
                           ))}
                         </select>
+                        {item.internshipMeta?.stage && (
+                          <div className="mt-1">
+                            <span
+                              className={`inline-block rounded border px-1.5 py-0.5 text-[9.5px] font-mono font-semibold ${
+                                (STAGE_BADGE[item.internshipMeta.stage] || STAGE_BADGE.new).cls
+                              }`}
+                            >
+                              {(STAGE_BADGE[item.internshipMeta.stage] || STAGE_BADGE.new).label}
+                            </span>
+                          </div>
+                        )}
                         <div className="mt-1 text-[10px] text-[#94A3B8]">
                           {new Date(item.createdAt).toLocaleDateString("en-IN", {
                             day: "2-digit",
@@ -610,18 +862,59 @@ const AdminInternships: React.FC = () => {
                         <div className="flex flex-wrap items-center justify-end gap-1.5">
                           <button
                             onClick={() => openDocument("offer", item)}
-                            className="inline-flex items-center gap-1 rounded-lg bg-[#EEF4FF] border border-[#D8E4FA] px-2.5 py-1.5 text-[11px] font-semibold text-[#0052FF] hover:bg-[#0052FF] hover:text-white transition cursor-pointer"
-                            title="Generate Offer Letter"
+                            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition cursor-pointer ${
+                              offerDone
+                                ? "bg-emerald-50 border-emerald-300 text-emerald-700 hover:bg-emerald-600 hover:text-white"
+                                : "bg-[#EEF4FF] border-[#D8E4FA] text-[#0052FF] hover:bg-[#0052FF] hover:text-white"
+                            }`}
+                            title={offerDone ? "Offer Letter sent — click to view/re-send" : "Accept, Generate Offer Letter & Email"}
                           >
-                            <HiDocumentCheck /> Offer
+                            {offerDone ? <HiCheckCircle /> : <HiDocumentCheck />}
+                            <span>{offerDone ? "Offer Sent" : "Accept / Offer"}</span>
+                          </button>
+                          <button
+                            onClick={() => openProjectModal(item)}
+                            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition cursor-pointer ${
+                              projectSubmitted
+                                ? "bg-purple-50 border-purple-300 text-purple-700 hover:bg-purple-600 hover:text-white"
+                                : projectDone
+                                ? "bg-emerald-50 border-emerald-300 text-emerald-700 hover:bg-emerald-600 hover:text-white"
+                                : "bg-sky-50 border-sky-200 text-sky-700 hover:bg-sky-600 hover:text-white"
+                            }`}
+                            title={
+                              projectSubmitted
+                                ? "Student submitted project — click to view/edit"
+                                : projectDone
+                                ? "Project assigned — click to update"
+                                : "Assign Project & Email"
+                            }
+                          >
+                            {projectDone || projectSubmitted ? <HiCheckCircle /> : <HiClipboardDocumentList />}
+                            <span>
+                              {projectSubmitted ? "Submitted" : projectDone ? "Assigned" : "Project"}
+                            </span>
                           </button>
                           <button
                             onClick={() => openDocument("certificate", item)}
-                            className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 border border-indigo-200 px-2.5 py-1.5 text-[11px] font-semibold text-[#5B2EFF] hover:bg-[#5B2EFF] hover:text-white transition cursor-pointer"
-                            title="Generate Certificate"
+                            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition cursor-pointer ${
+                              certDone
+                                ? "bg-emerald-600 border-emerald-600 text-white hover:bg-emerald-700"
+                                : "bg-indigo-50 border-indigo-200 text-[#5B2EFF] hover:bg-[#5B2EFF] hover:text-white"
+                            }`}
+                            title={certDone ? "Certificate issued — click to view/print" : "Issue Certificate & Unlock Student Download"}
                           >
-                            <HiCheckBadge /> Cert
+                            {certDone ? <HiCheckCircle /> : <HiCheckBadge />}
+                            <span>{certDone ? "Certified" : "Cert"}</span>
                           </button>
+                          {item.portalToken && (
+                            <button
+                              onClick={() => handleCopyPortalLink(item.portalToken)}
+                              className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:bg-[#0A0F1F] hover:text-white transition cursor-pointer"
+                              title="Copy Student Portal Link"
+                            >
+                              <HiLink />
+                            </button>
+                          )}
                           {cleanPhone && (
                             <a
                               href={`https://wa.me/${cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone}`}
@@ -652,6 +945,110 @@ const AdminInternships: React.FC = () => {
           </div>
         )}
       </div>
+
+      {/* Assign Project Modal */}
+      {projectTarget && (
+        <div className="fixed inset-0 z-[10055] flex items-center justify-center bg-[#0A0F1F]/60 backdrop-blur-sm p-4">
+          <form
+            onSubmit={handleAssignProject}
+            className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl border border-[#DCE5F5] bg-white p-6 sm:p-8 shadow-2xl space-y-4"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h2 className="text-lg font-bold text-[#0A0F1F] font-['Space_Grotesk']">
+                  Assign Internship Project
+                </h2>
+                <p className="text-xs text-[#64748B]">
+                  For <strong>{projectTarget.name}</strong> ({projectTarget.roleApplied})
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setProjectTarget(null)}
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#475569] hover:bg-[#F1F5F9] cursor-pointer"
+              >
+                <HiXMark />
+              </button>
+            </div>
+
+            <div className="space-y-3 text-xs">
+              <div>
+                <label className="block font-semibold text-[#0A0F1F] mb-1">Project Title *</label>
+                <input
+                  value={projectForm.projectTitle}
+                  onChange={(e) => setProjectForm({ ...projectForm, projectTitle: e.target.value })}
+                  placeholder="e.g. Build a Responsive Agency Landing Page"
+                  className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2.5 outline-none focus:border-[#0052FF]"
+                />
+              </div>
+
+              <div>
+                <label className="block font-semibold text-[#0A0F1F] mb-1">Project Brief / Instructions</label>
+                <textarea
+                  rows={3}
+                  value={projectForm.projectDescription}
+                  onChange={(e) =>
+                    setProjectForm({ ...projectForm, projectDescription: e.target.value })
+                  }
+                  placeholder="Describe the requirements, tech stack, and goals..."
+                  className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2.5 outline-none focus:border-[#0052FF]"
+                />
+              </div>
+
+              <div>
+                <label className="block font-semibold text-[#0A0F1F] mb-1">Expected Deliverables</label>
+                <textarea
+                  rows={2}
+                  value={projectForm.deliverables}
+                  onChange={(e) =>
+                    setProjectForm({ ...projectForm, deliverables: e.target.value })
+                  }
+                  className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2.5 outline-none focus:border-[#0052FF]"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-semibold text-[#0A0F1F] mb-1">Deadline Date</label>
+                  <input
+                    type="date"
+                    value={projectForm.deadline}
+                    onChange={(e) => setProjectForm({ ...projectForm, deadline: e.target.value })}
+                    className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 outline-none focus:border-[#0052FF]"
+                  />
+                </div>
+                <div>
+                  <label className="block font-semibold text-[#0A0F1F] mb-1">Reference / Assets URL</label>
+                  <input
+                    value={projectForm.refUrl}
+                    onChange={(e) => setProjectForm({ ...projectForm, refUrl: e.target.value })}
+                    placeholder="https://figma.com/... or GitHub"
+                    className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 outline-none focus:border-[#0052FF]"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setProjectTarget(null)}
+                className="rounded-xl border border-[#CBD5E1] px-4 py-2.5 text-xs font-semibold text-[#334155] cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={assigningProject}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0052FF] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#003FD1] disabled:opacity-60 cursor-pointer"
+              >
+                <HiPaperAirplane />
+                <span>{assigningProject ? "Assigning..." : "Assign & Email Intern"}</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
 
       {/* Seal & Signature Settings Modal */}
       {assetsModalOpen && (
@@ -817,14 +1214,14 @@ const AdminInternships: React.FC = () => {
                 <button
                   onClick={handleMarkIssued}
                   disabled={savingDoc}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-3 py-2 text-xs font-semibold text-white hover:bg-white/25 cursor-pointer disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-500 cursor-pointer disabled:opacity-60"
                 >
-                  <HiSparkles />
+                  <HiPaperAirplane />
                   {savingDoc
-                    ? "Saving..."
+                    ? "Sending..."
                     : activeDoc.docType === "offer"
-                    ? "Mark Offer Sent"
-                    : "Mark Certified"}
+                    ? "Accept & Email Offer"
+                    : "Issue & Email Cert"}
                 </button>
               )}
               <button
@@ -843,10 +1240,38 @@ const AdminInternships: React.FC = () => {
             </div>
           </div>
 
+          {/* Mobile Edit / Preview Switcher (Hidden on Desktop & Print) */}
+          <div className="nx-no-print flex lg:hidden border-b border-white/10 bg-[#0F172A] px-4 py-2 gap-2">
+            <button
+              onClick={() => setMobileDocTab("edit")}
+              className={`flex-1 rounded-lg py-2 text-xs font-semibold transition cursor-pointer ${
+                mobileDocTab === "edit"
+                  ? "bg-white text-[#0A0F1F]"
+                  : "bg-white/10 text-slate-300"
+              }`}
+            >
+              Edit Details
+            </button>
+            <button
+              onClick={() => setMobileDocTab("preview")}
+              className={`flex-1 rounded-lg py-2 text-xs font-semibold transition cursor-pointer ${
+                mobileDocTab === "preview"
+                  ? "bg-[#0052FF] text-white"
+                  : "bg-white/10 text-slate-300"
+              }`}
+            >
+              Live Preview
+            </button>
+          </div>
+
           {/* Body: Left Editor + Right Live Preview */}
-          <div className="flex flex-1 overflow-hidden">
-            {/* Left Controls (Hidden in Print) */}
-            <div className="nx-no-print w-full max-w-[340px] shrink-0 overflow-y-auto border-r border-slate-200 bg-white p-5 space-y-4">
+          <div className="flex flex-1 flex-col lg:flex-row overflow-hidden">
+            {/* Left Controls (Hidden in Print & hidden on mobile when preview tab active) */}
+            <div
+              className={`nx-no-print w-full lg:max-w-[340px] shrink-0 overflow-y-auto border-b lg:border-b-0 lg:border-r border-slate-200 bg-white p-4 sm:p-5 space-y-4 ${
+                mobileDocTab === "edit" ? "block flex-1 lg:flex-none" : "hidden lg:block"
+              }`}
+            >
               <div className="text-xs font-bold uppercase tracking-[0.12em] text-[#0052FF] font-mono">
                 Edit Document Details
               </div>
@@ -1047,11 +1472,15 @@ const AdminInternships: React.FC = () => {
             </div>
 
             {/* Right Live Preview Area */}
-            <div className="nx-print-stage flex-1 overflow-auto bg-[#1E293B] p-6 sm:p-8 flex justify-center items-center">
+            <div
+              className={`nx-print-stage flex-1 overflow-auto bg-[#1E293B] p-4 sm:p-6 lg:p-8 flex justify-center items-start lg:items-center ${
+                mobileDocTab === "preview" ? "flex" : "hidden lg:flex"
+              }`}
+            >
               <div
-                className="origin-center shrink-0"
+                className="origin-top lg:origin-center shrink-0"
                 style={{
-                  transform: activeDoc.docType === "certificate" ? "scale(0.66)" : "scale(0.76)",
+                  transform: `scale(${previewScale})`,
                 }}
               >
                 {activeDoc.docType === "offer" ? (

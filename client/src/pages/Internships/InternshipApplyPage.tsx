@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { useLocation, Link, useSearchParams } from "react-router-dom";
+import { useLocation, Link, useSearchParams, useNavigate } from "react-router-dom";
 import {
   HiCheckCircle,
   HiArrowRight,
@@ -12,10 +12,13 @@ import {
   HiClock,
   HiMapPin,
   HiEnvelope,
+  HiArrowRightOnRectangle,
 } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa6";
 import SEO from "@/components/common/SEO";
 import { formsService } from "@/services/forms.service";
+import { internAuthService, type InternStudent } from "@/services/internAuth.service";
+import InternshipAuthGate from "./InternshipAuthGate";
 import {
   INTERNSHIP_CATEGORIES,
   INTERNSHIP_DURATIONS,
@@ -54,9 +57,14 @@ const AVAILABILITY_OPTIONS = [
 
 const InternshipApplyPage: React.FC = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const queryRole = searchParams.get("role");
   const stateRole = (location.state as { role?: string } | null)?.role;
+
+  const [student, setStudent] = useState<InternStudent | null>(() =>
+    internAuthService.isLoggedIn() ? internAuthService.getStudent() : null
+  );
 
   const initialRole = useMemo(() => {
     const candidate = queryRole || stateRole;
@@ -71,9 +79,9 @@ const InternshipApplyPage: React.FC = () => {
   }, [queryRole, stateRole]);
 
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
+    name: student?.name || "",
+    email: student?.email || "",
+    phone: student?.phone || "",
     cityState: "",
     college: "",
     degree: "B.Tech / B.E.",
@@ -96,6 +104,7 @@ const InternshipApplyPage: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [referenceId, setReferenceId] = useState("");
+  const [portalToken, setPortalToken] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const selectedInternRole = useMemo(
@@ -172,7 +181,7 @@ const InternshipApplyPage: React.FC = () => {
         formData.workMode.split(" (")[0]
       }`.slice(0, 190);
 
-      const res = await formsService.submitCareer({
+      const res = await internAuthService.applyInternship({
         name: formData.name.trim(),
         email: formData.email.trim(),
         phone: formData.phone.trim(),
@@ -182,12 +191,26 @@ const InternshipApplyPage: React.FC = () => {
         portfolioUrl: formData.portfolioUrl.trim() || formData.linkedinUrl.trim(),
         resumeUrl: formData.resumeUrl,
         message: structuredSummary,
-        _hp: formData._hp,
+        college: formData.college.trim(),
+        degree: `${formData.degree} (${formData.academicYear})`,
+        cityState: formData.cityState.trim(),
+        duration: formData.duration,
+        availability: formData.availability,
+        linkedinUrl: formData.linkedinUrl.trim(),
+        note: formData.message.trim(),
       });
 
       setReferenceId(res?.data?.id || `NXL-${Date.now().toString(36).toUpperCase()}`);
-      setSubmitted(true);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (res?.data?.portalToken) setPortalToken(res.data.portalToken);
+      navigate("/internship-portal", {
+        replace: true,
+        state: { justApplied: true, role: formData.roleApplied },
+      });
+    } catch (err: unknown) {
+      setErrors((prev) => ({
+        ...prev,
+        submit: err instanceof Error ? err.message : "Could not submit application.",
+      }));
     } finally {
       setSubmitting(false);
     }
@@ -235,6 +258,50 @@ const InternshipApplyPage: React.FC = () => {
           </p>
         </div>
 
+        {/* Show Student Register / Login Gate before opening Application Form */}
+        {!student ? (
+          <InternshipAuthGate
+            selectedRole={initialRole}
+            onSuccess={(loggedStudent) => {
+              setStudent(loggedStudent);
+              setFormData((prev) => ({
+                ...prev,
+                name: prev.name || loggedStudent.name,
+                email: loggedStudent.email,
+                phone: prev.phone || loggedStudent.phone,
+              }));
+            }}
+          />
+        ) : (
+        <>
+        {/* Logged-in Student Strip */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DCE5F5] bg-white px-5 py-3 text-xs">
+          <div className="flex items-center gap-2.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+            <span className="text-[#475569]">
+              Logged in as <strong className="text-[#0A0F1F]">{student.name}</strong> ({student.email})
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Link
+              to="/internship-portal"
+              className="rounded-lg bg-[#EEF4FF] px-3 py-1.5 font-semibold text-[#0052FF] hover:bg-[#0052FF] hover:text-white transition"
+            >
+              My Portal
+            </Link>
+            <button
+              type="button"
+              onClick={() => {
+                internAuthService.logout();
+                setStudent(null);
+              }}
+              className="inline-flex items-center gap-1 rounded-lg border border-[#CBD5E1] px-3 py-1.5 font-semibold text-[#475569] hover:text-red-600 hover:border-red-200 cursor-pointer"
+            >
+              <HiArrowRightOnRectangle /> Logout
+            </button>
+          </div>
+        </div>
+
         {submitted ? (
           <div className="mx-auto max-w-2xl rounded-3xl border border-[#DCE5F5] bg-white p-8 sm:p-12 text-center shadow-[0_20px_50px_-24px_rgba(10,15,31,0.14)] space-y-5">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#10B981]/10 text-[#059669]">
@@ -272,6 +339,14 @@ const InternshipApplyPage: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              {portalToken && (
+                <Link
+                  to={`/internship-portal/${portalToken}`}
+                  className="nx-btn-primary px-5 py-2.5 text-xs"
+                >
+                  Open My Intern Portal →
+                </Link>
+              )}
               <Link to="/internships" className="nx-btn-dark px-5 py-2.5 text-xs">
                 Browse More Roles
               </Link>
@@ -715,6 +790,12 @@ const InternshipApplyPage: React.FC = () => {
                   )}
                 </div>
 
+                {errors.submit && (
+                  <p className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs font-semibold text-red-700">
+                    {errors.submit}
+                  </p>
+                )}
+
                 <button
                   type="submit"
                   disabled={submitting || uploading}
@@ -730,6 +811,8 @@ const InternshipApplyPage: React.FC = () => {
               </form>
             </div>
           </div>
+        )}
+        </>
         )}
       </div>
     </div>
