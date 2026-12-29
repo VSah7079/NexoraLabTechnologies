@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { HiArrowUpRight } from "react-icons/hi2";
 import { Reveal, SpotlightCard } from "@/components/common/MotionPrimitives";
+import { useSiteContent } from "@/context/ContentContext";
 import {
   ecommerceMarketplaceImg,
   telehealthImg,
@@ -95,12 +96,42 @@ const projects: CaseStudy[] = [
 const filters = ["All", "Ads", "Commerce", "AI", "Mobile", "SaaS"] as const;
 
 const Portfolio: React.FC = () => {
+  const { portfolio: cmsPortfolio } = useSiteContent();
   const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]>("All");
+
+  const mergedProjects = React.useMemo<CaseStudy[]>(() => {
+    const valid = (cmsPortfolio || []).filter((p) => p.isActive !== false && p.title);
+    if (valid.length === 0) return projects;
+    return valid.map((p, idx) => {
+      const rawCat = String(p.category || "SaaS");
+      const matchedCat: CaseStudy["category"] = /ad|market|seo/i.test(rawCat)
+        ? "Ads"
+        : /mobile|app|flutter/i.test(rawCat)
+        ? "Mobile"
+        : /ai|ml|data/i.test(rawCat)
+        ? "AI"
+        : /comm|shop|retail/i.test(rawCat)
+        ? "Commerce"
+        : "SaaS";
+      return {
+        id: String(p._id || p.id || `port_${idx}`),
+        category: matchedCat,
+        title: p.title || "Case Study",
+        client: p.client || p.subtitle || "Client Partner",
+        year: p.createdAt ? String(new Date(p.createdAt).getFullYear()) : "2026",
+        summary: p.description || "",
+        metric: p.metric || p.badge || "Live",
+        metricLabel: p.metricLabel || "Production shipped",
+        image: p.imageUrl || p.image || projects[idx % projects.length].image,
+        tags: Array.isArray(p.techStack) && p.techStack.length > 0 ? p.techStack : Array.isArray(p.tags) && p.tags.length > 0 ? p.tags : [rawCat],
+      };
+    });
+  }, [cmsPortfolio]);
 
   const visible =
     activeFilter === "All"
-      ? projects
-      : projects.filter((p) => p.category === activeFilter);
+      ? mergedProjects
+      : mergedProjects.filter((p) => p.category === activeFilter);
 
   return (
     <section className="relative bg-white py-20 lg:py-28 border-b border-[#E2E8F0]">

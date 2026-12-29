@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { HiArrowUpRight, HiPlus } from "react-icons/hi2";
 import { Reveal } from "@/components/common/MotionPrimitives";
+import { useSiteContent } from "@/context/ContentContext";
 
 const capabilities = [
   {
@@ -136,7 +137,29 @@ const capabilities = [
 ];
 
 const Services: React.FC = () => {
+  const { services: cmsServices } = useSiteContent();
   const [openId, setOpenId] = useState<string>("marketing");
+
+  const activeCapabilities = React.useMemo(() => {
+    const valid = (cmsServices || []).filter((s) => s.isActive !== false && s.title);
+    if (valid.length === 0) return capabilities;
+    return valid.map((s, idx) => ({
+      id: String(s._id || s.id || `svc_${idx}`),
+      num: String(idx + 1).padStart(2, "0"),
+      title: s.title || "Service",
+      summary: s.description || s.subtitle || "",
+      timeline: s.timeline || s.badge || "Custom Timeline",
+      deliverables: Array.isArray(s.features) && s.features.length > 0 ? s.features : [s.subtitle || "Tailored delivery"],
+      stack: Array.isArray(s.techStack) && s.techStack.length > 0 ? s.techStack : Array.isArray(s.tags) && s.tags.length > 0 ? s.tags : ["Production Ready"],
+      href: "/services",
+    }));
+  }, [cmsServices]);
+
+  React.useEffect(() => {
+    if (activeCapabilities.length > 0 && !activeCapabilities.some((c) => c.id === openId)) {
+      setOpenId(activeCapabilities[0].id);
+    }
+  }, [activeCapabilities, openId]);
 
   return (
     <section className="relative bg-white py-20 lg:py-28 border-b border-[#E2E8F0]">
@@ -165,7 +188,7 @@ const Services: React.FC = () => {
         </Reveal>
 
         <div className="divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
-          {capabilities.map((cap, idx) => {
+          {activeCapabilities.map((cap, idx) => {
             const isOpen = openId === cap.id;
             return (
               <Reveal key={cap.id} delay={idx * 0.03} y={12}>

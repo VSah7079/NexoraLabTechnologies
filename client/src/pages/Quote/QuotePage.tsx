@@ -130,8 +130,26 @@ const QuotePage: React.FC = () => {
   return (
     <div className="pt-28 sm:pt-32 pb-20">
       <SEO
-        title="Project Cost Estimator & Quote — NexoraLab Technologies"
-        description="Estimate timeline and cost range interactively, then request a tailored proposal within 24 hours."
+        title="Get a Project Quote & Cost Estimator — Build Website, App or Software | NexoraLab"
+        description="Need a website, mobile app, e-commerce store, CRM/ERP, AI system, or custom software project built? Estimate cost & timeline instantly and get a proposal from Bihar's No. 1 software agency."
+        keywords={[
+          "project cost estimator software India",
+          "website development cost in Bihar",
+          "app development cost Patna Siwan",
+          "build software project quote",
+          "website banwane ka kharcha Bihar",
+          "custom software proposal India",
+          "hire agency to build app website",
+          "NexoraLab Technologies quote",
+        ]}
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://nexoralabtechnologies.com/" },
+            { "@type": "ListItem", position: 2, name: "Get Quote", item: "https://nexoralabtechnologies.com/quote" },
+          ],
+        }}
       />
 
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 space-y-14">

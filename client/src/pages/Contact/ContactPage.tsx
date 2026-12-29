@@ -102,8 +102,24 @@ const ContactPage: React.FC = () => {
   return (
     <div className="pt-28 sm:pt-32 pb-20">
       <SEO
-        title="Contact Us — NexoraLab Technologies"
-        description="Reach NexoraLab Technologies to discuss custom software, web redesigns, mobile apps, or AI projects. Response within 24 hours."
+        title="Contact Bihar No. 1 Software Agency — Start Your Project | NexoraLab Technologies"
+        description="Contact NexoraLab Technologies in Siwan, Bihar for custom websites, mobile apps, AI automation, software projects, Google & Meta Ads, and SEO. Call/WhatsApp +91 63617 02571."
+        keywords={[
+          "contact software company in Bihar",
+          "hire software agency Siwan Patna",
+          "website developer contact number Bihar",
+          "app development contact Bihar",
+          "digital marketing agency contact Siwan",
+          "project consultation NexoraLab",
+        ]}
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://nexoralabtechnologies.com/" },
+            { "@type": "ListItem", position: 2, name: "Contact", item: "https://nexoralabtechnologies.com/contact" },
+          ],
+        }}
       />
 
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">

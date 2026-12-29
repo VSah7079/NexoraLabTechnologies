@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HiArrowUpRight } from "react-icons/hi2";
 import { Reveal } from "@/components/common/MotionPrimitives";
+import { useSiteContent } from "@/context/ContentContext";
 import { aboutTechImg } from "@/assets/images";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -28,6 +29,8 @@ const principles = [
 
 const About: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const { getSection, settings } = useSiteContent();
+  const aboutCms = getSection("About Us Overview");
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -80,7 +83,7 @@ const About: React.FC = () => {
             <Reveal>
               <span className="nx-eyebrow">
                 <span className="h-2 w-2 rounded-[2px] bg-[#0052FF]" />
-                01 / The Studio
+                {aboutCms?.badge || "01 / The Studio"}
               </span>
             </Reveal>
 
@@ -91,7 +94,7 @@ const About: React.FC = () => {
               />
               <div className="about-img-wrap relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_20px_50px_-24px_rgba(10,15,31,0.2)]">
                 <img
-                  src={aboutTechImg}
+                  src={aboutCms?.imageUrl || aboutCms?.image || aboutTechImg}
                   alt="NexoraLab Technologies engineering studio"
                   className="about-img-inner h-[340px] sm:h-[380px] w-full object-cover"
                 />
@@ -99,7 +102,7 @@ const About: React.FC = () => {
             </div>
 
             <div className="flex items-center justify-between pt-2 text-xs text-[#64748B] font-mono">
-              <span>HQ · Siwan, Bihar, India</span>
+              <span>HQ · {settings?.hqAddress || "Siwan, Bihar, India"}</span>
               <span>Global Delivery · IST / UTC</span>
             </div>
           </div>
@@ -107,18 +110,22 @@ const About: React.FC = () => {
           {/* Right: Editorial Statement + Principles */}
           <div className="lg:col-span-7 space-y-8 lg:pt-8">
             <Reveal delay={0.05}>
-              <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#0A0F1F] tracking-[-0.035em] leading-[1.1] font-['Space_Grotesk']">
-                A focused engineering agency built for founders who care about{" "}
-                <span className="gradient-text">craft and speed.</span>
-              </h2>
+              {aboutCms?.title ? (
+                <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#0A0F1F] tracking-[-0.035em] leading-[1.1] font-['Space_Grotesk']">
+                  {aboutCms.title}
+                </h2>
+              ) : (
+                <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#0A0F1F] tracking-[-0.035em] leading-[1.1] font-['Space_Grotesk']">
+                  A focused engineering agency built for founders who care about{" "}
+                  <span className="gradient-text">craft and speed.</span>
+                </h2>
+              )}
             </Reveal>
 
             <Reveal delay={0.1}>
               <p className="text-base sm:text-[17px] text-[#475569] leading-[1.7] max-w-2xl">
-                Most agencies bury simple ideas under layers of account managers
-                and bloated templates. NexoraLab works differently: lean squads of
-                product thinkers, full-stack builders, and cloud engineers who
-                treat your launch like their own.
+                {aboutCms?.description ||
+                  "Most agencies bury simple ideas under layers of account managers and bloated templates. NexoraLab works differently: lean squads of product thinkers, full-stack builders, and cloud engineers who treat your launch like their own."}
               </p>
             </Reveal>
 

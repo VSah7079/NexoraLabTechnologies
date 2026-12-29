@@ -193,8 +193,26 @@ const PortfolioPage: React.FC = () => {
   return (
     <div className="pt-28 sm:pt-32">
       <SEO
-        title="Selected Work & Case Studies — NexoraLab Technologies"
-        description="Browse custom web platforms, mobile apps, SaaS dashboards, and AI systems engineered by NexoraLab Technologies."
+        title="Software Projects & Case Studies — Web, App, AI & Ads | NexoraLab Technologies"
+        description="Explore real custom software projects, SaaS dashboards, mobile apps, e-commerce platforms, AI systems & high-ROAS ad funnels built by NexoraLab Technologies — Bihar's No. 1 software agency."
+        keywords={[
+          "software development portfolio Bihar",
+          "web app case studies India",
+          "mobile app projects Bihar",
+          "SaaS project examples",
+          "AI automation projects India",
+          "ecommerce website portfolio",
+          "digital marketing ROAS case study",
+          "NexoraLab Technologies projects",
+        ]}
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://nexoralabtechnologies.com/" },
+            { "@type": "ListItem", position: 2, name: "Portfolio", item: "https://nexoralabtechnologies.com/portfolio" },
+          ],
+        }}
       />
 
       <section className="pb-12 border-b border-[#E2E8F0]">

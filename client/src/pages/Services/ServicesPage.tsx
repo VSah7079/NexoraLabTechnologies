@@ -198,8 +198,43 @@ const ServicesPage: React.FC = () => {
   return (
     <div className="pt-28 sm:pt-32">
       <SEO
-        title="Services — Software, AI, Digital Marketing & Ads | NexoraLab"
-        description="Full-service software engineering, mobile apps, AI automation, Google & Meta Ads, SEO, social media growth, branding, and cloud support under one roof."
+        title="Custom Software, Website, App, AI & Ads Services | Bihar No. 1 Agency — NexoraLab"
+        description="Get custom websites, Android/iOS mobile apps, SaaS, CRM/ERP, e-commerce, AI automation, Google & Meta Ads, and SEO built by Bihar's No. 1 software agency — NexoraLab Technologies."
+        keywords={[
+          "custom software development services Bihar",
+          "website development services Patna Siwan",
+          "mobile app development agency Bihar",
+          "build business website Bihar",
+          "ecommerce website maker Bihar",
+          "CRM ERP development company India",
+          "AI chatbot WhatsApp automation Bihar",
+          "Google Ads Meta Ads agency Bihar",
+          "SEO services company Bihar",
+          "software agency for project development",
+          "UI UX design services India",
+          "Bihar no 1 software agency services",
+        ]}
+        schema={[
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "NexoraLab Technologies Services",
+            itemListElement: serviceGroups.map((s, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              name: s.title,
+              description: s.tagline,
+            })),
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://nexoralabtechnologies.com/" },
+              { "@type": "ListItem", position: 2, name: "Services", item: "https://nexoralabtechnologies.com/services" },
+            ],
+          },
+        ]}
       />
 
       {/* Header */}

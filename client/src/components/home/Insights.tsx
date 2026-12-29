@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { HiArrowUpRight } from "react-icons/hi2";
 import { Reveal, SpotlightCard } from "@/components/common/MotionPrimitives";
+import { useSiteContent } from "@/context/ContentContext";
 import {
   insightsNextjsReactImg,
   insightsAiAgentsImg,
@@ -39,6 +40,27 @@ const posts = [
 ];
 
 const Insights: React.FC = () => {
+  const { insights: cmsInsights } = useSiteContent();
+  const displayPosts = React.useMemo(() => {
+    const valid = (cmsInsights || []).filter((i) => i.isActive !== false && i.title);
+    if (valid.length === 0) return posts;
+    return valid.slice(0, 3).map((item, idx) => ({
+      tag: item.category || item.badge || "Engineering",
+      date:
+        item.date ||
+        (item.createdAt
+          ? new Date(item.createdAt).toLocaleDateString("en-IN", {
+              month: "short",
+              year: "numeric",
+            })
+          : "2026"),
+      readTime: item.readTime || "5 min read",
+      title: item.title || "",
+      excerpt: item.description || item.subtitle || "",
+      image: item.imageUrl || item.image || posts[idx % posts.length].image,
+    }));
+  }, [cmsInsights]);
+
   return (
     <section className="relative bg-white py-20 lg:py-28 border-b border-[#E2E8F0]">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
@@ -65,7 +87,7 @@ const Insights: React.FC = () => {
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
-          {posts.map((post, idx) => (
+          {displayPosts.map((post, idx) => (
             <Reveal key={post.title} delay={idx * 0.08} y={20}>
               <SpotlightCard className="h-full rounded-2xl border border-[#E2E8F0] bg-white transition-all duration-300 hover:border-[#0052FF]/35 hover:shadow-[0_20px_44px_-22px_rgba(0,82,255,0.2)]">
                 <Link to="/insights" className="group flex h-full flex-col">

@@ -18,6 +18,7 @@ import {
 } from "react-icons/hi2";
 import Logo from "../Navbar/Logo";
 import { useModal } from "@/context/ModalContext";
+import { useSiteContent } from "@/context/ContentContext";
 import { openCookieSettings } from "@/utils/cookies";
 
 const capabilityLinks = [
@@ -61,6 +62,19 @@ const socialLinks = [
 
 const Footer: React.FC = () => {
   const { openBrochureModal, openQuoteModal } = useModal();
+  const { settings } = useSiteContent();
+
+  const liveEmail = settings?.contactEmail || "nexoralabtechnologies@gmail.com";
+  const livePhone = settings?.contactPhone || "+91 63617 02571";
+  const telHref = `tel:${livePhone.replace(/[^+\d]/g, "")}`;
+  const liveAddress = settings?.hqAddress || "Siwan, Bihar 841226, India";
+  const liveCompany = settings?.companyName || "NexoraLab Technologies";
+  const liveSocials = socialLinks.map((s) => {
+    const raw = s.label.toLowerCase();
+    const key = (raw === "x" ? "twitter" : raw) as keyof NonNullable<typeof settings>["socialLinks"];
+    const override = settings?.socialLinks?.[key];
+    return override ? { ...s, href: override } : s;
+  });
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -141,27 +155,27 @@ const Footer: React.FC = () => {
 
             <div className="space-y-2.5 text-sm">
               <a
-                href="mailto:nexoralabtechnologies@gmail.com"
+                href={`mailto:${liveEmail}`}
                 className="flex items-center gap-2.5 text-[#0A0F1F] font-medium hover:text-[#0052FF] transition-colors"
               >
                 <HiEnvelope className="text-[#0052FF] shrink-0" />
-                <span>nexoralabtechnologies@gmail.com</span>
+                <span>{liveEmail}</span>
               </a>
               <a
-                href="tel:+916361702571"
+                href={telHref}
                 className="flex items-center gap-2.5 text-[#0A0F1F] font-medium hover:text-[#0052FF] transition-colors"
               >
                 <HiPhone className="text-[#0052FF] shrink-0" />
-                <span>+91 63617 02571</span>
+                <span>{livePhone}</span>
               </a>
               <div className="flex items-center gap-2.5 text-[#475569]">
                 <HiMapPin className="text-[#0052FF] shrink-0" />
-                <span>Siwan, Bihar 841226, India • Serving Globally</span>
+                <span>{liveAddress} • Serving Globally</span>
               </div>
             </div>
 
             <div className="flex flex-wrap gap-2 pt-1">
-              {socialLinks.map((s) => (
+              {liveSocials.map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
@@ -246,7 +260,7 @@ const Footer: React.FC = () => {
           <p>
             © {new Date().getFullYear()}{" "}
             <span className="text-[#0A0F1F] font-semibold">
-              NexoraLab Technologies
+              {liveCompany}
             </span>
             . Engineered with precision.
           </p>

@@ -14,6 +14,7 @@ import VisitorTracker from "@/components/common/VisitorTracker";
 import CookieBanner from "@/components/common/CookieBanner";
 import { ModalProvider } from "@/context/ModalContext";
 import { SEOProvider } from "@/context/SEOContext";
+import { ContentProvider } from "@/context/ContentContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -73,41 +74,45 @@ function App() {
   if (isIsolatedRoute) {
     return (
       <SEOProvider>
-        <ModalProvider>
-          <main
-            className={
-              isPortalRoute
-                ? "min-h-screen bg-[#F4F7FC] text-[#0A0F1F]"
-                : "min-h-screen bg-[#F6F8FC] text-[#0A0F1F]"
-            }
-          >
-            <AppRoutes />
-          </main>
-        </ModalProvider>
+        <ContentProvider>
+          <ModalProvider>
+            <main
+              className={
+                isPortalRoute
+                  ? "min-h-screen bg-[#F4F7FC] text-[#0A0F1F]"
+                  : "min-h-screen bg-[#F6F8FC] text-[#0A0F1F]"
+              }
+            >
+              <AppRoutes />
+            </main>
+          </ModalProvider>
+        </ContentProvider>
       </SEOProvider>
     );
   }
 
   return (
     <SEOProvider>
-      <ModalProvider>
-        {!isAiToolRoute && <NetworkBackground />}
-        <VisitorTracker />
-        <Navbar />
-        {isAiToolRoute && <AIToolSwitcher />}
-        <main
-          className={
-            isAiToolRoute
-              ? "min-h-screen bg-[#070B18] text-slate-100 nx-dark-surface dark -mt-16"
-              : "min-h-screen bg-transparent text-[#0A0F1F]"
-          }
-        >
-          <AppRoutes />
-        </main>
-        <Footer />
-        <CookieBanner />
-        <FloatingWhatsApp />
-      </ModalProvider>
+      <ContentProvider>
+        <ModalProvider>
+          {!isAiToolRoute && <NetworkBackground />}
+          <VisitorTracker />
+          <Navbar />
+          {isAiToolRoute && <AIToolSwitcher />}
+          <main
+            className={
+              isAiToolRoute
+                ? "min-h-screen bg-[#070B18] text-slate-100 nx-dark-surface dark -mt-16"
+                : "min-h-screen bg-transparent text-[#0A0F1F]"
+            }
+          >
+            <AppRoutes />
+          </main>
+          <Footer />
+          <CookieBanner />
+          <FloatingWhatsApp />
+        </ModalProvider>
+      </ContentProvider>
     </SEOProvider>
   );
 }

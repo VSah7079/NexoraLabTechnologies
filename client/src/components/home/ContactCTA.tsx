@@ -4,12 +4,15 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HiArrowRight, HiCalendar } from "react-icons/hi2";
 import { useModal } from "@/context/ModalContext";
+import { useSiteContent } from "@/context/ContentContext";
 import { MagneticButton, Reveal } from "@/components/common/MotionPrimitives";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const ContactCTA: React.FC = () => {
   const { openQuoteModal } = useModal();
+  const { getSection } = useSiteContent();
+  const ctaCms = getSection("CTA Banners");
   const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -74,17 +77,16 @@ const ContactCTA: React.FC = () => {
             <div className="relative z-10 max-w-2xl space-y-6">
               <span className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-white/90">
                 <span className="h-2 w-2 rounded-[2px] bg-white" />
-                Let&apos;s build together
+                {ctaCms?.badge || "Let's build together"}
               </span>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.035em] leading-[1.07] font-['Space_Grotesk'] text-white">
-                Have a product idea or a redesign in mind?
+                {ctaCms?.title || "Have a product idea or a redesign in mind?"}
               </h2>
 
               <p className="text-base sm:text-[17px] text-white/90 leading-relaxed max-w-xl">
-                Share your goals and we&apos;ll send back a clear technical
-                approach, realistic timeline, and transparent cost breakdown
-                within 24 hours.
+                {ctaCms?.description ||
+                  "Share your goals and we'll send back a clear technical approach, realistic timeline, and transparent cost breakdown within 24 hours."}
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
@@ -93,17 +95,17 @@ const ContactCTA: React.FC = () => {
                     onClick={openQuoteModal}
                     className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm font-bold text-[#0052FF] transition-all hover:bg-[#F5F8FF] active:scale-[0.98] cursor-pointer shadow-lg"
                   >
-                    <span>Request Free Estimate</span>
+                    <span>{ctaCms?.ctaText || "Request Free Estimate"}</span>
                     <HiArrowRight className="text-base" />
                   </button>
                 </MagneticButton>
 
                 <Link
-                  to="/meeting"
+                  to={ctaCms?.secondaryCtaLink || "/meeting"}
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/35 bg-white/15 backdrop-blur-sm px-7 py-3.5 text-sm font-semibold text-white transition-all hover:bg-white/25"
                 >
                   <HiCalendar className="text-base" />
-                  <span>Book a Discovery Call</span>
+                  <span>{ctaCms?.secondaryCtaText || "Book a Discovery Call"}</span>
                 </Link>
               </div>
             </div>

@@ -10,6 +10,7 @@ import {
   HiSparkles,
 } from "react-icons/hi2";
 import { useModal } from "@/context/ModalContext";
+import { useSiteContent } from "@/context/ContentContext";
 import { MagneticButton } from "@/components/common/MotionPrimitives";
 import {
   cloudSaasImg,
@@ -28,6 +29,8 @@ const stats = [
 
 const Hero: React.FC = () => {
   const { openQuoteModal } = useModal();
+  const { getSection } = useSiteContent();
+  const heroCms = getSection("Home Hero Banner");
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -113,30 +116,37 @@ const Hero: React.FC = () => {
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]" />
               </span>
               <span className="text-[11.5px] font-semibold text-[#0A0F1F]">
-                Booking Q1 &amp; Q2 builds
+                {heroCms?.subtitle || "Booking Q1 & Q2 builds"}
               </span>
               <span className="text-[#CBD5E1]">|</span>
               <span className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#0052FF]">
-                Product Studio
+                {heroCms?.badge || "Product Studio"}
               </span>
             </div>
 
-            <h1 className="text-[32px] sm:text-[50px] lg:text-[62px] font-bold text-[#0A0F1F] tracking-[-0.04em] leading-[1.06] sm:leading-[1.03] font-['Space_Grotesk']">
-              <span className="hero-line block overflow-hidden">
-                Software built to
-              </span>
-              <span className="hero-line block overflow-hidden">
-                <span className="nx-shimmer-text">ship fast</span> and
-              </span>
-              <span className="hero-line block overflow-hidden">
-                scale cleanly.
-              </span>
-            </h1>
+            {heroCms?.title && heroCms.title.trim() ? (
+              <h1 className="text-[32px] sm:text-[50px] lg:text-[62px] font-bold text-[#0A0F1F] tracking-[-0.04em] leading-[1.06] sm:leading-[1.03] font-['Space_Grotesk']">
+                <span className="hero-line block overflow-hidden">
+                  {heroCms.title}
+                </span>
+              </h1>
+            ) : (
+              <h1 className="text-[32px] sm:text-[50px] lg:text-[62px] font-bold text-[#0A0F1F] tracking-[-0.04em] leading-[1.06] sm:leading-[1.03] font-['Space_Grotesk']">
+                <span className="hero-line block overflow-hidden">
+                  Software built to
+                </span>
+                <span className="hero-line block overflow-hidden">
+                  <span className="nx-shimmer-text">ship fast</span> and
+                </span>
+                <span className="hero-line block overflow-hidden">
+                  scale cleanly.
+                </span>
+              </h1>
+            )}
 
             <p className="hero-sub text-base sm:text-[17.5px] text-[#475569] leading-[1.65] max-w-xl">
-              NexoraLab Technologies builds custom web platforms, mobile apps,
-              and AI automation — and drives real revenue with Google &amp; Meta
-              Ads, SEO, branding, and social media growth.
+              {heroCms?.description ||
+                "NexoraLab Technologies builds custom web platforms, mobile apps, and AI automation — and drives real revenue with Google & Meta Ads, SEO, branding, and social media growth."}
             </p>
 
             <div className="hero-cta flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
@@ -145,7 +155,7 @@ const Hero: React.FC = () => {
                   onClick={openQuoteModal}
                   className="nx-btn-primary w-full sm:w-auto px-7 py-3.5 text-[14.5px]"
                 >
-                  <span>Start Your Project</span>
+                  <span>{heroCms?.ctaText || "Start Your Project"}</span>
                   <HiArrowRight className="text-base" />
                 </button>
               </MagneticButton>
