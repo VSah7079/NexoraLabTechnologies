@@ -18,6 +18,8 @@ import {
   HiArrowUpTray,
   HiClipboardDocumentList,
   HiPaperAirplane,
+  HiMagnifyingGlassPlus,
+  HiMagnifyingGlassMinus,
 } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa6";
 import AdminLayout from "./AdminLayout";
@@ -163,26 +165,44 @@ const AdminInternships: React.FC = () => {
   const [activeApplicantId, setActiveApplicantId] = useState<string | null>(null);
   const [savingDoc, setSavingDoc] = useState(false);
   const [mobileDocTab, setMobileDocTab] = useState<"edit" | "preview">("preview");
-  const [viewportWidth, setViewportWidth] = useState<number>(() =>
-    typeof window !== "undefined" ? window.innerWidth : 1280
+  const [customZoom, setCustomZoom] = useState<number | null>(null);
+  const [viewportSize, setViewportSize] = useState<{ w: number; h: number }>(() =>
+    typeof window !== "undefined"
+      ? { w: window.innerWidth, h: window.innerHeight }
+      : { w: 1280, h: 800 }
   );
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
-    const onResize = () => setViewportWidth(window.innerWidth);
+    const onResize = () =>
+      setViewportSize({ w: window.innerWidth, h: window.innerHeight });
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  const previewScale = useMemo(() => {
-    if (!activeDoc) return 0.65;
-    // Exact A4 pixel widths at 96 DPI: landscape 1122px, portrait 794px
-    const docPxW = activeDoc.docType === "certificate" ? 1122 : 794;
-    const isDesktop = viewportWidth >= 1024;
-    const availW = Math.max(260, (isDesktop ? viewportWidth - 360 : viewportWidth) - 48);
-    const maxScale = activeDoc.docType === "certificate" ? 0.72 : 0.78;
-    return Math.min(maxScale, Math.max(0.28, Number((availW / docPxW).toFixed(2))));
-  }, [activeDoc, viewportWidth]);
+  const docDims = useMemo(() => {
+    if (!activeDoc) return { w: 794, h: 1122 };
+    return activeDoc.docType === "certificate"
+      ? { w: 1122, h: 794 }
+      : { w: 794, h: 1122 };
+  }, [activeDoc]);
+
+  const fitScale = useMemo(() => {
+    if (!activeDoc) return 0.6;
+    const isDesktop = viewportSize.w >= 1024;
+    const availW = Math.max(260, (isDesktop ? viewportSize.w - 360 : viewportSize.w) - 56);
+    const availH = Math.max(320, viewportSize.h - (isDesktop ? 132 : 168));
+    const maxScale = activeDoc.docType === "certificate" ? 0.85 : 0.88;
+    const s = Math.min(availW / docDims.w, availH / docDims.h);
+    return Math.min(maxScale, Math.max(0.28, Number(s.toFixed(2))));
+  }, [activeDoc, viewportSize, docDims]);
+
+  const previewScale = customZoom ?? fitScale;
+  const zoomOut = () =>
+    setCustomZoom(Math.max(0.3, Number((previewScale - 0.1).toFixed(2))));
+  const zoomIn = () =>
+    setCustomZoom(Math.min(1.6, Number((previewScale + 0.1).toFixed(2))));
+  const zoomFit = () => setCustomZoom(null);
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -261,6 +281,7 @@ const AdminInternships: React.FC = () => {
     const duration = applicant?.duration || INTERNSHIP_DURATIONS[1];
     setActiveApplicantId(applicant ? (applicant._id || applicant.id || null) : null);
     setMobileDocTab("preview");
+    setCustomZoom(null);
     setActiveDoc({
       docType,
       docId: makeDocId(docType),
@@ -1308,6 +1329,44 @@ const AdminInternships: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              {/* Zoom Controls */}
+              <div className="inline-flex items-center rounded-xl border border-white/15 bg-white/10 p-0.5">
+                <button
+                  onClick={zoomOut}
+                  disabled={previewScale <= 0.3}
+                  className="flex h-8 w-8 items-center justify-center rounded-lg text-white hover:bg-white/15 disabled:opacity-35 cursor-pointer"
+                  title="Zoom Out"
+                  aria-label="Zoom Out"
+                >
+                  <HiMagnifyingGlassMinus className="text-sm" />
+                </button>
+                <button
+                  onClick={zoomFit}
+                  className="px-2 py-1 text-[11px] font-mono font-bold text-[#FDE68A] hover:bg-white/10 rounded-lg cursor-pointer min-w-[46px] text-center"
+                  title="Click to reset to Fit"
+                >
+                  {Math.round(previewScale * 100)}%
+                </button>
+                <button
+                  onClick={zoomIn}
+                  disabled={previewScale >= 1.6}
+                  className="flex h-8 w-8 items-center justify-center rounded-lg text-white hover:bg-white/15 disabled:opacity-35 cursor-pointer"
+                  title="Zoom In"
+                  aria-label="Zoom In"
+                >
+                  <HiMagnifyingGlassPlus className="text-sm" />
+                </button>
+                {customZoom !== null && (
+                  <button
+                    onClick={zoomFit}
+                    className="px-2 py-1 text-[10.5px] font-semibold text-slate-200 hover:bg-white/15 rounded-lg cursor-pointer"
+                    title="Auto Fit Page"
+                  >
+                    Fit
+                  </button>
+                )}
+              </div>
+
               <button
                 onClick={handleCopyWhatsApp}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600/90 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-500 cursor-pointer"
@@ -1575,23 +1634,33 @@ const AdminInternships: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Live Preview Area */}
+            {/* Right Live Preview Area (Fits Full A4 Page Cleanly — Zero Clipping) */}
             <div
-              className={`nx-print-stage flex-1 overflow-auto bg-[#1E293B] p-4 sm:p-6 lg:p-8 flex justify-center items-start lg:items-center ${
+              className={`nx-print-stage flex-1 overflow-auto bg-[#1E293B] p-4 sm:p-6 ${
                 mobileDocTab === "preview" ? "flex" : "hidden lg:flex"
               }`}
             >
               <div
-                className="origin-top lg:origin-center shrink-0"
+                className="relative shrink-0 m-auto"
                 style={{
-                  transform: `scale(${previewScale})`,
+                  width: Math.round(docDims.w * previewScale),
+                  height: Math.round(docDims.h * previewScale),
                 }}
               >
-                {activeDoc.docType === "offer" ? (
-                  <OfferLetterDocument data={activeDoc} />
-                ) : (
-                  <CertificateDocument data={activeDoc} />
-                )}
+                <div
+                  className="origin-top-left"
+                  style={{
+                    width: docDims.w,
+                    height: docDims.h,
+                    transform: `scale(${previewScale})`,
+                  }}
+                >
+                  {activeDoc.docType === "offer" ? (
+                    <OfferLetterDocument data={activeDoc} />
+                  ) : (
+                    <CertificateDocument data={activeDoc} />
+                  )}
+                </div>
               </div>
             </div>
           </div>

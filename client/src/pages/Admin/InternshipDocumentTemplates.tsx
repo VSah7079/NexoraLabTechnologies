@@ -66,14 +66,16 @@ export const OfficialCompanySeal: React.FC<{
       aria-label="NexoraLab Technologies Official Seal"
     >
       <defs>
+        {/* Top semicircle: left -> right clockwise (upright) */}
         <path
           id="nx-seal-top-arc"
-          d="M 28,110 A 82,82 0 1,1 192,110"
+          d="M 34,110 A 76,76 0 0,1 186,110"
           fill="none"
         />
+        {/* Bottom semicircle: left -> right counter-clockwise (upright) */}
         <path
           id="nx-seal-bottom-arc"
-          d="M 192,110 A 82,82 0 1,1 28,110"
+          d="M 23,110 A 87,87 0 0,0 197,110"
           fill="none"
         />
       </defs>
@@ -83,9 +85,9 @@ export const OfficialCompanySeal: React.FC<{
         cx="110"
         cy="110"
         r="104"
-        fill="rgba(0, 82, 255, 0.04)"
+        fill="rgba(0, 82, 255, 0.035)"
         stroke="#1E3A8A"
-        strokeWidth="3.5"
+        strokeWidth="3.2"
       />
       <circle
         cx="110"
@@ -93,7 +95,7 @@ export const OfficialCompanySeal: React.FC<{
         r="96"
         fill="none"
         stroke="#1E3A8A"
-        strokeWidth="1.5"
+        strokeWidth="1.4"
         strokeDasharray="4 3"
       />
       <circle
@@ -102,15 +104,15 @@ export const OfficialCompanySeal: React.FC<{
         r="65"
         fill="none"
         stroke="#1E3A8A"
-        strokeWidth="2"
+        strokeWidth="1.8"
       />
 
-      {/* Curved company name */}
+      {/* Curved company name (top, upright) */}
       <text
         fill="#1E3A8A"
-        fontSize="14.5"
+        fontSize="12.5"
         fontWeight="800"
-        letterSpacing="2.2"
+        letterSpacing="1.6"
         fontFamily="'Plus Jakarta Sans', Arial, sans-serif"
       >
         <textPath href="#nx-seal-top-arc" startOffset="50%" textAnchor="middle">
@@ -118,12 +120,12 @@ export const OfficialCompanySeal: React.FC<{
         </textPath>
       </text>
 
-      {/* Curved HQ text */}
+      {/* Curved HQ text (bottom, upright) */}
       <text
         fill="#1E3A8A"
-        fontSize="12"
+        fontSize="11"
         fontWeight="700"
-        letterSpacing="2.1"
+        letterSpacing="1.8"
         fontFamily="'JetBrains Mono', monospace"
       >
         <textPath href="#nx-seal-bottom-arc" startOffset="50%" textAnchor="middle">
@@ -131,11 +133,11 @@ export const OfficialCompanySeal: React.FC<{
         </textPath>
       </text>
 
-      {/* Side separator stars */}
-      <text x="20" y="115" fill="#1E3A8A" fontSize="14" fontWeight="bold" textAnchor="middle">
+      {/* Side separator stars centered cleanly in ring band */}
+      <text x="29.5" y="114" fill="#1E3A8A" fontSize="11" fontWeight="bold" textAnchor="middle">
         ★
       </text>
-      <text x="200" y="115" fill="#1E3A8A" fontSize="14" fontWeight="bold" textAnchor="middle">
+      <text x="190.5" y="114" fill="#1E3A8A" fontSize="11" fontWeight="bold" textAnchor="middle">
         ★
       </text>
 
@@ -490,22 +492,22 @@ export const OfferLetterDocument: React.FC<{ data: InternshipDocData }> = ({ dat
           </p>
         </div>
 
-        {/* Executive Signature + Seal (Unified) & Acceptance Row */}
+        {/* Executive Signature + Seal (Centered & Balanced) & Acceptance Row */}
         <div className="mt-auto pt-5 border-t border-[#E2E8F0] flex items-end justify-between gap-6">
           {/* Combined Seal & Authorized Signature Block */}
-          <div className="relative w-64">
-            <div className="text-[10.5px] text-[#475569] mb-2 relative z-10">
+          <div className="flex flex-col items-center text-center w-[240px]">
+            <div className="text-[10.5px] text-[#475569] mb-1.5">
               For <strong className="text-[#0A1B4D]">NexoraLab Technologies</strong>,
             </div>
 
-            <div className="relative h-[86px] flex items-end">
+            <div className="relative h-[108px] w-full flex items-center justify-center">
               {data.showSeal && (
-                <div className="pointer-events-none absolute -top-3 right-1 z-0 opacity-90">
-                  <OfficialCompanySeal customSealUrl={data.customSealUrl} size={108} />
+                <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-0 opacity-[0.42]">
+                  <OfficialCompanySeal customSealUrl={data.customSealUrl} size={102} />
                 </div>
               )}
               {data.showSignature && (
-                <div className="relative z-10 -mb-1.5 pl-1">
+                <div className="relative z-10 mt-2">
                   <OfficialSignature
                     customSignatureUrl={data.customSignatureUrl}
                     signatoryName={data.signatoryName}
@@ -514,7 +516,7 @@ export const OfferLetterDocument: React.FC<{ data: InternshipDocData }> = ({ dat
               )}
             </div>
 
-            <div className="relative z-10 border-t-[1.5px] border-[#0A1B4D] pt-1.5 w-52">
+            <div className="relative z-10 border-t-[1.5px] border-[#0A1B4D] pt-1.5 w-full">
               <div className="text-[12.5px] font-bold text-[#0A1B4D]">
                 {data.signatoryName || "Vikram Sah"}
               </div>
@@ -836,20 +838,20 @@ export const CertificateDocument: React.FC<{ data: InternshipDocData }> = ({ dat
               </div>
 
               {/* Right: Unified Official Seal + Laurel + Authorized Signature */}
-              <div className="relative flex flex-col items-center text-center w-[264px] pb-1">
-                <div className="relative h-[112px] w-full flex items-end justify-center">
+              <div className="relative flex flex-col items-center text-center w-[256px] pb-1">
+                <div className="relative h-[112px] w-full flex items-center justify-center">
                   {data.showSeal && (
                     <>
-                      <div className="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 opacity-75">
+                      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-55">
                         <LaurelSealBackdrop />
                       </div>
-                      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 opacity-90 z-0">
+                      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.44] z-0">
                         <OfficialCompanySeal customSealUrl={data.customSealUrl} size={102} />
                       </div>
                     </>
                   )}
                   {data.showSignature && (
-                    <div className="relative z-10 -mb-1.5">
+                    <div className="relative z-10 mt-2">
                       <OfficialSignature
                         customSignatureUrl={data.customSignatureUrl}
                         signatoryName={data.signatoryName}
@@ -857,7 +859,7 @@ export const CertificateDocument: React.FC<{ data: InternshipDocData }> = ({ dat
                     </div>
                   )}
                 </div>
-                <div className="relative z-10 border-t-[1.5px] border-[#0A1B4D] pt-1.5 w-56">
+                <div className="relative z-10 border-t-[1.5px] border-[#0A1B4D] pt-1.5 w-full">
                   <div className="text-[13px] font-bold text-[#0A1B4D]">
                     {data.signatoryName || "Vikram Sah"}
                   </div>

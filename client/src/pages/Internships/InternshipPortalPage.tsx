@@ -21,6 +21,8 @@ import {
   HiGlobeAlt,
   HiArrowRight,
   HiLockClosed,
+  HiMagnifyingGlassPlus,
+  HiMagnifyingGlassMinus,
 } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa6";
 import SEO from "@/components/common/SEO";
@@ -140,12 +142,16 @@ const InternshipPortalPage: React.FC = () => {
 
   // Document PDF viewer modal
   const [docModal, setDocModal] = useState<"offer" | "certificate" | null>(null);
-  const [viewportWidth, setViewportWidth] = useState(() =>
-    typeof window !== "undefined" ? window.innerWidth : 1280
+  const [customZoom, setCustomZoom] = useState<number | null>(null);
+  const [viewportSize, setViewportSize] = useState<{ w: number; h: number }>(() =>
+    typeof window !== "undefined"
+      ? { w: window.innerWidth, h: window.innerHeight }
+      : { w: 1280, h: 800 }
   );
 
   useEffect(() => {
-    const onResize = () => setViewportWidth(window.innerWidth);
+    const onResize = () =>
+      setViewportSize({ w: window.innerWidth, h: window.innerHeight });
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
@@ -284,13 +290,27 @@ const InternshipPortalPage: React.FC = () => {
     };
   }, [data, docModal]);
 
-  const previewScale = useMemo(() => {
-    if (!docModal) return 0.7;
-    const docPxW = docModal === "certificate" ? 1122 : 794;
-    const availW = Math.max(260, viewportWidth - 48);
-    const maxScale = docModal === "certificate" ? 0.78 : 0.85;
-    return Math.min(maxScale, Math.max(0.28, Number((availW / docPxW).toFixed(2))));
-  }, [docModal, viewportWidth]);
+  const docDims = useMemo(() => {
+    return docModal === "certificate"
+      ? { w: 1122, h: 794 }
+      : { w: 794, h: 1122 };
+  }, [docModal]);
+
+  const fitScale = useMemo(() => {
+    if (!docModal) return 0.6;
+    const availW = Math.max(260, viewportSize.w - 48);
+    const availH = Math.max(320, viewportSize.h - 120);
+    const maxScale = docModal === "certificate" ? 0.88 : 0.9;
+    const s = Math.min(availW / docDims.w, availH / docDims.h);
+    return Math.min(maxScale, Math.max(0.28, Number(s.toFixed(2))));
+  }, [docModal, viewportSize, docDims]);
+
+  const previewScale = customZoom ?? fitScale;
+  const zoomOut = () =>
+    setCustomZoom(Math.max(0.3, Number((previewScale - 0.1).toFixed(2))));
+  const zoomIn = () =>
+    setCustomZoom(Math.min(1.6, Number((previewScale + 0.1).toFixed(2))));
+  const zoomFit = () => setCustomZoom(null);
 
   const handlePrint = () => {
     if (!docModal || !data) return;
@@ -1340,7 +1360,43 @@ const InternshipPortalPage: React.FC = () => {
                 : "Verified Completion Certificate"}{" "}
               — <span className="font-mono text-xs text-[#FDE68A]">{docData.docId}</span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center rounded-xl border border-white/15 bg-white/10 p-0.5">
+                <button
+                  onClick={zoomOut}
+                  disabled={previewScale <= 0.3}
+                  className="flex h-8 w-8 items-center justify-center rounded-lg text-white hover:bg-white/15 disabled:opacity-35 cursor-pointer"
+                  title="Zoom Out"
+                  aria-label="Zoom Out"
+                >
+                  <HiMagnifyingGlassMinus className="text-sm" />
+                </button>
+                <button
+                  onClick={zoomFit}
+                  className="px-2 py-1 text-[11px] font-mono font-bold text-[#FDE68A] hover:bg-white/10 rounded-lg cursor-pointer min-w-[46px] text-center"
+                  title="Click to reset to Fit"
+                >
+                  {Math.round(previewScale * 100)}%
+                </button>
+                <button
+                  onClick={zoomIn}
+                  disabled={previewScale >= 1.6}
+                  className="flex h-8 w-8 items-center justify-center rounded-lg text-white hover:bg-white/15 disabled:opacity-35 cursor-pointer"
+                  title="Zoom In"
+                  aria-label="Zoom In"
+                >
+                  <HiMagnifyingGlassPlus className="text-sm" />
+                </button>
+                {customZoom !== null && (
+                  <button
+                    onClick={zoomFit}
+                    className="px-2 py-1 text-[10.5px] font-semibold text-slate-200 hover:bg-white/15 rounded-lg cursor-pointer"
+                    title="Auto Fit Page"
+                  >
+                    Fit
+                  </button>
+                )}
+              </div>
               <button
                 onClick={handlePrint}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-[#0052FF] px-4 py-2 text-xs font-bold text-white hover:bg-[#00B8FF] transition cursor-pointer"
@@ -1348,7 +1404,10 @@ const InternshipPortalPage: React.FC = () => {
                 <HiPrinter /> Download / Print PDF
               </button>
               <button
-                onClick={() => setDocModal(null)}
+                onClick={() => {
+                  setDocModal(null);
+                  setCustomZoom(null);
+                }}
                 className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-red-500/80 cursor-pointer"
                 aria-label="Close"
               >
@@ -1357,16 +1416,28 @@ const InternshipPortalPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="nx-print-stage flex-1 overflow-auto p-4 sm:p-8 flex justify-center items-start lg:items-center">
+          <div className="nx-print-stage flex-1 overflow-auto p-4 sm:p-6 flex">
             <div
-              className="origin-top lg:origin-center shrink-0"
-              style={{ transform: `scale(${previewScale})` }}
+              className="relative shrink-0 m-auto"
+              style={{
+                width: Math.round(docDims.w * previewScale),
+                height: Math.round(docDims.h * previewScale),
+              }}
             >
-              {docModal === "offer" ? (
-                <OfferLetterDocument data={docData} />
-              ) : (
-                <CertificateDocument data={docData} />
-              )}
+              <div
+                className="origin-top-left"
+                style={{
+                  width: docDims.w,
+                  height: docDims.h,
+                  transform: `scale(${previewScale})`,
+                }}
+              >
+                {docModal === "offer" ? (
+                  <OfferLetterDocument data={docData} />
+                ) : (
+                  <CertificateDocument data={docData} />
+                )}
+              </div>
             </div>
           </div>
         </div>
