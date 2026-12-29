@@ -352,7 +352,7 @@ const InternshipApplyPage: React.FC = () => {
               type="button"
               onClick={() => {
                 internAuthService.logout();
-                setStudent(null);
+                window.location.replace("/");
               }}
               className="inline-flex items-center gap-1 rounded-lg border border-[#CBD5E1] px-3 py-1.5 font-semibold text-[#475569] hover:text-red-600 hover:border-red-200 cursor-pointer"
             >

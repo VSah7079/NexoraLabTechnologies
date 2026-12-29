@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { HiXMark, HiArrowRight, HiPhone, HiEnvelope, HiAcademicCap, HiArrowRightOnRectangle } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa6";
 import Logo from "./Logo";
@@ -35,7 +35,6 @@ const secondaryLinks = [
 
 const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
   const { openQuoteModal } = useModal();
-  const navigate = useNavigate();
   const [student, setStudent] = useState<InternStudent | null>(() =>
     internAuthService.isLoggedIn() ? internAuthService.getStudent() : null
   );
@@ -58,9 +57,8 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
 
   const handleStudentLogout = () => {
     internAuthService.logout();
-    setStudent(null);
     onClose();
-    navigate("/", { replace: true });
+    window.location.replace("/");
   };
 
   return (

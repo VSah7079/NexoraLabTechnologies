@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo, useCallback } from "react";
-import { useParams, Link, useLocation, useNavigate } from "react-router-dom";
+import { useParams, Link, useLocation } from "react-router-dom";
 import {
   HiSquares2X2,
   HiUser,
@@ -117,7 +117,6 @@ const STAGE_ORDER = [
 const InternshipPortalPage: React.FC = () => {
   const { token } = useParams();
   const location = useLocation();
-  const navigate = useNavigate();
   const justApplied = Boolean(
     (location.state as { justApplied?: boolean } | null)?.justApplied
   );
@@ -158,10 +157,7 @@ const InternshipPortalPage: React.FC = () => {
 
   const handleLogout = () => {
     internAuthService.logout();
-    setStudent(null);
-    setApplications([]);
-    setActiveTab("overview");
-    navigate("/", { replace: true });
+    window.location.replace("/");
   };
 
   const loadByToken = useCallback(async (tok: string) => {
