@@ -104,7 +104,7 @@ const SalaryPrediction = () => {
           "developer compensation benchmark",
           "NexoraLab salary prediction",
         ]}
-        canonical="https://nexoralabtechnologies.in/salary-prediction"
+        canonical="https://nexoralabtechnologies.com/salary-prediction"
       />
       <div className="text-center max-w-2xl mx-auto">
         <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#00D2FF] mb-4">

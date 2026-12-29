@@ -7,5 +7,5 @@ export const SITE = {
 
   phone: "+91 7079884369",
 
-  website: "https://nexoralabtechnologies.in",
+  website: "https://nexoralabtechnologies.com",
 };

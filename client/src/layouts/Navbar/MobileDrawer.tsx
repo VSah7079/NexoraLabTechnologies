@@ -17,6 +17,7 @@ const primaryLinks = [
   { label: "Selected Work", path: "/portfolio" },
   { label: "Pricing & Plans", path: "/pricing" },
   { label: "Products", path: "/products" },
+  { label: "Internships (Certificate)", path: "/internships" },
   { label: "Solutions", path: "/solutions" },
   { label: "About Studio", path: "/about" },
   { label: "Contact", path: "/contact" },
@@ -25,8 +26,7 @@ const primaryLinks = [
 const secondaryLinks = [
   { label: "Book a Discovery Call", path: "/meeting" },
   { label: "Engineering Insights", path: "/insights" },
-  { label: "Careers", path: "/careers" },
-  { label: "Internships", path: "/internships" },
+  { label: "Apply Internship", path: "/internships/apply" },
   { label: "Client Reviews", path: "/testimonials" },
   { label: "AI Resume Analyzer", path: "/resume-analyzer" },
 ];

@@ -248,7 +248,7 @@ const Interview = () => {
           "system design mock interview",
           "NexoraLab AI interview",
         ]}
-        canonical="https://nexoralabtechnologies.in/interview"
+        canonical="https://nexoralabtechnologies.com/interview"
       />
 
       <div className="text-center max-w-2xl mx-auto">

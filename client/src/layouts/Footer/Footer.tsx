@@ -37,7 +37,7 @@ const studioLinks = [
   { name: "Solutions", path: "/solutions" },
   { name: "Client Reviews", path: "/testimonials" },
   { name: "Engineering Insights", path: "/insights" },
-  { name: "Careers & Internships", path: "/careers" },
+  { name: "Internships (Certificate)", path: "/internships" },
 ];
 
 const resourceLinks = [

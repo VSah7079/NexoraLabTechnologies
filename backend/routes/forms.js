@@ -446,7 +446,7 @@ router.post(
 
       res.status(201).json({
         success: true,
-        message: 'Your job application has been securely submitted to NexoraLab Talent Acquisition!',
+        message: 'Your internship application has been securely submitted to NexoraLab Technologies!',
         data: { id: saved._id || saved.id, name: saved.name, roleApplied: saved.roleApplied },
       });
     } catch (error) {

@@ -186,7 +186,7 @@ const AdminSeoCMS: React.FC = () => {
       description: "Enter a high-ranking compelling meta description between 140 to 160 characters.",
       keywords: ["NexoraLab Technologies", "software company Siwan"],
       canonical: "",
-      ogImage: "https://nexoralabtechnologies.in/Circlelogo.png",
+      ogImage: "https://nexoralabtechnologies.com/Circlelogo.png",
       ogType: "website",
       robots: "index, follow",
       schemaJson: "",
@@ -756,14 +756,14 @@ const AdminSeoCMS: React.FC = () => {
                   <label className="text-xs font-bold text-slate-300">Canonical Domain Base</label>
                   <input
                     type="url"
-                    value={seoData.global.canonicalBase || "https://nexoralabtechnologies.in"}
+                    value={seoData.global.canonicalBase || "https://nexoralabtechnologies.com"}
                     onChange={(e) =>
                       setSeoData({
                         ...seoData,
                         global: { ...seoData.global, canonicalBase: e.target.value },
                       })
                     }
-                    placeholder="https://nexoralabtechnologies.in"
+                    placeholder="https://nexoralabtechnologies.com"
                     className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
                   />
                 </div>
@@ -1002,7 +1002,7 @@ const AdminSeoCMS: React.FC = () => {
                     "@context": "https://schema.org",
                     "@type": "ProfessionalService",
                     name: "NexoraLab Technologies",
-                    image: seoData.global.ogImage || "https://nexoralabtechnologies.in/Circlelogo.png",
+                    image: seoData.global.ogImage || "https://nexoralabtechnologies.com/Circlelogo.png",
                     address: {
                       "@type": "PostalAddress",
                       streetAddress: "Siwan",
@@ -1060,7 +1060,7 @@ const AdminSeoCMS: React.FC = () => {
                   <div key={idx} className="pl-4 py-0.5 border-l border-white/5">
                     <span className="text-amber-300">&lt;url&gt;</span>
                     <div className="pl-4 text-slate-300">
-                      &lt;loc&gt;https://nexoralabtechnologies.in{p.route === "/" ? "" : p.route}&lt;/loc&gt;
+                      &lt;loc&gt;https://nexoralabtechnologies.com{p.route === "/" ? "" : p.route}&lt;/loc&gt;
                     </div>
                     <div className="pl-4 text-slate-400">&lt;priority&gt;{p.route === "/" ? "1.0" : "0.8"}&lt;/priority&gt;</div>
                     <span className="text-amber-300">&lt;/url&gt;</span>
@@ -1073,7 +1073,7 @@ const AdminSeoCMS: React.FC = () => {
                 <span>Updated dynamically on every page edit</span>
                 <button
                   onClick={() => {
-                    navigator.clipboard.writeText(`https://nexoralabtechnologies.in/sitemap.xml`);
+                    navigator.clipboard.writeText(`https://nexoralabtechnologies.com/sitemap.xml`);
                     alert("Sitemap URL copied to clipboard!");
                   }}
                   className="flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 font-bold"
@@ -1117,7 +1117,7 @@ const AdminSeoCMS: React.FC = () => {
                         ...seoData,
                         robotsTxt: {
                           content:
-                            "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/admin/\n\nSitemap: https://nexoralabtechnologies.in/sitemap.xml",
+                            "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/admin/\n\nSitemap: https://nexoralabtechnologies.com/sitemap.xml",
                         },
                       })
                     }
@@ -1132,7 +1132,7 @@ const AdminSeoCMS: React.FC = () => {
                         ...seoData,
                         robotsTxt: {
                           content:
-                            "User-agent: *\nDisallow: /admin/\nDisallow: /api/\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: https://nexoralabtechnologies.in/sitemap.xml",
+                            "User-agent: *\nDisallow: /admin/\nDisallow: /api/\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: https://nexoralabtechnologies.com/sitemap.xml",
                         },
                       })
                     }
@@ -1510,7 +1510,7 @@ const AdminSeoCMS: React.FC = () => {
                               N
                             </div>
                             <div className="text-[11px] text-[#bdc1c6] font-sans truncate">
-                              https://nexoralabtechnologies.in &gt; {pageForm.route.replace("/", "") || "home"}
+                              https://nexoralabtechnologies.com &gt; {pageForm.route.replace("/", "") || "home"}
                             </div>
                           </div>
                           <h4 className="text-sm font-semibold text-[#8ab4f8] hover:underline leading-snug cursor-pointer">
@@ -1541,7 +1541,7 @@ const AdminSeoCMS: React.FC = () => {
                           </div>
                           <div className="p-3 space-y-1 bg-[#181d28]">
                             <span className="text-[10px] uppercase font-bold text-slate-400">
-                              nexoralabtechnologies.in
+                              nexoralabtechnologies.com
                             </span>
                             <h5 className="text-xs font-bold text-white line-clamp-1">{pageForm.title}</h5>
                             <p className="text-[11px] text-slate-400 line-clamp-2">{pageForm.description}</p>
@@ -1567,7 +1567,7 @@ const AdminSeoCMS: React.FC = () => {
                             )}
                           </div>
                           <div className="p-3 space-y-1 bg-[#111]">
-                            <span className="text-[10px] text-slate-500">nexoralabtechnologies.in</span>
+                            <span className="text-[10px] text-slate-500">nexoralabtechnologies.com</span>
                             <h5 className="text-xs font-bold text-white line-clamp-1">{pageForm.title}</h5>
                             <p className="text-[11px] text-slate-400 line-clamp-2">{pageForm.description}</p>
                           </div>

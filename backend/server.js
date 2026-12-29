@@ -61,8 +61,8 @@ const allowedOrigins = Array.from(
     'http://localhost:5173',
     'http://localhost:3000',
     'http://localhost:5174',
-    'https://nexoralabtechnologies.in',
-    'https://www.nexoralabtechnologies.in',
+    'https://nexoralabtechnologies.com',
+    'https://www.nexoralabtechnologies.com',
     'https://nexora-lab-technologies.vercel.app',
     ...envOrigins,
   ])
@@ -168,7 +168,7 @@ const getLiveSeoData = async () => {
 const handleSitemap = async (req, res) => {
   try {
     const seoData = await getLiveSeoData();
-    const baseUrl = (seoData.global?.canonicalBase || 'https://nexoralabtechnologies.in').replace(/\/+$/, '');
+    const baseUrl = (seoData.global?.canonicalBase || 'https://nexoralabtechnologies.com').replace(/\/+$/, '');
     const pages = (seoData.pages || defaultSettings.seo.pages).filter((p) => p.isActive !== false && p.robots !== 'noindex, nofollow');
     const today = new Date().toISOString().split('T')[0];
 
@@ -195,7 +195,7 @@ const handleSitemap = async (req, res) => {
 const handleRobotsTxt = async (req, res) => {
   try {
     const seoData = await getLiveSeoData();
-    const robotsContent = seoData.robotsTxt?.content || 'User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/admin/\n\nSitemap: https://nexoralabtechnologies.in/sitemap.xml';
+    const robotsContent = seoData.robotsTxt?.content || 'User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/admin/\n\nSitemap: https://nexoralabtechnologies.com/sitemap.xml';
 
     res.header('Content-Type', 'text/plain; charset=utf-8');
     res.send(robotsContent);

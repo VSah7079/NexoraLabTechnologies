@@ -30,6 +30,7 @@ export const navItems: NavMenuType[] = [
   { title: "Work", hasMega: false, path: "/portfolio" },
   { title: "Pricing", hasMega: false, path: "/pricing" },
   { title: "Products", hasMega: true, megaType: "products", path: "/products" },
+  { title: "Internships", hasMega: false, path: "/internships" },
   { title: "About", hasMega: false, path: "/about" },
   { title: "Contact", hasMega: false, path: "/contact" },
 ];
@@ -164,7 +165,7 @@ const MegaMenu: React.FC = () => {
             <Link
               key={item.title}
               to={item.path || "/"}
-              className={`relative px-3.5 py-2 rounded-lg text-[13.5px] font-medium transition-colors whitespace-nowrap ${
+              className={`relative px-3 py-2 rounded-lg text-[13.5px] font-medium transition-colors whitespace-nowrap ${
                 isActive
                   ? "text-[#0052FF]"
                   : "text-[#334155] hover:text-[#0A0F1F]"
@@ -191,7 +192,7 @@ const MegaMenu: React.FC = () => {
           >
             <Link
               to={item.path || "/"}
-              className={`inline-flex items-center gap-1 px-3.5 py-2 rounded-lg text-[13.5px] font-medium transition-colors whitespace-nowrap ${
+              className={`inline-flex items-center gap-1 px-3 py-2 rounded-lg text-[13.5px] font-medium transition-colors whitespace-nowrap ${
                 isOpen || isActive
                   ? "text-[#0052FF] bg-[#0052FF]/[0.06]"
                   : "text-[#334155] hover:text-[#0A0F1F] hover:bg-[#F1F5F9]"
@@ -302,11 +303,11 @@ const MegaMenu: React.FC = () => {
                               Insights
                             </Link>
                             <Link
-                              to="/careers"
+                              to="/internships"
                               onClick={() => setActiveMenu(null)}
                               className="text-[#475569] hover:text-[#0A0F1F] font-medium"
                             >
-                              Careers
+                              Internships
                             </Link>
                           </div>
                           <Link

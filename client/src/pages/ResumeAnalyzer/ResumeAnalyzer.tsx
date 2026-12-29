@@ -158,7 +158,7 @@ const ResumeAnalyzer = () => {
           "ATS resume parser tool",
           "NexoraLab resume analyzer",
         ]}
-        canonical="https://nexoralabtechnologies.in/resume-analyzer"
+        canonical="https://nexoralabtechnologies.com/resume-analyzer"
       />
 
       {/* Header */}

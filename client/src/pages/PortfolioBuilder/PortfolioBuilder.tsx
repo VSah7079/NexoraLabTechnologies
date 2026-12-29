@@ -41,14 +41,14 @@ const PortfolioBuilder = () => {
         title: "AI ATS Intelligence Suite",
         description: "Autonomous candidate resume parser with vector search and semantic scoring engine.",
         tags: "React 19, Python, FastAPI, OpenAI, Docker",
-        liveUrl: "https://nexoralabtechnologies.in",
+        liveUrl: "https://nexoralabtechnologies.com",
         githubUrl: "https://github.com",
       },
       {
         title: "Enterprise Cloud ERP Platform",
         description: "Multi-tenant CRM and financial reporting suite handling 2M+ monthly records with sub-100ms response.",
         tags: "Next.js, Node.js, PostgreSQL, Redis, AWS",
-        liveUrl: "https://nexoralabtechnologies.in",
+        liveUrl: "https://nexoralabtechnologies.com",
         githubUrl: "https://github.com",
       },
     ] as ProjectItem[],
@@ -218,7 +218,7 @@ const PortfolioBuilder = () => {
           "glassmorphic portfolio creator",
           "NexoraLab portfolio forge",
         ]}
-        canonical="https://nexoralabtechnologies.in/portfolio-builder"
+        canonical="https://nexoralabtechnologies.com/portfolio-builder"
       />
 
       <div className="text-center max-w-2xl mx-auto">

@@ -12,8 +12,8 @@ Allow: /about
 Allow: /contact
 Allow: /quote
 Allow: /meeting
-Allow: /careers
 Allow: /internships
+Allow: /internships/apply
 Allow: /resume-analyzer
 Allow: /ats-score
 Allow: /resume-builder
@@ -28,4 +28,4 @@ Disallow: /admin/
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://nexoralabtechnologies.in/sitemap.xml
+Sitemap: https://nexoralabtechnologies.com/sitemap.xml

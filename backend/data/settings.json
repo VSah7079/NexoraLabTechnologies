@@ -45,8 +45,8 @@
         ],
         "author": "NexoraLab Technologies",
         "publisher": "NexoraLab Technologies",
-        "canonicalBase": "https://nexoralabtechnologies.in",
-        "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+        "canonicalBase": "https://nexoralabtechnologies.com",
+        "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
         "twitterHandle": "@nexoralab",
         "twitterCardType": "summary_large_image",
         "robotsDirective": "index, follow",
@@ -82,11 +82,11 @@
             "hire dedicated developers India",
             "enterprise ERP CRM solutions"
           ],
-          "canonical": "https://nexoralabtechnologies.in",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
-          "schemaJson": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"NexoraLab Technologies\",\n  \"url\": \"https://nexoralabtechnologies.in\",\n  \"logo\": \"https://nexoralabtechnologies.in/Circlelogo.png\",\n  \"sameAs\": [\n    \"https://www.linkedin.com/company/135297535/\",\n    \"https://www.instagram.com/nexoralabtechnology/\",\n    \"https://www.facebook.com/profile.php?id=61592465423073\",\n    \"https://www.youtube.com/@NexoraLabTechnologies\",\n    \"https://x.com/nexoralab\"\n  ]\n}",
+          "schemaJson": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"NexoraLab Technologies\",\n  \"url\": \"https://nexoralabtechnologies.com\",\n  \"logo\": \"https://nexoralabtechnologies.com/Circlelogo.png\",\n  \"sameAs\": [\n    \"https://www.linkedin.com/company/135297535/\",\n    \"https://www.instagram.com/nexoralabtechnology/\",\n    \"https://www.facebook.com/profile.php?id=61592465423073\",\n    \"https://www.youtube.com/@NexoraLabTechnologies\",\n    \"https://x.com/nexoralab\"\n  ]\n}",
           "isActive": true
         },
         {
@@ -102,8 +102,8 @@
             "Vikram Sah founder",
             "software engineering culture Bihar"
           ],
-          "canonical": "https://nexoralabtechnologies.in/about",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/about",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -123,8 +123,8 @@
             "React Nextjs developers",
             "Salesforce CRM consulting"
           ],
-          "canonical": "https://nexoralabtechnologies.in/services",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/services",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -143,8 +143,8 @@
             "ecommerce software platforms",
             "EdTech digital solutions"
           ],
-          "canonical": "https://nexoralabtechnologies.in/solutions",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/solutions",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -163,8 +163,8 @@
             "telehealth clinic software",
             "ATS resume engine product"
           ],
-          "canonical": "https://nexoralabtechnologies.in/products",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/products",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -183,8 +183,8 @@
             "developer blueprints",
             "React Nextjs best practices"
           ],
-          "canonical": "https://nexoralabtechnologies.in/resources",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/resources",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -203,8 +203,8 @@
             "AI software projects",
             "client success stories"
           ],
-          "canonical": "https://nexoralabtechnologies.in/portfolio",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/portfolio",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -223,8 +223,8 @@
             "remote tech jobs India",
             "AI engineer careers"
           ],
-          "canonical": "https://nexoralabtechnologies.in/careers",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/careers",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -243,8 +243,8 @@
             "Nextjs optimization guides",
             "software design patterns"
           ],
-          "canonical": "https://nexoralabtechnologies.in/insights",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/insights",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -262,8 +262,8 @@
             "customer ratings software company Bihar",
             "trusted IT partner India"
           ],
-          "canonical": "https://nexoralabtechnologies.in/testimonials",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/testimonials",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -281,8 +281,8 @@
             "hire developers email phone",
             "IT consultation Bihar"
           ],
-          "canonical": "https://nexoralabtechnologies.in/contact",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/contact",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -300,8 +300,8 @@
             "app development pricing India",
             "hire development team quote"
           ],
-          "canonical": "https://nexoralabtechnologies.in/quote",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/quote",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -319,8 +319,8 @@
             "software architect discussion",
             "NexoraLab video meeting"
           ],
-          "canonical": "https://nexoralabtechnologies.in/meeting",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/meeting",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -339,8 +339,8 @@
             "AI bullet point optimizer",
             "ATS resume test"
           ],
-          "canonical": "https://nexoralabtechnologies.in/resume-analyzer",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/resume-analyzer",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -359,8 +359,8 @@
             "ATS keyword finder",
             "free ATS scanner online"
           ],
-          "canonical": "https://nexoralabtechnologies.in/ats-score",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/ats-score",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -378,8 +378,8 @@
             "online resume creator with AI",
             "download resume PDF free"
           ],
-          "canonical": "https://nexoralabtechnologies.in/resume-builder",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/resume-builder",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -397,8 +397,8 @@
             "software engineer portfolio template",
             "instant portfolio website"
           ],
-          "canonical": "https://nexoralabtechnologies.in/portfolio-builder",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/portfolio-builder",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -416,8 +416,8 @@
             "developer skill benchmark",
             "career transition tool AI"
           ],
-          "canonical": "https://nexoralabtechnologies.in/skill-gap",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/skill-gap",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -435,8 +435,8 @@
             "developer career advisor",
             "coding career questions AI"
           ],
-          "canonical": "https://nexoralabtechnologies.in/career-coach",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/career-coach",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -454,8 +454,8 @@
             "developer compensation benchmark India",
             "salary insights tech"
           ],
-          "canonical": "https://nexoralabtechnologies.in/salary-prediction",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/salary-prediction",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -473,8 +473,8 @@
             "coding interview simulator free",
             "AI interview evaluation"
           ],
-          "canonical": "https://nexoralabtechnologies.in/interview",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/interview",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -491,8 +491,8 @@
             "data protection standards",
             "privacy terms"
           ],
-          "canonical": "https://nexoralabtechnologies.in/privacy-policy",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/privacy-policy",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -509,8 +509,8 @@
             "client agreement",
             "software terms"
           ],
-          "canonical": "https://nexoralabtechnologies.in/terms-of-service",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/terms-of-service",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -527,8 +527,8 @@
             "cancellation policy",
             "payment terms"
           ],
-          "canonical": "https://nexoralabtechnologies.in/refund-policy",
-          "ogImage": "https://nexoralabtechnologies.in/Circlelogo.png",
+          "canonical": "https://nexoralabtechnologies.com/refund-policy",
+          "ogImage": "https://nexoralabtechnologies.com/Circlelogo.png",
           "ogType": "website",
           "robots": "index, follow",
           "schemaJson": "",
@@ -542,7 +542,7 @@
         "customRoutes": []
       },
       "robotsTxt": {
-        "content": "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/admin/\n\nSitemap: https://nexoralabtechnologies.in/sitemap.xml"
+        "content": "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/admin/\n\nSitemap: https://nexoralabtechnologies.com/sitemap.xml"
       }
     }
   }

@@ -27,11 +27,11 @@ const openings = [
     desc: "Craft sharp editorial interfaces, design systems, and clickable prototypes in Figma.",
   },
   {
-    title: "Software Engineering Intern (2026 Cohort)",
-    type: "Internship • 3 Months",
+    title: "Software & Growth Interns (24+ Roles)",
+    type: "Unpaid Internship • Offer Letter + Certificate",
     location: "Siwan / Remote",
     exp: "Students & Freshers",
-    desc: "Work alongside senior builders on real production repositories across frontend, backend, and AI.",
+    desc: "Explore 24 tracks across Frontend, Backend, Full-Stack, Flutter, AI/ML, UI/UX, Digital Marketing, Ads, SEO, QA, DevOps, HR & Business.",
   },
 ];
 
@@ -60,10 +60,16 @@ const Careers: React.FC = () => {
             </p>
           </div>
 
-          <Link to="/internships/apply" className="nx-btn-primary self-start lg:self-auto">
-            <HiAcademicCap className="text-base" />
-            <span>Apply for Internship</span>
-          </Link>
+          <div className="flex flex-wrap gap-3 self-start lg:self-auto">
+            <Link to="/internships" className="nx-btn-dark px-5 py-3 text-sm">
+              <span>Explore 24 Internship Roles</span>
+              <HiArrowRight className="text-xs" />
+            </Link>
+            <Link to="/internships/apply" className="nx-btn-primary">
+              <HiAcademicCap className="text-base" />
+              <span>Apply for Internship</span>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -94,11 +100,11 @@ const Careers: React.FC = () => {
                 </div>
 
                 <Link
-                  to="/internships/apply"
+                  to={job.title.includes("24+ Roles") ? "/internships" : "/internships/apply"}
                   state={{ role: job.title }}
                   className="nx-btn-dark self-start md:self-auto whitespace-nowrap px-5 py-2.5 text-xs"
                 >
-                  <span>Apply Now</span>
+                  <span>{job.title.includes("24+ Roles") ? "View All Roles" : "Apply Now"}</span>
                   <HiArrowRight className="text-xs" />
                 </Link>
               </SpotlightCard>

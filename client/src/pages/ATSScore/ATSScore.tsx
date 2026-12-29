@@ -153,7 +153,7 @@ Built scalable microservices and integrated frontend components with modern desi
           "ATS keyword optimization tool",
           "NexoraLab ATS score",
         ]}
-        canonical="https://nexoralabtechnologies.in/ats-score"
+        canonical="https://nexoralabtechnologies.com/ats-score"
       />
 
       <div className="text-center max-w-2xl mx-auto">

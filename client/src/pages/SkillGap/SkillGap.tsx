@@ -154,7 +154,7 @@ const SkillGap = () => {
           "software engineering learning path",
           "NexoraLab skill gap",
         ]}
-        canonical="https://nexoralabtechnologies.in/skill-gap"
+        canonical="https://nexoralabtechnologies.com/skill-gap"
       />
 
       <div className="text-center max-w-2xl mx-auto">

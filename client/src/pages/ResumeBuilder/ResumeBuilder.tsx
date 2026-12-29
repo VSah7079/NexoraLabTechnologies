@@ -220,7 +220,7 @@ ${resumeData.education.map((ed) => `### ${ed.degree} — ${ed.institution} (${ed
           "professional CV maker online",
           "NexoraLab resume builder",
         ]}
-        canonical="https://nexoralabtechnologies.in/resume-builder"
+        canonical="https://nexoralabtechnologies.com/resume-builder"
       />
 
       {/* Screen Header (Hidden on Print) */}

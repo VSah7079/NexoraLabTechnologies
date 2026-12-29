@@ -33,7 +33,7 @@ const TestimonialsPage = lazy(() => import("../pages/Testimonials/TestimonialsPa
 const ContactPage = lazy(() => import("../pages/Contact/ContactPage"));
 const QuotePage = lazy(() => import("../pages/Quote/QuotePage"));
 const Meeting = lazy(() => import("../pages/Meeting/Meeting"));
-const Careers = lazy(() => import("@/components/home/Careers"));
+const InternshipsPage = lazy(() => import("../pages/Internships/InternshipsPage"));
 const InternshipApplyPage = lazy(() => import("../pages/Internships/InternshipApplyPage"));
 
 // Legal pages
@@ -102,8 +102,8 @@ const HomePageWithSEO = () => {
     "@type": "Organization",
     name: "NexoraLab Technologies",
     alternateName: ["NexoraLab", "NexoraLab Tech", "Nexora Lab Technologies"],
-    url: "https://nexoralabtechnologies.in",
-    logo: "https://nexoralabtechnologies.in/Circlelogo.png",
+    url: "https://nexoralabtechnologies.com",
+    logo: "https://nexoralabtechnologies.com/Circlelogo.png",
     description:
       "Full-service software development, AI automation, and digital marketing agency headquartered in Siwan, Bihar, India. Serving Patna, Muzaffarpur, Gaya, Chapra, Gopalganj, Darbhanga, Bhagalpur, and global clients.",
     founder: { "@type": "Person", name: "Vikram Sah" },
@@ -137,8 +137,8 @@ const HomePageWithSEO = () => {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     name: "NexoraLab Technologies",
-    image: "https://nexoralabtechnologies.in/Circlelogo.png",
-    url: "https://nexoralabtechnologies.in",
+    image: "https://nexoralabtechnologies.com/Circlelogo.png",
+    url: "https://nexoralabtechnologies.com",
     telephone: "+91 7079884369",
     email: "nexoralabtechnologies@gmail.com",
     priceRange: "₹₹",
@@ -223,10 +223,10 @@ const HomePageWithSEO = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "NexoraLab Technologies",
-    url: "https://nexoralabtechnologies.in",
+    url: "https://nexoralabtechnologies.com",
     potentialAction: {
       "@type": "SearchAction",
-      target: "https://nexoralabtechnologies.in/services?q={search_term_string}",
+      target: "https://nexoralabtechnologies.com/services?q={search_term_string}",
       "query-input": "required name=search_term_string",
     },
   };
@@ -304,10 +304,11 @@ const AppRoutes: React.FC = () => {
         <Route path="/portfolio" element={<PortfolioPage />} />
         <Route path="/projects" element={<PortfolioPage />} />
 
-        {/* Studio & Growth */}
-        <Route path="/careers" element={<Careers />} />
-        <Route path="/internships" element={<Careers />} />
+        {/* Internships */}
+        <Route path="/careers" element={<Navigate to="/internships" replace />} />
+        <Route path="/internships" element={<InternshipsPage />} />
         <Route path="/internships/apply" element={<InternshipApplyPage />} />
+        <Route path="/apply-internship" element={<Navigate to="/internships/apply" replace />} />
         <Route path="/insights" element={<InsightsPage />} />
         <Route path="/testimonials" element={<TestimonialsPage />} />
         <Route path="/reviews" element={<TestimonialsPage />} />

@@ -121,11 +121,11 @@ const settingSchema = new mongoose.Schema(
         },
         canonicalBase: {
           type: String,
-          default: 'https://nexoralabtechnologies.in',
+          default: 'https://nexoralabtechnologies.com',
         },
         ogImage: {
           type: String,
-          default: 'https://nexoralabtechnologies.in/Circlelogo.png',
+          default: 'https://nexoralabtechnologies.com/Circlelogo.png',
         },
         twitterHandle: {
           type: String,
@@ -197,7 +197,7 @@ const settingSchema = new mongoose.Schema(
       robotsTxt: {
         content: {
           type: String,
-          default: 'User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/admin/\n\nSitemap: https://nexoralabtechnologies.in/sitemap.xml',
+          default: 'User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/admin/\n\nSitemap: https://nexoralabtechnologies.com/sitemap.xml',
         },
       },
     },

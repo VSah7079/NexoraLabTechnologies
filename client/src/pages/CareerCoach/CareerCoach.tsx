@@ -164,7 +164,7 @@ Would you like a tailored step-by-step 30-day action plan for this specific goal
           "software engineer career advice",
           "NexoraLab career coach",
         ]}
-        canonical="https://nexoralabtechnologies.in/career-coach"
+        canonical="https://nexoralabtechnologies.com/career-coach"
       />
 
       <div className="text-center max-w-2xl mx-auto">
