@@ -10,6 +10,7 @@ const { isMongoConnected, readDiskData, writeDiskData } = require('../utils/stor
 const { sanitizeInput } = require('../middleware/security');
 const {
   sendOtpVerificationEmail,
+  sendPasswordResetOtpEmail,
   sendApplicationReceivedEmail,
   sendProjectSubmittedStudentEmail,
   sendProjectSubmittedAdminEmail,
@@ -441,6 +442,161 @@ router.post(
     } catch (err) {
       console.error('OTP resend error:', err.message);
       return res.status(500).json({ success: false, message: 'Failed to resend OTP.' });
+    }
+  }
+);
+
+// POST /api/internships/auth/forgot-password (sends 6-digit reset OTP to email)
+router.post(
+  '/auth/forgot-password',
+  [body('email').trim().isEmail().withMessage('Enter a valid email address.').normalizeEmail()],
+  async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ success: false, message: errors.array()[0].msg });
+    }
+    try {
+      const found = await findAccountByEmail(req.body.email);
+      if (!found) {
+        return res.status(404).json({
+          success: false,
+          message: 'No student account found with this email. Please check the email or register first.',
+        });
+      }
+
+      const otp = generateOtp();
+      const otpHash = hashOtp(otp);
+      const otpExpiresAt = new Date(Date.now() + OTP_TTL_MS);
+
+      if (found.source === 'mongo') {
+        found.doc.resetOtpHash = otpHash;
+        found.doc.resetOtpExpiresAt = otpExpiresAt;
+        found.doc.resetOtpAttempts = 0;
+        await found.doc.save();
+      } else {
+        found.doc.resetOtpHash = otpHash;
+        found.doc.resetOtpExpiresAt = otpExpiresAt.toISOString();
+        found.doc.resetOtpAttempts = 0;
+        writeDiskData('intern_accounts', found.list);
+      }
+
+      const emailResult = await sendPasswordResetOtpEmail({
+        name: found.doc.name,
+        email: found.doc.email,
+        otp,
+      });
+      if (!emailResult.sent) {
+        return res.status(500).json({
+          success: false,
+          message: `Could not send password reset OTP (${emailResult.reason || 'SMTP error'}).`,
+        });
+      }
+
+      return res.json({
+        success: true,
+        email: found.doc.email,
+        message: `A 6-digit password reset OTP has been sent to ${found.doc.email}.`,
+      });
+    } catch (err) {
+      console.error('Forgot password error:', err.message);
+      return res.status(500).json({ success: false, message: 'Failed to process password reset request.' });
+    }
+  }
+);
+
+// POST /api/internships/auth/reset-password (verifies reset OTP & sets new password)
+router.post(
+  '/auth/reset-password',
+  [
+    body('email').trim().isEmail().withMessage('Enter a valid email address.').normalizeEmail(),
+    body('otp')
+      .trim()
+      .matches(/^\d{6}$/)
+      .withMessage('Enter the 6-digit OTP sent to your email.'),
+    body('newPassword')
+      .isLength({ min: 6 })
+      .withMessage('New password must be at least 6 characters.'),
+  ],
+  async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ success: false, message: errors.array()[0].msg });
+    }
+    try {
+      const found = await findAccountByEmail(req.body.email);
+      if (!found) {
+        return res.status(404).json({
+          success: false,
+          message: 'Account not found. Please request a new OTP.',
+        });
+      }
+
+      const { resetOtpHash, resetOtpExpiresAt, resetOtpAttempts = 0 } = found.doc;
+      if (!resetOtpHash || !resetOtpExpiresAt) {
+        return res.status(400).json({
+          success: false,
+          message: 'No active reset OTP found. Please request a new password reset OTP.',
+        });
+      }
+
+      if (resetOtpAttempts >= 5) {
+        return res.status(429).json({
+          success: false,
+          message: 'Too many invalid attempts. Please request a new password reset OTP.',
+        });
+      }
+
+      if (new Date(resetOtpExpiresAt).getTime() < Date.now()) {
+        return res.status(400).json({
+          success: false,
+          message: 'This OTP has expired. Please click "Resend OTP" to get a fresh one.',
+        });
+      }
+
+      const incomingHash = hashOtp(req.body.otp);
+      const valid =
+        incomingHash.length === resetOtpHash.length &&
+        crypto.timingSafeEqual(Buffer.from(incomingHash), Buffer.from(resetOtpHash));
+
+      if (!valid) {
+        if (found.source === 'mongo') {
+          found.doc.resetOtpAttempts = resetOtpAttempts + 1;
+          await found.doc.save();
+        } else {
+          found.doc.resetOtpAttempts = resetOtpAttempts + 1;
+          writeDiskData('intern_accounts', found.list);
+        }
+        const left = Math.max(0, 5 - (resetOtpAttempts + 1));
+        return res.status(400).json({
+          success: false,
+          message: `Incorrect OTP. ${left} attempt${left === 1 ? '' : 's'} remaining.`,
+        });
+      }
+
+      const newHash = await bcrypt.hash(req.body.newPassword, 10);
+      if (found.source === 'mongo') {
+        found.doc.passwordHash = newHash;
+        found.doc.isVerified = true;
+        found.doc.resetOtpHash = null;
+        found.doc.resetOtpExpiresAt = null;
+        found.doc.resetOtpAttempts = 0;
+        await found.doc.save();
+      } else {
+        found.doc.passwordHash = newHash;
+        found.doc.isVerified = true;
+        found.doc.resetOtpHash = null;
+        found.doc.resetOtpExpiresAt = null;
+        found.doc.resetOtpAttempts = 0;
+        writeDiskData('intern_accounts', found.list);
+      }
+
+      return res.json({
+        success: true,
+        message: 'Password reset successful! You can now log in with your new password.',
+      });
+    } catch (err) {
+      console.error('Reset password error:', err.message);
+      return res.status(500).json({ success: false, message: 'Failed to reset password.' });
     }
   }
 );

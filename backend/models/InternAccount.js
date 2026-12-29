@@ -40,6 +40,18 @@ const internAccountSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    resetOtpHash: {
+      type: String,
+      default: null,
+    },
+    resetOtpExpiresAt: {
+      type: Date,
+      default: null,
+    },
+    resetOtpAttempts: {
+      type: Number,
+      default: 0,
+    },
   },
   {
     timestamps: true,

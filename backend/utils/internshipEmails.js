@@ -367,9 +367,35 @@ const sendCertificateReadyEmail = ({
     }),
   });
 
+// 0b. Password Reset OTP Email
+const sendPasswordResetOtpEmail = ({ name, email, otp }) => {
+  const spaced = String(otp).split('').join(' ');
+  return sendEmailSafe({
+    to: email,
+    subject: `${otp} is your NexoraLab Password Reset OTP`,
+    html: emailShell({
+      badge: 'Password Reset Request',
+      heading: 'Reset Your Student Portal Password',
+      subheading: 'NexoraLab Technologies — Account Security',
+      bodyHtml: `
+        <p style="margin-top:0;">Hello <strong>${escapeHtml(name || 'Student')}</strong>,</p>
+        <p>We received a request to reset the password for your NexoraLab Student Internship account. Enter the 6-digit OTP below to set a new password:</p>
+        <div style="margin:24px 0;text-align:center;">
+          <div style="display:inline-block;padding:16px 32px;border-radius:14px;background:#FFF7ED;border:2px dashed #EA580C;font-family:'Courier New',monospace;font-size:32px;font-weight:800;letter-spacing:0.18em;color:#0A1B4D;">
+            ${escapeHtml(spaced)}
+          </div>
+        </div>
+        <p style="text-align:center;font-size:12.5px;color:#B45309;font-weight:700;">⏱ This reset OTP is valid for 10 minutes only.</p>
+        <p style="font-size:12px;color:#64748B;">If you did not request a password reset, you can safely ignore this email — your account password remains unchanged.</p>
+      `,
+    }),
+  });
+};
+
 module.exports = {
   isSmtpConfigured,
   sendOtpVerificationEmail,
+  sendPasswordResetOtpEmail,
   sendApplicationReceivedEmail,
   sendInternshipAcceptedEmail,
   sendProjectAssignedEmail,

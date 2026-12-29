@@ -140,6 +140,38 @@ export const internAuthService = {
     return data;
   },
 
+  forgotPassword: async (
+    email: string
+  ): Promise<{ success: boolean; email?: string; message: string }> => {
+    const res = await fetch(`${API_BASE_URL}/internships/auth/forgot-password`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.message || "Could not send password reset OTP.");
+    }
+    return data;
+  },
+
+  resetPassword: async (payload: {
+    email: string;
+    otp: string;
+    newPassword: string;
+  }): Promise<{ success: boolean; message: string }> => {
+    const res = await fetch(`${API_BASE_URL}/internships/auth/reset-password`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.message || "Could not reset password.");
+    }
+    return data;
+  },
+
   getMe: async () => {
     const res = await fetch(`${API_BASE_URL}/internships/auth/me`, {
       headers: authHeaders(),

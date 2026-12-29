@@ -906,28 +906,28 @@
     "_id": "cms_seed_sections_42_1798446291107",
     "id": "cms_seed_sections_42_1798446291107",
     "type": "sections",
-    "title": "Hero Section Banner",
-    "subtitle": "Innovate • Build • Elevate",
-    "badge": "Enterprise Software & AI Agency",
-    "description": "We engineer mission-critical web applications, enterprise SaaS platforms, native mobile experiences, and proprietary AI talent intelligence engines for visionary companies globally.",
-    "ctaText": "Schedule Engineering Discovery",
-    "ctaLink": "/meeting",
-    "secondaryCtaText": "Explore Turnkey Products",
-    "secondaryCtaLink": "/products",
+    "title": "Software built to ship fast and scale cleanly.",
+    "subtitle": "Booking Q1 & Q2 builds",
+    "badge": "Product Studio",
+    "description": "NexoraLab Technologies builds custom web platforms, mobile apps, and AI automation — and drives real revenue with Google & Meta Ads, SEO, branding, and social media growth.",
+    "ctaText": "Start Your Project",
+    "ctaLink": "/quote",
+    "secondaryCtaText": "Explore Selected Work",
+    "secondaryCtaLink": "/portfolio",
     "category": "Home Hero Banner",
     "order": 1,
     "isActive": true,
     "createdAt": "2026-12-28T08:24:51.107Z",
-    "updatedAt": "2026-12-28T08:24:51.107Z"
+    "updatedAt": "2026-12-29T08:45:00.000Z"
   },
   {
     "_id": "cms_seed_sections_43_1798446291107",
     "id": "cms_seed_sections_43_1798446291107",
     "type": "sections",
-    "title": "About Company Narrative",
+    "title": "A focused engineering agency built for founders who care about craft and speed.",
     "subtitle": "Headquartered in Siwan, Bihar • Serving Clients Worldwide",
-    "badge": "Our Mission & Vision",
-    "description": "NexoraLab Technologies was founded with a singular conviction: to deliver Tier-1 software engineering, resilient cloud infrastructure, and state-of-the-art AI solutions with world-class craftsmanship and transparent execution.",
+    "badge": "01 / The Studio",
+    "description": "Most agencies bury simple ideas under layers of account managers and bloated templates. NexoraLab works differently: lean squads of product thinkers, full-stack builders, and cloud engineers who treat your launch like their own.",
     "ctaText": "Get in Touch",
     "ctaLink": "/contact",
     "secondaryCtaText": "Download Corporate Deck",
@@ -936,6 +936,6 @@
     "order": 2,
     "isActive": true,
     "createdAt": "2026-12-28T08:24:51.107Z",
-    "updatedAt": "2026-12-28T08:24:51.107Z"
+    "updatedAt": "2026-12-29T08:45:00.000Z"
   }
 ]

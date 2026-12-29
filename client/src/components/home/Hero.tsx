@@ -31,36 +31,45 @@ const Hero: React.FC = () => {
   const { openQuoteModal } = useModal();
   const { getSection } = useSiteContent();
   const heroCms = getSection("Home Hero Banner");
+  const hasCustomHeroTitle = Boolean(
+    heroCms?.title &&
+      heroCms.title.trim() &&
+      !/^hero(\s+section)?(\s+banner)?$/i.test(heroCms.title.trim()) &&
+      heroCms.title.trim().toLowerCase() !== "software built to ship fast and scale cleanly."
+  );
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Staggered hero entrance timeline
+      // Staggered hero entrance timeline (fromTo guarantees final opacity: 1)
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-      tl.from(".hero-pill", { y: 16, opacity: 0, duration: 0.45 })
-        .from(
+      tl.fromTo(".hero-pill", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 })
+        .fromTo(
           ".hero-line",
-          { y: 38, opacity: 0, duration: 0.65, stagger: 0.08 },
-          "-=0.25"
+          { y: 28, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55, stagger: 0.07 },
+          "-=0.22"
         )
-        .from(".hero-sub", { y: 20, opacity: 0, duration: 0.5 }, "-=0.35")
-        .from(".hero-cta", { y: 16, opacity: 0, duration: 0.45 }, "-=0.3")
-        .from(
+        .fromTo(".hero-sub", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 }, "-=0.3")
+        .fromTo(".hero-cta", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, "-=0.25")
+        .fromTo(
           ".hero-showcase",
-          { y: 32, scale: 0.97, opacity: 0, duration: 0.75 },
-          "-=0.65"
+          { y: 26, scale: 0.98, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.65 },
+          "-=0.55"
         )
-        .from(
+        .fromTo(
           ".hero-pixel",
+          { scale: 0, opacity: 0 },
           {
-            scale: 0,
-            opacity: 0,
-            duration: 0.45,
-            stagger: { amount: 0.3, from: "random" },
-            ease: "back.out(1.9)",
+            scale: 1,
+            opacity: 1,
+            duration: 0.4,
+            stagger: { amount: 0.25, from: "random" },
+            ease: "back.out(1.8)",
           },
-          "-=0.45"
+          "-=0.4"
         );
 
       // Gentle ScrollTrigger parallax scrub on showcase panel
@@ -124,25 +133,23 @@ const Hero: React.FC = () => {
               </span>
             </div>
 
-            {heroCms?.title && heroCms.title.trim() ? (
-              <h1 className="text-[32px] sm:text-[50px] lg:text-[62px] font-bold text-[#0A0F1F] tracking-[-0.04em] leading-[1.06] sm:leading-[1.03] font-['Space_Grotesk']">
-                <span className="hero-line block overflow-hidden">
-                  {heroCms.title}
-                </span>
-              </h1>
-            ) : (
-              <h1 className="text-[32px] sm:text-[50px] lg:text-[62px] font-bold text-[#0A0F1F] tracking-[-0.04em] leading-[1.06] sm:leading-[1.03] font-['Space_Grotesk']">
-                <span className="hero-line block overflow-hidden">
-                  Software built to
-                </span>
-                <span className="hero-line block overflow-hidden">
-                  <span className="nx-shimmer-text">ship fast</span> and
-                </span>
-                <span className="hero-line block overflow-hidden">
-                  scale cleanly.
-                </span>
-              </h1>
-            )}
+            <h1 className="text-[32px] sm:text-[50px] lg:text-[62px] font-bold text-[#0A0F1F] tracking-[-0.04em] leading-[1.06] sm:leading-[1.03] font-['Space_Grotesk']">
+              {hasCustomHeroTitle ? (
+                <span className="block">{heroCms?.title}</span>
+              ) : (
+                <>
+                  <span className="hero-line block overflow-hidden">
+                    Software built to
+                  </span>
+                  <span className="hero-line block overflow-hidden">
+                    <span className="nx-shimmer-text">ship fast</span> and
+                  </span>
+                  <span className="hero-line block overflow-hidden">
+                    scale cleanly.
+                  </span>
+                </>
+              )}
+            </h1>
 
             <p className="hero-sub text-base sm:text-[17.5px] text-[#475569] leading-[1.65] max-w-xl">
               {heroCms?.description ||

@@ -16,9 +16,14 @@ interface ThemeProviderProps {
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(() => {
-    const saved = localStorage.getItem('theme') as Theme;
-    if (saved === 'light' || saved === 'dark') return saved;
-    return 'dark'; // default to dark theme for modern glass aesthetic
+    // Public agency site uses the crisp Architectural Light canvas.
+    // Clear any stale legacy "dark" value so reload never flashes #080D1C navy.
+    try {
+      localStorage.setItem('theme', 'light');
+    } catch {
+      // ignore storage errors
+    }
+    return 'light';
   });
 
   useEffect(() => {
@@ -30,7 +35,11 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
       root.classList.remove('dark');
       root.setAttribute('data-theme', 'light');
     }
-    localStorage.setItem('theme', theme);
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      // ignore storage errors
+    }
   }, [theme]);
 
   const toggleTheme = () => {

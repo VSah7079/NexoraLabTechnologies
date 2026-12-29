@@ -31,6 +31,11 @@ const About: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const { getSection, settings } = useSiteContent();
   const aboutCms = getSection("About Us Overview");
+  const hasCustomAboutTitle = Boolean(
+    aboutCms?.title &&
+      aboutCms.title.trim() &&
+      !/^about(\s+company)?(\s+narrative)?$/i.test(aboutCms.title.trim())
+  );
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -110,9 +115,9 @@ const About: React.FC = () => {
           {/* Right: Editorial Statement + Principles */}
           <div className="lg:col-span-7 space-y-8 lg:pt-8">
             <Reveal delay={0.05}>
-              {aboutCms?.title ? (
+              {hasCustomAboutTitle ? (
                 <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#0A0F1F] tracking-[-0.035em] leading-[1.1] font-['Space_Grotesk']">
-                  {aboutCms.title}
+                  {aboutCms?.title}
                 </h2>
               ) : (
                 <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#0A0F1F] tracking-[-0.035em] leading-[1.1] font-['Space_Grotesk']">
