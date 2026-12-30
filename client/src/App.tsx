@@ -102,13 +102,15 @@ function App() {
           <main
             className={
               isAiToolRoute
-                ? "min-h-screen bg-[#070B18] text-slate-100 nx-dark-surface dark -mt-16"
-                : "min-h-screen bg-transparent text-[#0A0F1F]"
+                ? "relative z-10 min-h-screen bg-[#070B18] text-slate-100 nx-dark-surface dark -mt-16"
+                : "relative z-10 min-h-screen bg-transparent text-[#0A0F1F]"
             }
           >
             <AppRoutes />
           </main>
-          <Footer />
+          <div className="relative z-10">
+            <Footer />
+          </div>
           <CookieBanner />
           <FloatingWhatsApp />
         </ModalProvider>

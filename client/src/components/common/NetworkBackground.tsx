@@ -7,8 +7,7 @@ import React from "react";
 const NetworkBackground: React.FC = () => {
   return (
     <div
-      className="fixed inset-0 pointer-events-none bg-white overflow-hidden"
-      style={{ zIndex: -1 }}
+      className="fixed inset-0 z-0 pointer-events-none bg-white overflow-hidden"
       aria-hidden="true"
     >
       <div

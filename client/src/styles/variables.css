@@ -113,9 +113,7 @@
   --container-padding: 24px;
 }
 
-/* Dark surface context (used by legacy pages, contrast sections & admin) */
-.dark,
-[data-theme="dark"],
+/* Dark surface context (strictly scoped to AI Tools workspace, never flips public agency pages dark) */
 .nx-dark-surface {
   --bg: #080D1C;
   --bg-secondary: #0C1226;

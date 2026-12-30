@@ -17,7 +17,11 @@ interface ThemeProviderProps {
 export function ThemeProvider({ children }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(() => {
     // Public agency site uses the crisp Architectural Light canvas.
-    // Clear any stale legacy "dark" value so reload never flashes #080D1C navy.
+    // Force light immediately before first paint so reload never flashes dark navy.
+    if (typeof document !== 'undefined') {
+      document.documentElement.classList.remove('dark');
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
     try {
       localStorage.setItem('theme', 'light');
     } catch {

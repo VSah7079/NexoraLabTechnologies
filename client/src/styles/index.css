@@ -22,13 +22,14 @@
 
   html {
     scroll-behavior: smooth;
-    background-color: var(--bg);
-    color: var(--text);
+    background-color: #ffffff;
+    color: #0a0f1f;
     overflow-x: clip;
   }
 
   body {
-    @apply bg-[var(--bg)] text-[var(--text)];
+    background-color: #ffffff;
+    color: #0a0f1f;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
