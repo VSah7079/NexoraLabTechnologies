@@ -1,0 +1,1 @@
+var e=`/assets/edtech_learning_mockup-Ct8ES6fx.jpg`;export{e as t};

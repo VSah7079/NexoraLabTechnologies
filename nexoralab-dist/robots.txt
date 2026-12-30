@@ -1,0 +1,31 @@
+User-agent: *
+Allow: /
+Allow: /services
+Allow: /pricing
+Allow: /portfolio
+Allow: /products
+Allow: /solutions
+Allow: /resources
+Allow: /insights
+Allow: /testimonials
+Allow: /about
+Allow: /contact
+Allow: /quote
+Allow: /meeting
+Allow: /internships
+Allow: /internships/apply
+Allow: /resume-analyzer
+Allow: /ats-score
+Allow: /resume-builder
+Allow: /portfolio-builder
+Allow: /skill-gap
+Allow: /career-coach
+Allow: /salary-prediction
+Allow: /interview
+
+# Block private & API routes
+Disallow: /admin/
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://nexoralabtechnologies.com/sitemap.xml
